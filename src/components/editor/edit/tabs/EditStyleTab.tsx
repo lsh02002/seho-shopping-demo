@@ -10,7 +10,6 @@ import EditSelectStyleFields from "../fields/EditSelectStyleFields";
 import EditTextStyleFields from "../fields/EditTextStyleFields";
 import EditWidthFields from "../fields/EditWidthFields";
 import EditHeightFields from "../fields/EditHeightFields";
-import EditPositionFields from "../fields/EditPositionFields";
 
 import type { ComponentLayout } from "../../../../types/types";
 
@@ -37,14 +36,6 @@ type Props = {
     key: keyof CSSProperties,
     value: CSSProperties[keyof CSSProperties],
   ) => void;
-
-  positionParentOptions: {
-    id: string;
-    label: string;
-    disabled?: boolean;
-  }[];
-
-  onPositionParentChange: (parentId: string | null) => void;
 };
 
 function EditStyleTab({
@@ -56,9 +47,7 @@ function EditStyleTab({
   setEditLayout,
   onLayoutChange,
   isParentComponent = false,
-  onApply,
-  positionParentOptions,
-  onPositionParentChange,
+  onApply,  
 }: Props) {
   const [widthApplied, setWidthApplied] = useState(false);
   const [heightApplied, setHeightApplied] = useState(false);
@@ -308,15 +297,6 @@ function EditStyleTab({
           updateBackgroundStyle("backgroundRepeat", value);
         }}
         onApply={() => applyBackgroundStyle("backgroundRepeat")}
-      />
-
-      <EditPositionFields
-        editLayout={editLayout}
-        setEditLayout={setEditLayout}
-        onLayoutChange={onLayoutChange}
-        hideResizeMessage={hideResizeMessage}
-        positionParentOptions={positionParentOptions}
-        onPositionParentChange={onPositionParentChange}
       />
     </div>
   );

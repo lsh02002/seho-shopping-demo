@@ -19,39 +19,6 @@ export interface StateBinding {
   target: StateBindingTarget;
   stateKey: string;
 }
-
-export type RuntimeUnitClass = "custom" | "knight" | "archer" | "mage" | "tank";
-
-export type RuntimeProjectileType = "none" | "arrow" | "orb" | "shell";
-
-export type RuntimeUnitConfig = {
-  enabled: boolean;
-
-  unitClass: RuntimeUnitClass;
-  team: string;
-  teamColor?: string;
-
-  hp?: number;
-  speed?: number;
-
-  collisionRadius?: number;
-  separationStrength?: number;
-
-  attackDamage?: number;
-  attackRange?: number;
-  attackCooldown?: number;
-
-  aggroRange?: number;
-  aggroLeashRange?: number;
-
-  projectileType?: RuntimeProjectileType;
-  projectileSpeed?: number;
-  splashRadius?: number;
-
-  attackAnimationDuration?: number;
-  deathAnimationDuration?: number;
-};
-
 export interface ComponentLayout {
   position?: "relative" | "absolute";
   widthMode?: SizeMode;
@@ -121,8 +88,6 @@ export type BaseComponent<
   customCss?: string;
 
   stateBindings?: StateBinding[];
-
-  runtimeUnit?: RuntimeUnitConfig;
 };
 export interface ButtonComponent extends BaseComponent {
   type: "button";
@@ -132,7 +97,7 @@ export interface ButtonComponent extends BaseComponent {
     disabled?: boolean;
 
     action: {
-      type: "submit" | "reset" | "navigate" | "none" | "scrollToTop";
+      type: "submit" | "reset" | "navigate" | "none";
       payload?: string | null;
     };
   };
@@ -218,20 +183,6 @@ export interface FormComponent extends BaseComponent {
   };
 
   children: LayoutComponent[];
-}
-
-export interface ScrollToTopButtonComponent extends BaseComponent {
-  type: "scrollToTopButton";
-
-  props: {
-    title: string;
-    disabled?: boolean;
-    zIndex?: number;
-    action: {
-      type: "scrollToTop";
-      payload?: string | null;
-    };
-  };
 }
 
 export interface QuillComponent extends BaseComponent {
@@ -432,7 +383,6 @@ export interface BadgeComponent extends BaseComponent {
 
 export type LayoutComponent =
   | ButtonComponent
-  | ScrollToTopButtonComponent
   | HeadingComponent
   | TextAreaComponent
   | InputComponent
@@ -547,4 +497,3 @@ export type SelectionSetter = Dispatch<SetStateAction<string | null>>;
 export type BooleanSetter = Dispatch<SetStateAction<boolean>>;
 export type InsertTargetSetter = Dispatch<SetStateAction<InsertTarget>>;
 export type FavoriteSetter = Dispatch<SetStateAction<FavoriteComponent[]>>;
-

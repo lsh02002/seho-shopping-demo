@@ -30,29 +30,6 @@ export function ButtonRenderer({
   );
 }
 
-export function ScrollToTopRenderer({
-  component,
-}: {
-  component: ComponentOf<"scrollToTopButton">;
-}) {
-  return (
-    <button
-      type="button"
-      className="btn btn-secondary rounded-circle"
-      onClick={() =>
-        window.scrollTo({
-          top: 0,
-          behavior: "smooth",
-        })
-      }
-      style={component.contentStyle}
-      disabled={component.props.disabled ?? false}
-    >
-      {component.props.title}
-    </button>
-  );
-}
-
 export function HeadingRenderer({
   component,
 }: {

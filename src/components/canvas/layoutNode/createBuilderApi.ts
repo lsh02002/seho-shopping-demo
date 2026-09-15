@@ -1,9 +1,4 @@
 import { builderState } from "../../editor/utils/builderState";
-import {
-  runtimeUnits,
-  type RuntimeStatusType,
-  type RuntimeUnitSpawnOptions,
-} from "../../editor/utils/RuntimeUnitManager";
 
 export const createBuilderApi = () => {
   const getElement = (id: string) =>
@@ -121,118 +116,6 @@ export const createBuilderApi = () => {
 
   return {
     state: builderState,
-    units: {
-      spawn(id: string, options?: RuntimeUnitSpawnOptions) {
-        return runtimeUnits.spawn(id, options);
-      },
-      moveTo(id: string, x: number, y: number) {
-        return runtimeUnits.moveTo(id, x, y);
-      },
-      moveSelectedTo(x: number, y: number) {
-        return runtimeUnits.moveSelectedTo(x, y);
-      },
-      select(id: string, append = false) {
-        return runtimeUnits.select(id, append);
-      },
-      selectMany(ids: string[], append = false) {
-        return runtimeUnits.selectMany(ids, append);
-      },
-      getSelected() {
-        return runtimeUnits.getSelected();
-      },
-      clearSelected() {
-        runtimeUnits.clearSelected();
-      },
-      get(id: string) {
-        return runtimeUnits.get(id);
-      },
-      getStats(id: string) {
-        return runtimeUnits.getStats(id);
-      },
-      remove(id: string) {
-        return runtimeUnits.remove(id);
-      },
-      attack(attackerId: string, targetId: string) {
-        return runtimeUnits.attack(attackerId, targetId);
-      },
-      stopAttack(id: string) {
-        return runtimeUnits.stopAttack(id);
-      },
-      damage(id: string, amount: number) {
-        return runtimeUnits.damage(id, amount);
-      },
-      addStatus(
-        id: string,
-        type: RuntimeStatusType,
-        duration: number,
-        magnitude = 0,
-        sourceId?: string,
-      ) {
-        return runtimeUnits.addStatus(
-          id,
-          type,
-          duration,
-          magnitude,
-          sourceId,
-        );
-      },
-      removeStatus(id: string, type: RuntimeStatusType) {
-        return runtimeUnits.removeStatus(id, type);
-      },
-      stun(id: string, duration: number, sourceId?: string) {
-        return runtimeUnits.stun(id, duration, sourceId);
-      },
-      slow(id: string, duration: number, amount = 0.4, sourceId?: string) {
-        return runtimeUnits.slow(id, duration, amount, sourceId);
-      },
-      burn(
-        id: string,
-        duration: number,
-        damagePerTick = 5,
-        sourceId?: string,
-      ) {
-        return runtimeUnits.burn(id, duration, damagePerTick, sourceId);
-      },
-      poison(
-        id: string,
-        duration: number,
-        damagePerTick = 3,
-        sourceId?: string,
-      ) {
-        return runtimeUnits.poison(id, duration, damagePerTick, sourceId);
-      },
-      shield(
-        id: string,
-        amount: number,
-        duration = Number.POSITIVE_INFINITY,
-        sourceId?: string,
-      ) {
-        return runtimeUnits.shield(id, amount, duration, sourceId);
-      },
-      clearStatuses(id: string) {
-        return runtimeUnits.clearStatuses(id);
-      },
-      knockback(
-        id: string,
-        directionX: number,
-        directionY: number,
-        strength = 600,
-      ) {
-        return runtimeUnits.knockback(id, directionX, directionY, strength);
-      },
-      attackSelected(targetId: string) {
-        return runtimeUnits.attackSelected(targetId);
-      },
-      attackMove(id: string, x: number, y: number) {
-        return runtimeUnits.attackMove(id, x, y);
-      },
-      attackMoveSelectedTo(x: number, y: number) {
-        return runtimeUnits.attackMoveSelectedTo(x, y);
-      },
-      clear() {
-        runtimeUnits.clear();
-      },
-    },
     getElement,
     hide(id: string) {
       const element = getElement(id);
@@ -327,9 +210,7 @@ export const createBuilderApi = () => {
         return;
       }
       if (name === "style" || name === "class") {
-        console.warn(
-          `builder.removeAttribute("${name}")는 지원하지 않습니다.`,
-        );
+        console.warn(`builder.removeAttribute("${name}")는 지원하지 않습니다.`);
         return;
       }
 

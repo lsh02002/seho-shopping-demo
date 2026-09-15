@@ -5,9 +5,7 @@ import {
   useMemo,
   useState,
   useSyncExternalStore,
-  type SetStateAction,
   type SyntheticEvent,
-  type Dispatch,
 } from "react";
 import type { DragEvent, PointerEvent } from "react";
 import DivBox from "./DivBox";
@@ -21,7 +19,6 @@ import CanvasComponentContent from "./CanvasComponentContent";
 import CanvasDropZone, { type CanvasDropTarget } from "./CanvasDropZone";
 import ComponentDragHandle from "./ComponentDragHandle";
 import { builderState } from "../editor/utils/builderState";
-import { runtimeUnits } from "../editor/utils/RuntimeUnitManager";
 import { createBuilderApi } from "./layoutNode/createBuilderApi";
 import { useComponentDrag } from "./layoutNode/useComponentDrag";
 import { usePositionParent } from "./layoutNode/usePositionParent";
@@ -37,8 +34,6 @@ type LayoutComponentNodeProps = {
   droppedIds: string[];
   layerSearch: string;
   activeDropTarget: CanvasDropTarget | null;
-  runtimeCommandMode: string | null;
-  setRuntimeCommandMode: Dispatch<SetStateAction<string | null>>;
   setActiveDropTarget: (target: CanvasDropTarget | null) => void;
   onLayoutChange: (
     id: string,
@@ -81,8 +76,6 @@ function LayoutComponentNode({
   droppedIds,
   layerSearch,
   activeDropTarget,
-  runtimeCommandMode,
-  setRuntimeCommandMode,
   setActiveDropTarget,
   onLayoutChange,
   onSelect,
@@ -213,21 +206,6 @@ function LayoutComponentNode({
   const justDropped = !isAbsolute && droppedIds.includes(component.id);
 
   useEffect(() => {
-    if (!previewMode || !component.runtimeUnit?.enabled) {
-      return;
-    }
-
-    const frameId = requestAnimationFrame(() => {
-      runtimeUnits.spawn(component.id);
-    });
-
-    return () => {
-      cancelAnimationFrame(frameId);
-      runtimeUnits.reset(component.id);
-    };
-  }, [component.id, component.runtimeUnit, previewMode]);
-
-  useEffect(() => {
     if (!isSelected) {
       return;
     }
@@ -349,11 +327,6 @@ function LayoutComponentNode({
         ? component.style?.pointerEvents
         : undefined,
 
-    cursor:
-      previewMode && runtimeCommandMode === "attackMove"
-        ? "crosshair"
-        : "pointer",
-
     ...presentationEditStyle,
   };
 
@@ -399,8 +372,6 @@ function LayoutComponentNode({
       droppedIds={droppedIds}
       layerSearch={layerSearch}
       activeDropTarget={activeDropTarget}
-      runtimeCommandMode={runtimeCommandMode}
-      setRuntimeCommandMode={setRuntimeCommandMode}
       setActiveDropTarget={setActiveDropTarget}
       onLayoutChange={onLayoutChange}
       onSelect={onSelect}
@@ -541,19 +512,17 @@ function LayoutComponentNode({
                   >
                     {renderChildNode(child)}
 
-                    {child.type !== "scrollToTopButton" && (
-                      <CanvasDropZone
-                        previewMode={previewMode}
-                        parentId={component.id}
-                        index={index + 1}
-                        direction="column"
-                        draggingIds={draggingIds}
-                        activeDropTarget={activeDropTarget}
-                        setActiveDropTarget={setActiveDropTarget}
-                        onDrop={onDrop}
-                        onCreate={onCreate}
-                      />
-                    )}
+                    <CanvasDropZone
+                      previewMode={previewMode}
+                      parentId={component.id}
+                      index={index + 1}
+                      direction="column"
+                      draggingIds={draggingIds}
+                      activeDropTarget={activeDropTarget}
+                      setActiveDropTarget={setActiveDropTarget}
+                      onDrop={onDrop}
+                      onCreate={onCreate}
+                    />
                   </div>
                 );
               })}
@@ -578,8 +547,6 @@ function LayoutComponentNode({
         children={sortedChildren}
         draggingIds={draggingIds}
         activeDropTarget={activeDropTarget}
-        runtimeCommandMode={runtimeCommandMode}
-        setRuntimeCommandMode={setRuntimeCommandMode}
         setActiveDropTarget={setActiveDropTarget}
         onLayoutChange={onLayoutChange}
         onSelect={onSelect}
@@ -608,48 +575,12 @@ function LayoutComponentNode({
     <div
       ref={handleComponentRef}
       data-component-id={component.id}
-      data-runtime-unit-id={component.id}
-      data-runtime-unit-config={
-        component.runtimeUnit?.enabled
-          ? JSON.stringify(component.runtimeUnit)
-          : undefined
-      }
       style={nodeStyle}
       {...jsEventProps}
       onClick={(event) => {
         executeJsActions("click", event);
 
         if (!previewMode) {
-          return;
-        }
-
-        const clickedUnit = runtimeUnits.get(component.id);
-
-        if (clickedUnit) {
-          const selectedIds = runtimeUnits.getSelected();
-
-          const selectedUnits = selectedIds
-            .map((id) => runtimeUnits.get(id))
-            .filter(
-              (
-                unit,
-              ): unit is NonNullable<ReturnType<typeof runtimeUnits.get>> =>
-                Boolean(unit),
-            );
-
-          const canAttack = selectedUnits.some(
-            (unit) => unit.team !== clickedUnit.team,
-          );
-
-          if (canAttack) {
-            runtimeUnits.attackSelected(clickedUnit.id);
-          } else {
-            runtimeUnits.select(clickedUnit.id, event.shiftKey);
-          }
-
-          event.preventDefault();
-          event.stopPropagation();
-
           return;
         }
       }}

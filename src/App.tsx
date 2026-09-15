@@ -2,7 +2,6 @@ import { createElement } from "react";
 import {
   AlertCircle,
   AlignLeft,
-  ArrowUpToLine,
   Badge,
   Box,
   Code2,
@@ -39,7 +38,6 @@ import {
   LinkRenderer,
   QuillRenderer,
   RadioRenderer,
-  ScrollToTopRenderer,
   SelectRenderer,
   SpacerRenderer,
   TextareaRenderer,
@@ -65,7 +63,6 @@ import {
   exportLinkHtml,
   exportQuillHtml,
   exportRadioHtml,
-  exportScrollToTopHtml,
   exportSelectHtml,
   exportSpacerHtml,
   exportTextareaHtml,
@@ -840,7 +837,7 @@ const config = {
         title: z.string(),
         disabled: z.boolean().optional(),
         action: z.object({
-          type: z.enum(["none", "submit", "reset", "navigate", "scrollToTop"]),
+          type: z.enum(["none", "submit", "reset", "navigate"]),
           payload: z.string().nullable().optional(),
         }),
       }),
@@ -904,92 +901,6 @@ const config = {
       },
 
       exportHtml: exportButtonHtml,
-    },
-
-    scrollToTopButton: {
-      label: "ScrollToTop",
-      description: "페이지 상단 이동 버튼",
-      icon: ArrowUpToLine,
-      supportsDisabled: true,
-      maxInstances: 1,
-      propsSchema: z.object({
-        title: z.string(),
-        disabled: z.boolean().optional(),
-        action: z.object({
-          type: z.enum(["scrollToTop"]),
-          payload: z.string().nullable().optional(),
-        }),
-      }),
-
-      fields: {
-        title: {
-          type: "text",
-          label: "버튼명",
-          placeholder: "↑",
-        },
-        disabled: {
-          type: "checkbox",
-          label: "비활성화",
-        },
-      },
-      defaultProps: {
-        title: "↑",
-        disabled: false,
-        action: {
-          type: "scrollToTop",
-          payload: null,
-        },
-      },
-      createComponent: (id, props) => ({
-        id,
-        name: "ScrollToTopButton",
-        type: "scrollToTopButton" as const,
-        order: 0,
-        props,
-        style: {
-          position: "fixed",
-          width: "50px",
-          height: "50px",
-          right: "10px",
-          bottom: "10px",
-          zIndex: 1400,
-        },
-      }),
-      editor: (context, fields) =>
-        createElement(RegistryFieldsEditor, { ...context, fields }),
-      canvas: (component) => {
-        if (component.type !== "scrollToTopButton") {
-          return null;
-        }
-
-        return createElement(ScrollToTopRenderer, {
-          component,
-        });
-      },
-
-      getSearchText: (component) => {
-        if (component.type !== "scrollToTopButton") {
-          return "";
-        }
-
-        return [component.props.title, "scrollToTop", "scroll top", "맨위로"]
-          .filter(Boolean)
-          .join(" ");
-      },
-
-      getDisplayName: (component) => {
-        if (component.type !== "scrollToTopButton") {
-          return "";
-        }
-
-        return (
-          component.props.title?.trim() ||
-          component.name?.trim() ||
-          "ScrollToTop"
-        );
-      },
-
-      exportHtml: exportScrollToTopHtml,
     },
 
     image: {

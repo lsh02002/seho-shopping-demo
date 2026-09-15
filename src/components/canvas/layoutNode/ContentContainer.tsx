@@ -13,7 +13,6 @@ import type {
   ContainerDirection,
   LayoutComponent,
 } from "../../../types/types";
-import { useRuntimeSelection } from "./useRuntimeSelection";
 
 type RuntimeContainerComponent = Extract<
   LayoutComponent,
@@ -30,8 +29,6 @@ type Props = {
   children: LayoutComponent[];
   draggingIds: string[];
   activeDropTarget: CanvasDropTarget | null;
-  runtimeCommandMode: string | null;
-  setRuntimeCommandMode: (value: string | null) => void;
   setActiveDropTarget: (target: CanvasDropTarget | null) => void;
   onLayoutChange: (
     id: string,
@@ -73,8 +70,6 @@ export default function ContentContainer({
   children,
   draggingIds,
   activeDropTarget,
-  runtimeCommandMode,
-  setRuntimeCommandMode,
   setActiveDropTarget,
   onLayoutChange,
   onSelect,
@@ -112,20 +107,6 @@ export default function ContentContainer({
     component.props.justifyContent ??
     (component.type === "container" ? "space-between" : "flex-start");
   const alignItems = component.props.alignItems ?? "stretch";
-
-  const {
-    runtimeSelectionVisible,
-    runtimeSelectionRect,
-    onContextMenu,
-    onPointerDown,
-    onPointerMove,
-    onPointerUp,
-    onPointerCancel,
-  } = useRuntimeSelection({
-    previewMode,
-    runtimeCommandMode,
-    setRuntimeCommandMode,
-  });
 
   const containerContent = (
     <>
@@ -194,21 +175,19 @@ export default function ContentContainer({
           <div key={child.id} style={childWrapperStyle}>
             {renderChildNode(child)}
 
-            {!childIsAbsolute &&
-              child.type !== "scrollToTopButton" &&
-              !isRow && (
-                <CanvasDropZone
-                  previewMode={previewMode}
-                  parentId={component.id}
-                  index={index + 1}
-                  direction={direction}
-                  draggingIds={draggingIds}
-                  activeDropTarget={activeDropTarget}
-                  setActiveDropTarget={setActiveDropTarget}
-                  onDrop={onDrop}
-                  onCreate={onCreate}
-                />
-              )}
+            {!childIsAbsolute && !isRow && (
+              <CanvasDropZone
+                previewMode={previewMode}
+                parentId={component.id}
+                index={index + 1}
+                direction={direction}
+                draggingIds={draggingIds}
+                activeDropTarget={activeDropTarget}
+                setActiveDropTarget={setActiveDropTarget}
+                onDrop={onDrop}
+                onCreate={onCreate}
+              />
+            )}
           </div>
         );
       })}
@@ -236,11 +215,6 @@ export default function ContentContainer({
       style={nodeStyle}
       {...jsEventProps}
       onClick={(event) => executeJsActions("click", event)}
-      onContextMenu={onContextMenu}
-      onPointerDown={onPointerDown}
-      onPointerMove={onPointerMove}
-      onPointerUp={onPointerUp}
-      onPointerCancel={onPointerCancel}
     >
       <DivBox
         previewMode={previewMode}
@@ -274,22 +248,6 @@ export default function ContentContainer({
       >
         <div style={{ position: "relative", width: "100%" }}>
           {dragHandleView}
-
-          {previewMode && runtimeSelectionVisible && runtimeSelectionRect && (
-            <div
-              style={{
-                position: "absolute",
-                left: runtimeSelectionRect.left,
-                top: runtimeSelectionRect.top,
-                width: runtimeSelectionRect.width,
-                height: runtimeSelectionRect.height,
-                border: "1px solid #38bdf8",
-                background: "rgba(56, 189, 248, 0.15)",
-                pointerEvents: "none",
-                zIndex: 9999,
-              }}
-            />
-          )}
 
           {component.type === "form" ? (
             <form

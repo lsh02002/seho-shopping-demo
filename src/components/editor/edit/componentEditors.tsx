@@ -80,30 +80,6 @@ export function ButtonEditor(context: EditBasicContext) {
   );
 }
 
-export function ScrollToTopButtonEditor(context: EditBasicContext) {
-  const { component } = context;
-
-  if (component.type !== "scrollToTopButton") {
-    return null;
-  }
-
-  return (
-    <EditButtonFields
-      componentName={component.name ?? ""}
-      title={component.props.title}
-      placeholder="↑"
-      onComponentNameChange={(name) => {
-        updateName(context, name);
-      }}
-      onTitleChange={(title) => {
-        patchProps(context, "scrollToTopButton", {
-          title,
-        });
-      }}
-    />
-  );
-}
-
 export function HeadingEditor(context: EditBasicContext) {
   const { component } = context;
 

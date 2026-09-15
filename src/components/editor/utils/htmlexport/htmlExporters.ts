@@ -238,7 +238,7 @@ const renderContainerChildren = async (
       return `
         <div class="builder-container-child" style="${styleToCss(wrapperStyle)}">
           ${childHtml}
-          ${!isRow && child.type !== "scrollToTopButton" ? dropZone : ""}
+          ${!isRow ? dropZone : ""}
         </div>
       `;
     }),
@@ -283,64 +283,6 @@ export const exportButtonHtml: HtmlExporter = (component) => {
         ${escapeHtml(component.props.title)}
       </button>
     </div>`;
-};
-
-export const exportScrollToTopHtml: HtmlExporter = (component) => {
-  if (component.type !== "scrollToTopButton") {
-    return "";
-  }
-
-  const {
-    wrapperStyle,
-    contentStyle,
-    componentId,
-    componentName,
-    wrapperClass,
-    positionParentAttr,
-  } = getExportMeta(component);
-
-  const disabled = component.props.disabled ? " disabled" : "";
-
-  return `
-    <div
-      class="${wrapperClass}"
-      data-component-id="${componentId}"
-      data-component-type="scrollToTopButton"
-      data-component-name="${componentName}"${positionParentAttr}
-      style="${escapeAttribute(wrapperStyle)}"
-    >
-      <button
-        type="button"
-        class="builder-scroll-to-top-button"
-        aria-label="${escapeAttribute(component.props.title || "맨 위로 이동")}"
-        onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
-        style="${escapeAttribute(
-          [
-            contentStyle,
-            "display:flex",
-            "align-items:center",
-            "justify-content:center",
-            "width:100%",
-            "height:100%",
-            "border-radius:50%",
-            "color:#fff",
-            "background-color:#6c757d",
-            "border:1px solid #6c757d",
-            "padding:0.375rem 0.75rem",
-            "font-size:1rem",
-            "line-height:1.5",
-            "text-align:center",
-            "cursor:pointer",
-            "user-select:none",
-          ]
-            .filter(Boolean)
-            .join(";"),
-        )}"${disabled}
-      >
-        ${escapeHtml(component.props.title)}
-      </button>
-    </div>
-  `;
 };
 
 export const exportHeadingHtml: HtmlExporter = (component) => {
@@ -1506,7 +1448,7 @@ export const exportGridHtml: HtmlExporter = async (component, context) => {
             >
               ${childHtml}
 
-              ${child.type !== "scrollToTopButton" ? dropZoneSpacer : ""}
+              ${dropZoneSpacer}
             </div>
           `;
         }),
