@@ -1,0 +1,886 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "Fade 5장 웹 프레젠테이션 안정화 버전",
+  "createdAt": "2026-09-12T06:45:00.000Z",
+  "components": [
+    {
+      "id": "presentation-stage",
+      "name": "Presentation Stage",
+      "type": "container",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 0,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch",
+        "presentationSlide": true
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "minHeight": "78vh",
+        "position": "relative"        
+      },
+      "children": [
+        {
+          "id": "slide-a",
+          "name": "Slide 1",
+          "type": "container",
+          "order": 0,
+          "props": {
+            "direction": "column",
+            "gap": 18,
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "presentationSlide": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "position": "absolute",
+            "x": 0,
+            "y": 0,
+            "positionParentId": "presentation-stage"
+          },
+          "style": {
+            "width": "100%",
+            "minHeight": "78vh",
+            "padding": "48px 28px",
+            "borderRadius": "18px",
+            "border": "1px solid #dee2e6",
+            "opacity": "1",
+            "zIndex": 2,
+            "pointerEvents": "auto",
+            "transition": "opacity 0.45s ease"
+          },
+          "children": [
+            {
+              "id": "slide-a-title",
+              "name": "Slide 1 Title",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "FADE PRESENTATION",
+                "level": 1
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "48px"
+              }
+            },
+            {
+              "id": "slide-a-body",
+              "name": "Slide 1 Body",
+              "type": "quill",
+              "order": 1,
+              "props": {
+                "value": "<p style=\"text-align:center;\"><strong>웹 페이지 빌더로 만드는 5장 프레젠테이션</strong></p>",
+                "placeholder": "본문을 입력하세요.",
+                "disabled": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "19px"
+              }
+            },
+            {
+              "id": "slide-a-badge",
+              "name": "Slide 1 Badge",
+              "type": "alert",
+              "order": 2,
+              "props": {
+                "message": "프레젠테이션 시작",
+                "variant": "info",
+                "dismissible": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "textAlign": "center"
+              }
+            },
+            {
+              "id": "slide-a-nav",
+              "name": "Navigation",
+              "type": "container",
+              "order": 3,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "center",
+                "alignItems": "stretch",
+                "presentationSlide": true
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "minHeight": 20
+              },
+              "children": [
+                {
+                  "id": "slide-a-next",
+                  "name": "Next",
+                  "type": "alert",
+                  "order": 0,
+                  "props": {
+                    "message": "다음 →",
+                    "variant": "primary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-a-next-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-a\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-b\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-b\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-b\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-b\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-a\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-a\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-a\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-b"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slide-b",
+          "name": "Slide 2",
+          "type": "container",
+          "order": 1,
+          "props": {
+            "direction": "column",
+            "gap": 18,
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "presentationSlide": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "position": "absolute",
+            "x": 0,
+            "y": 0,
+            "positionParentId": "presentation-stage"
+          },
+          "style": {
+            "width": "100%",
+            "minHeight": "78vh",
+            "padding": "48px 28px",
+            "borderRadius": "18px",
+            "border": "1px solid #dee2e6",
+            "opacity": "0",
+            "zIndex": 1,
+            "pointerEvents": "none",
+            "transition": "opacity 0.45s ease"
+          },
+          "children": [
+            {
+              "id": "slide-b-title",
+              "name": "Slide 2 Title",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "01 / 문제",
+                "level": 2
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "40px"
+              }
+            },
+            {
+              "id": "slide-b-body",
+              "name": "Slide 2 Body",
+              "type": "quill",
+              "order": 1,
+              "props": {
+                "value": "<p style=\"text-align:center;\"><strong>정적인 페이지는 설명은 가능하지만 발표 흐름을 만들기 어렵습니다.</strong></p>",
+                "placeholder": "본문을 입력하세요.",
+                "disabled": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "19px"
+              }
+            },
+            {
+              "id": "slide-b-badge",
+              "name": "Slide 2 Badge",
+              "type": "alert",
+              "order": 2,
+              "props": {
+                "message": "페이지 → 프레젠테이션",
+                "variant": "info",
+                "dismissible": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "textAlign": "center"
+              }
+            },
+            {
+              "id": "slide-b-nav",
+              "name": "Navigation",
+              "type": "container",
+              "order": 3,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "center",
+                "alignItems": "stretch",
+                "presentationSlide": true
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "minHeight": 20
+              },
+              "children": [
+                {
+                  "id": "slide-b-prev",
+                  "name": "Previous",
+                  "type": "alert",
+                  "order": 0,
+                  "props": {
+                    "message": "← 이전",
+                    "variant": "secondary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-b-prev-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-b\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-a\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-a\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-a\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-a\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-b\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-b\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-b\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-a"
+                    }
+                  ]
+                },
+                {
+                  "id": "slide-b-next",
+                  "name": "Next",
+                  "type": "alert",
+                  "order": 1,
+                  "props": {
+                    "message": "다음 →",
+                    "variant": "primary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-b-next-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-b\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-c\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-c\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-c\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-c\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-b\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-b\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-b\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-c"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slide-c",
+          "name": "Slide 3",
+          "type": "container",
+          "order": 2,
+          "props": {
+            "direction": "column",
+            "gap": 18,
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "presentationSlide": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "position": "absolute",
+            "x": 0,
+            "y": 0,
+            "positionParentId": "presentation-stage"
+          },
+          "style": {
+            "width": "100%",
+            "minHeight": "78vh",
+            "padding": "48px 28px",
+            "borderRadius": "18px",
+            "border": "1px solid #dee2e6",
+            "opacity": "0",
+            "zIndex": 1,
+            "pointerEvents": "none",
+            "transition": "opacity 0.45s ease"
+          },
+          "children": [
+            {
+              "id": "slide-c-title",
+              "name": "Slide 3 Title",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "02 / 해결 방식",
+                "level": 2
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "40px"
+              }
+            },
+            {
+              "id": "slide-c-body",
+              "name": "Slide 3 Body",
+              "type": "quill",
+              "order": 1,
+              "props": {
+                "value": "<p style=\"text-align:center;\"><strong>Container + JS Action + Builder API 조합으로 Fade 전환을 구성합니다.</strong></p>",
+                "placeholder": "본문을 입력하세요.",
+                "disabled": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "19px"
+              }
+            },
+            {
+              "id": "slide-c-badge",
+              "name": "Slide 3 Badge",
+              "type": "alert",
+              "order": 2,
+              "props": {
+                "message": "현재 앱 기능만으로 구현",
+                "variant": "info",
+                "dismissible": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "textAlign": "center"
+              }
+            },
+            {
+              "id": "slide-c-nav",
+              "name": "Navigation",
+              "type": "container",
+              "order": 3,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "center",
+                "alignItems": "stretch",
+                "presentationSlide": true
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "minHeight": 20
+              },
+              "children": [
+                {
+                  "id": "slide-c-prev",
+                  "name": "Previous",
+                  "type": "alert",
+                  "order": 0,
+                  "props": {
+                    "message": "← 이전",
+                    "variant": "secondary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-c-prev-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-c\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-b\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-b\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-b\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-b\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-c\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-c\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-c\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-b"
+                    }
+                  ]
+                },
+                {
+                  "id": "slide-c-next",
+                  "name": "Next",
+                  "type": "alert",
+                  "order": 1,
+                  "props": {
+                    "message": "다음 →",
+                    "variant": "primary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-c-next-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-c\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-d\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-d\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-d\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-d\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-c\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-c\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-c\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-d"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slide-d",
+          "name": "Slide 4",
+          "type": "container",
+          "order": 3,
+          "props": {
+            "direction": "column",
+            "gap": 18,
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "presentationSlide": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "position": "absolute",
+            "x": 0,
+            "y": 0,
+            "positionParentId": "presentation-stage"
+          },
+          "style": {
+            "width": "100%",
+            "minHeight": "78vh",
+            "padding": "48px 28px",
+            "borderRadius": "18px",
+            "border": "1px solid #dee2e6",
+            "opacity": "0",
+            "zIndex": 1,
+            "pointerEvents": "none",
+            "transition": "opacity 0.45s ease"
+          },
+          "children": [
+            {
+              "id": "slide-d-title",
+              "name": "Slide 4 Title",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "03 / 인터랙션",
+                "level": 2
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "40px"
+              }
+            },
+            {
+              "id": "slide-d-body",
+              "name": "Slide 4 Body",
+              "type": "quill",
+              "order": 1,
+              "props": {
+                "value": "<p style=\"text-align:center;\"><strong>표시/숨김, 스타일 변경, 폼 입력까지 같은 액션 시스템에서 처리할 수 있습니다.</strong></p>",
+                "placeholder": "본문을 입력하세요.",
+                "disabled": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "19px"
+              }
+            },
+            {
+              "id": "slide-d-badge",
+              "name": "Slide 4 Badge",
+              "type": "alert",
+              "order": 2,
+              "props": {
+                "message": "웹 프레젠테이션 + 인터랙션",
+                "variant": "info",
+                "dismissible": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "textAlign": "center"
+              }
+            },
+            {
+              "id": "slide-d-nav",
+              "name": "Navigation",
+              "type": "container",
+              "order": 3,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "center",
+                "alignItems": "stretch",
+                "presentationSlide": true
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "minHeight": 20
+              },
+              "children": [
+                {
+                  "id": "slide-d-prev",
+                  "name": "Previous",
+                  "type": "alert",
+                  "order": 0,
+                  "props": {
+                    "message": "← 이전",
+                    "variant": "secondary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-d-prev-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-d\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-c\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-c\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-c\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-c\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-d\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-d\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-d\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-c"
+                    }
+                  ]
+                },
+                {
+                  "id": "slide-d-next",
+                  "name": "Next",
+                  "type": "alert",
+                  "order": 1,
+                  "props": {
+                    "message": "다음 →",
+                    "variant": "primary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-d-next-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-d\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-e\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-e\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-e\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-e\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-d\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-d\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-d\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-e"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "slide-e",
+          "name": "Slide 5",
+          "type": "container",
+          "order": 4,
+          "props": {
+            "direction": "column",
+            "gap": 18,
+            "justifyContent": "center",
+            "alignItems": "stretch",
+            "presentationSlide": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "position": "absolute",
+            "x": 0,
+            "y": 0,
+            "positionParentId": "presentation-stage"
+          },
+          "style": {
+            "width": "100%",
+            "minHeight": "78vh",
+            "padding": "48px 28px",
+            "borderRadius": "18px",
+            "border": "1px solid #dee2e6",
+            "opacity": "0",
+            "zIndex": 1,
+            "pointerEvents": "none",
+            "transition": "opacity 0.45s ease"
+          },
+          "children": [
+            {
+              "id": "slide-e-title",
+              "name": "Slide 5 Title",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "BUILD · PRESENT · EXPORT",
+                "level": 1
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "48px"
+              }
+            },
+            {
+              "id": "slide-e-body",
+              "name": "Slide 5 Body",
+              "type": "quill",
+              "order": 1,
+              "props": {
+                "value": "<p style=\"text-align:center;\"><strong>하나의 빌더에서 만들고, 발표하고, HTML로 내보냅니다.</strong></p>",
+                "placeholder": "본문을 입력하세요.",
+                "disabled": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "textAlign": "center",
+                "fontSize": "19px"
+              }
+            },
+            {
+              "id": "slide-e-badge",
+              "name": "Slide 5 Badge",
+              "type": "alert",
+              "order": 2,
+              "props": {
+                "message": "THE END",
+                "variant": "success",
+                "dismissible": false
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "textAlign": "center"
+              }
+            },
+            {
+              "id": "slide-e-nav",
+              "name": "Navigation",
+              "type": "container",
+              "order": 3,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "center",
+                "alignItems": "stretch",
+                "presentationSlide": true
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "minHeight": 20
+              },
+              "children": [
+                {
+                  "id": "slide-e-prev",
+                  "name": "Previous",
+                  "type": "alert",
+                  "order": 0,
+                  "props": {
+                    "message": "← 이전",
+                    "variant": "secondary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-e-prev-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-e\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-d\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-d\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-d\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-d\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-e\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-e\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-e\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-d"
+                    }
+                  ]
+                },
+                {
+                  "id": "slide-e-next",
+                  "name": "Next",
+                  "type": "alert",
+                  "order": 1,
+                  "props": {
+                    "message": "처음으로 ↺",
+                    "variant": "primary",
+                    "dismissible": false
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "positionParentId": null
+                  },
+                  "style": {
+                    "width": "100%",
+                    "cursor": "pointer",
+                    "textAlign": "center"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "slide-e-next-action",
+                      "event": "click",
+                      "code": "builder.setStyle(\"slide-e\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-a\", \"transition\", \"opacity 0.45s ease\");\nbuilder.setStyle(\"slide-a\", \"z-index\", \"2\");\nbuilder.setStyle(\"slide-a\", \"pointer-events\", \"auto\");\nbuilder.setStyle(\"slide-a\", \"opacity\", \"1\");\nbuilder.setStyle(\"slide-e\", \"opacity\", \"0\");\nbuilder.setStyle(\"slide-e\", \"z-index\", \"1\");\nbuilder.setStyle(\"slide-e\", \"pointer-events\", \"none\");",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false,
+                      "targetComponentId": "slide-a"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

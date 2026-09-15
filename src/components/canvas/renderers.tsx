@@ -1,0 +1,492 @@
+import type { JSX } from "react";
+import ImageGallery from "../editor/utils/ImageGallery";
+import ImageSlider from "../editor/utils/ImageSlider";
+import CodeEditor from "../editor/utils/codeEditor";
+import { getLinkHref } from "../editor/utils/linkUtils";
+import { FAKE_IMAGE_URL } from "../../data/data";
+import type { CanvasComponent } from "../../types/types";
+
+export type CanvasComponentType = CanvasComponent["type"];
+
+export type ComponentOf<T extends CanvasComponentType> = Extract<
+  CanvasComponent,
+  { type: T }
+>;
+
+export function ButtonRenderer({
+  component,
+}: {
+  component: ComponentOf<"button">;
+}) {
+  return (
+    <button
+      type="button"
+      className="btn btn-primary w-100 mt-4"
+      disabled={component.props.disabled ?? false}
+      style={component.contentStyle}
+    >
+      {component.props.title}
+    </button>
+  );
+}
+
+export function ScrollToTopRenderer({
+  component,
+}: {
+  component: ComponentOf<"scrollToTopButton">;
+}) {
+  return (
+    <button
+      type="button"
+      className="btn btn-secondary rounded-circle"
+      onClick={() =>
+        window.scrollTo({
+          top: 0,
+          behavior: "smooth",
+        })
+      }
+      style={component.contentStyle}
+      disabled={component.props.disabled ?? false}
+    >
+      {component.props.title}
+    </button>
+  );
+}
+
+export function HeadingRenderer({
+  component,
+}: {
+  component: ComponentOf<"heading">;
+}) {
+  const Tag = `h${component.props.level}` as keyof JSX.IntrinsicElements;
+
+  const defaultFontSize =
+    {
+      1: "2.5rem",
+      2: "2rem",
+      3: "1.75rem",
+      4: "1.5rem",
+      5: "1.25rem",
+      6: "1rem",
+    }[component.props.level] ?? "1rem";
+
+  return (
+    <Tag
+      style={{
+        margin: 0,
+        padding: 0,
+        fontFamily: "inherit",
+        fontSize: defaultFontSize,
+        fontWeight: 700,
+        lineHeight: 1.2,
+        wordBreak: "break-word",
+        ...component.contentStyle,
+      }}
+    >
+      {component.props.text || "제목을 입력하세요"}
+    </Tag>
+  );
+}
+
+export function TextareaRenderer({
+  component,
+}: {
+  component: ComponentOf<"textarea">;
+}) {
+  return (
+    <textarea
+      value={component.props.value ?? ""}
+      placeholder={component.props.placeholder ?? "내용을 입력하세요."}
+      disabled={component.props.disabled ?? false}
+      rows={1}
+      readOnly
+      tabIndex={-1}
+      ref={(element) => {
+        if (!element) return;
+
+        element.style.height = "auto";
+        element.style.height = `${element.scrollHeight}px`;
+      }}
+      style={{
+        display: "block",
+        boxSizing: "border-box",
+        width: "100%",
+        maxWidth: "100%",
+        overflow: "hidden",
+        resize: "none",
+
+        fontFamily: "inherit",
+        fontSize: "inherit",
+        fontWeight: "inherit",
+        fontStyle: "inherit",
+        lineHeight: "inherit",
+        letterSpacing: "inherit",
+        color: "inherit",
+
+        border: "none",
+        wordBreak: "break-word",
+
+        ...component.contentStyle,
+
+        pointerEvents: "none",
+      }}
+    />
+  );
+}
+
+export function QuillRenderer({
+  component,
+}: {
+  component: ComponentOf<"quill">;
+}) {
+  function isQuillEmpty(value: string) {
+    return (
+      value
+        .replace(/<br\s*\/?>/gi, "")
+        .replace(/<\/p>/gi, "")
+        .replace(/<\/div>/gi, "")
+        .replace(/<[^>]*>/g, "")
+        .replace(/&nbsp;/gi, " ")
+        .replace(/\u00A0/g, " ")
+        .trim().length === 0
+    );
+  }
+
+  const isEmpty = isQuillEmpty(component.props.value ?? "");
+
+  return (
+    <>
+      <style>{`
+        .quill-renderer p,
+        .quill-renderer blockquote,
+        .quill-renderer ul,
+        .quill-renderer ol {
+          margin: 0;
+        }
+    `}</style>
+      <div
+        className="quill-renderer"
+        style={{
+          ...component.contentStyle,
+          pointerEvents: "none",
+          wordBreak: "break-word",
+        }}
+        dangerouslySetInnerHTML={{
+          __html: isEmpty
+            ? `<span style="color:#6c757d">${
+                component.props.placeholder || "본문을 입력하세요."
+              }</span>`
+            : component.props.value,
+        }}
+      />
+    </>
+  );
+}
+
+export function ImageRenderer({
+  component,
+}: {
+  component: ComponentOf<"image">;
+}) {
+  const imageUrl = component.props.urls?.[0];
+
+  return (
+    <div
+      style={{
+        ...component.contentStyle,
+        width: "100%",
+        height: "100%",
+        minWidth: 0,
+        minHeight: 0,
+        overflow: "hidden",
+      }}
+    >
+      {imageUrl ? (
+        <img
+          src={imageUrl || FAKE_IMAGE_URL}
+          alt=""
+          draggable={false}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "fill",
+            display: "block",
+          }}
+        />
+      ) : (
+        <div className="text-secondary">이미지 없음</div>
+      )}
+    </div>
+  );
+}
+
+export function ImageGalleryRenderer({
+  component,
+}: {
+  component: ComponentOf<"imageGallery">;
+}) {
+  return <ImageGallery component={component} />;
+}
+
+export function ImageSliderRenderer({
+  component,
+}: {
+  component: ComponentOf<"imageSlider">;
+}) {
+  return <ImageSlider component={component} />;
+}
+
+export function VideoRenderer({
+  component,
+}: {
+  component: ComponentOf<"video">;
+}) {
+  const src = component.props.src;
+
+  if (!src) {
+    return (
+      <div
+        className="
+          text-secondary
+          border
+          rounded
+          d-flex
+          align-items-center
+          justify-content-center
+        "
+        style={{
+          ...component.contentStyle,
+          width: "100%",
+          minHeight: 180,
+        }}
+      >
+        동영상 없음
+      </div>
+    );
+  }
+
+  return (
+    <video
+      src={src}
+      controls={component.props.controls ?? true}
+      autoPlay={component.props.autoplay ?? true}
+      muted={component.props.muted ?? false}
+      loop={component.props.loop ?? false}
+      playsInline
+      style={{
+        ...component.contentStyle,
+        display: "block",
+        width: "100%",
+        height: "auto",
+        minHeight: 180,
+        objectFit: "contain",
+      }}
+    />
+  );
+}
+
+export function LinkRenderer({
+  component,
+}: {
+  component: ComponentOf<"link">;
+}) {
+  const href = getLinkHref(component);
+
+  const openNewWindow =
+    component.props.linkType === "url" && component.props.newWindow;
+
+  return (
+    <a
+      href={href}
+      target={openNewWindow ? "_blank" : undefined}
+      rel={openNewWindow ? "noopener noreferrer" : undefined}
+      style={{
+        ...component.contentStyle,
+        display: "inline-block",
+
+        pointerEvents: component.props.disabled ? "none" : "auto",
+
+        opacity: component.props.disabled ? 0.5 : 1,
+      }}
+    >
+      {component.props.title || component.props.value || "링크"}
+    </a>
+  );
+}
+
+export function DividerRenderer({
+  component,
+}: {
+  component: ComponentOf<"divider">;
+}) {
+  return (
+    <hr
+      style={{
+        width: "100%",
+        margin: 0,
+        border: 0,
+
+        borderTop: `${component.props.thickness ?? 3}px ${
+          component.props.lineStyle ?? "solid"
+        } ${component.props.color ?? "#dee2e6"}`,
+
+        ...component.contentStyle,
+      }}
+    />
+  );
+}
+
+export function SpacerRenderer({
+  component,
+}: {
+  component: ComponentOf<"spacer">;
+}) {
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: component.props.height ?? 32,
+        minHeight: component.props.height ?? 32,
+        ...component.contentStyle,
+      }}
+    />
+  );
+}
+
+export function CodeEditorRenderer({
+  component,
+}: {
+  component: ComponentOf<"codeEditor">;
+}) {
+  return (
+    <div
+      style={{
+        ...component.contentStyle,
+        width: "100%",
+        height: "100%",
+        minWidth: 0,
+        overflow: "hidden",
+        backgroundColor: "#1f2329",
+      }}
+    >
+      <CodeEditor
+        data={String(component.props.value ?? "")}
+        setData={() => {}}
+        language={component.props.language}
+        height="100%"
+        readOnly
+      />
+    </div>
+  );
+}
+
+export function InputRenderer({
+  component,
+}: {
+  component: ComponentOf<"input">;
+}) {
+  const valueBinding = component.stateBindings?.find(
+    (binding) => binding.target === "value",
+  );
+
+  return (
+    <input
+      type={component.props.inputType ?? "text"}
+      {...(valueBinding
+        ? {
+            value: component.props.value ?? "",
+            readOnly: true,
+          }
+        : {
+            defaultValue: component.props.value ?? "",
+          })}
+      placeholder={component.props.placeholder}
+      name={component.props.name}
+      disabled={component.props.disabled}
+    />
+  );
+}
+
+export function SelectRenderer({
+  component,
+}: {
+  component: ComponentOf<"select">;
+}) {
+  const options = (component.props.options ?? "")
+    .split("\n")
+    .map((value) => value.trim())
+    .filter(Boolean);
+
+  return (
+    <select
+      defaultValue={component.props.value ?? ""}
+      name={component.props.name ?? ""}
+      disabled={component.props.disabled ?? false}
+      className="form-select"
+      style={{
+        width: "100%",
+        ...component.contentStyle,
+      }}
+    >
+      {options.map((option) => (
+        <option key={option} value={option}>
+          {option}
+        </option>
+      ))}
+    </select>
+  );
+}
+
+export function CheckboxRenderer({
+  component,
+}: {
+  component: ComponentOf<"checkbox">;
+}) {
+  return (
+    <label
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        ...component.contentStyle,
+      }}
+    >
+      <input
+        type="checkbox"
+        defaultChecked={component.props.checked ?? false}
+        name={component.props.name ?? ""}
+        value={component.props.value ?? "on"}
+        disabled={component.props.disabled ?? false}
+      />
+
+      <span>{component.props.label}</span>
+    </label>
+  );
+}
+
+export function RadioRenderer({
+  component,
+}: {
+  component: ComponentOf<"radio">;
+}) {
+  return (
+    <label
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        ...component.contentStyle,
+      }}
+    >
+      <input
+        type="radio"
+        defaultChecked={component.props.checked ?? false}
+        name={component.props.name ?? ""}
+        value={component.props.value ?? "on"}
+        disabled={component.props.disabled ?? false}
+      />
+
+      <span>{component.props.label}</span>
+    </label>
+  );
+}

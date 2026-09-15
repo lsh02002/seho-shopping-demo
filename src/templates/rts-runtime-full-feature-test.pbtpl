@@ -1,0 +1,941 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "RTS Runtime Full Feature Test",
+  "createdAt": "2026-09-13T11:34:51.085353Z",
+  "components": [
+    {
+      "id": "rts-test-page",
+      "name": "RTS Runtime Full Feature Test",
+      "type": "container",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "maxWidth": "980px",
+        "margin": "0 auto",
+        "padding": "24px",
+        "boxSizing": "border-box",
+        "background": "#0b1220",
+        "color": "#eef4ff",
+        "borderRadius": "16px"
+      },
+      "children": [
+        {
+          "id": "rts-test-title",
+          "name": "Title",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "RTS FULL FEATURE TEST ARENA\n\nSTATUS EFFECT TEST\n1. SPAWN MIXED → 혼합 병과 생성/초기화\n2. FORCE BATTLE → Attack-Move 전투\n3. 콘솔/JS Action에서 아래 API 테스트",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "margin": "0",
+            "textAlign": "center",
+            "fontSize": "32px",
+            "letterSpacing": "1.5px"
+          }
+        },
+        {
+          "id": "rts-test-guide",
+          "name": "Test Guide",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p><strong>Preview → SPAWN MIXED</strong> 후 테스트하세요.</p><p>① Knight/Archer/Mage/Tank 프리셋 ② 팀 컬러/HP바 ③ 유닛 클릭·Shift·드래그 선택 ④ 빈 곳 우클릭 이동 ⑤ A → 좌클릭 Attack-Move ⑥ 근접 유닛 둘러싸기/충돌 회피 ⑦ Arrow/Orb/Shell 투사체 + Splash ⑧ Aggro/Leash ⑨ Kill/EXP ⑩ idle/move/attack/death + facing 상태</p><p><strong>FORCE BATTLE</strong>은 양 팀을 중앙으로 Attack-Move, <strong>DUEL</strong>은 Knight→Tank 직접 공격, <strong>DAMAGE</strong>는 Red Tank 강제 피격, <strong>FACE</strong>는 Blue Knight 방향 변경, <strong>STATS</strong>는 전체 런타임 상태를 콘솔과 팝업으로 확인합니다.</p>",
+            "placeholder": "",
+            "disabled": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "color": "#b8c6dc",
+            "lineHeight": "1.65"
+          }
+        },
+        {
+          "id": "rts-test-controls",
+          "name": "Controls",
+          "type": "container",
+          "order": 2,
+          "props": {
+            "direction": "row",
+            "gap": 10,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "display": "flex",
+            "flexWrap": "wrap",
+            "gap": "10px",
+            "justifyContent": "center"
+          },
+          "children": [
+            {
+              "id": "rts-spawn",
+              "name": "Spawn Mixed Army",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "SPAWN MIXED",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#2563eb",
+                "color": "#fff",
+                "border": "1px solid #60a5fa",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-spawn",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "builder.units.clear();\n\nbuilder.units.spawn(\"rts-blue-01\", {\n  x: 80,\n  y: 120,\n  team: \"blue\",\n  unitClass: \"knight\",\n});\n\nbuilder.units.spawn(\"rts-blue-02\", {\n  x: 145,\n  y: 120,\n  team: \"blue\",\n  unitClass: \"knight\",\n});\n\nbuilder.units.spawn(\"rts-blue-03\", {\n  x: 80,\n  y: 210,\n  team: \"blue\",\n  unitClass: \"archer\",\n});\n\nbuilder.units.spawn(\"rts-blue-04\", {\n  x: 145,\n  y: 210,\n  team: \"blue\",\n  unitClass: \"archer\",\n});\n\nbuilder.units.spawn(\"rts-blue-05\", {\n  x: 210,\n  y: 165,\n  team: \"blue\",\n  unitClass: \"mage\",\n});\n\nbuilder.units.spawn(\"rts-blue-06\", {\n  x: 110,\n  y: 300,\n  team: \"blue\",\n  unitClass: \"tank\",\n});\n\nbuilder.units.spawn(\"rts-red-01\", {\n  x: 730,\n  y: 120,\n  team: \"red\",\n  unitClass: \"knight\",\n});\n\nbuilder.units.spawn(\"rts-red-02\", {\n  x: 795,\n  y: 120,\n  team: \"red\",\n  unitClass: \"knight\",\n});\n\nbuilder.units.spawn(\"rts-red-03\", {\n  x: 730,\n  y: 210,\n  team: \"red\",\n  unitClass: \"archer\",\n});\n\nbuilder.units.spawn(\"rts-red-04\", {\n  x: 795,\n  y: 210,\n  team: \"red\",\n  unitClass: \"archer\",\n});\n\nbuilder.units.spawn(\"rts-red-05\", {\n  x: 665,\n  y: 165,\n  team: \"red\",\n  unitClass: \"mage\",\n});\n\nbuilder.units.spawn(\"rts-red-06\", {\n  x: 765,\n  y: 300,\n  team: \"red\",\n  unitClass: \"tank\",\n});"
+                }
+              ]
+            },
+            {
+              "id": "rts-enemy-advance",
+              "name": "Force Battle",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "FORCE BATTLE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#b91c1c",
+                "color": "#fff",
+                "border": "1px solid #f87171",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-enemy-advance",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "builder.units.attackMove(\"rts-blue-01\", 430, 210);\nbuilder.units.attackMove(\"rts-blue-02\", 430, 250);\nbuilder.units.attackMove(\"rts-blue-03\", 400, 180);\nbuilder.units.attackMove(\"rts-blue-04\", 400, 290);\nbuilder.units.attackMove(\"rts-blue-05\", 380, 235);\nbuilder.units.attackMove(\"rts-blue-06\", 360, 235);\n\nbuilder.units.attackMove(\"rts-red-01\", 500, 210);\nbuilder.units.attackMove(\"rts-red-02\", 500, 250);\nbuilder.units.attackMove(\"rts-red-03\", 530, 180);\nbuilder.units.attackMove(\"rts-red-04\", 530, 290);\nbuilder.units.attackMove(\"rts-red-05\", 550, 235);\nbuilder.units.attackMove(\"rts-red-06\", 570, 235);"
+                }
+              ]
+            },
+            {
+              "id": "rts-duel",
+              "name": "Direct Duel",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "DUEL",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#7c3aed",
+                "color": "#fff",
+                "border": "1px solid #a78bfa",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-duel",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "builder.units.attack(\"rts-blue-01\", \"rts-red-06\");"
+                }
+              ]
+            },
+            {
+              "id": "rts-damage",
+              "name": "Damage Test",
+              "type": "button",
+              "order": 3,
+              "props": {
+                "title": "DAMAGE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#c2410c",
+                "color": "#fff",
+                "border": "1px solid #fb923c",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-damage",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "builder.units.damage(\"rts-red-06\", 60);"
+                }
+              ]
+            },
+            {
+              "id": "rts-face",
+              "name": "Facing Test",
+              "type": "button",
+              "order": 4,
+              "props": {
+                "title": "FACE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#0f766e",
+                "color": "#fff",
+                "border": "1px solid #2dd4bf",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-face",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "builder.units.setFacing(\"rts-blue-01\", -1, 0);\nconst unit = document.querySelector('[data-runtime-unit-id=\"rts-blue-01\"]');\nif (unit) {\n  console.log(\"Blue Knight facing:\", unit.getAttribute(\"data-runtime-facing\"), unit.getAttribute(\"data-runtime-animation-state\"));\n}"
+                }
+              ]
+            },
+            {
+              "id": "rts-stats",
+              "name": "Runtime Stats",
+              "type": "button",
+              "order": 5,
+              "props": {
+                "title": "STATS",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#475569",
+                "color": "#fff",
+                "border": "1px solid #94a3b8",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-stats",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "const stats = builder.units.getAllStats();\nconsole.table(stats);\nalert(JSON.stringify(stats, null, 2));"
+                }
+              ]
+            },
+            {
+              "id": "rts-reset",
+              "name": "Reset",
+              "type": "button",
+              "order": 6,
+              "props": {
+                "title": "RESET",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "11px 18px",
+                "borderRadius": "9px",
+                "background": "#334155",
+                "color": "#fff",
+                "border": "1px solid #64748b",
+                "fontWeight": "800"
+              },
+              "jsActions": [
+                {
+                  "id": "action-rts-reset",
+                  "event": "click",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false,
+                  "code": "builder.units.clear();"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "rts-test-map",
+          "name": "RTS Test Battlefield",
+          "type": "container",
+          "order": 3,
+          "props": {
+            "direction": "column",
+            "gap": 0,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "height": "580px",
+            "minHeight": "580px",
+            "position": "relative",
+            "overflow": "hidden",
+            "background": "linear-gradient(180deg, #142033 0%, #172a25 100%)",
+            "border": "2px solid #41536b",
+            "borderRadius": "14px",
+            "boxSizing": "border-box",
+            "boxShadow": "inset 0 0 45px rgba(0,0,0,0.35)"
+          },
+          "children": [
+            {
+              "id": "rts-map-label",
+              "name": "Map Label",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "BLUE FORCE                                      RED FORCE",
+                "level": 4
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "contentStyle": {
+                "margin": "14px 18px",
+                "textAlign": "center",
+                "color": "#6f8198",
+                "pointerEvents": "none",
+                "letterSpacing": "2px"
+              }
+            },
+            {
+              "id": "rts-blue-01",
+              "name": "Blue Unit 1",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "BK1",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#1d4ed8",
+                "border": "3px solid #93c5fd",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-blue-02",
+              "name": "Blue Unit 2",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "BK2",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#1d4ed8",
+                "border": "3px solid #93c5fd",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-blue-03",
+              "name": "Blue Unit 3",
+              "type": "button",
+              "order": 3,
+              "props": {
+                "title": "BA1",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#1d4ed8",
+                "border": "3px solid #93c5fd",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-blue-04",
+              "name": "Blue Unit 4",
+              "type": "button",
+              "order": 4,
+              "props": {
+                "title": "BA2",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#1d4ed8",
+                "border": "3px solid #93c5fd",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-blue-05",
+              "name": "Blue Unit 5",
+              "type": "button",
+              "order": 5,
+              "props": {
+                "title": "BM",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "12px",
+                "background": "#1d4ed8",
+                "border": "3px solid #93c5fd",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-blue-06",
+              "name": "Blue Unit 6",
+              "type": "button",
+              "order": 6,
+              "props": {
+                "title": "BT",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "62px",
+                "height": "62px",
+                "padding": "0",
+                "borderRadius": "10px",
+                "background": "#1d4ed8",
+                "border": "3px solid #93c5fd",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-red-01",
+              "name": "Red Unit 1",
+              "type": "button",
+              "order": 7,
+              "props": {
+                "title": "RK1",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#b91c1c",
+                "border": "3px solid #fca5a5",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-red-02",
+              "name": "Red Unit 2",
+              "type": "button",
+              "order": 8,
+              "props": {
+                "title": "RK2",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#b91c1c",
+                "border": "3px solid #fca5a5",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-red-03",
+              "name": "Red Unit 3",
+              "type": "button",
+              "order": 9,
+              "props": {
+                "title": "RA1",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#b91c1c",
+                "border": "3px solid #fca5a5",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-red-04",
+              "name": "Red Unit 4",
+              "type": "button",
+              "order": 10,
+              "props": {
+                "title": "RA2",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "50%",
+                "background": "#b91c1c",
+                "border": "3px solid #fca5a5",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-red-05",
+              "name": "Red Unit 5",
+              "type": "button",
+              "order": 11,
+              "props": {
+                "title": "RM",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "52px",
+                "height": "52px",
+                "padding": "0",
+                "borderRadius": "12px",
+                "background": "#b91c1c",
+                "border": "3px solid #fca5a5",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            },
+            {
+              "id": "rts-red-06",
+              "name": "Red Unit 6",
+              "type": "button",
+              "order": 12,
+              "props": {
+                "title": "RT",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "auto",
+                "position": "absolute",
+                "positionParentId": "rts-test-map",
+                "left": 0,
+                "top": 0
+              },
+              "runtimeUnit": {
+                "enabled": true
+              },
+              "style": {
+                "position": "absolute",
+                "left": "0px",
+                "top": "0px",
+                "width": "62px",
+                "height": "62px",
+                "padding": "0",
+                "borderRadius": "10px",
+                "background": "#b91c1c",
+                "border": "3px solid #fca5a5",
+                "color": "#ffffff",
+                "fontWeight": "800",
+                "fontSize": "11px",
+                "cursor": "pointer",
+                "willChange": "transform",
+                "zIndex": "5",
+                "boxSizing": "border-box",
+                "boxShadow": "0 5px 14px rgba(0,0,0,0.28)"
+              }
+            }
+          ]
+        },
+        {
+          "id": "rts-test-notes",
+          "name": "Notes",
+          "type": "quill",
+          "order": 4,
+          "props": {
+            "value": "<p><strong>표기:</strong> K=Knight · A=Archer · M=Mage · T=Tank</p><p>개발자 도구 Elements에서 유닛의 <code>data-runtime-animation-state</code>, <code>data-runtime-facing</code>, <code>data-runtime-command</code>, <code>data-runtime-attack-target</code>도 확인할 수 있습니다.</p>",
+            "placeholder": "",
+            "disabled": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "color": "#8fa2bb",
+            "fontSize": "14px"
+          }
+        }
+      ]
+    }
+  ],
+  "runtimeTestNotes": "STATUS EFFECT TEST\\n1. SPAWN MIXED → 혼합 병과 생성/초기화\\n2. FORCE BATTLE → Attack-Move 전투\\n3. 콘솔/JS Action에서 아래 API 테스트\\nbuilder.units.stun('red-knight-1', 2000)\\nbuilder.units.slow('red-tank-1', 0.45, 5000)\\nbuilder.units.burn('red-tank-1', 8, 5000, 'blue-mage-1')\\nbuilder.units.poison('red-archer-1', 5, 7000, 'blue-archer-1')\\nbuilder.units.shield('blue-knight-1', 80, 8000)\\nbuilder.units.knockback('red-knight-1', 120, 0, 120)\\nbuilder.units.getStats('blue-knight-1')"
+}

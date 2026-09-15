@@ -1,0 +1,158 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "새 프로젝트 템플릿",
+  "createdAt": "2026-09-11T20:59:01.537Z",
+  "components": [
+    {
+      "id": "1744465c-0a14-4bd4-a204-f96d107ceb55",
+      "name": "Heading",
+      "type": "heading",
+      "order": 0,
+      "props": {
+        "text": "템플릿 예제 페이지",
+        "level": 2
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "contentStyle": {
+        "textAlign": "center"
+      }
+    },
+    {
+      "id": "26a5a0a2-d933-4642-b727-5209579e56b4",
+      "name": "Textarea",
+      "type": "textarea",
+      "order": 1,
+      "props": {
+        "value": "제 홈페이지에 오신걸 환영해요",
+        "rows": 1,
+        "placeholder": "내용을 입력하세요.",
+        "disabled": false
+      },
+      "style": {
+        "width": "100%"
+      },
+      "contentStyle": {
+        "textAlign": "center"
+      }
+    },
+    {
+      "id": "9f39a399-8040-4f8e-821d-eb00fd9fef1c",
+      "name": "ImageGallery",
+      "type": "imageGallery",
+      "order": 2,
+      "props": {
+        "urls": [
+          "https://picsum.photos/id/238/1200/500",
+          "https://picsum.photos/id/239/1200/500",
+          "https://picsum.photos/id/240/1200/500"
+        ],
+        "columns": 3,
+        "gap": 8,
+        "objectFit": "cover",
+        "borderRadius": 8
+      },
+      "layout": {
+        "widthMode": "fill",
+        "heightMode": "auto",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%"
+      }
+    },
+    {
+      "id": "c8699e17-4449-4371-b074-7485445ce536",
+      "name": "Container",
+      "type": "container",
+      "order": 3,
+      "props": {
+        "direction": "row",
+        "gap": 0,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "style": {
+        "width": "100%",
+        "minHeight": 20
+      },
+      "children": [
+        {
+          "id": "134af77a-0c61-425d-bede-f7480372f4f5",
+          "name": "RichText",
+          "type": "quill",
+          "order": 0,
+          "props": {
+            "value": "<p><span style=\"color: rgb(0, 138, 0);\">행복</span>하세요</p>",
+            "placeholder": "본문을 입력하세요.",
+            "disabled": false
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "32px"
+          },
+          "layout": {
+            "widthMode": "fixed",
+            "width": 300,
+            "positionParentId": null
+          }
+        },
+        {
+          "id": "f10cd03d-9663-4a40-a70c-6cbbd31e7ae1",
+          "name": "Badge",
+          "type": "badge",
+          "order": 1,
+          "props": {
+            "text": "Badge",
+            "variant": "info"
+          },
+          "style": {
+            "display": "inline-block"
+          },
+          "layout": {
+            "position": "absolute",
+            "x": 270,
+            "y": -20,
+            "positionParentId": "134af77a-0c61-425d-bede-f7480372f4f5"
+          }
+        }
+      ]
+    },
+    {
+      "id": "58da8760-6a68-4c3c-b0b9-c79e52f7a9ab",
+      "name": "Alert",
+      "type": "alert",
+      "order": 4,
+      "props": {
+        "message": "미리보기 모드에서 이 메시지를 클릭해보세요",
+        "variant": "info",
+        "dismissible": true
+      },
+      "style": {
+        "width": "100%",
+        "margin": "0"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "jsActions": [
+        {
+          "id": "03cc54ba-a360-4d42-9e4d-ac5343dd072a",
+          "event": "click",
+          "code": "builder.toggle(\"f10cd03d-9663-4a40-a70c-6cbbd31e7ae1\");",
+          "enabled": true,
+          "stopPropagation": false,
+          "preventDefault": false,
+          "targetComponentId": "f10cd03d-9663-4a40-a70c-6cbbd31e7ae1"
+        }
+      ]
+    }
+  ]
+}
