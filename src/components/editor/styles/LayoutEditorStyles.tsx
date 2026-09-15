@@ -215,6 +215,87 @@ function LayoutEditorStyles() {
           0 0 14px rgba(125, 211, 252, 0.45);
       }
 
+      @keyframes builder-fade {
+        from {
+          opacity: 0.9;
+        }
+
+        to {
+          opacity: 1;
+        }
+      }
+
+      @keyframes builder-slide-left {
+        from {
+          opacity: 0.8;
+          transform: translateX(50%) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      @keyframes builder-slide-right {
+        from {
+          opacity: 0.8;
+          transform: translateX(-50%) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateX(0) scale(1);
+        }
+      }
+
+      @keyframes builder-slide-up {
+        from {
+          opacity: 0.8;
+          transform: translateY(40%) scale(0.96);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
+
+      @keyframes builder-zoom {
+        from {
+          opacity: 0.75;
+          transform: scale(0.88);
+        }
+
+        70% {
+          opacity: 1;
+          transform: scale(1.015);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes builder-flip {
+        from {
+          opacity: 0.8;
+          transform:
+            perspective(1400px)
+            rotateY(25deg)
+            scale(0.94);
+        }
+
+        to {
+          opacity: 1;
+          transform:
+            perspective(1400px)
+            rotateY(0)
+            scale(1);
+        }
+      }
+
       @media (max-width: 767.98px) {
         .editor-side-panel {
           width: min(88vw, 340px);

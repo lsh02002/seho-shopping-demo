@@ -58,9 +58,26 @@ type Props = {
   snapLayout: (layout: Partial<ComponentLayout>) => Partial<ComponentLayout>;
 };
 
-const SLIDE_WIDTH = 1280;
-const SLIDE_HEIGHT = 720;
+const SLIDE_WIDTH = 960;
+const SLIDE_HEIGHT = 540;
 const SLIDE_ASPECT_RATIO = `${SLIDE_WIDTH} / ${SLIDE_HEIGHT}`;
+
+type SlideTransition =
+  | "fade"
+  | "slide-left"
+  | "slide-right"
+  | "slide-up"
+  | "zoom"
+  | "flip";
+
+const SLIDE_TRANSITIONS: SlideTransition[] = [
+  "fade",
+  "slide-left",
+  "slide-right",
+  "slide-up",
+  "zoom",
+  "flip",
+];
 
 function BuilderCanvas({
   previewMode,
@@ -90,6 +107,22 @@ function BuilderCanvas({
 }: Props) {
   const [activeSlide, setActiveSlide] = useState(0);
 
+  const [slideTransition, setSlideTransition] = useState("fade");
+
+  const [transitionKey, setTransitionKey] = useState(0);
+
+  const randomTransition = () => {
+    setSlideTransition(() => {
+      const available = SLIDE_TRANSITIONS.filter(
+        (transition) => transition !== slideTransition,
+      );
+
+      return available[Math.floor(Math.random() * available.length)];
+    });
+
+    setTransitionKey((current) => current + 1);
+  };
+
   const sortedComponents = useMemo(
     () =>
       [...components]
@@ -108,6 +141,8 @@ function BuilderCanvas({
       return;
     }
 
+    randomTransition();
+
     setActiveSlide((current) => {
       const safeCurrent = Math.min(current, slideCount - 1);
 
@@ -119,6 +154,8 @@ function BuilderCanvas({
     if (slideCount === 0) {
       return;
     }
+
+    randomTransition();
 
     setActiveSlide((current) => {
       const safeCurrent = Math.min(current, slideCount - 1);
@@ -271,11 +308,14 @@ function BuilderCanvas({
 
           {component && (
             <div
+              key={`${currentSlide}-${transitionKey}`}
               style={{
                 position: "relative",
                 width: "100%",
                 scrollMarginTop: "150px",
                 aspectRatio: SLIDE_ASPECT_RATIO,
+                overflow: "hidden",
+                animation: `builder-${slideTransition} 500ms ease both`,
               }}
             >
               <LayoutComponentNode
