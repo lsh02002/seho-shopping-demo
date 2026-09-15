@@ -347,12 +347,8 @@ function BuilderCanvas({
       data-builder-canvas
       className="builder-preview"
       style={{
-        maxWidth: canvasWidth,
-        padding: "32px 24px",
-        backgroundColor: "#f8f9fa",
-        backgroundImage:
-          "radial-gradient(circle, #adb5bd 1px, transparent 1px)",
-        backgroundSize: "20px 20px",
+        maxWidth: canvasWidth,        
+        background: "transparent",        
       }}
       onDragStart={(event) => {
         const target = event.target as HTMLElement;

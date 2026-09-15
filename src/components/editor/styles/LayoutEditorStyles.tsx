@@ -161,19 +161,6 @@ function LayoutEditorStyles() {
           auto
           40px;
 
-        padding: 24px;
-
-        background: #ffffff;
-
-        border:
-          1px solid #e2e8f0;
-
-        border-radius: 12px;
-
-        box-shadow:
-          0 8px 30px
-          rgba(15, 23, 42, 0.08);
-
         box-sizing: border-box;
       }
 
