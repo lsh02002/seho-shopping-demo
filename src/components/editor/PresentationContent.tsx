@@ -33,7 +33,7 @@ import ComponentPanel from "./componentpanel/ComponentPanel";
 import { findComponentRecursive } from "./utils/componentTree";
 import { useEditorConfig } from "../../context/usehooks";
 
-function LayoutEditorContent() {
+function PresentationContent() {
   const { components: componentRegistry } = useEditorConfig();
   const [previewMode, setPreviewMode] = useState(false);
 
@@ -658,4 +658,4 @@ function LayoutEditorContent() {
   );
 }
 
-export default LayoutEditorContent;
+export default PresentationContent;

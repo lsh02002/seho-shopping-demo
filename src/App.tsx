@@ -17,7 +17,7 @@ import {
   TextQuote,
 } from "lucide-react";
 import { z } from "zod";
-import LayoutEditor from "./components/editor/LayoutEditor";
+import PresentationEditor from "./components/editor/PresentationEditor";
 import { FAKE_IMAGE_SLIDER_URLS, FAKE_IMAGE_URL } from "./data/data";
 import RegistryFieldsEditor, {
   ImageEditor,
@@ -2253,7 +2253,7 @@ const config = {
 } satisfies EditorConfig;
 
 function App() {
-  return <LayoutEditor config={config} />;
+  return <PresentationEditor config={config} />;
 }
 
 export default App;

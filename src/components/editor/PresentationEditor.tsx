@@ -1,13 +1,13 @@
 import type { EditorConfig } from "./registry/componentRegistry";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
-import LayoutEditorContent from "./LayoutEditorContent";
+import PresentationContent from "./PresentationContent";
 
-function LayoutEditor({ config }: { config: EditorConfig }) {
+function PresentationEditor({ config }: { config: EditorConfig }) {
   return (
     <EditorConfigProvider config={config}>
-      <LayoutEditorContent />
+      <PresentationContent />
     </EditorConfigProvider>
   );
 }
 
-export default LayoutEditor;
+export default PresentationEditor;
