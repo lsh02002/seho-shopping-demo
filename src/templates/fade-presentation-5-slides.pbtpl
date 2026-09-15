@@ -13,8 +13,7 @@
         "direction": "column",
         "gap": 0,
         "justifyContent": "flex-start",
-        "alignItems": "stretch",
-        "presentationSlide": true
+        "alignItems": "stretch"        
       },
       "layout": {
         "widthMode": "fill",
@@ -35,8 +34,7 @@
             "direction": "column",
             "gap": 18,
             "justifyContent": "center",
-            "alignItems": "stretch",
-            "presentationSlide": true
+            "alignItems": "stretch"            
           },
           "layout": {
             "widthMode": "fill",
@@ -125,8 +123,7 @@
                 "direction": "row",
                 "gap": 10,
                 "justifyContent": "center",
-                "alignItems": "stretch",
-                "presentationSlide": true
+                "alignItems": "stretch"                
               },
               "layout": {
                 "widthMode": "fill",
@@ -181,8 +178,7 @@
             "direction": "column",
             "gap": 18,
             "justifyContent": "center",
-            "alignItems": "stretch",
-            "presentationSlide": true
+            "alignItems": "stretch"            
           },
           "layout": {
             "widthMode": "fill",
@@ -271,8 +267,7 @@
                 "direction": "row",
                 "gap": 10,
                 "justifyContent": "center",
-                "alignItems": "stretch",
-                "presentationSlide": true
+                "alignItems": "stretch"                
               },
               "layout": {
                 "widthMode": "fill",
@@ -358,8 +353,7 @@
             "direction": "column",
             "gap": 18,
             "justifyContent": "center",
-            "alignItems": "stretch",
-            "presentationSlide": true
+            "alignItems": "stretch"            
           },
           "layout": {
             "widthMode": "fill",
@@ -448,8 +442,7 @@
                 "direction": "row",
                 "gap": 10,
                 "justifyContent": "center",
-                "alignItems": "stretch",
-                "presentationSlide": true
+                "alignItems": "stretch"                
               },
               "layout": {
                 "widthMode": "fill",
@@ -535,8 +528,7 @@
             "direction": "column",
             "gap": 18,
             "justifyContent": "center",
-            "alignItems": "stretch",
-            "presentationSlide": true
+            "alignItems": "stretch"            
           },
           "layout": {
             "widthMode": "fill",
@@ -625,8 +617,7 @@
                 "direction": "row",
                 "gap": 10,
                 "justifyContent": "center",
-                "alignItems": "stretch",
-                "presentationSlide": true
+                "alignItems": "stretch"                
               },
               "layout": {
                 "widthMode": "fill",
@@ -712,8 +703,7 @@
             "direction": "column",
             "gap": 18,
             "justifyContent": "center",
-            "alignItems": "stretch",
-            "presentationSlide": true
+            "alignItems": "stretch"            
           },
           "layout": {
             "widthMode": "fill",
@@ -802,8 +792,7 @@
                 "direction": "row",
                 "gap": 10,
                 "justifyContent": "center",
-                "alignItems": "stretch",
-                "presentationSlide": true
+                "alignItems": "stretch"                
               },
               "layout": {
                 "widthMode": "fill",

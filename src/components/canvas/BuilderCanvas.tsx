@@ -79,7 +79,6 @@ function BuilderCanvas({
   onPointerDragCancel,
   snapLayout,
 }: Props) {
-
   const sortedComponents = useMemo(
     () => [...components].sort((a, b) => a.order - b.order),
     [components],
@@ -119,8 +118,10 @@ function BuilderCanvas({
           if (componentId) {
             const component = findComponentRecursive(components, componentId);
             if (
-              component?.type === "container" &&
-              component.props.presentationSlide === true
+              component?.type === "container" ||
+              component?.type === "flex" ||
+              component?.type === "grid" ||
+              component?.type === "form"
             ) {
               element.style.opacity = "1";
               element.style.pointerEvents = "auto";

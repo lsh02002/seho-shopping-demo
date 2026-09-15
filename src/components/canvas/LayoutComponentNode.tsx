@@ -267,24 +267,19 @@ function LayoutComponentNode({
     />
   );
 
-  const isPresentationSlide =
-    component.type === "container" &&
-    component.props.presentationSlide === true;
-
-  const presentationEditStyle =
-    isPresentationSlide && !previewMode
-      ? {
-          position: "relative" as const,
-          left: undefined,
-          top: undefined,
-          right: undefined,
-          bottom: undefined,
-          opacity: 1,
-          zIndex: "auto",
-          pointerEvents: "auto" as const,
-          transform: undefined,
-        }
-      : {};
+  const presentationEditStyle = !previewMode
+    ? {
+        position: "relative" as const,
+        left: undefined,
+        top: undefined,
+        right: undefined,
+        bottom: undefined,
+        opacity: 1,
+        zIndex: "auto",
+        pointerEvents: "auto" as const,
+        transform: undefined,
+      }
+    : {};
 
   const containerMaxWidth =
     component.type === "container" ? component.props.maxWidth : undefined;
@@ -322,10 +317,7 @@ function LayoutComponentNode({
 
     scrollMarginTop: "150px",
 
-    pointerEvents:
-      isPresentationSlide && previewMode
-        ? component.style?.pointerEvents
-        : undefined,
+    pointerEvents: previewMode ? component.style?.pointerEvents : undefined,
 
     ...presentationEditStyle,
   };
