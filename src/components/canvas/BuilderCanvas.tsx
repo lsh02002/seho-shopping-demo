@@ -267,7 +267,7 @@ function BuilderCanvas({
             }
           }}
         >
-          <div style={{ height: "44px" }} />
+          <div style={{ height: "36px" }} />
 
           {component && (
             <div
@@ -347,8 +347,8 @@ function BuilderCanvas({
       data-builder-canvas
       className="builder-preview"
       style={{
-        maxWidth: canvasWidth,        
-        background: "transparent",        
+        maxWidth: canvasWidth,
+        background: "transparent",
       }}
       onDragStart={(event) => {
         const target = event.target as HTMLElement;
@@ -433,7 +433,7 @@ function BuilderCanvas({
               <div
                 style={{
                   position: "relative",
-                  paddingTop: "12px",
+                  marginTop: "12px",
                 }}
               >
                 <CanvasDropZone
