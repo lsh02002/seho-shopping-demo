@@ -2,10 +2,15 @@ import {
   memo,
   useEffect,
   useMemo,
+  useState,
   type DragEvent,
   type PointerEvent,
 } from "react";
-import type { ComponentLayout, LayoutComponent } from "../../types/types";
+import {
+  isLayoutContainer,
+  type ComponentLayout,
+  type LayoutComponent,
+} from "../../types/types";
 import CanvasDropZone, { type CanvasDropTarget } from "./CanvasDropZone";
 import LayoutComponentNode from "./LayoutComponentNode";
 import { findComponentRecursive } from "../editor/utils/componentTree";
@@ -53,6 +58,10 @@ type Props = {
   snapLayout: (layout: Partial<ComponentLayout>) => Partial<ComponentLayout>;
 };
 
+const SLIDE_WIDTH = 1280;
+const SLIDE_HEIGHT = 720;
+const SLIDE_ASPECT_RATIO = `${SLIDE_WIDTH} / ${SLIDE_HEIGHT}`;
+
 function BuilderCanvas({
   previewMode,
   canvasWidth,
@@ -79,10 +88,44 @@ function BuilderCanvas({
   onPointerDragCancel,
   snapLayout,
 }: Props) {
+  const [activeSlide, setActiveSlide] = useState(0);
+
   const sortedComponents = useMemo(
-    () => [...components].sort((a, b) => a.order - b.order),
+    () =>
+      [...components]
+        .filter((component) => isLayoutContainer(component))
+        .sort((a, b) => a.order - b.order),
     [components],
   );
+
+  const slideCount = sortedComponents.length;
+
+  const currentSlide =
+    slideCount === 0 ? 0 : Math.min(activeSlide, slideCount - 1);
+
+  const prevSlide = () => {
+    if (slideCount === 0) {
+      return;
+    }
+
+    setActiveSlide((current) => {
+      const safeCurrent = Math.min(current, slideCount - 1);
+
+      return safeCurrent <= 0 ? slideCount - 1 : safeCurrent - 1;
+    });
+  };
+
+  const nextSlide = () => {
+    if (slideCount === 0) {
+      return;
+    }
+
+    setActiveSlide((current) => {
+      const safeCurrent = Math.min(current, slideCount - 1);
+
+      return safeCurrent >= slideCount - 1 ? 0 : safeCurrent + 1;
+    });
+  };
 
   useEffect(() => {
     if (previewMode) {
@@ -100,7 +143,6 @@ function BuilderCanvas({
         `,
       )
       .forEach((element) => {
-        // style 복원
         if (element.dataset.builderOriginalStyle !== undefined) {
           const originalStyle = element.dataset.builderOriginalStyle;
           if (originalStyle) {
@@ -129,7 +171,7 @@ function BuilderCanvas({
             }
           }
         }
-        // class 복원
+
         if (element.dataset.builderOriginalClass !== undefined) {
           const originalClass = element.dataset.builderOriginalClass;
           if (originalClass) {
@@ -139,7 +181,7 @@ function BuilderCanvas({
           }
           delete element.dataset.builderOriginalClass;
         }
-        // attribute 복원
+
         if (element.dataset.builderOriginalAttributes) {
           const originalAttributes = JSON.parse(
             element.dataset.builderOriginalAttributes,
@@ -157,7 +199,6 @@ function BuilderCanvas({
         }
       });
 
-    // form 상태 복원
     canvas
       ?.querySelectorAll<
         | HTMLInputElement
@@ -166,13 +207,12 @@ function BuilderCanvas({
         | HTMLButtonElement
       >("input, textarea, select, button")
       .forEach((element) => {
-        // disabled 복원
         if (element.dataset.builderOriginalDisabled !== undefined) {
           element.disabled = element.dataset.builderOriginalDisabled === "true";
 
           delete element.dataset.builderOriginalDisabled;
         }
-        // value 복원
+
         if (
           element.dataset.builderOriginalValue !== undefined &&
           "value" in element
@@ -181,7 +221,7 @@ function BuilderCanvas({
 
           delete element.dataset.builderOriginalValue;
         }
-        // checked 복원
+
         if (
           element instanceof HTMLInputElement &&
           element.dataset.builderOriginalChecked !== undefined
@@ -199,30 +239,142 @@ function BuilderCanvas({
     resetBuilderState();
   }, [previewMode]);
 
+  if (previewMode) {
+    const component = sortedComponents[currentSlide];
+
+    return (
+      <div
+        className="presentation-preview"
+        style={{
+          width: "100%",
+          maxWidth: canvasWidth,
+          margin: "0 auto",
+        }}
+      >
+        <div
+          data-builder-canvas
+          className="builder-preview"
+          style={{
+            position: "relative",
+            width: "100%",
+            maxWidth: canvasWidth,
+          }}
+          onDragStart={(event) => {
+            const target = event.target as HTMLElement;
+            const draggableElement = target.closest('[draggable="true"]');
+            if (!draggableElement) {
+              event.preventDefault();
+            }
+          }}
+        >
+          {component && (
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                scrollMarginTop: "150px",
+                aspectRatio: SLIDE_ASPECT_RATIO,
+              }}
+            >
+              <LayoutComponentNode
+                previewMode={previewMode}
+                canvasWidth={canvasWidth}
+                isMobile={isMobile}
+                component={component}
+                selectedComponentIds={selectedComponentIds}
+                draggingIds={draggingIds}
+                droppedIds={droppedIds}
+                layerSearch={layerSearch}
+                activeDropTarget={activeDropTarget}
+                setActiveDropTarget={setActiveDropTarget}
+                onLayoutChange={onLayoutChange}
+                onSelect={onSelect}
+                onEdit={onEdit}
+                onCopy={onCopy}
+                onDelete={onDelete}
+                onCreate={onCreate}
+                onDrop={onDrop}
+                onDragStart={onDragStart}
+                onDragEnd={onDragEnd}
+                onPointerDragStart={onPointerDragStart}
+                onPointerDragMove={onPointerDragMove}
+                onPointerDragEnd={onPointerDragEnd}
+                onPointerDragCancel={onPointerDragCancel}
+                snapLayout={snapLayout}
+              />
+            </div>
+          )}
+        </div>
+
+        {slideCount > 1 && (
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "12px",
+              marginTop: "16px",
+            }}
+          >
+            <button
+              type="button"
+              className="btn btn-outline-primary"
+              onClick={prevSlide}
+            >
+              ←
+            </button>
+
+            <span>
+              {currentSlide + 1} / {slideCount}
+            </span>
+
+            <button
+              type="button"
+              className="btn btn-outline-primary"
+              onClick={nextSlide}
+            >
+              →
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   return (
     <div
       data-builder-canvas
       className="builder-preview"
-      style={{ maxWidth: canvasWidth }}
+      style={{
+        maxWidth: canvasWidth,
+        padding: "32px 24px",
+        backgroundColor: "#f8f9fa",
+        backgroundImage:
+          "radial-gradient(circle, #adb5bd 1px, transparent 1px)",
+        backgroundSize: "20px 20px",
+      }}
       onDragStart={(event) => {
         const target = event.target as HTMLElement;
         const draggableElement = target.closest('[draggable="true"]');
+
         if (!draggableElement) {
           event.preventDefault();
         }
       }}
     >
-      <CanvasDropZone
-        previewMode={previewMode}
-        parentId={null}
-        index={0}
-        direction="column"
-        draggingIds={draggingIds}
-        activeDropTarget={activeDropTarget}
-        setActiveDropTarget={setActiveDropTarget}
-        onDrop={onDrop}
-        onCreate={onCreate}
-      />
+      <div style={{ marginBottom: "12px" }}>
+        <CanvasDropZone
+          previewMode={previewMode}
+          parentId={null}
+          index={0}
+          direction="column"
+          draggingIds={draggingIds}
+          activeDropTarget={activeDropTarget}
+          setActiveDropTarget={setActiveDropTarget}
+          onDrop={onDrop}
+          onCreate={onCreate}
+        />
+      </div>
 
       {sortedComponents.map((component, index) => {
         const isAbsolute = component.layout?.position === "absolute";
@@ -230,46 +382,75 @@ function BuilderCanvas({
         return (
           <div
             key={component.id}
-            style={{ position: "relative", scrollMarginTop: "150px" }}
+            style={{
+              position: "relative",
+              marginBottom: "48px",
+              scrollMarginTop: "150px",
+            }}
           >
-            <LayoutComponentNode
-              previewMode={previewMode}
-              canvasWidth={canvasWidth}
-              isMobile={isMobile}
-              component={component}
-              selectedComponentIds={selectedComponentIds}
-              draggingIds={draggingIds}
-              droppedIds={droppedIds}
-              layerSearch={layerSearch}
-              activeDropTarget={activeDropTarget}
-              setActiveDropTarget={setActiveDropTarget}
-              onLayoutChange={onLayoutChange}
-              onSelect={onSelect}
-              onEdit={onEdit}
-              onCopy={onCopy}
-              onDelete={onDelete}
-              onCreate={onCreate}
-              onDrop={onDrop}
-              onDragStart={onDragStart}
-              onDragEnd={onDragEnd}
-              onPointerDragStart={onPointerDragStart}
-              onPointerDragMove={onPointerDragMove}
-              onPointerDragEnd={onPointerDragEnd}
-              onPointerDragCancel={onPointerDragCancel}
-              snapLayout={snapLayout}
-            />
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: SLIDE_ASPECT_RATIO,
+                backgroundColor: "#ffffff",
+                boxShadow: "0 4px 18px rgba(0, 0, 0, 0.12)",
+              }}
+            >
+              <div
+                style={{
+                  position: "absolute",
+                  inset: 0,
+                  width: "100%",
+                }}
+              >
+                <LayoutComponentNode
+                  previewMode={previewMode}
+                  canvasWidth={canvasWidth}
+                  isMobile={isMobile}
+                  component={component}
+                  selectedComponentIds={selectedComponentIds}
+                  draggingIds={draggingIds}
+                  droppedIds={droppedIds}
+                  layerSearch={layerSearch}
+                  activeDropTarget={activeDropTarget}
+                  setActiveDropTarget={setActiveDropTarget}
+                  onLayoutChange={onLayoutChange}
+                  onSelect={onSelect}
+                  onEdit={onEdit}
+                  onCopy={onCopy}
+                  onDelete={onDelete}
+                  onCreate={onCreate}
+                  onDrop={onDrop}
+                  onDragStart={onDragStart}
+                  onDragEnd={onDragEnd}
+                  onPointerDragStart={onPointerDragStart}
+                  onPointerDragMove={onPointerDragMove}
+                  onPointerDragEnd={onPointerDragEnd}
+                  onPointerDragCancel={onPointerDragCancel}
+                  snapLayout={snapLayout}
+                />
+              </div>
+            </div>
             {!isAbsolute && (
-              <CanvasDropZone
-                previewMode={previewMode}
-                parentId={null}
-                index={index + 1}
-                direction="column"
-                draggingIds={draggingIds}
-                activeDropTarget={activeDropTarget}
-                setActiveDropTarget={setActiveDropTarget}
-                onDrop={onDrop}
-                onCreate={onCreate}
-              />
+              <div
+                style={{
+                  position: "relative",
+                  paddingTop: "12px",
+                }}
+              >
+                <CanvasDropZone
+                  previewMode={previewMode}
+                  parentId={null}
+                  index={index + 1}
+                  direction="column"
+                  draggingIds={draggingIds}
+                  activeDropTarget={activeDropTarget}
+                  setActiveDropTarget={setActiveDropTarget}
+                  onDrop={onDrop}
+                  onCreate={onCreate}
+                />
+              </div>
             )}
           </div>
         );

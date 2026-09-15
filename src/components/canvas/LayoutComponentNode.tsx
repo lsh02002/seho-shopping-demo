@@ -319,6 +319,9 @@ function LayoutComponentNode({
 
     pointerEvents: previewMode ? component.style?.pointerEvents : undefined,
 
+    height: "100%",
+    minHeight: "100%",
+
     ...presentationEditStyle,
   };
 
