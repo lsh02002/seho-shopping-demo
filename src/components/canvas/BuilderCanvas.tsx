@@ -267,6 +267,8 @@ function BuilderCanvas({
             }
           }}
         >
+          <div style={{ height: "44px" }} />
+
           {component && (
             <div
               style={{
@@ -304,39 +306,38 @@ function BuilderCanvas({
               />
             </div>
           )}
+          {slideCount > 1 && (
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: "12px",
+                marginTop: "56px",
+              }}
+            >
+              <button
+                type="button"
+                className="btn btn-outline-primary"
+                onClick={prevSlide}
+              >
+                ←
+              </button>
+
+              <span>
+                {currentSlide + 1} / {slideCount}
+              </span>
+
+              <button
+                type="button"
+                className="btn btn-outline-primary"
+                onClick={nextSlide}
+              >
+                →
+              </button>
+            </div>
+          )}
         </div>
-
-        {slideCount > 1 && (
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: "12px",
-              marginTop: "16px",
-            }}
-          >
-            <button
-              type="button"
-              className="btn btn-outline-primary"
-              onClick={prevSlide}
-            >
-              ←
-            </button>
-
-            <span>
-              {currentSlide + 1} / {slideCount}
-            </span>
-
-            <button
-              type="button"
-              className="btn btn-outline-primary"
-              onClick={nextSlide}
-            >
-              →
-            </button>
-          </div>
-        )}
       </div>
     );
   }
@@ -384,7 +385,7 @@ function BuilderCanvas({
             key={component.id}
             style={{
               position: "relative",
-              marginBottom: "48px",
+              marginBottom: "12px",
               scrollMarginTop: "150px",
             }}
           >
