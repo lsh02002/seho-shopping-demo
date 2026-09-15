@@ -238,7 +238,6 @@ function PresentationContent() {
     handleStyleApply,
     handleCustomCssApply,
   } = useComponentActions({
-    componentRegistry,
     components,
     draftComponent,
     selectedComponentIds,
@@ -248,7 +247,6 @@ function PresentationContent() {
     setShowCreateModal,
     insertTarget,
     setInsertTarget,
-    newType,
     setNewType,
     resetCreateForm,
     makeNewComponent,

@@ -8,10 +8,10 @@ import type {
 export const useCreateComponentForm = (
   componentRegistry: ComponentRegistry,
 ) => {
-  const [newType, setNewType] = useState<RegistryComponentType>("heading");
+  const [newType, setNewType] = useState<RegistryComponentType>("container");
   const [newComponentName, setNewComponentName] = useState("");
   const [newProps, setNewProps] = useState<Record<string, unknown>>(() =>
-    structuredClone(componentRegistry.heading.defaultProps),
+    structuredClone(componentRegistry.container.defaultProps),
   );
   const makeComponentByType = useCallback(
     (
@@ -37,9 +37,9 @@ export const useCreateComponentForm = (
   );
 
   const resetCreateForm = useCallback(() => {
-    setNewType("textarea");
+    setNewType("container");
     setNewComponentName("");
-    setNewProps(structuredClone(componentRegistry.textarea.defaultProps));
+    setNewProps(structuredClone(componentRegistry.container.defaultProps));
   }, [componentRegistry]);
   const changeNewType = useCallback(
     (type: RegistryComponentType) => {

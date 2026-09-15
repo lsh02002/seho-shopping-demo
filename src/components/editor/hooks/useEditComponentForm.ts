@@ -20,7 +20,7 @@ export const useEditComponentForm = ({
   const [draftComponent, setDraftComponent] = useState<LayoutComponent | null>(
     null,
   );
-  const [editType, setEditType] = useState<ComponentType>("textarea");
+  const [editType, setEditType] = useState<ComponentType>("container");
   const [editStyle, setEditStyle] = useState<CSSProperties>({});
   const [editContentStyle, setEditContentStyle] = useState<CSSProperties>({});
   const [editCustomCss, setEditCustomCss] = useState("");
@@ -59,7 +59,7 @@ export const useEditComponentForm = ({
 
   const resetEditForm = useCallback(() => {
     setDraftComponent(null);
-    setEditType("textarea");
+    setEditType("container");
     setEditStyle({});
     setEditContentStyle({});
     setEditCustomCss("");

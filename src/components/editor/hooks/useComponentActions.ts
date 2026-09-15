@@ -20,10 +20,9 @@ import { useEditSaveActions } from "./actions/useEditSaveActions";
 import { useTemplateActions } from "./actions/useTemplateActions";
 import { useLayoutActions } from "./actions/useLayoutActions";
 import { useStyleActions } from "./actions/useStyleActions";
-import type { ComponentRegistry, RegistryComponentType } from "../registry/componentRegistry";
+import type { RegistryComponentType } from "../registry/componentRegistry";
 
 type Options = {
-  componentRegistry: ComponentRegistry;
   components: LayoutComponent[];
 
   selectedComponentIds: string[];
@@ -38,7 +37,6 @@ type Options = {
 
   draftComponent: LayoutComponent | null;
 
-  newType: RegistryComponentType;
   setNewType: (type: RegistryComponentType) => void;
   resetCreateForm: () => void;
   makeNewComponent: () => LayoutComponent;
@@ -61,7 +59,6 @@ type Options = {
 };
 
 export const useComponentActions = ({
-  componentRegistry,
   components,
   draftComponent,
   selectedComponentIds,
@@ -70,7 +67,6 @@ export const useComponentActions = ({
   setShowCreateModal,
   insertTarget,
   setInsertTarget,
-  newType,
   setNewType,
   resetCreateForm,
   makeNewComponent,
@@ -84,14 +80,11 @@ export const useComponentActions = ({
   snapLayout,
   resetEditForm,
 }: Options) => {
-  const createActions = useCreateActions({
-    componentRegistry,
-    components,
+  const createActions = useCreateActions({    
     insertTarget,
     setInsertTarget,
     setShowCreateModal,    
     setSelectedComponentIds,
-    newType,
     setNewType,
     resetCreateForm,
     makeNewComponent,    

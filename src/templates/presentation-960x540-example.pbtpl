@@ -1,17 +1,17 @@
 {
   "version": 1,
   "templateType": "project",
-  "name": "960x540 프레젠테이션 5장 예제",
-  "createdAt": "2026-09-15T20:51:00.000Z",
+  "name": "새 프로젝트 템플릿",
+  "createdAt": "2026-09-15T16:27:03.496Z",
   "components": [
     {
-      "id": "a1111111-1111-4111-8111-111111111111",
+      "id": "2d3422a8-a16c-49bc-b6a1-057f7566eb3a",
       "name": "Slide 1",
       "type": "container",
       "order": 0,
       "props": {
         "direction": "column",
-        "gap": 24,
+        "gap": 0,
         "justifyContent": "center",
         "alignItems": "stretch"
       },
@@ -30,7 +30,7 @@
       },
       "children": [
         {
-          "id": "a1111111-1111-4111-8111-111111111112",
+          "id": "89e42717-7508-44dd-b89d-a9a09bef5fd5",
           "name": "Slide 1 Eyebrow",
           "type": "heading",
           "order": 0,
@@ -50,7 +50,7 @@
           }
         },
         {
-          "id": "a1111111-1111-4111-8111-111111111113",
+          "id": "11a93016-071e-4827-909b-c622ec9ffe2e",
           "name": "Slide 1 Title",
           "type": "heading",
           "order": 1,
@@ -69,7 +69,7 @@
           }
         },
         {
-          "id": "a1111111-1111-4111-8111-111111111114",
+          "id": "639e282e-15d8-4560-a7c6-a58822014998",
           "name": "Slide 1 Body",
           "type": "quill",
           "order": 2,
@@ -92,7 +92,7 @@
           }
         },
         {
-          "id": "a1111111-1111-4111-8111-111111111115",
+          "id": "81de5e93-d632-4431-9617-b9d4869c12ba",
           "name": "Slide 1 Info",
           "type": "alert",
           "order": 3,
@@ -113,13 +113,13 @@
       ]
     },
     {
-      "id": "b2222222-2222-4222-8222-222222222222",
+      "id": "80a1a976-2a32-4abc-ba1a-1ad7b51edbf0",
       "name": "Slide 2",
       "type": "container",
       "order": 1,
       "props": {
         "direction": "column",
-        "gap": 22,
+        "gap": 0,
         "justifyContent": "center",
         "alignItems": "stretch"
       },
@@ -138,7 +138,7 @@
       },
       "children": [
         {
-          "id": "b2222222-2222-4222-8222-222222222223",
+          "id": "5f015a2f-1e8c-407d-b68f-fbe73120ac0e",
           "name": "Slide 2 Label",
           "type": "heading",
           "order": 0,
@@ -157,7 +157,7 @@
           }
         },
         {
-          "id": "b2222222-2222-4222-8222-222222222224",
+          "id": "273229cf-07c8-4933-8f80-6903c9a7393d",
           "name": "Slide 2 Title",
           "type": "heading",
           "order": 1,
@@ -176,7 +176,7 @@
           }
         },
         {
-          "id": "b2222222-2222-4222-8222-222222222225",
+          "id": "6918ae10-7c79-4f40-a8b6-f55a717f0bf9",
           "name": "Slide 2 Body",
           "type": "quill",
           "order": 2,
@@ -199,7 +199,7 @@
           }
         },
         {
-          "id": "b2222222-2222-4222-8222-222222222226",
+          "id": "ffdc527d-be8a-4ba3-81ee-c0f280ba883e",
           "name": "Slide 2 Problem 1",
           "type": "alert",
           "order": 3,
@@ -218,7 +218,7 @@
           }
         },
         {
-          "id": "b2222222-2222-4222-8222-222222222227",
+          "id": "8422e8f0-187f-4b79-be53-7b2bc4a22695",
           "name": "Slide 2 Problem 2",
           "type": "alert",
           "order": 4,
@@ -237,7 +237,7 @@
           }
         },
         {
-          "id": "b2222222-2222-4222-8222-222222222228",
+          "id": "0e9f6ed2-a64e-4578-b3f7-ee7f5bfad5cc",
           "name": "Slide 2 Problem 3",
           "type": "alert",
           "order": 5,
@@ -258,13 +258,13 @@
       ]
     },
     {
-      "id": "c3333333-3333-4333-8333-333333333333",
+      "id": "522ca02b-d9ca-4302-814b-118b033f6311",
       "name": "Slide 3",
       "type": "container",
       "order": 2,
       "props": {
         "direction": "column",
-        "gap": 22,
+        "gap": 0,
         "justifyContent": "center",
         "alignItems": "stretch"
       },
@@ -283,7 +283,7 @@
       },
       "children": [
         {
-          "id": "c3333333-3333-4333-8333-333333333334",
+          "id": "cf473cc9-d8b4-4394-aee3-7e0512494bd9",
           "name": "Slide 3 Label",
           "type": "heading",
           "order": 0,
@@ -302,7 +302,7 @@
           }
         },
         {
-          "id": "c3333333-3333-4333-8333-333333333335",
+          "id": "15cff179-059f-41d0-a8fe-8f41ef2bfbc4",
           "name": "Slide 3 Title",
           "type": "heading",
           "order": 1,
@@ -321,7 +321,7 @@
           }
         },
         {
-          "id": "c3333333-3333-4333-8333-333333333336",
+          "id": "95ef5688-6adc-48b0-a1e3-86edbf1a9749",
           "name": "Slide 3 Gallery",
           "type": "imageGallery",
           "order": 2,
@@ -346,7 +346,7 @@
           }
         },
         {
-          "id": "c3333333-3333-4333-8333-333333333337",
+          "id": "0f1aac23-9fbf-4d96-bd35-92b137d23805",
           "name": "Slide 3 Body",
           "type": "quill",
           "order": 3,
@@ -371,13 +371,13 @@
       ]
     },
     {
-      "id": "d4444444-4444-4444-8444-444444444444",
+      "id": "521c1e79-2991-4ae4-8715-937697c8bb6b",
       "name": "Slide 4",
       "type": "container",
       "order": 3,
       "props": {
         "direction": "column",
-        "gap": 22,
+        "gap": 0,
         "justifyContent": "center",
         "alignItems": "stretch"
       },
@@ -396,7 +396,7 @@
       },
       "children": [
         {
-          "id": "d4444444-4444-4444-8444-444444444445",
+          "id": "e6e5e893-2f21-4cf1-bb04-304b83beda7c",
           "name": "Slide 4 Label",
           "type": "heading",
           "order": 0,
@@ -415,7 +415,7 @@
           }
         },
         {
-          "id": "d4444444-4444-4444-8444-444444444446",
+          "id": "cc35199e-04e7-4468-91f6-7abd478f09e0",
           "name": "Slide 4 Title",
           "type": "heading",
           "order": 1,
@@ -434,7 +434,7 @@
           }
         },
         {
-          "id": "d4444444-4444-4444-8444-444444444447",
+          "id": "7693ec48-09e3-40bb-be28-300a124c3217",
           "name": "Slide 4 Build",
           "type": "alert",
           "order": 2,
@@ -454,7 +454,7 @@
           }
         },
         {
-          "id": "d4444444-4444-4444-8444-444444444448",
+          "id": "614bae93-768c-4312-bd66-c06baf371554",
           "name": "Slide 4 Preview",
           "type": "alert",
           "order": 3,
@@ -474,7 +474,7 @@
           }
         },
         {
-          "id": "d4444444-4444-4444-8444-444444444449",
+          "id": "1e293c44-9fca-43cd-a581-0d51fcfe014d",
           "name": "Slide 4 Export",
           "type": "alert",
           "order": 4,
@@ -494,7 +494,7 @@
           }
         },
         {
-          "id": "d4444444-4444-4444-8444-444444444450",
+          "id": "c1ac6a14-f809-4d92-a380-ec5dca58f3c5",
           "name": "Slide 4 Body",
           "type": "quill",
           "order": 5,
@@ -519,13 +519,13 @@
       ]
     },
     {
-      "id": "e5555555-5555-4555-8555-555555555555",
+      "id": "160842ce-ad02-4013-9e79-b9af5273a895",
       "name": "Slide 5",
       "type": "container",
       "order": 4,
       "props": {
         "direction": "column",
-        "gap": 26,
+        "gap": 0,
         "justifyContent": "center",
         "alignItems": "stretch"
       },
@@ -544,7 +544,7 @@
       },
       "children": [
         {
-          "id": "e5555555-5555-4555-8555-555555555556",
+          "id": "219cbb4a-c90f-47db-be27-8a21ecaadaab",
           "name": "Slide 5 Label",
           "type": "heading",
           "order": 0,
@@ -564,7 +564,7 @@
           }
         },
         {
-          "id": "e5555555-5555-4555-8555-555555555557",
+          "id": "313461a1-a9a4-4b5a-b84f-4fcaab48bd40",
           "name": "Slide 5 Title",
           "type": "heading",
           "order": 1,
@@ -583,7 +583,7 @@
           }
         },
         {
-          "id": "e5555555-5555-4555-8555-555555555558",
+          "id": "1814934a-d0f4-4e94-a935-fb1ccae19e2c",
           "name": "Slide 5 Body",
           "type": "quill",
           "order": 2,
@@ -606,7 +606,7 @@
           }
         },
         {
-          "id": "e5555555-5555-4555-8555-555555555559",
+          "id": "6f0b8a13-552f-49df-b311-5056f7a0a9da",
           "name": "Slide 5 Footer",
           "type": "alert",
           "order": 3,
