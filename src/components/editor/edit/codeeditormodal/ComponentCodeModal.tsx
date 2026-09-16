@@ -5,6 +5,8 @@ import {
   flattenComponents,
   updateComponentRecursive,
 } from "../../../editor/utils/componentTree";
+import { getComponentDisplayName } from "../../utils/componentDisplayName";
+import { useEditorConfig } from "../../../../context/usehooks";
 
 type Props = {
   show: boolean;
@@ -19,6 +21,8 @@ export default function ComponentCodeModal({
   setComponents,
   onClose,
 }: Props) {
+  const { components: componentRegistry } = useEditorConfig();
+
   const codeComponents = useMemo(
     () =>
       flattenComponents(components).filter(
@@ -116,7 +120,12 @@ export default function ComponentCodeModal({
                             gap: "8px",
                           }}
                         >
-                          <strong>{component.name}</strong>
+                          <strong>
+                            {getComponentDisplayName(
+                              componentRegistry,
+                              component,
+                            )}
+                          </strong>
 
                           <span className="badge text-bg-secondary">
                             {component.type}
