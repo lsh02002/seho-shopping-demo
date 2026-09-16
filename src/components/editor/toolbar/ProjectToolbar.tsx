@@ -5,6 +5,8 @@ import { useEditorConfig } from "../../../context/usehooks";
 
 type ProjectToolbarProps = {
   previewMode: boolean;
+  onCreateNewProject: () => void;
+  setShowComponentCodeModal: React.Dispatch<React.SetStateAction<boolean>>;
 
   isMobile: boolean;
   canvasViewport: CanvasViewport;
@@ -39,6 +41,8 @@ function ProjectToolbar({
   previewMode,
   isMobile,
   canvasViewport,
+  onCreateNewProject,
+  setShowComponentCodeModal,
   onCanvasViewportChange,
   snapEnabled,
   gridSize,
@@ -62,7 +66,7 @@ function ProjectToolbar({
   onLoadTemplate,
 }: ProjectToolbarProps) {
   const { components: componentRegistry } = useEditorConfig();
-  
+
   return (
     <div
       className="d-flex flex-wrap align-items-center gap-2 mb-3 p-2 border rounded bg-light"
@@ -131,6 +135,13 @@ function ProjectToolbar({
         <button
           type="button"
           className="btn btn-outline-secondary btn-sm"
+          onClick={() => setShowComponentCodeModal(true)}
+        >
+          {"</>"}
+        </button>
+        <button
+          type="button"
+          className="btn btn-outline-secondary btn-sm"
           disabled={!canUndo}
           onClick={onUndo}
           title="Ctrl + Z"
@@ -153,10 +164,18 @@ function ProjectToolbar({
           <button
             type="button"
             className="btn btn-success btn-sm"
+            onClick={onCreateNewProject}
+            title="Ctrl + N"
+          >
+            🆕 새프로젝트
+          </button>
+          <button
+            type="button"
+            className="btn btn-success btn-sm"
             onClick={onSaveProject}
             title="Ctrl + S"
           >
-            💾 프로젝트 저장
+            💾 프로젝트저장
           </button>
           {hasUnsavedChanges && (
             <span

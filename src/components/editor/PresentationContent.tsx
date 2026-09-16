@@ -32,6 +32,8 @@ import { usePositionParent } from "./hooks/usePositionParent";
 import ComponentPanel from "./componentpanel/ComponentPanel";
 import { findComponentRecursive } from "./utils/componentTree";
 import { useEditorConfig } from "../../context/usehooks";
+import ComponentCodeModal from "./edit/codeeditormodal/ComponentCodeModal";
+import { resetBuilderState } from "./utils/builderState";
 
 function PresentationContent() {
   const { components: componentRegistry } = useEditorConfig();
@@ -80,6 +82,8 @@ function PresentationContent() {
   const [showEditModal, setShowEditModal] = useState(
     () => window.innerWidth > 767.98,
   );
+
+  const [showComponentCodeModal, setShowComponentCodeModal] = useState(false);
 
   const {
     components,
@@ -266,6 +270,8 @@ function PresentationContent() {
     draggingIds,
     droppedIds,
     activeDropTarget,
+    setDraggingIds,
+    setDroppedIds,
     setActiveDropTarget,
     handleDragStart,
     handleDragEnd,
@@ -306,6 +312,24 @@ function PresentationContent() {
     () => collectComponentCustomCss(components),
     [components],
   );
+
+  const handleCreateNewProject = useCallback(() => {
+    if (
+      !confirm(
+        "현재 프로젝트의 편집 내용이 초기화됩니다. 새 프로젝트를 생성하시겠습니까?",
+      )
+    ) {
+      return;
+    }
+
+    setComponents([]);
+
+    setSelectedComponentIds([]);
+    setDraggingIds([]);
+    setDroppedIds([]);
+
+    resetBuilderState();
+  }, [setComponents, setDraggingIds, setDroppedIds]);
 
   const openProjectCssModal = useCallback(() => {
     setProjectCssDraft(projectCustomCss);
@@ -509,6 +533,8 @@ function PresentationContent() {
           previewMode={previewMode}
           isMobile={isMobile}
           canvasViewport={canvasViewport}
+          onCreateNewProject={handleCreateNewProject}
+          setShowComponentCodeModal={setShowComponentCodeModal}
           onCanvasViewportChange={setCanvasViewport}
           snapEnabled={snapEnabled}
           gridSize={gridSize}
@@ -604,6 +630,12 @@ function PresentationContent() {
         onChange={setProjectCssDraft}
         onClose={closeProjectCssModal}
         onSave={saveProjectCustomCss}
+      />
+      <ComponentCodeModal
+        show={showComponentCodeModal}
+        components={components}
+        setComponents={setComponents}
+        onClose={() => setShowComponentCodeModal(false)}
       />
       <CreateComponentModal
         open={showCreateModal}
