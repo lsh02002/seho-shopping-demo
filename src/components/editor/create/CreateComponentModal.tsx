@@ -3,8 +3,9 @@ import {
   type ComponentRegistry,
   type RegistryComponentType,
 } from "../registry/componentRegistry";
-import { useEditorConfig } from "../../../context/usehooks";
+import { useEditorConfig, useLogin } from "../../../context/usehooks";
 import RegistryFieldsCreateForm from "./fields/RegistryFieldsCreateForm";
+import { CONTAINER_TYPES } from "../../../types/types";
 
 type Props = {
   open: boolean;
@@ -30,6 +31,7 @@ function CreateComponentModal({
   onCreate,
 }: Props) {
   const { components: componentRegistry } = useEditorConfig();
+  const { isParentIdNull } = useLogin();
 
   const componentEntries = Object.entries(componentRegistry) as [
     RegistryComponentType,
@@ -67,11 +69,17 @@ function CreateComponentModal({
                     setNewType(type);
                   }}
                 >
-                  {componentEntries.map(([type, definition]) => (
-                    <option key={type} value={type}>
-                      {definition.label}
-                    </option>
-                  ))}
+                  {isParentIdNull
+                    ? CONTAINER_TYPES.map((type) => (
+                        <option key={type} value={type}>
+                          {componentRegistry[type].label}
+                        </option>
+                      ))
+                    : componentEntries.map(([type, definition]) => (
+                        <option key={type} value={type}>
+                          {definition.label}
+                        </option>
+                      ))}
                 </select>
               </div>
               <div className="mb-3">

@@ -1,5 +1,6 @@
 import {
   memo,
+  useCallback,
   useEffect,
   useMemo,
   useState,
@@ -14,7 +15,10 @@ import {
 import CanvasDropZone, { type CanvasDropTarget } from "./CanvasDropZone";
 import LayoutComponentNode from "./LayoutComponentNode";
 import { findComponentRecursive } from "../editor/utils/componentTree";
-import { resetBuilderState } from "../editor/utils/builderState";
+import {
+  resetBuilderState,
+  setBuilderSlideControls,
+} from "../editor/utils/builderState";
 
 type Props = {
   previewMode: boolean;
@@ -111,7 +115,7 @@ function BuilderCanvas({
 
   const [transitionKey, setTransitionKey] = useState(0);
 
-  const randomTransition = () => {
+  const randomTransition = useCallback(() => {
     setSlideTransition(() => {
       const available = SLIDE_TRANSITIONS.filter(
         (transition) => transition !== slideTransition,
@@ -121,7 +125,7 @@ function BuilderCanvas({
     });
 
     setTransitionKey((current) => current + 1);
-  };
+  }, [slideTransition]);
 
   const sortedComponents = useMemo(
     () =>
@@ -136,7 +140,7 @@ function BuilderCanvas({
   const currentSlide =
     slideCount === 0 ? 0 : Math.min(activeSlide, slideCount - 1);
 
-  const prevSlide = () => {
+  const prevSlide = useCallback(() => {
     if (slideCount === 0) {
       return;
     }
@@ -148,9 +152,9 @@ function BuilderCanvas({
 
       return safeCurrent <= 0 ? slideCount - 1 : safeCurrent - 1;
     });
-  };
+  }, [randomTransition, slideCount]);
 
-  const nextSlide = () => {
+  const nextSlide = useCallback(() => {
     if (slideCount === 0) {
       return;
     }
@@ -162,7 +166,22 @@ function BuilderCanvas({
 
       return safeCurrent >= slideCount - 1 ? 0 : safeCurrent + 1;
     });
-  };
+  }, [randomTransition, slideCount]);
+
+  const goToSlide = useCallback(
+    (index: number) => {
+      if (slideCount === 0) {
+        return;
+      }
+
+      const targetIndex = Math.max(0, Math.min(index, slideCount - 1));
+
+      randomTransition();
+
+      setActiveSlide(targetIndex);
+    },
+    [randomTransition, slideCount],
+  );
 
   useEffect(() => {
     if (previewMode) {
@@ -275,6 +294,18 @@ function BuilderCanvas({
     }
     resetBuilderState();
   }, [previewMode]);
+
+  useEffect(() => {
+    setBuilderSlideControls({
+      prevSlide,
+      nextSlide,
+      goToSlide,
+    });
+
+    return () => {
+      setBuilderSlideControls(null);
+    };
+  }, [prevSlide, nextSlide, goToSlide]);
 
   if (previewMode) {
     const component = sortedComponents[currentSlide];

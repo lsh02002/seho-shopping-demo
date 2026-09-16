@@ -86,3 +86,17 @@ export const resetBuilderState = () => {
   stateStore.clear();
   notify();
 };
+
+type SlideControls = {
+  prevSlide: () => void;
+  nextSlide: () => void;
+  goToSlide: (index: number) => void;
+};
+
+let slideControls: SlideControls | null = null;
+
+export const setBuilderSlideControls = (controls: SlideControls | null) => {
+  slideControls = controls;
+};
+
+export const getBuilderSlideControls = () => slideControls;

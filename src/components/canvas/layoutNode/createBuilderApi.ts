@@ -1,4 +1,7 @@
-import { builderState } from "../../editor/utils/builderState";
+import {
+  builderState,
+  getBuilderSlideControls,
+} from "../../editor/utils/builderState";
 
 export const createBuilderApi = () => {
   const getElement = (id: string) =>
@@ -445,6 +448,15 @@ export const createBuilderApi = () => {
       saveOriginalFormState(element);
 
       element.disabled = !element.disabled;
+    },
+    prevSlide() {
+      getBuilderSlideControls()?.prevSlide();
+    },
+    nextSlide() {
+      getBuilderSlideControls()?.nextSlide();
+    },
+    goToSlide(index: number) {
+      getBuilderSlideControls()?.goToSlide(index);
     },
   };
 };

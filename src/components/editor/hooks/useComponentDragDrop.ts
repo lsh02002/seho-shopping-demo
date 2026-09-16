@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import { type LayoutComponent, isLayoutContainer } from "../../../types/types";
-import type { CommitHistory } from "../../../types/types";
+import { type CommitHistory, CONTAINER_TYPES } from "../../../types/types";
 import type { RegistryComponentType } from "../registry/componentRegistry";
 
 import {
@@ -451,6 +451,18 @@ export const useComponentDragDrop = ({
         "application/x-component-type",
       ) as RegistryComponentType;
       if (componentType) {
+        if (
+          parentId === null &&
+          componentType &&
+          !CONTAINER_TYPES.includes(
+            componentType as (typeof CONTAINER_TYPES)[number],
+          )
+        ) {
+          alert("루트에 드롭할 수 없는 컴포넌트입니다.");
+          clearDraggingState();
+          return;
+        }
+
         const newComponent = makeComponentByType(componentType);
         commitHistory((prev) =>
           insertComponentRecursive(prev, parentId, index, newComponent),
