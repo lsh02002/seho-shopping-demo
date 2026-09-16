@@ -1,0 +1,1084 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "CD-ROM · Cyber Encyclopedia 1997",
+  "createdAt": "2026-09-16T05:10:00.000Z",
+  "components": [
+    {
+      "id": "9c727a8e-d8e1-4d28-9743-ea19a2ed7072",
+      "name": "Cyber Encyclopedia 01",
+      "type": "container",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "30px 38px",
+        "borderRadius": "0px",
+        "border": "2px solid #111",
+        "backgroundColor": "#050816",
+        "color": "#fff",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "f168d854-5af9-430d-993f-e712cd4004d4",
+          "name": "Boot Label",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "MULTIMEDIA CD-ROM · 1997",
+            "level": 4
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "16px",
+            "color": "#42f5e9",
+            "letterSpacing": "3px"
+          }
+        },
+        {
+          "id": "e110065a-3fc7-48ef-8d49-8c29bd185f14",
+          "name": "Title",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "CYBER ENCYCLOPEDIA",
+            "level": 1
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "52px",
+            "color": "#f5f7ff",
+            "textShadow": "3px 3px 0 #4b2cff"
+          }
+        },
+        {
+          "id": "ea9f113e-a2a0-4130-9884-8892b1a0325b",
+          "name": "Intro",
+          "type": "quill",
+          "order": 2,
+          "props": {
+            "value": "<p><strong>지식의 세계로 접속합니다.</strong></p><p>SCIENCE · SPACE · COMPUTER · FUTURE</p>",
+            "placeholder": "본문을 입력하세요.",
+            "disabled": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "19px",
+            "color": "#a8fff7",
+            "lineHeight": "1.65"
+          }
+        },
+        {
+          "id": "ce4b4b7c-c44e-40eb-afb3-2f4db55e7720",
+          "name": "Menu",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "1abaf57e-79dd-4308-9466-3527a290cf29",
+              "name": "Start",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "▶ START",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#4326b8",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "0040eb7a-bf8c-4b08-9c11-9f8d24ab6f72",
+                  "event": "click",
+                  "code": "builder.nextSlide();",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "6b8272c2-df7a-40c3-ac54-c3998ef9c6b4",
+              "name": "Index",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "■ INDEX",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#0c6d75",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "88dfe853-007a-48ac-8637-1ac568546858",
+                  "event": "click",
+                  "code": "builder.goToSlide(3);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "533b2316-dc53-4275-8d53-add706f86e85",
+      "name": "Cyber Encyclopedia 02",
+      "type": "container",
+      "order": 1,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "30px 38px",
+        "borderRadius": "0px",
+        "border": "2px solid #111",
+        "backgroundColor": "#071d2b",
+        "color": "#fff",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "6bdba96c-70b4-4a13-a09f-060d71019cc2",
+          "name": "Section",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "CHAPTER 01",
+            "level": 4
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "16px",
+            "color": "#4fffe1"
+          }
+        },
+        {
+          "id": "df6a7d28-4f75-4fdc-b3e1-c3f703c3f8aa",
+          "name": "Space",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "우주 탐험",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "44px",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "d4e19b2c-f909-4674-a38b-1f7e3a491f4d",
+          "name": "Topics",
+          "type": "grid",
+          "order": 2,
+          "props": {
+            "columns": 2,
+            "gap": 14
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "5f65adbe-f2dc-4ae0-997b-a807f8bafe49",
+              "name": "Solar",
+              "type": "card",
+              "order": 0,
+              "props": {
+                "title": "태양계",
+                "content": "9개의 행성과 끝없는 미지의 공간"
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "backgroundColor": "#102d45",
+                "color": "#d8ffff",
+                "border": "1px solid #38bdf8",
+                "borderRadius": "4px",
+                "padding": "10px"
+              }
+            },
+            {
+              "id": "89727d83-007d-43d8-ac11-c47d2a19add3",
+              "name": "Mission",
+              "type": "card",
+              "order": 1,
+              "props": {
+                "title": "탐사선",
+                "content": "인류가 보낸 기계들이 우주를 기록합니다."
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "backgroundColor": "#102d45",
+                "color": "#d8ffff",
+                "border": "1px solid #38bdf8",
+                "borderRadius": "4px",
+                "padding": "10px"
+              }
+            },
+            {
+              "id": "b3fc8b8f-28ce-4dc8-9fee-26adac8a36c4",
+              "name": "Stars",
+              "type": "card",
+              "order": 2,
+              "props": {
+                "title": "별과 은하",
+                "content": "밤하늘 너머의 거대한 구조를 살펴봅니다."
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "backgroundColor": "#102d45",
+                "color": "#d8ffff",
+                "border": "1px solid #38bdf8",
+                "borderRadius": "4px",
+                "padding": "10px"
+              }
+            },
+            {
+              "id": "bf6c0e57-f6e2-4dd8-8598-c27d79964e7a",
+              "name": "Future",
+              "type": "card",
+              "order": 3,
+              "props": {
+                "title": "미래 기지",
+                "content": "달과 화성에 세워질 가상의 기지를 만나보세요."
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "backgroundColor": "#102d45",
+                "color": "#d8ffff",
+                "border": "1px solid #38bdf8",
+                "borderRadius": "4px",
+                "padding": "10px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "68b44bdc-ce1d-4dc5-bc74-c432749d8dd5",
+          "name": "Nav",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "5a0f9450-3a85-4a82-8117-bfd8997f7f20",
+              "name": "Prev",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "◀ PREV",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#25324b",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "bc4a9d2d-b5f7-4b0f-85ee-f8f807c45ff0",
+                  "event": "click",
+                  "code": "builder.prevSlide();",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "592c91e6-be36-4fd1-afa5-a3af31f62853",
+              "name": "Next",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "NEXT ▶",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#4326b8",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "2d08c934-9a61-4829-ab29-95d509216f3c",
+                  "event": "click",
+                  "code": "builder.nextSlide();",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "daf15a37-9bd3-4c50-828f-3e88eb4fbba1",
+      "name": "Cyber Encyclopedia 03",
+      "type": "container",
+      "order": 2,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "30px 38px",
+        "borderRadius": "0px",
+        "border": "2px solid #111",
+        "backgroundColor": "#14072b",
+        "color": "#fff",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "b5ae95fb-9370-4b62-b73b-893acb931195",
+          "name": "Section",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "CHAPTER 02",
+            "level": 4
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "16px",
+            "color": "#ff62d4"
+          }
+        },
+        {
+          "id": "383314c9-44f8-4490-9136-618dca80469b",
+          "name": "Computer",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "컴퓨터의 세계",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "44px",
+            "color": "#ffffff"
+          }
+        },
+        {
+          "id": "1de8db84-5276-4b84-87f6-8b2db854e7b9",
+          "name": "Body",
+          "type": "quill",
+          "order": 2,
+          "props": {
+            "value": "<p>CPU, MEMORY, MODEM, CD-ROM.</p><p>90년대 멀티미디어 타이틀처럼 메뉴를 눌러 정보를 탐색하는 화면입니다.</p>",
+            "placeholder": "본문을 입력하세요.",
+            "disabled": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "19px",
+            "color": "#e8d9ff",
+            "lineHeight": "1.65"
+          }
+        },
+        {
+          "id": "b5fb64d2-9e5b-462c-bb62-2ee347e1e1bb",
+          "name": "Computer Cards",
+          "type": "grid",
+          "order": 3,
+          "props": {
+            "columns": 2,
+            "gap": 14
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "da413c79-4eb6-434b-b33c-ac5a9626d21a",
+              "name": "CPU",
+              "type": "card",
+              "order": 0,
+              "props": {
+                "title": "CPU",
+                "content": "초당 수많은 명령을 처리하는 컴퓨터의 두뇌"
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "backgroundColor": "#26154a",
+                "color": "#fff",
+                "border": "2px ridge #a855f7",
+                "borderRadius": "4px",
+                "padding": "10px"
+              }
+            },
+            {
+              "id": "2dc301ef-6ba5-4be3-bd12-a59a838ebf6e",
+              "name": "CD",
+              "type": "card",
+              "order": 1,
+              "props": {
+                "title": "CD-ROM",
+                "content": "650MB의 공간에 이미지·음성·영상을 담았습니다."
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%",
+                "backgroundColor": "#26154a",
+                "color": "#fff",
+                "border": "2px ridge #a855f7",
+                "borderRadius": "4px",
+                "padding": "10px"
+              }
+            }
+          ]
+        },
+        {
+          "id": "ab258160-d533-40fc-aee6-cfd347986049",
+          "name": "Nav",
+          "type": "flex",
+          "order": 4,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "0cd7bf1f-8c08-4ac9-ba4a-69713c900d80",
+              "name": "Prev",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "◀ PREV",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#42225e",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "41475e9c-af25-4c6e-92d5-308a96581a98",
+                  "event": "click",
+                  "code": "builder.prevSlide();",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "ec0b414b-1b2f-435b-9556-3c5d7b542162",
+              "name": "Index",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "INDEX",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#7c2d92",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "a82e6c88-fe04-4e76-9933-0e364fe08922",
+                  "event": "click",
+                  "code": "builder.goToSlide(4);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c4ffd2bd-189d-43ff-b141-13a3f40ccf16",
+      "name": "Cyber Encyclopedia 04",
+      "type": "container",
+      "order": 3,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "30px 38px",
+        "borderRadius": "0px",
+        "border": "2px solid #111",
+        "backgroundColor": "#071016",
+        "color": "#fff",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "6ec0ed83-0fd9-41b0-97d0-ff0947edd6a4",
+          "name": "Index",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "DISC INDEX",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "42px",
+            "color": "#58fff0"
+          }
+        },
+        {
+          "id": "9ba5d192-b286-4491-b0fd-7d8812367ce8",
+          "name": "Index Grid",
+          "type": "grid",
+          "order": 1,
+          "props": {
+            "columns": 2,
+            "gap": 14
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "children": [
+            {
+              "id": "aa7040d0-c909-493d-9480-68cf83c1f4cf",
+              "name": "Go1",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "01 · TITLE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#143b46",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "7ee77fea-657b-421d-9efc-a8ccdf50799c",
+                  "event": "click",
+                  "code": "builder.goToSlide(1);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "95b1e7ef-d39f-46db-8cdb-e2e3e6cba688",
+              "name": "Go2",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "02 · SPACE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#143b46",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "b36644d5-8fb4-40ae-bdfc-d01e6fc16790",
+                  "event": "click",
+                  "code": "builder.goToSlide(2);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "4b4d1c40-b4ca-49c0-aea7-171440326a77",
+              "name": "Go3",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "03 · COMPUTER",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#143b46",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "1f1cfd26-066c-413e-acc1-467862b13847",
+                  "event": "click",
+                  "code": "builder.goToSlide(3);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "6bcc379d-cda0-4362-957d-7e0ccbd276a6",
+              "name": "Go5",
+              "type": "button",
+              "order": 3,
+              "props": {
+                "title": "04 · CREDITS",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "backgroundColor": "#143b46",
+                "color": "#fff",
+                "border": "2px outset #ffffff",
+                "borderRadius": "2px",
+                "fontWeight": 700,
+                "padding": "10px 14px"
+              },
+              "jsActions": [
+                {
+                  "id": "c921923e-518c-4580-8f1d-b147edb473c9",
+                  "event": "click",
+                  "code": "builder.goToSlide(5);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "e9351973-8a1d-4846-a3b4-b36b24750109",
+          "name": "Hint",
+          "type": "quill",
+          "order": 2,
+          "props": {
+            "value": "<p>원하는 항목을 클릭하십시오.</p><p>Interactive Multimedia Navigation System</p>",
+            "placeholder": "본문을 입력하세요.",
+            "disabled": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "16px",
+            "color": "#9bdad5",
+            "lineHeight": "1.65"
+          }
+        }
+      ]
+    },
+    {
+      "id": "c9ad24e2-743e-48fa-a8ec-e112bbd59422",
+      "name": "Cyber Encyclopedia 05",
+      "type": "container",
+      "order": 4,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "30px 38px",
+        "borderRadius": "0px",
+        "border": "2px solid #111",
+        "backgroundColor": "#03050b",
+        "color": "#fff",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "31799fc2-1745-46d5-bf8c-bfb70e8910bc",
+          "name": "End",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "CYBER ENCYCLOPEDIA",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "40px",
+            "color": "#d7fffb"
+          }
+        },
+        {
+          "id": "b82062c4-7457-479c-94e0-54d43e7795fa",
+          "name": "Credits",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>© 1997 SEHO MULTIMEDIA LAB</p><p>Thank you for exploring.</p>",
+            "placeholder": "본문을 입력하세요.",
+            "disabled": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "textAlign": "center",
+            "fontSize": "18px",
+            "color": "#8ba6ad",
+            "lineHeight": "1.65"
+          }
+        },
+        {
+          "id": "9139c1ca-e19c-4e10-87f4-40be43538f5d",
+          "name": "Restart",
+          "type": "button",
+          "order": 2,
+          "props": {
+            "title": "↻ RESTART DISC",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "backgroundColor": "#4326b8",
+            "color": "#fff",
+            "border": "2px outset #ffffff",
+            "borderRadius": "2px",
+            "fontWeight": 700,
+            "padding": "10px 14px"
+          },
+          "jsActions": [
+            {
+              "id": "56dde7da-8a39-4ded-8783-038117bdaec3",
+              "event": "click",
+              "code": "builder.goToSlide(1);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

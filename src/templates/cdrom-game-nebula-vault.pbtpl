@@ -1,0 +1,2334 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "NEBULA VAULT — Interactive CD-ROM Game",
+  "createdAt": "2026-09-16T05:21:07.809717Z",
+  "components": [
+    {
+      "id": "a222a530-55b0-4570-bfee-ab9424beb330",
+      "name": "01 Boot",
+      "type": "container",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#020617",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "da1273fa-9760-40ae-a85d-437a63610b92",
+          "name": "Game Title",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "NEBULA VAULT",
+            "level": 1
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "54px",
+            "color": "#67e8f9",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "0207faf9-9c00-40cd-bc77-2d707fc236e7",
+          "name": "Subtitle",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "A LOST CD-ROM ADVENTURE · 1999",
+            "level": 4
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#fbbf24",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "164fe9fc-2ccb-4351-9d67-13f0a2709360",
+          "name": "Text",
+          "type": "quill",
+          "order": 2,
+          "props": {
+            "value": "<p><strong>탐사선 ORPHEUS-9</strong>이 폐쇄된 연구기지에 도킹했습니다.</p><p>에너지 셀 3개를 모아 VAULT를 열고 탈출하십시오. 선택에 따라 엔딩이 달라집니다.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "bf116ba4-69d0-47ad-940c-725e15a5918e",
+          "name": "Initial Status",
+          "type": "alert",
+          "order": 3,
+          "props": {
+            "message": "SYSTEM: 난이도 NORMAL · HP 5 · ENERGY 3 · SCORE 0",
+            "variant": "info",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "8aea1520-ac72-4a77-b586-c504b64dae13",
+          "name": "Actions",
+          "type": "flex",
+          "order": 4,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "c7bf4ed2-cc5c-4665-8fb1-b2393c82c1cd",
+              "name": "New Game",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "NEW GAME",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0f766e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "e5d38b5b-232a-4b2b-bb41-60e9d666a549",
+                  "event": "click",
+                  "code": "builder.state.reset(); builder.state.set('hp',5); builder.state.set('energy',3); builder.state.set('score',0); builder.state.set('cells',0); builder.state.set('keycard',false); builder.state.set('code',false); builder.state.set('drone',false); builder.state.set('artifact',false); builder.state.set('alarm',0); builder.goToSlide(2);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "9b5b29e5-9454-41cd-b3a4-79cdc2c57e6c",
+              "name": "Help",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "HOW TO PLAY",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#4338ca",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "28e17902-a140-44b7-9465-d722defa8f84",
+                  "event": "click",
+                  "code": "builder.goToSlide(10);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "2caaa29e-5737-4897-a053-715cd02ea3f8",
+      "name": "02 Central Hub",
+      "type": "container",
+      "order": 1,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#07111f",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "4d7bbf1c-8b05-4937-a162-14187d3243ad",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "CENTRAL HUB",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "40px",
+            "color": "#93c5fd",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "76b53055-64db-4b00-9748-99c4be89a42e",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>세 개의 구역으로 이어지는 중앙 홀. 천장에는 고장난 감시 드론이 매달려 있습니다.</p><p><strong>목표:</strong> Energy Cell 3개 확보 → Vault 접근.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "a93a36cb-c729-4278-a26d-e96e581c0214",
+          "name": "Status",
+          "type": "alert",
+          "order": 2,
+          "props": {
+            "message": "TIP: 어떤 순서로 탐색해도 됩니다. 일부 선택은 아이템을 요구합니다.",
+            "variant": "warning",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "952405b8-5869-4158-af56-59181c85fa4d",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "1de297f6-2d19-4cf4-a286-f1f8597c072a",
+              "name": "Go Lab",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "LABORATORY",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0369a1",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "2eef2ece-adab-4971-b393-a12734aecee7",
+                  "event": "click",
+                  "code": "builder.goToSlide(3);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "6da5eb2f-a6ab-41b6-aada-b73b7c2461b5",
+              "name": "Go Engineering",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "ENGINEERING",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#7c3aed",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "31c45539-0e30-45c6-857c-967ba3d79c1f",
+                  "event": "click",
+                  "code": "builder.goToSlide(4);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "49bfe460-ff36-4f50-87af-4ef61e1a2c9c",
+              "name": "Go Archive",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "ARCHIVE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#b45309",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "05d5fefe-3979-462b-ac66-39c0540256f0",
+                  "event": "click",
+                  "code": "builder.goToSlide(5);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "24e267e8-70cc-46cd-b5e2-9d0af5ae521e",
+              "name": "Go Vault",
+              "type": "button",
+              "order": 3,
+              "props": {
+                "title": "VAULT DOOR",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#be123c",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "fbcd824f-f3c5-4e11-bbd5-15165aac928b",
+                  "event": "click",
+                  "code": "if(builder.state.get('cells',0)>=3){builder.goToSlide(7);}else{alert('Energy Cell이 '+builder.state.get('cells',0)+'/3개입니다.');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "5cb980b4-9f7b-4932-b914-3356140012c7",
+          "name": "Actions",
+          "type": "flex",
+          "order": 4,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "ce8ec4e9-5227-41fa-9502-42b317660d08",
+              "name": "Status",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "STATUS",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#334155",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "5e95a484-5b92-4aef-b687-273efa19d715",
+                  "event": "click",
+                  "code": "alert('HP '+builder.state.get('hp',5)+' | ENERGY '+builder.state.get('energy',3)+' | CELLS '+builder.state.get('cells',0)+'/3 | SCORE '+builder.state.get('score',0)+' | KEYCARD '+(builder.state.get('keycard',false)?'YES':'NO')+' | CODE '+(builder.state.get('code',false)?'YES':'NO'));",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "4f0c8c82-bb9e-4cf3-8060-d37467294b2e",
+              "name": "Rest",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "REST (-1 ENERGY / +1 HP)",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#166534",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "1881c622-590a-429e-9899-3eb46370798c",
+                  "event": "click",
+                  "code": "if(builder.state.get('energy',0)>0 && builder.state.get('hp',5)<5){builder.state.add('energy',-1); builder.state.set('hp',Math.min(5,builder.state.get('hp',5)+1)); alert('회복했습니다.');}else{alert('회복할 수 없습니다.');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c2bf23f0-c67f-48db-acd7-a39b7ff0cad5",
+      "name": "03 Laboratory",
+      "type": "container",
+      "order": 2,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#042f2e",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "a1071bb7-855d-4239-b706-5ffbd1e4c853",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "BIO-LAB // SECTOR A",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "38px",
+            "color": "#5eead4",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "89f11aa3-685c-4c40-968a-bc62063f8782",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>깨진 배양조 사이에서 붉은 경고등이 깜빡입니다. 보안 캐비닛 안에 <strong>Energy Cell</strong>이 보입니다.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "b483464b-15e2-4491-a0b8-edb2d025f864",
+          "name": "Status",
+          "type": "alert",
+          "order": 2,
+          "props": {
+            "message": "캐비닛은 잠겨 있습니다. 강제로 열거나, 다른 곳에서 Keycard를 찾을 수 있습니다.",
+            "variant": "danger",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "a5d446e6-b86b-4da1-8462-033ac47f63b4",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "6334f697-9bba-4f91-965c-523d80e74cd1",
+              "name": "Force Cabinet",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "FORCE CABINET",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#b91c1c",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "14541c9c-c69f-4765-95a0-d2b2e2011948",
+                  "event": "click",
+                  "code": "if(builder.state.get('labCell',false)){alert('이미 비어 있습니다.');}else{const roll=Math.random(); if(roll<0.45){builder.state.add('hp',-2); builder.state.add('alarm',1); alert('함정! HP -2');}else{builder.state.set('labCell',true); builder.state.add('cells',1); builder.state.add('score',120); alert('Energy Cell 획득!');} if(builder.state.get('hp',0)<=0){builder.goToSlide(9);}}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "20c7bfc0-e9d2-4938-b719-05bf000296ed",
+              "name": "Use Keycard",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "USE KEYCARD",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0f766e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "08d557e2-196b-4dbe-9f82-28b37fca9286",
+                  "event": "click",
+                  "code": "if(!builder.state.get('keycard',false)){alert('Keycard가 없습니다.');}else if(builder.state.get('labCell',false)){alert('이미 획득했습니다.');}else{builder.state.set('labCell',true); builder.state.add('cells',1); builder.state.add('score',200); alert('무손상 개방. Energy Cell 획득!');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "5bf9148b-0401-41cb-a1cf-e49633fd5734",
+              "name": "Scan Terminal",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "SCAN TERMINAL",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0369a1",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "e734403f-99a3-4fb2-85ff-d1ab6cfa4af7",
+                  "event": "click",
+                  "code": "if(builder.state.get('energy',0)<=0){alert('ENERGY 부족');}else{builder.state.add('energy',-1); builder.state.set('code',true); builder.state.add('score',75); alert('Vault 보조 코드: ORION-77 확보');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "b225d5a6-6996-4cf9-b708-1f88d090c01f",
+          "name": "Return",
+          "type": "button",
+          "order": 4,
+          "props": {
+            "title": "RETURN TO HUB",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#334155",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "b29f93af-e058-4613-bac2-55ba34e4e97c",
+              "event": "click",
+              "code": "builder.goToSlide(2);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "74a72127-b0e6-4e00-a14e-91f2942e06a1",
+      "name": "04 Engineering",
+      "type": "container",
+      "order": 3,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#1e1b4b",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "e7db22d0-9074-469a-9f08-d0aac7bd22c1",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "ENGINEERING // REACTOR",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "38px",
+            "color": "#c4b5fd",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "31c2c916-4a73-46e4-86ec-5eae37db83c5",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>반응로 옆에서 정비 드론이 오작동 중입니다. 뒤쪽 전력 패널에는 두 번째 Energy Cell이 장착되어 있습니다.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "edaff615-dc18-45d3-9b5b-2862dc607ecd",
+          "name": "Status",
+          "type": "alert",
+          "order": 2,
+          "props": {
+            "message": "드론을 해킹하면 안전하게 셀을 회수할 수 있습니다. 실패하면 전투가 발생합니다.",
+            "variant": "warning",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "863b3235-91bb-4124-93b8-213eafd31c88",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "49831d07-a3d8-4772-82be-a767ea9a9a4b",
+              "name": "Hack Drone",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "HACK DRONE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#6d28d9",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "c398ceaf-e5f9-4014-8a31-de39328490da",
+                  "event": "click",
+                  "code": "if(builder.state.get('drone',false)){alert('드론은 이미 아군입니다.');}else if(builder.state.get('energy',0)<1){alert('ENERGY 부족');}else{builder.state.add('energy',-1); if(Math.random()<0.65){builder.state.set('drone',true); builder.state.add('score',180); alert('DRONE-7 동기화 성공!');}else{builder.state.add('hp',-1); builder.state.add('alarm',1); alert('해킹 실패. HP -1'); if(builder.state.get('hp',0)<=0) builder.goToSlide(9);}}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "018698d2-d2ab-4778-ad02-8dea5fdc6ecb",
+              "name": "Fight Drone",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "FIGHT DRONE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#b91c1c",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "bce0b3f3-e1b2-4072-9732-7956d2623e22",
+                  "event": "click",
+                  "code": "const bonus=builder.state.get('artifact',false)?0.25:0; if(Math.random()<0.55+bonus){builder.state.set('drone',true); builder.state.add('score',130); alert('드론 제압 성공!');}else{builder.state.add('hp',-2); alert('공격을 받았습니다. HP -2'); if(builder.state.get('hp',0)<=0) builder.goToSlide(9);}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "edc7bd51-72fa-4c79-a1e5-9f45c554290b",
+              "name": "Take Cell",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "TAKE ENERGY CELL",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0f766e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "c9fd9244-e0ea-4160-8c30-411055c33843",
+                  "event": "click",
+                  "code": "if(builder.state.get('engCell',false)){alert('이미 회수했습니다.');}else if(!builder.state.get('drone',false)){alert('드론이 접근을 막고 있습니다.');}else{builder.state.set('engCell',true); builder.state.add('cells',1); builder.state.add('score',150); alert('Energy Cell 획득!');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dd0ef449-eae7-43b7-b6cb-b016821dba39",
+          "name": "Return",
+          "type": "button",
+          "order": 4,
+          "props": {
+            "title": "RETURN TO HUB",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#334155",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "fcaa0c9c-b67b-4675-8ec3-6721b975bd3b",
+              "event": "click",
+              "code": "builder.goToSlide(2);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "af116ee0-7bb9-4611-89d8-dc4dc6eb9036",
+      "name": "05 Archive",
+      "type": "container",
+      "order": 4,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#451a03",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "a2a81ff1-b0c5-43d6-8c9e-e12e9ddef3d6",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "ARCHIVE // MEMORY CORE",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "38px",
+            "color": "#fde68a",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "f63cd535-df7c-49af-8820-01136e500dba",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>보존 기록에는 세 번째 Energy Cell과 보안 Keycard가 있습니다.</p><p>터미널 질문: <strong>“ORPHEUS의 항성 분류 코드는?”</strong></p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "bc39a95e-263b-4823-ad40-916270c0934d",
+          "name": "Actions",
+          "type": "flex",
+          "order": 2,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "5e88b8d7-03a1-4760-af34-223a81fa8dcd",
+              "name": "Wrong A",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "A · K-19",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#92400e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "62098581-e14d-4998-8b0d-79ef5e8d77c9",
+                  "event": "click",
+                  "code": "builder.state.add('alarm',1); builder.state.add('hp',-1); alert('오답. 보안 충격 HP -1'); if(builder.state.get('hp',0)<=0) builder.goToSlide(9);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "d48b5248-16f6-4c92-b8d9-c58f1bf21a87",
+              "name": "Correct",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "B · ORION-77",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0f766e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "2ef660c3-4572-401d-93ed-e362f9f53f4e",
+                  "event": "click",
+                  "code": "if(builder.state.get('code',false)){builder.state.set('archiveOpen',true); builder.state.add('score',220); alert('인증 성공. 보관함 해제!');}else{builder.state.add('alarm',1); alert('코드는 맞지만 인증 토큰이 없습니다. Lab 터미널을 조사하세요.');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "478adcfe-3648-41e4-9deb-3f048b306485",
+              "name": "Wrong C",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "C · NGC-404",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#92400e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "e449590c-c50b-4dc0-8abe-8a47beb1d266",
+                  "event": "click",
+                  "code": "builder.state.add('alarm',1); builder.state.add('hp',-1); alert('오답. 보안 충격 HP -1'); if(builder.state.get('hp',0)<=0) builder.goToSlide(9);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "7293cffc-fe0f-4e15-b9c8-ac35017d9dce",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "495a2e69-0543-44b3-87d1-a00ebea0b004",
+              "name": "Take Keycard",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "TAKE KEYCARD",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0369a1",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "1fd60448-13a5-434f-bd42-affbe56bd546",
+                  "event": "click",
+                  "code": "if(!builder.state.get('archiveOpen',false)){alert('보관함이 잠겨 있습니다.');}else if(builder.state.get('keycard',false)){alert('이미 획득했습니다.');}else{builder.state.set('keycard',true); builder.state.add('score',100); alert('MASTER KEYCARD 획득');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "90fbe2da-f82e-4134-a9c9-6ad6f2d54dc7",
+              "name": "Archive Cell",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "TAKE ENERGY CELL",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0f766e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "fa9fea6e-b1f0-423a-b60a-c5e3ea27d596",
+                  "event": "click",
+                  "code": "if(!builder.state.get('archiveOpen',false)){alert('보관함이 잠겨 있습니다.');}else if(builder.state.get('arcCell',false)){alert('이미 획득했습니다.');}else{builder.state.set('arcCell',true); builder.state.add('cells',1); builder.state.add('score',150); alert('Energy Cell 획득!');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "b8bbf4eb-35bc-477e-8a47-902fc29678b5",
+              "name": "Artifact",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "TAKE STRANGE ARTIFACT",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#7e22ce",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "ac9d9abe-b143-4a23-820b-07866bfc79c9",
+                  "event": "click",
+                  "code": "if(!builder.state.get('archiveOpen',false)){alert('보관함이 잠겨 있습니다.');}else if(builder.state.get('artifact',false)){alert('이미 획득했습니다.');}else{builder.state.set('artifact',true); builder.state.add('score',50); alert('정체불명의 Artifact 획득');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "56416f03-1d95-44a3-bf3f-d5f2c7167d8a",
+          "name": "Return",
+          "type": "button",
+          "order": 4,
+          "props": {
+            "title": "RETURN TO HUB",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#334155",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "dfba67aa-00c9-4713-9355-d384b7d0f879",
+              "event": "click",
+              "code": "builder.goToSlide(2);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "388c774f-3b96-4ee5-9a5b-618fc57bde48",
+      "name": "06 Security",
+      "type": "container",
+      "order": 5,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#450a0a",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "e7b980ec-4cd0-46ad-8d9c-0ee0bbd4c874",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "SECURITY LOCKDOWN",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "42px",
+            "color": "#fca5a5",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "d329f17f-5885-4a22-ad2c-8be50e16b3d6",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>경보 누적치가 임계값에 도달했습니다. 보안 AI <strong>JANUS</strong>가 탈출 경로를 봉쇄합니다.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "b90da876-0100-4a2b-9da8-8420dd4940c0",
+          "name": "Status",
+          "type": "alert",
+          "order": 2,
+          "props": {
+            "message": "선택: 드론 동료를 희생하거나, 에너지를 소비해 우회하거나, 정면 돌파.",
+            "variant": "danger",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "8887d722-4574-4c3c-b3df-e01a4ecdd54b",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "42eb60f3-25a2-4c8b-859f-2f2d3c6394b4",
+              "name": "Send Drone",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "SEND DRONE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#7c3aed",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "537d6c46-9c40-4972-9c5d-4a646aa204f3",
+                  "event": "click",
+                  "code": "if(builder.state.get('drone',false)){builder.state.set('drone',false); builder.state.set('alarm',0); builder.state.add('score',100); alert('드론이 보안 AI를 교란했습니다.'); builder.goToSlide(7);}else{alert('사용 가능한 드론이 없습니다.');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "acf27b8f-95b5-4e6a-845e-2e123a4039f4",
+              "name": "Overload",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "OVERLOAD (-2 ENERGY)",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0369a1",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "546acd4b-23bf-435d-ac4e-a206ac6037ff",
+                  "event": "click",
+                  "code": "if(builder.state.get('energy',0)>=2){builder.state.add('energy',-2); builder.state.set('alarm',0); builder.state.add('score',140); builder.goToSlide(7);}else{alert('ENERGY 부족');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "e3a70ccf-525c-41e4-a387-e525e0117fbb",
+              "name": "Break Through",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "BREAK THROUGH",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#b91c1c",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "5e0e164c-b84e-4a70-99d3-1992802d7a56",
+                  "event": "click",
+                  "code": "if(Math.random()<0.5){builder.state.add('hp',-2); alert('돌파 성공, HP -2'); builder.goToSlide(builder.state.get('hp',0)<=0?9:7);}else{builder.state.add('hp',-3); alert('실패, HP -3'); if(builder.state.get('hp',0)<=0) builder.goToSlide(9);}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "793e32aa-e11b-41c8-b984-8adf91fd9097",
+      "name": "07 Vault",
+      "type": "container",
+      "order": 6,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#3b0764",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "c30de0cc-2004-4be2-828d-f033ed0dc062",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "THE NEBULA VAULT",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "44px",
+            "color": "#f0abfc",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "15575fce-b207-4bad-9053-68f8315d6658",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>세 개의 Energy Cell이 공명하며 거대한 문이 열립니다.</p><p>안에는 기지의 진실을 담은 <strong>Memory Core</strong>와 비상 탈출 셔틀이 있습니다.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "8840c3ea-d9e6-4aed-a8f4-9eb94b742229",
+          "name": "Status",
+          "type": "alert",
+          "order": 2,
+          "props": {
+            "message": "여기서 최종 선택이 엔딩을 결정합니다.",
+            "variant": "info",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "2c0f4293-d809-4734-b72f-6a4c06447e37",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "6983b067-430f-4137-ac37-8a7fa180e99c",
+              "name": "Memory Core",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "OPEN MEMORY CORE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#7e22ce",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "fefa5f76-bb64-44d1-a7e7-a3e45f379a4b",
+                  "event": "click",
+                  "code": "if(builder.state.get('alarm',0)>=2){alert('보안 경보가 너무 높습니다. JANUS가 활성화됩니다.'); builder.goToSlide(6);}else{builder.state.set('truth',true); builder.state.add('score',300); alert('진실: 이 기지는 외계 신호를 복제하려다 봉쇄되었습니다.');}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "a8cac151-0d0a-42ae-a41f-40c4e774ac6b",
+              "name": "Destroy",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "DESTROY THE VAULT",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#b91c1c",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "98d1e0a0-1ec8-4118-8ca5-c0036d1ab8d6",
+                  "event": "click",
+                  "code": "builder.state.set('destroyed',true); builder.state.add('score',250); builder.goToSlide(8);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "c59ec7cf-1620-47e4-b1bd-a37beb923abb",
+              "name": "Take Core",
+              "type": "button",
+              "order": 2,
+              "props": {
+                "title": "TAKE CORE & ESCAPE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#0f766e",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "0a2b4964-d78f-4f44-bbdc-fc963bb94c04",
+                  "event": "click",
+                  "code": "if(builder.state.get('artifact',false)){builder.state.set('core',true); builder.state.add('score',500); builder.goToSlide(8);}else{builder.state.set('core',true); builder.state.add('score',300); builder.goToSlide(8);}",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "beef7f00-d3c2-4385-87a5-d82c546b2cc8",
+          "name": "Return",
+          "type": "button",
+          "order": 4,
+          "props": {
+            "title": "RETURN TO HUB",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#334155",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "50fcca5b-3bb9-4e2a-9ad4-c1916d5adf3f",
+              "event": "click",
+              "code": "builder.goToSlide(2);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "c3a2dcb5-faa9-4ec8-9116-1040b636bcc1",
+      "name": "08 Escape",
+      "type": "container",
+      "order": 7,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#052e16",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "76896982-b4c6-447c-b506-57b7bde25843",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "ESCAPE SHUTTLE",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "44px",
+            "color": "#86efac",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "aa334716-d109-47ba-8350-bbff56b8a708",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>셔틀의 엔진이 점화됩니다. 최종 기록을 전송합니다.</p><p>아래 버튼을 눌러 플레이 결과를 판정하십시오.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "4927ee9b-6a70-494e-8d88-83541389ca6f",
+          "name": "Calculate",
+          "type": "button",
+          "order": 2,
+          "props": {
+            "title": "CALCULATE ENDING",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#15803d",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "f3b5da70-042b-418b-bce2-a13c629fba58",
+              "event": "click",
+              "code": "const hp=builder.state.get('hp',0), score=builder.state.get('score',0), core=builder.state.get('core',false), truth=builder.state.get('truth',false), artifact=builder.state.get('artifact',false), destroyed=builder.state.get('destroyed',false), drone=builder.state.get('drone',false); let ending='SURVIVOR'; if(destroyed) ending='PURIFIER'; else if(core&&truth&&artifact) ending='TRANSCENDENCE'; else if(core&&truth) ending='ARCHIVIST'; else if(core) ending='SMUGGLER'; if(drone) score+=100; if(hp>=4) score+=100; builder.state.set('finalScore',score); builder.state.set('ending',ending); alert('ENDING: '+ending+' | SCORE: '+score+' | HP: '+hp);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        },
+        {
+          "id": "5ff1220e-e80e-4dff-bd48-d7abec94ea22",
+          "name": "Actions",
+          "type": "flex",
+          "order": 3,
+          "props": {
+            "direction": "row",
+            "gap": 12,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%",
+            "flexWrap": "wrap"
+          },
+          "children": [
+            {
+              "id": "0a634f32-f677-4df2-93a1-b1b94433b216",
+              "name": "Epilogue",
+              "type": "button",
+              "order": 0,
+              "props": {
+                "title": "VIEW EPILOGUE",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#4338ca",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "57790520-0227-4a71-8011-d8faa653cc40",
+                  "event": "click",
+                  "code": "const e=builder.state.get('ending',''); if(!e){alert('먼저 CALCULATE ENDING을 누르세요.'); return;} alert(e==='TRANSCENDENCE'?'Artifact와 Core가 공명합니다. 당신의 탐사선은 인간이 알지 못한 좌표로 사라집니다.':e==='ARCHIVIST'?'당신은 기지의 진실을 세상에 공개합니다.':e==='PURIFIER'?'Vault는 소멸했고 신호는 영원히 침묵합니다.':e==='SMUGGLER'?'Core는 암시장 역사상 가장 위험한 물건이 됩니다.':'당신은 살아 돌아왔습니다. 그것만으로 충분합니다.');",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            },
+            {
+              "id": "41efa43a-7e1d-472f-a95f-e70df922c126",
+              "name": "Again",
+              "type": "button",
+              "order": 1,
+              "props": {
+                "title": "PLAY AGAIN",
+                "disabled": false,
+                "action": {
+                  "type": "none",
+                  "payload": null
+                }
+              },
+              "layout": {
+                "widthMode": "fill",
+                "positionParentId": null
+              },
+              "style": {
+                "padding": "14px 20px",
+                "borderRadius": "8px",
+                "fontWeight": 700,
+                "backgroundColor": "#334155",
+                "color": "#ffffff",
+                "border": "1px solid #475569"
+              },
+              "jsActions": [
+                {
+                  "id": "9cd9353c-3abb-4abd-aa5d-073da4ce4140",
+                  "event": "click",
+                  "code": "builder.goToSlide(1);",
+                  "enabled": true,
+                  "stopPropagation": false,
+                  "preventDefault": false
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "92a2302c-b2f1-42d2-9305-3add4e59394f",
+      "name": "09 Game Over",
+      "type": "container",
+      "order": 8,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#09090b",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "76618ca6-a8d6-45f4-8156-fefa12fc3fc9",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "SIGNAL LOST",
+            "level": 1
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "58px",
+            "color": "#f87171",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "0dbdbac6-9bcc-43b3-97e7-3fd46ecdbdf1",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p>ORPHEUS-9의 생체 신호가 끊겼습니다.</p><p>기지는 다시 침묵 속으로 돌아갑니다.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "c241b157-8e77-4ef5-8248-6694a9d7b206",
+          "name": "Reboot",
+          "type": "button",
+          "order": 2,
+          "props": {
+            "title": "REBOOT MISSION",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#b91c1c",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "2ac22f61-fe28-4160-ae3f-07e9668501dd",
+              "event": "click",
+              "code": "builder.goToSlide(1);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cd39d8ee-bd67-4bd2-ad91-dbda062611a4",
+      "name": "10 Manual",
+      "type": "container",
+      "order": 9,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "positionParentId": null
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "34px 44px",
+        "backgroundColor": "#0f172a",
+        "border": "1px solid #334155",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "95caf214-186c-4e04-8174-71b441d4656c",
+          "name": "Heading",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "MISSION MANUAL",
+            "level": 2
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "contentStyle": {
+            "fontSize": "42px",
+            "color": "#67e8f9",
+            "textAlign": "center",
+            "fontWeight": 700
+          }
+        },
+        {
+          "id": "11ee04b6-7a49-496a-8bd5-7b7f9185351e",
+          "name": "Text",
+          "type": "quill",
+          "order": 1,
+          "props": {
+            "value": "<p><strong>목표</strong>: 3개의 Energy Cell을 모아 Vault에 진입하고 탈출.</p><p><strong>자원</strong>: HP, ENERGY, SCORE, KEYCARD, CODE, DRONE, ARTIFACT.</p><p><strong>시스템</strong>: 확률 기반 해킹/전투, 아이템 조건, 퍼즐, 경보 누적, 분기, 다중 엔딩.</p><p>일부 선택은 되돌릴 수 없습니다. STATUS 버튼으로 현재 상태를 확인하세요.</p>",
+            "placeholder": "",
+            "disabled": true
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          },
+          "contentStyle": {
+            "fontSize": "18px",
+            "color": "#cbd5e1",
+            "textAlign": "center"
+          }
+        },
+        {
+          "id": "81fa5b97-4967-4ed3-bf7a-ffb603c580e7",
+          "name": "Status",
+          "type": "alert",
+          "order": 2,
+          "props": {
+            "message": "권장: Laboratory → Archive → Engineering 순서지만 자유롭게 탐색할 수 있습니다.",
+            "variant": "info",
+            "dismissible": false
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "width": "100%"
+          }
+        },
+        {
+          "id": "995b2c29-1378-46ea-b306-7553107b4da4",
+          "name": "Back",
+          "type": "button",
+          "order": 3,
+          "props": {
+            "title": "BACK TO TITLE",
+            "disabled": false,
+            "action": {
+              "type": "none",
+              "payload": null
+            }
+          },
+          "layout": {
+            "widthMode": "fill",
+            "positionParentId": null
+          },
+          "style": {
+            "padding": "14px 20px",
+            "borderRadius": "8px",
+            "fontWeight": 700,
+            "backgroundColor": "#334155",
+            "color": "#ffffff",
+            "border": "1px solid #475569"
+          },
+          "jsActions": [
+            {
+              "id": "39401f44-54d7-4d84-9ca3-d0fa12f2ed92",
+              "event": "click",
+              "code": "builder.goToSlide(1);",
+              "enabled": true,
+              "stopPropagation": false,
+              "preventDefault": false
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
