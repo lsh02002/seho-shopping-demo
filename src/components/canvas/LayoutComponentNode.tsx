@@ -173,7 +173,7 @@ function LayoutComponentNode({
         ).catch((error: unknown) => {
           console.error(`JS Action 실행 실패: ${action.event}`, error);
           builderConsole.error(
-            `JS Action 실행 실패: ${getComponentDisplayName(componentRegistry, component)} ${error}`,
+            `JS Action 실행 실패: "${getComponentDisplayName(componentRegistry, component)}" ${error}`,
           );
         });
       });
