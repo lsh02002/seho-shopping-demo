@@ -276,11 +276,6 @@ function LayoutComponentNode({
 
   const presentationEditStyle = !previewMode
     ? {
-        // position: "relative" as const,
-        // left: undefined,
-        // top: undefined,
-        // right: undefined,
-        // bottom: undefined,
         opacity: 1,
         zIndex: "auto",
         pointerEvents: "auto" as const,
