@@ -1,3 +1,4 @@
+import { builderConsole } from "../../editor/utils/builderConsole";
 import {
   builderState,
   getBuilderSlideControls,
@@ -457,6 +458,33 @@ export const createBuilderApi = () => {
     },
     goToSlide(index: number) {
       getBuilderSlideControls()?.goToSlide(index);
+    },
+    log(...values: unknown[]) {
+      builderConsole.log(
+        values
+          .map((value) =>
+            typeof value === "string" ? value : JSON.stringify(value, null, 2),
+          )
+          .join(" "),
+      );
+    },
+    warn(...values: unknown[]) {
+      builderConsole.warn(
+        values
+          .map((value) =>
+            typeof value === "string" ? value : JSON.stringify(value, null, 2),
+          )
+          .join(" "),
+      );
+    },
+    error(...values: unknown[]) {
+      builderConsole.error(
+        values
+          .map((value) =>
+            typeof value === "string" ? value : JSON.stringify(value, null, 2),
+          )
+          .join(" "),
+      );
     },
   };
 };
