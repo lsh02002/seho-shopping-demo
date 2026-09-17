@@ -1,11 +1,11 @@
 {
   "version": 1,
   "templateType": "project",
-  "name": "프레젠테이션 빌더 사용 설명서",
-  "createdAt": "2026-09-17T09:18:40.363362+00:00",
+  "name": "새 프로젝트 템플릿",
+  "createdAt": "2026-09-17T09:37:11.094Z",
   "components": [
     {
-      "id": "f451314c-816b-41e9-990b-cd793387b046",
+      "id": "c55b73d7-3a7f-4ef9-8b56-caf233f3c929",
       "name": "Guide 01",
       "type": "container",
       "order": 0,
@@ -32,7 +32,7 @@
       },
       "children": [
         {
-          "id": "dbd03071-18de-4923-bb29-22ee80d05435",
+          "id": "0120d1af-b083-4239-b667-dd89000104df",
           "name": "Section 1",
           "type": "heading",
           "order": 0,
@@ -52,7 +52,7 @@
           }
         },
         {
-          "id": "289e06fe-08ca-43c4-b2eb-a277009aa9fd",
+          "id": "f1655bfb-26a2-4434-8c77-1e284a9ac507",
           "name": "Title 1",
           "type": "heading",
           "order": 1,
@@ -72,7 +72,7 @@
           }
         },
         {
-          "id": "2192c69a-5516-4096-b31b-c53b7f363ea0",
+          "id": "00544293-cfdc-4384-a937-57d6dec8cb75",
           "name": "Body 1",
           "type": "quill",
           "order": 2,
@@ -96,7 +96,7 @@
           }
         },
         {
-          "id": "8cf46e9f-94fa-4b66-a195-af61b66432cd",
+          "id": "b92badad-b0ae-4dec-969e-8c9a523e7463",
           "name": "Tip 1",
           "type": "alert",
           "order": 3,
@@ -114,7 +114,7 @@
           }
         },
         {
-          "id": "4bb6ade0-b25e-4b90-9dbe-1acf8c56219a",
+          "id": "3f9efdd1-70ad-49d5-84e7-fe77b21a6755",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -134,7 +134,7 @@
           },
           "children": [
             {
-              "id": "e7a45b8e-86c3-4771-a108-530245a6d921",
+              "id": "b16cc4b9-2410-4825-a3b1-0ed818753e38",
               "name": "Next",
               "type": "button",
               "order": 0,
@@ -173,11 +173,34 @@
               ]
             }
           ]
+        },
+        {
+          "id": "02456425-8f5e-4b80-956e-0e9544e30d88",
+          "name": "Badge",
+          "type": "badge",
+          "order": 5,
+          "props": {
+            "text": "New",
+            "variant": "danger"
+          },
+          "style": {
+            "display": "inline-block"
+          },
+          "layout": {
+            "widthMode": "fixed",
+            "width": 50,
+            "heightMode": "fixed",
+            "height": 40,
+            "position": "absolute",
+            "x": 550,
+            "y": -20,
+            "positionParentId": "f1655bfb-26a2-4434-8c77-1e284a9ac507"
+          }
         }
       ]
     },
     {
-      "id": "c120e1d0-fc4c-49cf-a877-5fd59496f9cb",
+      "id": "90070f1a-6a9d-4ab2-b1aa-2c0dc518e3a1",
       "name": "Guide 02",
       "type": "container",
       "order": 1,
@@ -204,7 +227,7 @@
       },
       "children": [
         {
-          "id": "bc2f24e7-4d43-4799-a9c5-d33bd0d7bb80",
+          "id": "cb02cd4e-fbac-49b9-8eda-432336046971",
           "name": "Section 2",
           "type": "heading",
           "order": 0,
@@ -224,7 +247,7 @@
           }
         },
         {
-          "id": "9ab6f665-27c6-4432-82ab-532796b7c5e4",
+          "id": "de5b2373-dd7a-4ab9-8b4e-26d489d0ffd7",
           "name": "Title 2",
           "type": "heading",
           "order": 1,
@@ -244,7 +267,7 @@
           }
         },
         {
-          "id": "3471b742-2f1a-4371-ae02-5718f653d27e",
+          "id": "91df2309-b238-43df-96d4-8c4c433f678d",
           "name": "Body 2",
           "type": "quill",
           "order": 2,
@@ -268,7 +291,7 @@
           }
         },
         {
-          "id": "76941edb-ff93-4539-bc4e-42acded4ff94",
+          "id": "963a7aff-4d62-46be-8529-47fc3e958326",
           "name": "Tip 2",
           "type": "alert",
           "order": 3,
@@ -286,7 +309,7 @@
           }
         },
         {
-          "id": "32a7d29d-2162-41b8-aea6-b87cfbcedd2d",
+          "id": "d69e2c9b-b3de-4563-9874-39442e260159",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -306,7 +329,7 @@
           },
           "children": [
             {
-              "id": "dad850ea-7a30-4535-a318-fb3a1beace31",
+              "id": "05cae5ed-6369-41dd-8255-1aa13722f685",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -345,7 +368,7 @@
               ]
             },
             {
-              "id": "be425463-d9b7-49cb-982c-3721a63ce377",
+              "id": "978b7071-7629-4a76-b28c-6e032f2e429a",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -388,7 +411,7 @@
       ]
     },
     {
-      "id": "a5ec4eac-b43e-42ce-9415-395a4216f909",
+      "id": "b8158d6d-c0ea-451d-bf63-8cb35bfcf4e1",
       "name": "Guide 03",
       "type": "container",
       "order": 2,
@@ -415,7 +438,7 @@
       },
       "children": [
         {
-          "id": "5e77b3ae-654d-4f1e-ad01-46c396bac696",
+          "id": "d91c0fcf-73d4-460e-a857-720a4280dc06",
           "name": "Section 3",
           "type": "heading",
           "order": 0,
@@ -435,7 +458,7 @@
           }
         },
         {
-          "id": "a0957df9-06a0-4252-9ebd-7aaa5fa47e85",
+          "id": "f402c9ab-56f2-4265-a417-6cc01280aac9",
           "name": "Title 3",
           "type": "heading",
           "order": 1,
@@ -455,7 +478,7 @@
           }
         },
         {
-          "id": "7cdf6889-fa0f-48c5-900d-caac3a3ab047",
+          "id": "5a109f9b-b7b3-47a4-98dc-09af906ea967",
           "name": "Body 3",
           "type": "quill",
           "order": 2,
@@ -479,7 +502,7 @@
           }
         },
         {
-          "id": "4e74970d-8b28-4ad5-8d6e-d6ffaa26de42",
+          "id": "80383faa-3db4-47c4-9ee3-980c209b1043",
           "name": "Tip 3",
           "type": "alert",
           "order": 3,
@@ -497,7 +520,7 @@
           }
         },
         {
-          "id": "7d67dd0b-3fb5-468c-9e7b-979c763e243c",
+          "id": "2fd6b74c-248f-4397-b247-9b2573d84d39",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -517,7 +540,7 @@
           },
           "children": [
             {
-              "id": "34cb076e-5fa1-42df-bd3d-a2ece04b7b32",
+              "id": "7f54d23a-15f9-4121-829a-5ca3af0b5482",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -556,7 +579,7 @@
               ]
             },
             {
-              "id": "83fb3ab2-5ccd-42d3-afae-758096cfed5f",
+              "id": "10e089e2-4f4a-423c-abb6-4031a0cd2656",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -599,7 +622,7 @@
       ]
     },
     {
-      "id": "191d8985-fac8-4174-b0d8-4886b2e33b44",
+      "id": "21d62fa8-0415-4ead-a121-454279ab9723",
       "name": "Guide 04",
       "type": "container",
       "order": 3,
@@ -626,7 +649,7 @@
       },
       "children": [
         {
-          "id": "c78c5c33-4a9d-44d5-b1b8-8403cb046c5f",
+          "id": "4bebf2bc-2c70-473b-b501-95d0e9544239",
           "name": "Section 4",
           "type": "heading",
           "order": 0,
@@ -646,7 +669,7 @@
           }
         },
         {
-          "id": "aea6a018-45dd-4085-be7c-2e121a4be1c5",
+          "id": "1b69eed8-bf2c-4ce4-99be-6cdee0ce1220",
           "name": "Title 4",
           "type": "heading",
           "order": 1,
@@ -666,7 +689,7 @@
           }
         },
         {
-          "id": "47bffdff-0d87-46a3-a92a-7f2d0065ef5a",
+          "id": "93d60bd4-982d-4eb3-9bc8-f7f1a4fe72d3",
           "name": "Body 4",
           "type": "quill",
           "order": 2,
@@ -690,7 +713,7 @@
           }
         },
         {
-          "id": "0c3f78af-0169-4eaa-9c16-db88ce9d4a04",
+          "id": "e90ad8d8-f169-4712-8f92-6688f8ba68bb",
           "name": "Tip 4",
           "type": "alert",
           "order": 3,
@@ -708,7 +731,7 @@
           }
         },
         {
-          "id": "bfcd7e23-352c-43ad-8579-d5b087ad0c51",
+          "id": "cf177e53-bb00-4e54-afc7-0e6c0ead8f18",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -728,7 +751,7 @@
           },
           "children": [
             {
-              "id": "7e35c7a1-31c2-48ed-8186-fa5eb97df81f",
+              "id": "11ca244e-c7c5-4b15-85f3-df44a3029e78",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -767,7 +790,7 @@
               ]
             },
             {
-              "id": "9d89117a-1322-4061-8377-784a8ad0051d",
+              "id": "d4ac9820-1fc9-46cd-a07d-abc12275eb1c",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -810,7 +833,7 @@
       ]
     },
     {
-      "id": "ca932acb-0130-4c1d-a8e9-e182bca8e3ff",
+      "id": "f4a7039d-cce1-4b64-bc13-1851c41621a6",
       "name": "Guide 05",
       "type": "container",
       "order": 4,
@@ -837,7 +860,7 @@
       },
       "children": [
         {
-          "id": "177ecca1-4953-437d-9fc1-696a1a72403f",
+          "id": "5bcaf896-1db6-4be3-a00d-851582843547",
           "name": "Section 5",
           "type": "heading",
           "order": 0,
@@ -857,7 +880,7 @@
           }
         },
         {
-          "id": "468ae93b-70dd-4768-bb75-8ef20197aca7",
+          "id": "66d03324-0fd3-4bc4-91ba-b40e2c3f3e89",
           "name": "Title 5",
           "type": "heading",
           "order": 1,
@@ -877,7 +900,7 @@
           }
         },
         {
-          "id": "81ace020-531b-4e43-b3c4-864f89175955",
+          "id": "7d88cd99-2576-42ac-a427-307063069da1",
           "name": "Body 5",
           "type": "quill",
           "order": 2,
@@ -901,7 +924,7 @@
           }
         },
         {
-          "id": "fb2b69b5-713f-47c5-814b-b2551e84e82a",
+          "id": "73577ce8-3145-4efd-a3f6-684ec258910b",
           "name": "Tip 5",
           "type": "alert",
           "order": 3,
@@ -919,7 +942,7 @@
           }
         },
         {
-          "id": "6bdcbee1-9898-47eb-ba0e-b60551e5782f",
+          "id": "8107b0db-defb-4bf0-b62f-999842745a64",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -939,7 +962,7 @@
           },
           "children": [
             {
-              "id": "59b319be-9c59-4295-9357-d6adb4739cf4",
+              "id": "a792c960-b0d3-4f42-aee3-751448f103f0",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -978,7 +1001,7 @@
               ]
             },
             {
-              "id": "36ebde8f-f6a5-4315-8403-3bb25a44598a",
+              "id": "e6b3129a-1c9f-4c91-9eda-a8d4039cbf0c",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -1021,7 +1044,7 @@
       ]
     },
     {
-      "id": "07870f24-1fef-4e5b-9077-bb1d3eef7b52",
+      "id": "19ee3d0f-8798-4d6a-8db9-e8c816268852",
       "name": "Guide 06",
       "type": "container",
       "order": 5,
@@ -1048,7 +1071,7 @@
       },
       "children": [
         {
-          "id": "61924605-ac15-4c71-b5ed-87ec73b75425",
+          "id": "0a8eb79b-c2a0-46b7-bf79-8ce263b1c052",
           "name": "Section 6",
           "type": "heading",
           "order": 0,
@@ -1068,7 +1091,7 @@
           }
         },
         {
-          "id": "bb392547-9200-4798-a0da-f649d4b4f821",
+          "id": "3763b9b4-4f49-4a34-9e17-39d3e42c2a7e",
           "name": "Title 6",
           "type": "heading",
           "order": 1,
@@ -1088,7 +1111,7 @@
           }
         },
         {
-          "id": "68934559-cc44-4c76-92a0-3a389c7c18b2",
+          "id": "86e5cf53-aad3-4ddf-a879-410ebaca87e5",
           "name": "Body 6",
           "type": "quill",
           "order": 2,
@@ -1112,7 +1135,7 @@
           }
         },
         {
-          "id": "e4ab09fa-9343-4bbb-bcca-ad97d335502b",
+          "id": "123b9188-4b79-4801-b92a-7bdf589e423e",
           "name": "Tip 6",
           "type": "alert",
           "order": 3,
@@ -1130,7 +1153,7 @@
           }
         },
         {
-          "id": "d715376d-6f61-4934-8e1b-f177ec080328",
+          "id": "dd5df045-75dc-4b63-9aeb-a3577cbbed88",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -1150,7 +1173,7 @@
           },
           "children": [
             {
-              "id": "83d33675-0660-4962-a4f6-16366c18f71f",
+              "id": "e0d7fe18-7997-4d5e-9eb1-a0f7f44deb77",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -1189,7 +1212,7 @@
               ]
             },
             {
-              "id": "dec62ab2-ff01-4204-a929-6cdf7101d725",
+              "id": "468f8cc9-ea18-4586-bed4-5f2762ffe918",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -1232,7 +1255,7 @@
       ]
     },
     {
-      "id": "09dcc223-b669-432d-b813-ab9925b12d8c",
+      "id": "e40ab4fc-050c-4094-ada1-ac01cbbb9f33",
       "name": "Guide 07",
       "type": "container",
       "order": 6,
@@ -1259,7 +1282,7 @@
       },
       "children": [
         {
-          "id": "8dd443e2-787c-4b33-b06c-4aaa0ac8fc36",
+          "id": "fdfe79b4-ff2d-4dd4-870d-18468072cb87",
           "name": "Section 7",
           "type": "heading",
           "order": 0,
@@ -1279,7 +1302,7 @@
           }
         },
         {
-          "id": "c2b8517c-0396-42b4-a741-900435598fae",
+          "id": "6c97797e-d936-428d-ad30-d8674c25f7af",
           "name": "Title 7",
           "type": "heading",
           "order": 1,
@@ -1299,7 +1322,7 @@
           }
         },
         {
-          "id": "c89cadf3-43e5-4adf-99da-ee433871e37a",
+          "id": "7a258295-1ef3-4a2f-8ccb-bd5472588371",
           "name": "Body 7",
           "type": "quill",
           "order": 2,
@@ -1323,7 +1346,7 @@
           }
         },
         {
-          "id": "bd04a19c-058c-46d4-8445-453667c19794",
+          "id": "22a286fc-15ae-4a74-8d23-0ee9169e3753",
           "name": "Tip 7",
           "type": "alert",
           "order": 3,
@@ -1341,7 +1364,7 @@
           }
         },
         {
-          "id": "8962cef4-c415-49c1-bf9b-612f045e566e",
+          "id": "35a0586c-35a9-45a8-b5ee-74e4489b9755",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -1361,7 +1384,7 @@
           },
           "children": [
             {
-              "id": "bcbaf33c-5b00-4a6c-af03-a99ef363207b",
+              "id": "16060ace-a684-453b-a7a2-4bfa03252b4d",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -1400,7 +1423,7 @@
               ]
             },
             {
-              "id": "6125155e-6b7d-4c1a-87c5-3736eb03d382",
+              "id": "57553845-27c9-4864-91eb-78d59269f152",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -1443,7 +1466,7 @@
       ]
     },
     {
-      "id": "21a1dc87-ce0b-4b33-8fae-b54872eb0d49",
+      "id": "ef982ff3-0a24-4afe-9b3c-de6d19ccb67c",
       "name": "Guide 08",
       "type": "container",
       "order": 7,
@@ -1470,7 +1493,7 @@
       },
       "children": [
         {
-          "id": "39166a64-79da-4f2d-87e8-079fcb4d7f60",
+          "id": "2f538081-c1e2-4c47-942b-6c23c08b3cac",
           "name": "Section 8",
           "type": "heading",
           "order": 0,
@@ -1490,7 +1513,7 @@
           }
         },
         {
-          "id": "64849d93-08b8-4c12-99a0-fce87d221b71",
+          "id": "2988b36b-75ca-4322-a9fd-afeaed911527",
           "name": "Title 8",
           "type": "heading",
           "order": 1,
@@ -1510,7 +1533,7 @@
           }
         },
         {
-          "id": "e45e69b1-f440-48f0-bd91-f94b11daa1de",
+          "id": "3120abe7-e25d-485f-9b91-31d78eaf44ac",
           "name": "Body 8",
           "type": "quill",
           "order": 2,
@@ -1534,7 +1557,7 @@
           }
         },
         {
-          "id": "04f097a5-d6ad-4ffd-bce2-265074ca8423",
+          "id": "32b46350-ad59-4504-9ce5-640655c260cf",
           "name": "Tip 8",
           "type": "alert",
           "order": 3,
@@ -1552,7 +1575,7 @@
           }
         },
         {
-          "id": "f2a9dce6-b01b-4a9a-987e-e245336c5c29",
+          "id": "99d2255d-4575-4d0d-ae53-70fe8a7bbef7",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -1572,7 +1595,7 @@
           },
           "children": [
             {
-              "id": "1d0e3953-ca51-4849-923a-fce8b7b703e2",
+              "id": "082ef268-0efb-4b10-b1d9-980ee3248296",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -1611,7 +1634,7 @@
               ]
             },
             {
-              "id": "c245074e-2f98-4fdb-b7b5-1734ed18eeec",
+              "id": "8ca70869-1af4-4a66-89cc-a4c23d37e145",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -1654,7 +1677,7 @@
       ]
     },
     {
-      "id": "a8ca30f0-6225-44f9-b6dc-fdaeb216b756",
+      "id": "ded0efcf-e5a7-4105-942e-b7c4a58157ca",
       "name": "Guide 09",
       "type": "container",
       "order": 8,
@@ -1681,7 +1704,7 @@
       },
       "children": [
         {
-          "id": "1de5468c-d4ec-4fba-bd28-6ca0a04f8a50",
+          "id": "fc116e47-f3a3-468f-a765-ac5250427d83",
           "name": "Section 9",
           "type": "heading",
           "order": 0,
@@ -1701,7 +1724,7 @@
           }
         },
         {
-          "id": "b13a2999-f2ee-4f2a-a861-dbc39290e372",
+          "id": "66d48d13-cd7a-479b-8157-c98ea6a57447",
           "name": "Title 9",
           "type": "heading",
           "order": 1,
@@ -1721,7 +1744,7 @@
           }
         },
         {
-          "id": "d2dd876c-af73-4c51-b8e8-b4b9cbe46176",
+          "id": "9e26356e-3204-4b09-b05f-1b48c7c480b3",
           "name": "Body 9",
           "type": "quill",
           "order": 2,
@@ -1745,7 +1768,7 @@
           }
         },
         {
-          "id": "4f1f3e52-6478-4a90-90e9-e8f6042abd54",
+          "id": "07436fa6-8064-4f2d-a13a-fe87743d83f9",
           "name": "Tip 9",
           "type": "alert",
           "order": 3,
@@ -1763,7 +1786,7 @@
           }
         },
         {
-          "id": "7e422aba-770e-47f2-92ed-0aeca1a6003b",
+          "id": "169fdc43-27f3-4738-a4b7-7006a4e7399f",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -1783,7 +1806,7 @@
           },
           "children": [
             {
-              "id": "7075e716-8c0e-440b-ba87-76efe385eaf3",
+              "id": "5cd322ed-39be-41a4-b635-32a0c2435abf",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -1822,7 +1845,7 @@
               ]
             },
             {
-              "id": "f0bccc9d-b61e-47ad-8c7f-3f378e96dd23",
+              "id": "ee108609-616c-447c-8d2d-100e11e9dd85",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -1865,7 +1888,7 @@
       ]
     },
     {
-      "id": "37c2a6f4-46cd-44dc-b7b9-dfabaef7c2f5",
+      "id": "6254249b-2ed6-49bc-ae62-02f6cca60a8d",
       "name": "Guide 10",
       "type": "container",
       "order": 9,
@@ -1892,7 +1915,7 @@
       },
       "children": [
         {
-          "id": "4b72aebc-4186-4828-b199-508978a9a0af",
+          "id": "e578eead-8489-4110-a836-c6e1655fd43c",
           "name": "Section 10",
           "type": "heading",
           "order": 0,
@@ -1912,7 +1935,7 @@
           }
         },
         {
-          "id": "a6c4df72-fc5b-4f23-9c31-2511a9435503",
+          "id": "ed704b96-36d7-493a-ac1c-44c0d8408b26",
           "name": "Title 10",
           "type": "heading",
           "order": 1,
@@ -1932,7 +1955,7 @@
           }
         },
         {
-          "id": "352dad62-b81f-46b3-99bc-e1780e2ec0aa",
+          "id": "dc7eb936-4b37-40ad-bb8b-032817b81588",
           "name": "Body 10",
           "type": "quill",
           "order": 2,
@@ -1956,7 +1979,7 @@
           }
         },
         {
-          "id": "65f47dd3-5497-4c29-8f03-36dc1d0f8e52",
+          "id": "8dfff5fa-acc0-4e8b-a766-b005f2d4feab",
           "name": "Tip 10",
           "type": "alert",
           "order": 3,
@@ -1974,7 +1997,7 @@
           }
         },
         {
-          "id": "d713043d-5525-49e3-825a-c8fe0ee9bee6",
+          "id": "e4d16463-a34c-483f-9677-1c9c07ec779b",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -1994,7 +2017,7 @@
           },
           "children": [
             {
-              "id": "ec8ba306-2a5a-4eeb-837a-c6163c802e99",
+              "id": "8cbcca51-ae05-40b2-a752-4c0216fffe3f",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -2033,7 +2056,7 @@
               ]
             },
             {
-              "id": "4aa14d45-03f4-4ed9-bc8e-260285faa779",
+              "id": "4327b68f-35a8-44bb-9704-0a226fabf814",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -2076,7 +2099,7 @@
       ]
     },
     {
-      "id": "d20806f5-1345-4d0c-a96b-6a5d9546fffe",
+      "id": "27758624-6c55-4a0c-a9dc-ee415fab22eb",
       "name": "Guide 11",
       "type": "container",
       "order": 10,
@@ -2103,7 +2126,7 @@
       },
       "children": [
         {
-          "id": "3ec0ae28-49fe-4a20-954e-8ed986a19d37",
+          "id": "a87f061c-1656-48b0-a5e2-ae122c0267c4",
           "name": "Section 11",
           "type": "heading",
           "order": 0,
@@ -2123,7 +2146,7 @@
           }
         },
         {
-          "id": "bb64ca47-6d0c-4548-b396-ef51660447ba",
+          "id": "ecf24999-adc7-4320-aa89-2de743c561cc",
           "name": "Title 11",
           "type": "heading",
           "order": 1,
@@ -2143,7 +2166,7 @@
           }
         },
         {
-          "id": "97eef416-892c-4d7e-ae60-90700ef352b6",
+          "id": "5a84a78d-dbb4-419d-b3d0-29ec8b9a976a",
           "name": "Body 11",
           "type": "quill",
           "order": 2,
@@ -2167,7 +2190,7 @@
           }
         },
         {
-          "id": "e11b6480-5698-4f0a-83b7-872c451c7561",
+          "id": "0b9db3fa-1c93-4e28-aea7-afbb7a9fae2a",
           "name": "Tip 11",
           "type": "alert",
           "order": 3,
@@ -2185,7 +2208,7 @@
           }
         },
         {
-          "id": "c58d51c5-c342-40f4-9244-8b0c207f3e89",
+          "id": "567e3a9a-839e-4f59-9907-1d5eaab2329b",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -2205,7 +2228,7 @@
           },
           "children": [
             {
-              "id": "7ef4982a-b61b-4994-83ad-c860471118fe",
+              "id": "6f6c3bd7-8052-489b-8de9-3be9697899fe",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -2244,7 +2267,7 @@
               ]
             },
             {
-              "id": "b0b96b60-40bb-407d-8dfc-b712434404b2",
+              "id": "166a0749-3aa0-4145-a7bd-5236e5ba508a",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -2287,7 +2310,7 @@
       ]
     },
     {
-      "id": "72f974fd-8679-48ab-918b-f25a93b731fa",
+      "id": "1cfe3b78-c36a-4827-83e4-758dd4fafd57",
       "name": "Guide 12",
       "type": "container",
       "order": 11,
@@ -2314,7 +2337,7 @@
       },
       "children": [
         {
-          "id": "27230c51-c905-4b28-aab3-69b2cc43250e",
+          "id": "3f36d77d-3fb8-416e-a0db-ebc78ff73051",
           "name": "Section 12",
           "type": "heading",
           "order": 0,
@@ -2334,7 +2357,7 @@
           }
         },
         {
-          "id": "ad6964e5-a3d2-4a69-adc5-faab461bb78c",
+          "id": "58628573-e51c-4437-bff6-36983a737d6c",
           "name": "Title 12",
           "type": "heading",
           "order": 1,
@@ -2354,7 +2377,7 @@
           }
         },
         {
-          "id": "74aae827-926a-4874-b159-d93f5f7256e2",
+          "id": "d3caaa79-ea73-401a-83c6-d25ece089cec",
           "name": "Body 12",
           "type": "quill",
           "order": 2,
@@ -2378,7 +2401,7 @@
           }
         },
         {
-          "id": "67b9566d-0bc6-4c39-b620-6e9e28b57a33",
+          "id": "5d671514-160a-4440-99ed-0df7360dd6d0",
           "name": "Tip 12",
           "type": "alert",
           "order": 3,
@@ -2396,7 +2419,7 @@
           }
         },
         {
-          "id": "639df495-cf3d-4fd7-9dd5-c103f8ff6a9d",
+          "id": "2868177b-5185-4c31-9c82-d24015a6716a",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -2416,7 +2439,7 @@
           },
           "children": [
             {
-              "id": "35c6258d-f122-48d7-89a8-bcee85b0309e",
+              "id": "3ebb5727-fa6f-4380-9c1e-faeec78565e9",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -2455,7 +2478,7 @@
               ]
             },
             {
-              "id": "055ebb3b-d0b5-4e68-8699-0035f044bcb8",
+              "id": "a7bea6ab-fda1-4d3b-98a2-52c50343bee0",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -2498,7 +2521,7 @@
       ]
     },
     {
-      "id": "69875841-f4a4-46bf-b28c-568d444a560b",
+      "id": "fa8726b6-6ef9-4440-95d1-4b864dd3cbef",
       "name": "Guide 13",
       "type": "container",
       "order": 12,
@@ -2525,7 +2548,7 @@
       },
       "children": [
         {
-          "id": "3ea01e4c-9532-4a2e-ba71-ca7041e131a1",
+          "id": "2d336270-80a4-4997-b646-ddf10581543a",
           "name": "Section 13",
           "type": "heading",
           "order": 0,
@@ -2545,7 +2568,7 @@
           }
         },
         {
-          "id": "b477636f-953a-4867-97de-cc2dc446c1d2",
+          "id": "23ae688c-2d98-48e1-850e-967c8264dc19",
           "name": "Title 13",
           "type": "heading",
           "order": 1,
@@ -2565,7 +2588,7 @@
           }
         },
         {
-          "id": "375574e3-b60c-4b1b-8954-ee16cf14b939",
+          "id": "f4d54096-b1d2-4c50-b947-7d7c7963ad73",
           "name": "Body 13",
           "type": "quill",
           "order": 2,
@@ -2589,7 +2612,7 @@
           }
         },
         {
-          "id": "607b1ced-ac57-4842-b550-c615786a92f1",
+          "id": "62665f45-f743-4724-824d-409d51001fd4",
           "name": "Tip 13",
           "type": "alert",
           "order": 3,
@@ -2607,7 +2630,7 @@
           }
         },
         {
-          "id": "6eae4222-7b77-4502-be2d-0c88145c086b",
+          "id": "4f422464-5463-45f5-8dd6-d354047ef883",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -2627,7 +2650,7 @@
           },
           "children": [
             {
-              "id": "5dc11061-612b-462b-ab10-93dff4bcc534",
+              "id": "1129d401-94a6-433b-887b-b9ac16a6ed83",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -2666,7 +2689,7 @@
               ]
             },
             {
-              "id": "2f7a92eb-4300-40b0-adb0-b8a660082a53",
+              "id": "57eb68f4-4836-433e-8ae6-8b2c38873f07",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -2709,7 +2732,7 @@
       ]
     },
     {
-      "id": "ab6c6d28-c2bf-4e76-847f-c97e956a8316",
+      "id": "3abdcc68-ae90-4994-b277-eab3d9e0c749",
       "name": "Guide 14",
       "type": "container",
       "order": 13,
@@ -2736,7 +2759,7 @@
       },
       "children": [
         {
-          "id": "f03e1542-65a6-43c8-8337-10df07c5f55f",
+          "id": "46e58fb2-8f3f-4844-9e07-5c49a3a8a999",
           "name": "Section 14",
           "type": "heading",
           "order": 0,
@@ -2756,7 +2779,7 @@
           }
         },
         {
-          "id": "ba7e5f30-f72e-4a0f-917e-b230d42da3cf",
+          "id": "cf58a403-f99d-42a2-8d52-1281659da369",
           "name": "Title 14",
           "type": "heading",
           "order": 1,
@@ -2776,7 +2799,7 @@
           }
         },
         {
-          "id": "bddfa7e8-eb98-42ca-a30a-5faded0c69ca",
+          "id": "cedb1a3f-60e9-4147-8a13-5382c67b6bbb",
           "name": "Body 14",
           "type": "quill",
           "order": 2,
@@ -2800,7 +2823,7 @@
           }
         },
         {
-          "id": "2f8c7419-488a-4e09-8874-7b82a1963509",
+          "id": "50ca31b8-5557-41bf-8757-881df53cf4e8",
           "name": "Tip 14",
           "type": "alert",
           "order": 3,
@@ -2818,7 +2841,7 @@
           }
         },
         {
-          "id": "7a42038a-c835-4b35-a162-d13025309667",
+          "id": "dcca66a9-7341-4080-a73e-5318fe0d5d26",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -2838,7 +2861,7 @@
           },
           "children": [
             {
-              "id": "1bea3e68-bd05-4eba-a665-9c25e4f0c3e2",
+              "id": "5023e65e-7c26-4035-a2da-7bbc0faad7b3",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -2877,7 +2900,7 @@
               ]
             },
             {
-              "id": "fffb5096-bd87-4e82-8b81-e7b2f41c289d",
+              "id": "b915ca3f-35ee-4a75-b64f-9684fc35c6dd",
               "name": "Next",
               "type": "button",
               "order": 1,
@@ -2920,7 +2943,7 @@
       ]
     },
     {
-      "id": "518a070f-14b7-4b03-90cc-a19dc0596ae4",
+      "id": "e7a9d483-6733-405d-b819-2b7657395c06",
       "name": "Guide 15",
       "type": "container",
       "order": 14,
@@ -2947,7 +2970,7 @@
       },
       "children": [
         {
-          "id": "86a5faa5-209b-4db1-ae19-00bcf46c1081",
+          "id": "f7d201d9-d168-4ead-9be1-742a590123df",
           "name": "Section 15",
           "type": "heading",
           "order": 0,
@@ -2967,7 +2990,7 @@
           }
         },
         {
-          "id": "91c2b24b-beac-4b79-84c0-efc7598a5349",
+          "id": "eeb990dd-ba66-4a5f-88a8-487443d22371",
           "name": "Title 15",
           "type": "heading",
           "order": 1,
@@ -2987,7 +3010,7 @@
           }
         },
         {
-          "id": "b8aaad35-0c1b-4f1d-8c91-0db41fec1893",
+          "id": "8c02e621-48c2-4413-8dec-6be160ff8bf1",
           "name": "Body 15",
           "type": "quill",
           "order": 2,
@@ -3011,7 +3034,7 @@
           }
         },
         {
-          "id": "eb0cea3d-07a8-4656-8428-e13a2181159c",
+          "id": "91ec8b4d-4580-4485-a8e9-2fe2013286a0",
           "name": "Tip 15",
           "type": "alert",
           "order": 3,
@@ -3029,7 +3052,7 @@
           }
         },
         {
-          "id": "708d3c07-1d3a-4c6a-a336-05b1d9cb21c9",
+          "id": "467a321a-5dbb-4a5a-8eb1-856e384df775",
           "name": "Navigation",
           "type": "flex",
           "order": 4,
@@ -3049,7 +3072,7 @@
           },
           "children": [
             {
-              "id": "b544cc22-52d6-40aa-affc-cbfbd8927b6d",
+              "id": "d5570d25-b03a-4bd9-a669-c70b53a43219",
               "name": "Previous",
               "type": "button",
               "order": 0,
@@ -3088,7 +3111,7 @@
               ]
             },
             {
-              "id": "d0d70c05-cffe-40cd-9dde-e20fcba7b4b8",
+              "id": "428683fd-4e0b-42ca-aa3d-660d63d21cf4",
               "name": "Back to Start",
               "type": "button",
               "order": 1,
