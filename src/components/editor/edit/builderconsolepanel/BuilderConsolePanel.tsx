@@ -54,7 +54,7 @@ export default function BuilderConsolePanel() {
       }}
     >
       <div
-        style={{          
+        style={{
           flexShrink: 0,
           display: "flex",
           alignItems: "center",
@@ -136,7 +136,12 @@ export default function BuilderConsolePanel() {
                 borderBottom: "1px solid gray",
                 whiteSpace: "pre-wrap",
                 wordBreak: "break-word",
-                color: "black",
+                color:
+                  message.type === "error"
+                    ? "red"
+                    : message.type === "warn"
+                      ? "orange"
+                      : "black",
               }}
             >
               <span
