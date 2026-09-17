@@ -26,7 +26,7 @@ const editorTheme = EditorView.theme({
   "&": {
     backgroundColor: "#1f2329",
     color: "#c9d1d9",
-    fontSize: "14px",
+    fontSize: "18px",
   },
 
   ".cm-content": {

@@ -188,6 +188,7 @@ export default function ComponentCodeModal({
                                   )
                                 }
                                 height="120px"
+                                language="javascript"
                               />
                             </div>
                           ))}

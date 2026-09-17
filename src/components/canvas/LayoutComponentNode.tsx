@@ -23,6 +23,9 @@ import { createBuilderApi } from "./layoutNode/createBuilderApi";
 import { useComponentDrag } from "./layoutNode/useComponentDrag";
 import { usePositionParent } from "./layoutNode/usePositionParent";
 import ContentContainer from "./layoutNode/ContentContainer";
+import { builderConsole } from "../editor/utils/builderConsole";
+import { getComponentDisplayName } from "../editor/utils/componentDisplayName";
+import { useEditorConfig } from "../../context/usehooks";
 
 type LayoutComponentNodeProps = {
   previewMode: boolean;
@@ -98,6 +101,7 @@ function LayoutComponentNode({
     builderState.getVersion,
   );
 
+  const { components: componentRegistry } = useEditorConfig();
   const [renderedWidth, setRenderedWidth] = useState<number>(0);
   const [editToolbarVisible, setEditToolbarVisible] = useState(false);
   const textBinding = component.stateBindings?.find(
@@ -168,10 +172,13 @@ function LayoutComponentNode({
           createBuilderApi(),
         ).catch((error: unknown) => {
           console.error(`JS Action 실행 실패: ${action.event}`, error);
+          builderConsole.error(
+            `JS Action 실행 실패: ${getComponentDisplayName(componentRegistry, component)} ${error}`,
+          );
         });
       });
     },
-    [AsyncFunction, component, previewMode],
+    [AsyncFunction, component, componentRegistry, previewMode],
   );
 
   const jsEventProps = previewMode

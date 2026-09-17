@@ -54,7 +54,7 @@ function LayoutEditorStyles() {
       }
 
       .editor-main {
-        min-height: 100vh;
+        // min-height: 100vh;
 
         background-color: #f1f5f9;
 
@@ -154,7 +154,7 @@ function LayoutEditorStyles() {
         width: 100%;
         max-width: 1100px;
 
-        min-height: calc(100vh - 100px);
+        min-height: calc(100vh - 500px);
 
         margin:
           0

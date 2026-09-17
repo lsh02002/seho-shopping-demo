@@ -34,6 +34,7 @@ import { findComponentRecursive } from "./utils/componentTree";
 import { useEditorConfig } from "../../context/usehooks";
 import ComponentCodeModal from "./edit/codeeditormodal/ComponentCodeModal";
 import { resetBuilderState } from "./utils/builderState";
+import BuilderConsolePanel from "./edit/builderconsolepanel/BuilderConsolePanel";
 
 function PresentationContent() {
   const { components: componentRegistry } = useEditorConfig();
@@ -584,6 +585,8 @@ function PresentationContent() {
           onPointerDragCancel={handlePointerDragCancel}
           snapLayout={snapLayout}
         />
+
+        {previewMode && <BuilderConsolePanel />}
       </div>
       <div className="editor-mobile-panel-buttons">
         <button
