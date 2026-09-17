@@ -349,6 +349,7 @@ function BuilderCanvas({
                 aspectRatio: SLIDE_ASPECT_RATIO,
                 overflow: "hidden",
                 animation: `builder-${slideTransition} 500ms ease both`,
+                backgroundColor: "white",
               }}
             >
               <LayoutComponentNode
