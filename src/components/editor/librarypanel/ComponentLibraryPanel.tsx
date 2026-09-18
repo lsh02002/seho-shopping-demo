@@ -52,7 +52,7 @@ function ComponentLibraryPanel({
   return (
     <>
       <div className="p-2">
-        <ul className="nav nav-tabs">
+        <ul className="nav nav-tabs small">
           {tabMenus.map((tab) => (
             <li key={tab.value} className="nav-item">
               <button

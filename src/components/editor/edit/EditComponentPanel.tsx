@@ -247,7 +247,7 @@ function EditComponentPanel({
         {/* TAB */}
         {!isMultiSelected && (
           <div className="px-3 pt-3">
-            <ul className="nav nav-tabs">
+            <ul className="nav nav-tabs small">
               {tabMenus.map(({ key, label }) => (
                 <li className="nav-item" key={key}>
                   <button
