@@ -258,7 +258,7 @@ function EditComponentPanel({
                     {label}
                     {(draftComponent?.jsActions?.length ?? 0) > 0 &&
                     key === "js-actions"
-                      ? "(✓)"
+                      ? " (✓)"
                       : ""}
                   </button>
                 </li>
