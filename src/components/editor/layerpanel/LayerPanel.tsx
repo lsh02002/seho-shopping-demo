@@ -441,7 +441,7 @@ function LayerPanel({
                     className="text-primary"
                     style={{ fontSize: 12, flexShrink: 0, color: "green" }}
                   >
-                    JS
+                    (JS)
                   </small>
                 )}
 
