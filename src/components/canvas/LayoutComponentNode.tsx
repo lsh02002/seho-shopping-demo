@@ -23,7 +23,6 @@ import { createBuilderApi } from "./layoutNode/createBuilderApi";
 import { useComponentDrag } from "./layoutNode/useComponentDrag";
 import { usePositionParent } from "./layoutNode/usePositionParent";
 import ContentContainer from "./layoutNode/ContentContainer";
-import { builderConsole } from "../editor/utils/builderConsole";
 import { getComponentDisplayName } from "../editor/utils/componentDisplayName";
 import { useEditorConfig } from "../../context/usehooks";
 
@@ -171,9 +170,9 @@ function LayoutComponentNode({
           component,
           createBuilderApi(),
         ).catch((error: unknown) => {
-          console.error(`JS Action 실행 실패: ${action.event}`, error);
-          builderConsole.error(
-            `JS Action 실행 실패: "${getComponentDisplayName(componentRegistry, component)}" ${error}`,
+          console.error(
+            `JS Action 실행 실패: "${getComponentDisplayName(componentRegistry, component)}"`,
+            error,
           );
         });
       });

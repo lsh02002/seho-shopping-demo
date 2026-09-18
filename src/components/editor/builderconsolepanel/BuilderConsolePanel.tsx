@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import {
   builderConsole,
+  connectBuilderConsole,
   type BuilderConsoleMessage,
 } from "../utils/builderConsole";
 
@@ -12,6 +13,7 @@ export default function BuilderConsolePanel() {
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    connectBuilderConsole();
     return builderConsole.subscribe(setMessages);
   }, []);
 

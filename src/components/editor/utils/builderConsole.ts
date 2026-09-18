@@ -62,3 +62,75 @@ export const builderConsole = {
     };
   },
 };
+
+let consoleConnected = false;
+
+export const connectBuilderConsole = () => {
+  if (consoleConnected) {
+    return;
+  }
+
+  consoleConnected = true;
+
+  const originalLog = console.log;
+  const originalWarn = console.warn;
+  const originalError = console.error;
+
+  console.log = (...values: unknown[]) => {
+    originalLog(...values);
+
+    builderConsole.log(
+      values
+        .map((value) =>
+          value instanceof Error
+            ? value.stack || value.message
+            : typeof value === "string"
+              ? value
+              : JSON.stringify(value, null, 2),
+        )
+        .join(" "),
+    );
+  };
+
+  console.warn = (...values: unknown[]) => {
+    originalWarn(...values);
+
+    builderConsole.warn(
+      values
+        .map((value) =>
+          value instanceof Error
+            ? value.stack || value.message
+            : typeof value === "string"
+              ? value
+              : JSON.stringify(value, null, 2),
+        )
+        .join(" "),
+    );
+  };
+
+  console.error = (...values: unknown[]) => {
+    originalError(...values);
+
+    builderConsole.error(
+      values
+        .map((value) =>
+          value instanceof Error
+            ? value.stack || value.message
+            : typeof value === "string"
+              ? value
+              : JSON.stringify(value, null, 2),
+        )
+        .join(" "),
+    );
+  };
+
+  window.addEventListener("error", (event) => {
+    builderConsole.error(event.error ?? event.message);
+  });
+
+  window.addEventListener("unhandledrejection", (event) => {
+    builderConsole.error(
+      event.reason instanceof Error ? event.reason : String(event.reason),
+    );
+  });
+};
