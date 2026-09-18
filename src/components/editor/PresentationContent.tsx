@@ -35,6 +35,8 @@ import { useEditorConfig } from "../../context/usehooks";
 import ComponentCodeModal from "../editor/codeeditormodal/ComponentCodeModal";
 import { resetBuilderState } from "./utils/builderState";
 import BuilderConsolePanel from "../editor/builderconsolepanel/BuilderConsolePanel";
+import SlideNavigatorPanel from "./slidenavigatorpanel/SlideNavigatorPanel";
+import { toPng } from "html-to-image";
 
 function PresentationContent() {
   const { components: componentRegistry } = useEditorConfig();
@@ -140,7 +142,7 @@ function PresentationContent() {
     index: number;
   } | null>(null);
 
-  const [leftPanelTab, setLeftPanelTab] = useState<LeftPanelTab>("layers");
+  const [leftPanelTab, setLeftPanelTab] = useState<LeftPanelTab>("slides");
 
   const [showLayerPanel, setShowLayerPanel] = useState(
     () => window.innerWidth > 768,
@@ -299,6 +301,60 @@ function PresentationContent() {
       updateLayout,
     });
 
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [slideSnapshots, setSlideSnapshots] = useState<Record<string, string>>(
+    {},
+  );
+
+  const handleSlideChange = useCallback((index: number) => {
+    setActiveSlide(index);
+    setSelectedComponentIds([]);
+  }, []);
+
+  useEffect(() => {
+    if (previewMode) {
+      return;
+    }
+
+    const timeout = window.setTimeout(async () => {
+      const elements = document.querySelectorAll<HTMLElement>(
+        "[data-builder-slide-id]",
+      );
+
+      if (elements.length === 0) {
+        return;
+      }
+
+      const nextSnapshots: Record<string, string> = {};
+
+      for (const element of elements) {
+        const slideId = element.dataset.builderSlideId;
+
+        if (!slideId) {
+          continue;
+        }
+
+        try {
+          nextSnapshots[slideId] = await toPng(element, {
+            cacheBust: true,
+            pixelRatio: 0.5,
+          });
+        } catch {
+          continue;
+        }
+      }
+
+      setSlideSnapshots((current) => ({
+        ...current,
+        ...nextSnapshots,
+      }));
+    }, 500);
+
+    return () => {
+      window.clearTimeout(timeout);
+    };
+  }, [components, previewMode]);
+
   const handleUndo = useCallback(() => {
     undo();
     setEditorSyncKey((prev) => prev + 1);
@@ -328,6 +384,9 @@ function PresentationContent() {
     setSelectedComponentIds([]);
     setDraggingIds([]);
     setDroppedIds([]);
+
+    setSlideSnapshots({});
+    setActiveSlide(0);
 
     resetBuilderState();
   }, [setComponents, setDraggingIds, setDroppedIds]);
@@ -402,6 +461,7 @@ function PresentationContent() {
             className="editor-left-panel-tabs"
             style={{
               display: "flex",
+              flexWrap: "wrap",
               gap: 4,
               padding: 8,
               borderBottom: "1px solid #dee2e6",
@@ -411,6 +471,16 @@ function PresentationContent() {
               zIndex: 10,
             }}
           >
+            <button
+              type="button"
+              className={`btn btn-sm ${
+                leftPanelTab === "slides" ? "btn-dark" : "btn-outline-secondary"
+              }`}
+              onClick={() => setLeftPanelTab("slides")}
+            >
+              Slides
+            </button>
+
             <button
               type="button"
               className={`btn btn-sm ${
@@ -432,7 +502,7 @@ function PresentationContent() {
               style={{ flex: 1 }}
               onClick={() => setLeftPanelTab("components")}
             >
-              새 컴포넌트
+              새컴포넌트
             </button>
 
             <button
@@ -453,7 +523,19 @@ function PresentationContent() {
               position: "relative",
             }}
           >
-            {leftPanelTab === "components" ? (
+            {leftPanelTab === "slides" ? (
+              <SlideNavigatorPanel
+                components={components}
+                activeSlide={activeSlide}
+                snapshots={slideSnapshots}
+                onSlideChange={handleSlideChange}
+                onSelect={selectComponent}
+                scrollToCanvasComponent={scrollToCanvasComponent}
+                onDragStart={handleDragStart}
+                onDragEnd={handleDragEnd}
+                onDrop={handleDrop}
+              />
+            ) : leftPanelTab === "components" ? (
               <ComponentPanel />
             ) : (
               <div
@@ -569,6 +651,8 @@ function PresentationContent() {
           draggingIds={draggingIds}
           layerSearch={layerSearch}
           activeDropTarget={activeDropTarget}
+          activeSlide={activeSlide}
+          setActiveSlide={setActiveSlide}
           setActiveDropTarget={setActiveDropTarget}
           onLayoutChange={updateLayout}
           onSelect={selectComponent}

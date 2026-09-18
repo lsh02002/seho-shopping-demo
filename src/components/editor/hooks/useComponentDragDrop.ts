@@ -483,6 +483,7 @@ export const useComponentDragDrop = ({
       const multiRaw = event.dataTransfer.getData(
         "application/x-layout-component-ids",
       );
+
       let draggedIds: string[] = [];
       if (multiRaw) {
         try {
@@ -491,6 +492,26 @@ export const useComponentDragDrop = ({
             draggedIds = parsed.filter(
               (id): id is string => typeof id === "string",
             );
+          }
+
+          const hasInvalidComponent = draggedIds.some((id) => {
+            const component = findComponentRecursive(components, id);
+
+            return (
+              parentId === null &&
+              component?.type &&
+              !CONTAINER_TYPES.includes(
+                component.type as (typeof CONTAINER_TYPES)[number],
+              )
+            );
+          });
+
+          if (parentId === null && draggedIds.length > 0) {
+            if (hasInvalidComponent) {
+              alert("루트에 드롭할 수 없는 컴포넌트가 포함되어 있습니다.");
+              clearDraggingState();
+              return;
+            }
           }
         } catch {
           draggedIds = [];
@@ -515,6 +536,22 @@ export const useComponentDragDrop = ({
       if (!draggedId) {
         setActiveDropTarget(null);
         return;
+      }
+
+      if (parentId === null && draggedIds.length === 0) {
+        const dragedIdComponent = findComponentRecursive(components, draggedId);
+
+        if (
+          parentId === null &&
+          dragedIdComponent?.type &&
+          !CONTAINER_TYPES.includes(
+            dragedIdComponent?.type as (typeof CONTAINER_TYPES)[number],
+          )
+        ) {
+          alert("루트에 드롭할 수 없는 컴포넌트입니다.");
+          clearDraggingState();
+          return;
+        }
       }
 
       moveComponent(draggedId, parentId, index);

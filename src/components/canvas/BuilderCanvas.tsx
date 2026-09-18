@@ -30,6 +30,8 @@ type Props = {
   droppedIds: string[];
   layerSearch: string;
   activeDropTarget: CanvasDropTarget | null;
+  activeSlide: number;
+  setActiveSlide: React.Dispatch<React.SetStateAction<number>>;
   setActiveDropTarget: (target: CanvasDropTarget | null) => void;
   onLayoutChange: (
     id: string,
@@ -93,6 +95,8 @@ function BuilderCanvas({
   droppedIds,
   layerSearch,
   activeDropTarget,
+  activeSlide,
+  setActiveSlide,
   setActiveDropTarget,
   onLayoutChange,
   onSelect,
@@ -109,8 +113,6 @@ function BuilderCanvas({
   onPointerDragCancel,
   snapLayout,
 }: Props) {
-  const [activeSlide, setActiveSlide] = useState(0);
-
   const [slideTransition, setSlideTransition] = useState("fade");
 
   const [transitionKey, setTransitionKey] = useState(0);
@@ -152,7 +154,7 @@ function BuilderCanvas({
 
       return safeCurrent <= 0 ? slideCount - 1 : safeCurrent - 1;
     });
-  }, [randomTransition, slideCount]);
+  }, [randomTransition, setActiveSlide, slideCount]);
 
   const nextSlide = useCallback(() => {
     if (slideCount === 0) {
@@ -166,7 +168,7 @@ function BuilderCanvas({
 
       return safeCurrent >= slideCount - 1 ? 0 : safeCurrent + 1;
     });
-  }, [randomTransition, slideCount]);
+  }, [randomTransition, setActiveSlide, slideCount]);
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -180,7 +182,7 @@ function BuilderCanvas({
 
       setActiveSlide(targetIndex);
     },
-    [randomTransition, slideCount],
+    [randomTransition, setActiveSlide, slideCount],
   );
 
   useEffect(() => {
@@ -341,6 +343,7 @@ function BuilderCanvas({
 
           {component && (
             <div
+              data-builder-slide-id={component.id}
               key={`${currentSlide}-${transitionKey}`}
               style={{
                 position: "relative",
@@ -460,6 +463,7 @@ function BuilderCanvas({
             }}
           >
             <div
+              data-builder-slide-id={component.id}
               style={{
                 position: "relative",
                 width: "100%",

@@ -5,7 +5,7 @@ export type ContainerType = (typeof CONTAINER_TYPES)[number];
 export type CanvasComponent = Exclude<LayoutComponent, { type: ContainerType }>;
 
 export type CanvasViewport = "desktop" | "tablet" | "mobile";
-export type LeftPanelTab = "components" | "layers";
+export type LeftPanelTab = "components" | "layers" | "slides";
 
 export type ComponentType = LayoutComponent["type"];
 export type ContainerDirection = "row" | "column";
