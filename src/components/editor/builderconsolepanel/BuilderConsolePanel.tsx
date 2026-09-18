@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import {
   builderConsole,
   type BuilderConsoleMessage,
-} from "../../../editor/utils/builderConsole";
+} from "../utils/builderConsole";
 
 export default function BuilderConsolePanel() {
   const [messages, setMessages] = useState<BuilderConsoleMessage[]>([]);

@@ -32,9 +32,9 @@ import { usePositionParent } from "./hooks/usePositionParent";
 import ComponentPanel from "./componentpanel/ComponentPanel";
 import { findComponentRecursive } from "./utils/componentTree";
 import { useEditorConfig } from "../../context/usehooks";
-import ComponentCodeModal from "./edit/codeeditormodal/ComponentCodeModal";
+import ComponentCodeModal from "../editor/codeeditormodal/ComponentCodeModal";
 import { resetBuilderState } from "./utils/builderState";
-import BuilderConsolePanel from "./edit/builderconsolepanel/BuilderConsolePanel";
+import BuilderConsolePanel from "../editor/builderconsolepanel/BuilderConsolePanel";
 
 function PresentationContent() {
   const { components: componentRegistry } = useEditorConfig();

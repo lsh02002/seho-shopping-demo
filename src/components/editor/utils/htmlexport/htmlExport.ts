@@ -74,29 +74,6 @@ const obfuscateExportScripts = (html: string) => {
   });
 };
 
-const minifyExportHtml = (html: string) => {
-  const protectedBlocks: string[] = [];
-
-  const protectedHtml = html.replace(
-    /<(script|style|pre|textarea)\b[\s\S]*?<\/\1>/gi,
-    (block) => {
-      const index = protectedBlocks.push(block) - 1;
-
-      return `__BUILDER_PROTECTED_BLOCK_${index}__`;
-    },
-  );
-
-  const minifiedHtml = protectedHtml
-    .replace(/\r?\n/g, " ")
-    .replace(/>\s+</g, "><")
-    .trim();
-
-  return minifiedHtml.replace(
-    /__BUILDER_PROTECTED_BLOCK_(\d+)__/g,
-    (_, index) => protectedBlocks[Number(index)] ?? "",
-  );
-};
-
 export const buildHtmlDocument = async (
   componentRegistry: ComponentRegistry,
   components: LayoutComponent[],
@@ -137,13 +114,23 @@ export const buildHtmlDocument = async (
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
 
+  const slides = [...components]
+    .filter((component) => isLayoutContainer(component))
+    .sort((a, b) => a.order - b.order);
+
   const body = (
     await Promise.all(
-      [...components]
-        .sort((a, b) => a.order - b.order)
-        .map((component) =>
-          renderComponentToHtml(componentRegistry, component),
-        ),
+      slides.map(
+        async (component, index) => `
+        <section
+          class="builder-slide"
+          data-builder-slide="${index}"
+          style="display:${index === 0 ? "block" : "none"};"
+        >
+          ${await renderComponentToHtml(componentRegistry, component)}
+        </section>
+      `,
+      ),
     )
   ).join("");
 
@@ -168,24 +155,29 @@ export const buildHtmlDocument = async (
 
     html,
     body {
+      width: 100%;
+      height: 100%;
       margin: 0;
       padding: 0;
     }
 
     body {
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    img {
-      max-width: 100%;
+      overflow: hidden;
     }
 
     #page-root {
       position: relative;
       width: 100%;
+      height: 100%;
       min-width: 0;
-      padding: 24px;
-      overflow-x: clip;
+      overflow: hidden;
+    }
+
+    .builder-slide {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
     }
 
     .builder-component img,
@@ -519,6 +511,47 @@ export const buildHtmlDocument = async (
         },
       };
 
+      let activeSlide = 0;
+
+      const getSlides = () =>
+        Array.from(
+          document.querySelectorAll(
+            "[data-builder-slide]",
+          ),
+        );
+
+      const showSlide = (index) => {
+        const slides = getSlides();
+
+        if (slides.length === 0) {
+          activeSlide = 0;
+
+          return;
+        }
+
+        const nextIndex = Math.max(
+          0,
+          Math.min(
+            index,
+            slides.length - 1,
+          ),
+        );
+
+        slides.forEach(
+          (slide, slideIndex) => {
+            slide.style.display =
+              slideIndex === nextIndex
+                ? "block"
+                : "none";
+          },
+        );
+
+        activeSlide = nextIndex;
+
+        attachAbsoluteComponents();
+        applyStateBindings();
+      };
+
       const createBuilderApi = () => {
         const getElement = (id) =>
           document.querySelector(
@@ -571,6 +604,37 @@ export const buildHtmlDocument = async (
           state: builderState,
 
           getElement,
+
+          nextSlide() {
+            showSlide(
+              activeSlide + 1,
+            );
+          },
+
+          prevSlide() {
+            showSlide(
+              activeSlide - 1,
+            );
+          },
+
+          goToSlide(slideNumber) {
+            const index =
+              Number(slideNumber) - 1;
+
+            if (!Number.isFinite(index)) {
+              return;
+            }
+
+            showSlide(index);
+          },
+
+          getCurrentSlide() {
+            return activeSlide + 1;
+          },
+
+          getSlideCount() {
+            return getSlides().length;
+          },
 
           show(id) {
             const element = getElement(id);
@@ -1031,12 +1095,14 @@ export const buildHtmlDocument = async (
           });
         }
       );
+
+      showSlide(0);
     })();
   </script>
 </body>
 </html>`;
 
-  return minifyExportHtml(obfuscateExportScripts(html));
+  return obfuscateExportScripts(html);
 };
 
 const fallbackDownloadHtml = (html: string, fileName: string) => {

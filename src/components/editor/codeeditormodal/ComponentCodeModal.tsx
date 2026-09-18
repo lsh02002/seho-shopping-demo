@@ -1,12 +1,12 @@
 import { useMemo } from "react";
-import type { LayoutComponent } from "../../../../types/types";
-import CodeEditor from "../../../editor/utils/codeEditor";
+import type { LayoutComponent } from "../../../types/types";
+import CodeEditor from "../utils/codeEditor";
 import {
   flattenComponents,
   updateComponentRecursive,
-} from "../../../editor/utils/componentTree";
-import { getComponentDisplayName } from "../../utils/componentDisplayName";
-import { useEditorConfig } from "../../../../context/usehooks";
+} from "../utils/componentTree";
+import { getComponentDisplayName } from "../utils/componentDisplayName";
+import { useEditorConfig } from "../../../context/usehooks";
 
 type Props = {
   show: boolean;
