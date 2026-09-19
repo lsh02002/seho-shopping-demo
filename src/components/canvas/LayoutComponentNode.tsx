@@ -332,7 +332,8 @@ function LayoutComponentNode({
         style={{
           position: "absolute",
           left: 0,
-          top: isLayoutContainer(component) ? "-14px" : 0,
+          // top: isLayoutContainer(component) ? "-14px" : 0,
+          top: 0,
           transform: "translate(-50%, -50%)",
           zIndex: 120,
         }}
