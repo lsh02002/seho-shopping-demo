@@ -279,7 +279,7 @@ export const exportButtonHtml: HtmlExporter = (component) => {
     >
       <button
         type="button"
-        class="btn btn-primary builder-button"
+        class="btn btn-primary w-100 builder-button"
         style="${escapeAttribute(contentStyle)}"${disabled}
       >
         ${escapeHtml(component.props.title)}
@@ -1601,9 +1601,6 @@ export const exportCardHtml: HtmlExporter = (component) => {
           [
             "width:100%",
             "box-sizing:border-box",
-            "border:1px solid #dee2e6",
-            "border-radius:8px",
-            "background-color:#fff",
             "overflow:hidden",
             contentStyle,
           ]
