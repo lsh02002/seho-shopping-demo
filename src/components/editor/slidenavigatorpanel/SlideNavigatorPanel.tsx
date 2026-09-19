@@ -1,10 +1,11 @@
-import { memo, useMemo, useState, type DragEvent } from "react";
+import { memo, useEffect, useMemo, useState, type DragEvent } from "react";
 import { isLayoutContainer, type LayoutComponent } from "../../../types/types";
 
 type Props = {
   components: LayoutComponent[];
   activeSlide: number;
   snapshots: Record<string, string>;
+  selectedComponentIds: string[];
   onSlideChange: (index: number) => void;
   onSelect: (
     id: string,
@@ -25,6 +26,7 @@ function SlideNavigatorPanel({
   components,
   activeSlide,
   snapshots,
+  selectedComponentIds,
   onSlideChange,
   onSelect,
   onDragStart,
@@ -39,6 +41,22 @@ function SlideNavigatorPanel({
     () => [...components].filter((component) => isLayoutContainer(component)),
     [components],
   );
+
+  useEffect(() => {
+    const selectedId = selectedComponentIds.at(-1);
+
+    if (!selectedId) {
+      return;
+    }
+
+    const slideIndex = slides.findIndex((slide) => slide.id === selectedId);
+
+    if (slideIndex < 0) {
+      return;
+    }
+
+    onSlideChange(slideIndex);
+  }, [onSlideChange, selectedComponentIds, slides]);
 
   const setCanvasHover = (componentId: string, hovered: boolean) => {
     const element = document.querySelector<HTMLElement>(

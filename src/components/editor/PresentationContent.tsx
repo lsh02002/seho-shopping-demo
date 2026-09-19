@@ -527,6 +527,7 @@ function PresentationContent() {
                 components={components}
                 activeSlide={activeSlide}
                 snapshots={slideSnapshots}
+                selectedComponentIds={selectedComponentIds}
                 onSlideChange={handleSlideChange}
                 onSelect={selectComponent}
                 scrollToCanvasComponent={scrollToCanvasComponent}
