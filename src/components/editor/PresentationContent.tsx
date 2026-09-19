@@ -624,7 +624,7 @@ function PresentationContent() {
           canUndo={canUndo}
           canRedo={canRedo}
           hasUnsavedChanges={hasUnsavedChanges}
-          hasSelectedComponent={selectedComponentIds.length > 0}
+          hasOneSelectedComponent={selectedComponentIds.length === 1}
           lastAutoSavedAt={lastAutoSavedAt}
           onClearSelection={() => setSelectedComponentIds([])}
           setPreviewMode={setPreviewMode}

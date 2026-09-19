@@ -17,7 +17,7 @@ type ProjectToolbarProps = {
   canUndo: boolean;
   canRedo: boolean;
   hasUnsavedChanges: boolean;
-  hasSelectedComponent: boolean;
+  hasOneSelectedComponent: boolean;
   lastAutoSavedAt: string | null;
   onClearSelection: () => void;
   setPreviewMode: React.Dispatch<React.SetStateAction<boolean>>;
@@ -49,7 +49,7 @@ function ProjectToolbar({
   canUndo,
   canRedo,
   hasUnsavedChanges,
-  hasSelectedComponent,
+  hasOneSelectedComponent,
   lastAutoSavedAt,
   onClearSelection,
   setPreviewMode,
@@ -228,7 +228,7 @@ function ProjectToolbar({
         <button
           type="button"
           className="btn btn-outline-primary btn-sm"
-          disabled={!hasSelectedComponent}
+          disabled={!hasOneSelectedComponent}
           onClick={onOpenSelectedTemplate}
         >
           선택 템플릿
