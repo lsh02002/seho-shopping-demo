@@ -563,6 +563,7 @@ export const useComponentDragDrop = ({
     [
       clearDraggingState,
       commitHistory,
+      components,
       draggingIds,
       dropTemplate,
       makeComponentByType,
