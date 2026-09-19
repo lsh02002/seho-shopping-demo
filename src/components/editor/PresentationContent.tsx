@@ -308,7 +308,6 @@ function PresentationContent() {
 
   const handleSlideChange = useCallback((index: number) => {
     setActiveSlide(index);
-    setSelectedComponentIds([]);
   }, []);
 
   useEffect(() => {

@@ -101,27 +101,6 @@ function SlideNavigatorPanel({
 
   return (
     <div
-      onDragOver={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        event.dataTransfer.dropEffect = "move";
-      }}
-      onDrop={(event) => {
-        event.preventDefault();
-        event.stopPropagation();
-
-        onDrop(event, null, slides.length);
-
-        setActiveDropIndex(null);
-      }}
-      onDragLeave={(event) => {
-        if (event.currentTarget.contains(event.relatedTarget as Node)) {
-          return;
-        }
-
-        setActiveDropIndex(null);
-      }}
       style={{
         width: "100%",
         height: "100%",
@@ -148,9 +127,11 @@ function SlideNavigatorPanel({
               type="button"
               draggable
               onClick={() => {
-                onSlideChange(index);
                 onSelect(slide.id, false, false);
-                scrollToCanvasComponent(slide.id);
+                onSlideChange(index);
+                requestAnimationFrame(() => {
+                  scrollToCanvasComponent(slide.id);
+                });
               }}
               onDragStart={(event) => {
                 onDragStart(event, slide.id);
