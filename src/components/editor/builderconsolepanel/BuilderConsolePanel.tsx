@@ -7,9 +7,7 @@ import {
 
 export default function BuilderConsolePanel() {
   const [messages, setMessages] = useState<BuilderConsoleMessage[]>([]);
-
   const [open, setOpen] = useState(true);
-
   const bodyRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
