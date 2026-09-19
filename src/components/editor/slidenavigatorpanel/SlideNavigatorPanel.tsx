@@ -33,11 +33,28 @@ function SlideNavigatorPanel({
   scrollToCanvasComponent,
 }: Props) {
   const [activeDropIndex, setActiveDropIndex] = useState<number | null>(null);
+  const [hoveredSlideId, setHoveredSlideId] = useState<string | null>(null);
 
   const slides = useMemo(
     () => [...components].filter((component) => isLayoutContainer(component)),
     [components],
   );
+
+  const setCanvasHover = (componentId: string, hovered: boolean) => {
+    const element = document.querySelector<HTMLElement>(
+      `.builder-preview [data-component-id="${CSS.escape(componentId)}"] [data-layout-box]`,
+    );
+
+    if (!element) {
+      return;
+    }
+
+    if (hovered) {
+      element.dataset.layerHover = "true";
+    } else {
+      delete element.dataset.layerHover;
+    }
+  };
 
   const renderDropZone = (index: number) => {
     const active = activeDropIndex === index;
@@ -120,6 +137,14 @@ function SlideNavigatorPanel({
             style={{
               width: "100%",
             }}
+            onMouseEnter={() => {
+              setHoveredSlideId(slide.id);
+              setCanvasHover(slide.id, true);
+            }}
+            onMouseLeave={() => {
+              setHoveredSlideId(null);
+              setCanvasHover(slide.id, false);
+            }}
           >
             {renderDropZone(index)}
 
@@ -146,10 +171,16 @@ function SlideNavigatorPanel({
                 padding: 6,
                 margin: 0,
                 borderRadius: 6,
-                border: active ? "2px solid #0d6efd" : "1px solid #dee2e6",
+                border:
+                  hoveredSlideId === slide.id
+                    ? "2px solid #6f42c1"
+                    : active
+                      ? "2px solid #0d6efd"
+                      : "1px solid #dee2e6",
                 background: active ? "rgba(13, 110, 253, 0.08)" : "#fff",
                 textAlign: "left",
                 cursor: "grab",
+                transition: "border-color 120ms ease",
               }}
             >
               <div
