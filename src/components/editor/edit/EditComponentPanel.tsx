@@ -32,6 +32,7 @@ type Props = {
   draftComponent?: LayoutComponent | null;
   updateDraftComponent?: (
     updater: (component: LayoutComponent) => LayoutComponent,
+    recordHistory?: boolean,
   ) => void;
 
   selectedComponentIds: string[];

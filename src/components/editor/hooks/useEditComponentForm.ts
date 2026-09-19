@@ -69,7 +69,10 @@ export const useEditComponentForm = ({
   }, []);
 
   const updateDraftComponent = useCallback(
-    (updater: (component: LayoutComponent) => LayoutComponent) => {
+    (
+      updater: (component: LayoutComponent) => LayoutComponent,
+      recordHistory = true,
+    ) => {
       setDraftComponent((current) => {
         if (!current) {
           return current;
@@ -80,7 +83,7 @@ export const useEditComponentForm = ({
         setComponents(
           (components) =>
             updateComponentRecursive(components, next.id, () => next),
-          // false,
+          recordHistory,
         );
 
         return next;

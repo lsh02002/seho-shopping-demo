@@ -602,6 +602,7 @@ export default function RegistryFieldsEditor({
   component: LayoutComponent;
   updateComponent: (
     updater: (current: LayoutComponent) => LayoutComponent,
+    recordHistory?: boolean,
   ) => void;
   fields?: Partial<Record<string, ComponentField>>;
 }) {
@@ -625,7 +626,7 @@ export default function RegistryFieldsEditor({
           name={name}
           field={field ?? ({} as ComponentField)}
           value={(component.props as Record<string, unknown>)[name]}
-          onChange={(value) => {
+          onChange={(value, recordHistory = true) => {
             updateComponent(
               (current) =>
                 ({
@@ -635,6 +636,7 @@ export default function RegistryFieldsEditor({
                     [name]: value,
                   },
                 }) as LayoutComponent,
+              recordHistory,
             );
           }}
         />
