@@ -539,13 +539,9 @@ export const exportImageGalleryHtml: HtmlExporter = (component) => {
   } = getExportMeta(component);
 
   const urls = component.props.urls?.filter(Boolean) ?? [];
-
   const columns = component.props.columns ?? 3;
-
   const gap = component.props.gap ?? 8;
-
   const objectFit = component.props.objectFit ?? "cover";
-
   const borderRadius = component.props.borderRadius ?? 8;
 
   const images = urls
@@ -636,15 +632,10 @@ export const exportImageSliderHtml: HtmlExporter = (component) => {
   }
 
   const autoplay = component.props.autoplay ?? false;
-
   const interval = Math.max(component.props.interval ?? 3000, 500);
-
   const showArrows = component.props.showArrows ?? true;
-
   const showDots = component.props.showDots ?? true;
-
   const loop = component.props.loop ?? true;
-
   const sliderId = `slider-${componentId}`;
 
   /**
@@ -1133,11 +1124,8 @@ export const exportVideoHtml: HtmlExporter = (component) => {
   }
 
   const controls = component.props.controls ?? true;
-
   const autoplay = component.props.autoplay ?? false;
-
   const muted = component.props.muted ?? false;
-
   const loop = component.props.loop ?? false;
 
   return `
@@ -1181,9 +1169,7 @@ export const exportDividerHtml: HtmlExporter = (component) => {
   } = getExportMeta(component);
 
   const thickness = component.props.thickness ?? 3;
-
   const color = component.props.color ?? "#dee2e6";
-
   const lineStyle = component.props.lineStyle ?? "solid";
 
   return `
@@ -1261,9 +1247,7 @@ export const exportCodeEditorHtml: HtmlExporter = (component) => {
   } = getExportMeta(component);
 
   const code = String(component.props.value ?? "");
-
   const language = normalizeCodeLanguage(component.props.language);
-
   const highlightedCode = highlightCode(code, language);
 
   return `
@@ -1320,12 +1304,9 @@ export const exportContainerHtml: HtmlExporter = async (component, context) => {
   const alignItems = component.props.alignItems ?? "stretch";
 
   const maxWidth = component.props.maxWidth;
-
   const children = await renderContainerChildren(component, context, direction);
-
   const maxWidthCss =
     typeof maxWidth === "number" ? `${maxWidth}px` : maxWidth || "100%";
-
   const directionCss =
     direction === "row" ? "builder-direction-row" : "builder-direction-column";
 
@@ -1385,14 +1366,10 @@ export const exportLinkHtml: HtmlExporter = (component) => {
   } = getExportMeta(component);
 
   const href = getLinkHref(component);
-
   const title = component.props.title || component.props.value || "링크";
-
   const isExternal =
     component.props.linkType === "url" && component.props.newWindow;
-
   const target = isExternal ? ' target="_blank"' : "";
-
   const rel = isExternal ? ' rel="noopener noreferrer"' : "";
 
   return `
@@ -1548,7 +1525,6 @@ export const exportFlexHtml: HtmlExporter = async (component, context) => {
   const alignItems = component.props.alignItems ?? "stretch";
 
   const children = await renderContainerChildren(component, context, direction);
-
   const directionCss =
     direction === "row" ? "builder-direction-row" : "builder-direction-column";
 
@@ -2014,13 +1990,9 @@ export const exportFormHtml: HtmlExporter = async (component, context) => {
   } = getExportMeta(component);
 
   const direction = component.props.direction ?? "column";
-
   const gap = component.props.gap ?? 16;
-
   const justifyContent = component.props.justifyContent ?? "flex-start";
-
   const alignItems = component.props.alignItems ?? "stretch";
-
   const children = await renderContainerChildren(component, context, direction);
 
   return `
