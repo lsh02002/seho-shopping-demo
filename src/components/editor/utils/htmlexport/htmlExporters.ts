@@ -204,7 +204,14 @@ const renderContainerChildren = async (
           ? "fill"
           : undefined);
 
+      const heightMode =
+        child.layout?.heightMode ??
+        (child.type === "image" || child.type === "imageSlider"
+          ? "fill"
+          : undefined);
+
       const childWidth = child.layout?.width;
+      const childHeight = child.layout?.height;
 
       const wrapperStyle = isRow
         ? {
@@ -215,13 +222,18 @@ const renderContainerChildren = async (
                   ? 0
                   : "auto",
 
+            height:
+              heightMode === "fixed"
+                ? childHeight
+                : heightMode === "fill"
+                  ? "100%"
+                  : "auto",
             flex:
               widthMode === "fixed"
                 ? "0 0 auto"
                 : widthMode === "fill"
                   ? "1 1 0"
                   : "0 1 auto",
-
             minWidth: 0,
             maxWidth: "100%",
           }
@@ -232,7 +244,12 @@ const renderContainerChildren = async (
                 : widthMode === "auto"
                   ? "auto"
                   : "100%",
-
+            height:
+              heightMode === "fixed"
+                ? childHeight
+                : heightMode === "fill"
+                  ? "100%"
+                  : "auto",
             minWidth: 0,
             maxWidth: "100%",
           };
@@ -2040,7 +2057,15 @@ export const exportFormHtml: HtmlExporter = async (component, context) => {
   `;
 };
 
-export const exportShapeHtml: HtmlExporter = async (component) => {
+export const exportShapeHtml: HtmlExporter = (component) => {
+  const {
+    wrapperStyle,    
+    componentId,
+    componentName,
+    wrapperClass,
+    positionParentAttr,
+  } = getExportMeta(component);
+
   const {
     shapeType = "rectangle",
     fill = "#6f42c1",
@@ -2075,16 +2100,16 @@ export const exportShapeHtml: HtmlExporter = async (component) => {
 
   return `
   <div
-    style="
-      position:relative;
-      width:100%;
-      height:100%;
-    "
-  >
-    <svg
+      class="${wrapperClass}"
+      data-component-id="${componentId}"
+      data-component-type="button"
+      data-component-name="${componentName}"${positionParentAttr}
+      style="${escapeAttribute(wrapperStyle)}"
+    >
+      <div style="position:relative;width:100%;height:100%;">
+      <svg
       viewBox="0 0 100 100"
       preserveAspectRatio="none"
-      xmlns="http://www.w3.org/2000/svg"
       style="
         position:absolute;
         inset:0;
@@ -2113,6 +2138,7 @@ export const exportShapeHtml: HtmlExporter = async (component) => {
         text-align: center;
       "
     >${content ?? ""}</div>
+    </div>
   </div>
 `;
 };
