@@ -173,7 +173,7 @@ function SlideNavigatorPanel({
                 borderRadius: 6,
                 border:
                   hoveredSlideId === slide.id
-                    ? "2px solid #6f42c1"
+                    ? "1px solid #6f42c1"
                     : active
                       ? "2px solid #0d6efd"
                       : "1px solid #dee2e6",
