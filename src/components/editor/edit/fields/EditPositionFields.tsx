@@ -87,6 +87,7 @@ function EditPositionFields({
               onPositionParentChange(value);
             }}
           >
+            <option value="">컴포넌트를 선택해주세요</option>
             {positionParentOptions.map((component) => {
               const maxLength = 18;
 
