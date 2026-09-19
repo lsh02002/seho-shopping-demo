@@ -35,6 +35,7 @@ function SlideNavigatorPanel({
   onDrop,
   scrollToCanvasComponent,
 }: Props) {
+  const primarySelectedId = selectedComponentIds.at(-1) ?? null;
   const [activeDropIndex, setActiveDropIndex] = useState<number | null>(null);
   const [hoveredSlideId, setHoveredSlideId] = useState<string | null>(null);
 
@@ -60,12 +61,11 @@ function SlideNavigatorPanel({
   };
 
   useEffect(() => {
-    const selectedId = selectedComponentIds.at(-1);
-    if (!selectedId) {
+    if (!primarySelectedId) {
       return;
     }
 
-    const slideId = findRootSlideId(components, selectedId);
+    const slideId = findRootSlideId(components, primarySelectedId);
     if (!slideId) {
       return;
     }
@@ -76,7 +76,13 @@ function SlideNavigatorPanel({
     }
 
     onSlideChange(slideIndex);
-  }, [components, onSlideChange, selectedComponentIds, slides]);
+  }, [
+    components,
+    onSlideChange,
+    selectedComponentIds,
+    primarySelectedId,
+    slides,
+  ]);
 
   const setCanvasHover = (componentId: string, hovered: boolean) => {
     const element = document.querySelector<HTMLElement>(
@@ -209,11 +215,12 @@ function SlideNavigatorPanel({
                 padding: 6,
                 margin: 0,
                 borderRadius: 6,
-                border: active
-                  ? "2px solid #0d6efd"
-                  : hoveredSlideId === slide.id
-                    ? "1px solid #6f42c1"
-                    : "1px solid #dee2e6",
+                border:
+                  active && primarySelectedId
+                    ? "2px solid #0d6efd"
+                    : hoveredSlideId === slide.id
+                      ? "1px solid #6f42c1"
+                      : "1px solid #dee2e6",
                 background: active ? "rgba(13, 110, 253, 0.08)" : "#fff",
                 textAlign: "left",
                 cursor: "grab",
