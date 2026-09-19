@@ -171,12 +171,11 @@ function SlideNavigatorPanel({
                 padding: 6,
                 margin: 0,
                 borderRadius: 6,
-                border:
-                  hoveredSlideId === slide.id
+                border: active
+                  ? "2px solid #0d6efd"
+                  : hoveredSlideId === slide.id
                     ? "1px solid #6f42c1"
-                    : active
-                      ? "2px solid #0d6efd"
-                      : "1px solid #dee2e6",
+                    : "1px solid #dee2e6",
                 background: active ? "rgba(13, 110, 253, 0.08)" : "#fff",
                 textAlign: "left",
                 cursor: "grab",
