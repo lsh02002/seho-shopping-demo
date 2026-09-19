@@ -477,7 +477,7 @@ function PresentationContent() {
               }`}
               onClick={() => setLeftPanelTab("slides")}
             >
-              Slides
+              슬라이드
             </button>
 
             <button
