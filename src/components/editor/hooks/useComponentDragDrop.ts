@@ -538,7 +538,7 @@ export const useComponentDragDrop = ({
         return;
       }
 
-      if (parentId === null && draggedIds.length === 0) {
+      if (parentId === null) {
         const dragedIdComponent = findComponentRecursive(components, draggedId);
 
         if (
