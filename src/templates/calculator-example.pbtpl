@@ -1,0 +1,1172 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "계산기 예제",
+  "createdAt": "2026-09-20T09:41:39.766339Z",
+  "components": [
+    {
+      "id": "calculator-slide",
+      "name": "Calculator",
+      "type": "container",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 10,
+        "justifyContent": "center",
+        "alignItems": "center"
+      },
+      "layout": {
+        "widthMode": "fill",
+        "heightMode": "fill"
+      },
+      "style": {
+        "width": "100%",
+        "height": "100%",
+        "minHeight": "100%",
+        "padding": "22px 250px",
+        "backgroundColor": "#f3f4f6",
+        "boxSizing": "border-box",
+        "overflow": "hidden"
+      },
+      "children": [
+        {
+          "id": "calculator-card",
+          "name": "Calculator Card",
+          "type": "container",
+          "order": 0,
+          "props": {
+            "direction": "column",
+            "gap": 10,
+            "justifyContent": "center",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "widthMode": "fixed",
+            "width": 460,
+            "heightMode": "auto"
+          },
+          "style": {
+            "width": "460px",
+            "maxWidth": "100%",
+            "padding": "20px",
+            "backgroundColor": "#ffffff",
+            "border": "1px solid #e5e7eb",
+            "borderRadius": "22px",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "calc-title",
+              "name": "Calculator Title",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "CALCULATOR",
+                "level": 2
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "fontSize": "18px",
+                "fontWeight": 800,
+                "color": "#4f46e5",
+                "textAlign": "center",
+                "letterSpacing": "3px"
+              }
+            },
+            {
+              "id": "calc-display-box",
+              "name": "Display",
+              "type": "container",
+              "order": 1,
+              "props": {
+                "direction": "column",
+                "gap": 4,
+                "justifyContent": "center",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "widthMode": "fill",
+                "heightMode": "fixed",
+                "height": 112
+              },
+              "style": {
+                "width": "100%",
+                "height": "112px",
+                "padding": "14px 18px",
+                "backgroundColor": "#111827",
+                "borderRadius": "16px",
+                "boxSizing": "border-box",
+                "overflow": "hidden"
+              },
+              "children": [
+                {
+                  "id": "calc-expression",
+                  "name": "Expression",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "",
+                    "level": 4
+                  },
+                  "layout": {
+                    "widthMode": "fill"
+                  },
+                  "style": {
+                    "width": "100%"
+                  },
+                  "contentStyle": {
+                    "fontSize": "15px",
+                    "fontWeight": 500,
+                    "color": "#9ca3af",
+                    "textAlign": "right",
+                    "minHeight": "22px"
+                  },
+                  "stateBindings": [
+                    {
+                      "target": "text",
+                      "stateKey": "calcExpression"
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-display",
+                  "name": "Result",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "0",
+                    "level": 1
+                  },
+                  "layout": {
+                    "widthMode": "fill"
+                  },
+                  "style": {
+                    "width": "100%"
+                  },
+                  "contentStyle": {
+                    "fontSize": "42px",
+                    "fontWeight": 700,
+                    "color": "#ffffff",
+                    "textAlign": "right",
+                    "lineHeight": 1.1
+                  },
+                  "stateBindings": [
+                    {
+                      "target": "text",
+                      "stateKey": "calcDisplay"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calc-row-1",
+              "name": "Calculator Row 1",
+              "type": "flex",
+              "order": 2,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "stretch",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "calc-clear",
+                  "name": "C",
+                  "type": "button",
+                  "order": 0,
+                  "props": {
+                    "title": "C",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#fff1f2",
+                    "color": "#be123c",
+                    "border": "1px solid #fecdd3",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-clear-action",
+                      "event": "click",
+                      "code": "builder.state.set(\n  \"calcDisplay\",\n  \"0\",\n);\n\nbuilder.state.set(\n  \"calcExpression\",\n  \"\",\n);\n\nbuilder.state.set(\n  \"calcLeft\",\n  0,\n);\n\nbuilder.state.set(\n  \"calcOperator\",\n  \"\",\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-sign",
+                  "name": "±",
+                  "type": "button",
+                  "order": 1,
+                  "props": {
+                    "title": "±",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#eef2ff",
+                    "color": "#4338ca",
+                    "border": "1px solid #c7d2fe",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-sign-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (\n  display === \"0\" ||\n  display === \"Error\"\n) {\n  return;\n}\n\nbuilder.state.set(\n  \"calcDisplay\",\n  display.startsWith(\"-\")\n    ? display.slice(1)\n    : \"-\" + display,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-percent",
+                  "name": "%",
+                  "type": "button",
+                  "order": 2,
+                  "props": {
+                    "title": "%",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#eef2ff",
+                    "color": "#4338ca",
+                    "border": "1px solid #c7d2fe",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-percent-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (display === \"Error\") {\n  return;\n}\n\nbuilder.state.set(\n  \"calcDisplay\",\n  String(\n    Number(display) / 100,\n  ),\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-divide",
+                  "name": "÷",
+                  "type": "button",
+                  "order": 3,
+                  "props": {
+                    "title": "÷",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#eef2ff",
+                    "color": "#4338ca",
+                    "border": "1px solid #c7d2fe",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-divide-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (display === \"Error\") {\n  return;\n}\n\nbuilder.state.set(\n  \"calcLeft\",\n  Number(display),\n);\n\nbuilder.state.set(\n  \"calcOperator\",\n  \"÷\",\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  true,\n);\n\nbuilder.state.set(\n  \"calcExpression\",\n  display + \" ÷\",\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calc-row-2",
+              "name": "Calculator Row 2",
+              "type": "flex",
+              "order": 3,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "stretch",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "calc-7",
+                  "name": "7",
+                  "type": "button",
+                  "order": 0,
+                  "props": {
+                    "title": "7",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-7-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"7\"\n    : display + \"7\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-8",
+                  "name": "8",
+                  "type": "button",
+                  "order": 1,
+                  "props": {
+                    "title": "8",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-8-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"8\"\n    : display + \"8\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-9",
+                  "name": "9",
+                  "type": "button",
+                  "order": 2,
+                  "props": {
+                    "title": "9",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-9-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"9\"\n    : display + \"9\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-multiply",
+                  "name": "×",
+                  "type": "button",
+                  "order": 3,
+                  "props": {
+                    "title": "×",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#eef2ff",
+                    "color": "#4338ca",
+                    "border": "1px solid #c7d2fe",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-multiply-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (display === \"Error\") {\n  return;\n}\n\nbuilder.state.set(\n  \"calcLeft\",\n  Number(display),\n);\n\nbuilder.state.set(\n  \"calcOperator\",\n  \"×\",\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  true,\n);\n\nbuilder.state.set(\n  \"calcExpression\",\n  display + \" ×\",\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calc-row-3",
+              "name": "Calculator Row 3",
+              "type": "flex",
+              "order": 4,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "stretch",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "calc-4",
+                  "name": "4",
+                  "type": "button",
+                  "order": 0,
+                  "props": {
+                    "title": "4",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-4-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"4\"\n    : display + \"4\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-5",
+                  "name": "5",
+                  "type": "button",
+                  "order": 1,
+                  "props": {
+                    "title": "5",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-5-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"5\"\n    : display + \"5\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-6",
+                  "name": "6",
+                  "type": "button",
+                  "order": 2,
+                  "props": {
+                    "title": "6",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-6-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"6\"\n    : display + \"6\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-minus",
+                  "name": "-",
+                  "type": "button",
+                  "order": 3,
+                  "props": {
+                    "title": "-",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#eef2ff",
+                    "color": "#4338ca",
+                    "border": "1px solid #c7d2fe",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-minus-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (display === \"Error\") {\n  return;\n}\n\nbuilder.state.set(\n  \"calcLeft\",\n  Number(display),\n);\n\nbuilder.state.set(\n  \"calcOperator\",\n  \"-\",\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  true,\n);\n\nbuilder.state.set(\n  \"calcExpression\",\n  display + \" -\",\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calc-row-4",
+              "name": "Calculator Row 4",
+              "type": "flex",
+              "order": 5,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "stretch",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "calc-1",
+                  "name": "1",
+                  "type": "button",
+                  "order": 0,
+                  "props": {
+                    "title": "1",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-1-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"1\"\n    : display + \"1\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-2",
+                  "name": "2",
+                  "type": "button",
+                  "order": 1,
+                  "props": {
+                    "title": "2",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-2-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"2\"\n    : display + \"2\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-3",
+                  "name": "3",
+                  "type": "button",
+                  "order": 2,
+                  "props": {
+                    "title": "3",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-3-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"3\"\n    : display + \"3\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-plus",
+                  "name": "+",
+                  "type": "button",
+                  "order": 3,
+                  "props": {
+                    "title": "+",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#eef2ff",
+                    "color": "#4338ca",
+                    "border": "1px solid #c7d2fe",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-plus-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (display === \"Error\") {\n  return;\n}\n\nbuilder.state.set(\n  \"calcLeft\",\n  Number(display),\n);\n\nbuilder.state.set(\n  \"calcOperator\",\n  \"+\",\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  true,\n);\n\nbuilder.state.set(\n  \"calcExpression\",\n  display + \" +\",\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calc-row-5",
+              "name": "Calculator Row 5",
+              "type": "flex",
+              "order": 6,
+              "props": {
+                "direction": "row",
+                "gap": 10,
+                "justifyContent": "stretch",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "children": [
+                {
+                  "id": "calc-backspace",
+                  "name": "⌫",
+                  "type": "button",
+                  "order": 0,
+                  "props": {
+                    "title": "⌫",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#fff1f2",
+                    "color": "#be123c",
+                    "border": "1px solid #fecdd3",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-backspace-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nif (display === \"Error\") {\n  builder.state.set(\n    \"calcDisplay\",\n    \"0\",\n  );\n\n  return;\n}\n\nconst next =\n  display.length <= 1\n    ? \"0\"\n    : display.slice(0, -1);\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-0",
+                  "name": "0",
+                  "type": "button",
+                  "order": 1,
+                  "props": {
+                    "title": "0",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-0-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nconst next =\n  waiting || display === \"0\" || display === \"Error\"\n    ? \"0\"\n    : display + \"0\";\n\nbuilder.state.set(\n  \"calcDisplay\",\n  next,\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  false,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-dot",
+                  "name": ".",
+                  "type": "button",
+                  "order": 2,
+                  "props": {
+                    "title": ".",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#f8f9fa",
+                    "color": "#212529",
+                    "border": "1px solid #dee2e6",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-dot-action",
+                      "event": "click",
+                      "code": "const display = String(\n  builder.state.get(\n    \"calcDisplay\",\n    \"0\",\n  ),\n);\n\nconst waiting =\n  builder.state.get(\n    \"calcWaiting\",\n    false,\n  );\n\nif (waiting || display === \"Error\") {\n  builder.state.set(\n    \"calcDisplay\",\n    \"0.\",\n  );\n\n  builder.state.set(\n    \"calcWaiting\",\n    false,\n  );\n\n  return;\n}\n\nif (!display.includes(\".\")) {\n  builder.state.set(\n    \"calcDisplay\",\n    display + \".\",\n  );\n}",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                },
+                {
+                  "id": "calc-equal",
+                  "name": "=",
+                  "type": "button",
+                  "order": 3,
+                  "props": {
+                    "title": "=",
+                    "disabled": false,
+                    "action": {
+                      "type": "none",
+                      "payload": null
+                    }
+                  },
+                  "layout": {
+                    "widthMode": "fill",
+                    "heightMode": "fixed",
+                    "height": 38
+                  },
+                  "style": {
+                    "width": "100%",
+                    "height": "38px"
+                  },
+                  "contentStyle": {
+                    "width": "100%",
+                    "height": "100%",
+                    "fontSize": "14px",
+                    "fontWeight": 600,
+                    "borderRadius": "8px",
+                    "backgroundColor": "#4f46e5",
+                    "color": "#ffffff",
+                    "border": "1px solid #4f46e5",
+                    "padding": "4px 8px"
+                  },
+                  "jsActions": [
+                    {
+                      "id": "calc-equal-action",
+                      "event": "click",
+                      "code": "const left =\n  Number(\n    builder.state.get(\n      \"calcLeft\",\n      0,\n    ),\n  );\n\nconst right =\n  Number(\n    builder.state.get(\n      \"calcDisplay\",\n      \"0\",\n    ),\n  );\n\nconst operator =\n  builder.state.get(\n    \"calcOperator\",\n    \"\",\n  );\n\nif (!operator) {\n  return;\n}\n\nlet result = right;\n\nif (operator === \"+\") {\n  result = left + right;\n}\n\nif (operator === \"-\") {\n  result = left - right;\n}\n\nif (operator === \"×\") {\n  result = left * right;\n}\n\nif (operator === \"÷\") {\n  result =\n    right === 0\n      ? \"Error\"\n      : left / right;\n}\n\nif (result !== \"Error\") {\n  result =\n    Math.round(\n      Number(result) *\n        1000000000,\n    ) / 1000000000;\n}\n\nbuilder.state.set(\n  \"calcExpression\",\n  `${left} ${operator} ${right} =`,\n);\n\nbuilder.state.set(\n  \"calcDisplay\",\n  String(result),\n);\n\nbuilder.state.set(\n  \"calcOperator\",\n  \"\",\n);\n\nbuilder.state.set(\n  \"calcWaiting\",\n  true,\n);",
+                      "enabled": true,
+                      "stopPropagation": false,
+                      "preventDefault": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "calc-tip",
+              "name": "Calculator Tip",
+              "type": "quill",
+              "order": 7,
+              "props": {
+                "value": "<p style=\"text-align:center;\">사칙연산 · 소수점 · 부호 · 퍼센트 · 지우기 지원</p>"
+              },
+              "layout": {
+                "widthMode": "fill"
+              },
+              "style": {
+                "width": "100%"
+              },
+              "contentStyle": {
+                "fontSize": "13px",
+                "color": "#6b7280",
+                "textAlign": "center"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
