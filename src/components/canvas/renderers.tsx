@@ -369,6 +369,7 @@ export function InputRenderer({
 
   return (
     <input
+      className="form-control"
       type={component.props.inputType ?? "text"}
       {...(valueBinding
         ? {
