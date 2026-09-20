@@ -506,7 +506,7 @@ export const useComponentDragDrop = ({
             );
           });
 
-          if (parentId === null && draggedIds.length > 0) {
+          if (parentId === null && draggedIds.length > 1) {
             if (hasInvalidComponent) {
               alert("루트에 드롭할 수 없는 컴포넌트가 포함되어 있습니다.");
               clearDraggingState();
@@ -539,13 +539,16 @@ export const useComponentDragDrop = ({
       }
 
       if (parentId === null) {
-        const dragedIdComponent = findComponentRecursive(components, draggedId);
+        const draggedIdComponent = findComponentRecursive(
+          components,
+          draggedId,
+        );
 
         if (
           parentId === null &&
-          dragedIdComponent?.type &&
+          draggedIdComponent?.type &&
           !CONTAINER_TYPES.includes(
-            dragedIdComponent?.type as (typeof CONTAINER_TYPES)[number],
+            draggedIdComponent?.type as (typeof CONTAINER_TYPES)[number],
           )
         ) {
           alert("루트에 드롭할 수 없는 컴포넌트입니다.");
