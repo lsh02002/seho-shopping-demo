@@ -24,6 +24,22 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
             templateId: template.id,
           }),
         );
+
+        const element = event.currentTarget;
+        const dragImage = element.cloneNode(true) as HTMLElement;
+        dragImage.style.width = `${element.offsetWidth}px`;
+        dragImage.style.height = `${element.offsetHeight}px`;
+        document.body.appendChild(dragImage);
+
+        event.dataTransfer.setDragImage(
+          dragImage,
+          dragImage.offsetWidth / 2,
+          dragImage.offsetHeight / 2,
+        );
+
+        requestAnimationFrame(() => {
+          dragImage.remove();
+        });
       }}
       style={{
         border: selected ? "2px solid #0d6efd" : "1px solid #dee2e6",
