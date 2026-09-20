@@ -1818,6 +1818,7 @@ export const exportInputHtml: HtmlExporter = (component) => {
       style="${escapeAttribute(wrapperStyle)}"
     >
       <input
+        class="form-control"
         type="${escapeAttribute(component.props.inputType ?? "text")}"
         value="${escapeAttribute(component.props.value ?? "")}"
         placeholder="${escapeAttribute(component.props.placeholder ?? "")}"
