@@ -619,7 +619,7 @@ export const buildHtmlDocument = async (
 
           goToSlide(slideNumber) {
             const index =
-              Number(slideNumber) - 1;
+              Number(slideNumber);
 
             if (!Number.isFinite(index)) {
               return;
@@ -629,7 +629,7 @@ export const buildHtmlDocument = async (
           },
 
           getCurrentSlide() {
-            return activeSlide + 1;
+            return activeSlide;
           },
 
           getSlideCount() {
