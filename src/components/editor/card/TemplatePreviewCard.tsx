@@ -40,6 +40,7 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
 
         const element = event.currentTarget;
         const dragImage = element.cloneNode(true) as HTMLElement;
+        dragImage.style.position = "fixed";
         dragImage.style.width = `${element.offsetWidth}px`;
         dragImage.style.height = `${element.offsetHeight}px`;
         document.body.appendChild(dragImage);
