@@ -159,7 +159,6 @@ export const buildHtmlDocument = async (
       height: 100%;
       margin: 0;
       padding: 0;
-      max-width: 1100px;
     }
 
     body {
@@ -172,6 +171,9 @@ export const buildHtmlDocument = async (
       height: 100%;
       min-width: 0;
       overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .builder-slide {
@@ -179,6 +181,7 @@ export const buildHtmlDocument = async (
       width: 100%;
       height: 100%;
       overflow: hidden;
+      max-width: 1100px;
     }
 
     .builder-component img,
