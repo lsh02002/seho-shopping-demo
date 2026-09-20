@@ -1,4 +1,4 @@
-import { memo } from "react";
+import { memo, useRef } from "react";
 import type { TemplateItem } from "../../../types/types";
 import TemplateCanvasPreviewCard from "./TemplateCanvasPreviewCard";
 type Props = {
@@ -8,10 +8,23 @@ type Props = {
 };
 
 function TemplatePreviewCard({ template, selected, onSelect }: Props) {
+  const dragOffsetRef = useRef({
+    x: 0,
+    y: 0,
+  });
+
   return (
     <div
       draggable
       onClick={onSelect}
+      onMouseDown={(event) => {
+        const rect = event.currentTarget.getBoundingClientRect();
+
+        dragOffsetRef.current = {
+          x: event.clientX - rect.left,
+          y: event.clientY - rect.top,
+        };
+      }}
       onDragStart={(event) => {
         event.stopPropagation();
 
@@ -33,8 +46,8 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
 
         event.dataTransfer.setDragImage(
           dragImage,
-          dragImage.offsetWidth / 2,
-          dragImage.offsetHeight / 2,
+          dragOffsetRef.current.x,
+          dragOffsetRef.current.y,
         );
 
         requestAnimationFrame(() => {
