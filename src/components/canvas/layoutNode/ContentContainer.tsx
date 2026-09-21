@@ -129,7 +129,15 @@ export default function ContentContainer({
           (child.type === "image" || child.type === "imageSlider"
             ? "fill"
             : undefined);
+
+        const heightMode =
+          child.layout?.heightMode ??
+          (child.type === "image" || child.type === "imageSlider"
+            ? "fill"
+            : undefined);
+
         const childWidth = child.layout?.width;
+        const childHeight = child.layout?.height;
 
         const childWrapperStyle = childIsAbsolute
           ? {
@@ -150,6 +158,14 @@ export default function ContentContainer({
                       : widthMode === "fill"
                         ? 0
                         : "auto",
+
+                  height:
+                    heightMode === "fixed"
+                      ? childHeight
+                      : heightMode === "fill"
+                        ? "100%"
+                        : "auto",
+
                   flex:
                     widthMode === "fixed"
                       ? "0 0 auto"
@@ -167,6 +183,12 @@ export default function ContentContainer({
                       : widthMode === "auto"
                         ? "auto"
                         : "100%",
+                  height:
+                    heightMode === "fixed"
+                      ? childHeight
+                      : heightMode === "fill"
+                        ? "100%"
+                        : "auto",
                   minWidth: 0,
                   maxWidth: "100%",
                 };
