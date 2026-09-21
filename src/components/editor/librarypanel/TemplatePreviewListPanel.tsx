@@ -4,6 +4,8 @@ import { useEffect, memo, useState } from "react";
 import { toPng } from "html-to-image";
 import TemplateCanvasPreviewCard from "../card/TemplateCanvasPreviewCard";
 
+const templateSnapshotCache: Record<string, string> = {};
+
 function TemplatePreviewListPanel({
   templateFiles,
   setTemplateFiles,
@@ -25,7 +27,7 @@ function TemplatePreviewListPanel({
 }) {
   const [templateSnapshots, setTemplateSnapshots] = useState<
     Record<string, string>
-  >({});
+  >({ ...templateSnapshotCache });
 
   useEffect(() => {
     const TEMPLATE_FOLDER = "/src/templates";
@@ -80,6 +82,14 @@ function TemplatePreviewListPanel({
       return;
     }
 
+    const missingTemplateIds = templateFiles
+      .map(({ data }) => data.id)
+      .filter((id) => !templateSnapshotCache[id]);
+
+    if (missingTemplateIds.length === 0) {
+      return;
+    }
+
     const timeout = window.setTimeout(async () => {
       const elements = document.querySelectorAll<HTMLElement>(
         "[data-template-snapshot-id]",
@@ -90,18 +100,26 @@ function TemplatePreviewListPanel({
       for (const element of elements) {
         const templateId = element.dataset.templateSnapshotId;
 
-        if (!templateId) {
+        if (!templateId || templateSnapshotCache[templateId]) {
           continue;
         }
 
         try {
-          nextSnapshots[templateId] = await toPng(element, {
+          const snapshot = await toPng(element, {
             cacheBust: true,
             pixelRatio: 0.5,
           });
+
+          templateSnapshotCache[templateId] = snapshot;
+
+          nextSnapshots[templateId] = snapshot;
         } catch {
           continue;
         }
+      }
+
+      if (Object.keys(nextSnapshots).length === 0) {
+        return;
       }
 
       setTemplateSnapshots((current) => ({
@@ -126,28 +144,30 @@ function TemplatePreviewListPanel({
           pointerEvents: "none",
         }}
       >
-        {templateFiles.map(({ name, data }) => {
-          const firstSlide = [...data.components]
-            .filter(isLayoutContainer)
-            .sort((a, b) => a.order - b.order)[0];
+        {templateFiles
+          .filter(({ data }) => !templateSnapshots[data.id])
+          .map(({ name, data }) => {
+            const firstSlide = [...data.components]
+              .filter(isLayoutContainer)
+              .sort((a, b) => a.order - b.order)[0];
 
-          return (
-            <div
-              key={name}
-              data-template-snapshot-id={data.id}
-              style={{
-                width: 960,
-                height: 540,
-                overflow: "hidden",
-                background: "#fff",
-              }}
-            >
-              <TemplateCanvasPreviewCard
-                components={firstSlide ? [firstSlide] : []}
-              />
-            </div>
-          );
-        })}
+            return (
+              <div
+                key={name}
+                data-template-snapshot-id={data.id}
+                style={{
+                  width: 960,
+                  height: 540,
+                  overflow: "hidden",
+                  background: "#fff",
+                }}
+              >
+                <TemplateCanvasPreviewCard
+                  components={firstSlide ? [firstSlide] : []}
+                />
+              </div>
+            );
+          })}
       </div>
 
       <div className="d-flex flex-column gap-3">
