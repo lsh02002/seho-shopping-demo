@@ -47,7 +47,6 @@ function patchProps<T extends ComponentType>(
 
     return {
       ...component,
-
       props: {
         ...component.props,
         ...values,
@@ -348,12 +347,9 @@ export function VideoEditor(context: EditBasicContext) {
 
           return {
             ...current,
-
             props: {
               ...current.props,
-
               autoplay,
-
               muted: autoplay ? true : current.props.muted,
             },
           };
@@ -408,12 +404,9 @@ export function LinkEditor(context: EditBasicContext) {
 
           return {
             ...current,
-
             props: {
               ...current.props,
-
               linkType,
-
               newWindow: linkType === "url" ? current.props.newWindow : false,
             },
           };

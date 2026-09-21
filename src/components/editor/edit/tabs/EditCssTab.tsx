@@ -14,6 +14,7 @@ function EditCssTab({ value, onValueChange, onApply }: Props) {
 
       <CodeEditor
         data={value}
+        language="css"
         setData={onValueChange}
         placeholder={`& {
   background: #111;
