@@ -33,6 +33,9 @@ function TemplatePreviewCard({
       }}
       onDragStart={(event) => {
         event.stopPropagation();
+
+        onSelect?.();
+
         window.getSelection()?.removeAllRanges();
 
         event.dataTransfer.effectAllowed = "copy";
