@@ -1,6 +1,8 @@
 import TemplatePreviewCard from "../card/TemplatePreviewCard";
-import type { TemplateItem } from "../../../types/types";
-import { useEffect, memo } from "react";
+import { isLayoutContainer, type TemplateItem } from "../../../types/types";
+import { useEffect, memo, useState } from "react";
+import { toPng } from "html-to-image";
+import TemplateCanvasPreviewCard from "../card/TemplateCanvasPreviewCard";
 
 function TemplatePreviewListPanel({
   templateFiles,
@@ -21,6 +23,10 @@ function TemplatePreviewListPanel({
   selectedTemplateId: string | null;
   setSelectedTemplateId: (id: string | null) => void;
 }) {
+  const [templateSnapshots, setTemplateSnapshots] = useState<
+    Record<string, string>
+  >({});
+
   useEffect(() => {
     const TEMPLATE_FOLDER = "/src/templates";
 
@@ -39,7 +45,6 @@ function TemplatePreviewListPanel({
         try {
           const text = (await loader()) as string;
           const parsed = JSON.parse(text) as TemplateItem;
-
           const relativePath = filePath.replace(`${TEMPLATE_FOLDER}/`, "");
 
           const data: TemplateItem = {
@@ -70,30 +75,106 @@ function TemplatePreviewListPanel({
     loadTemplates();
   }, [setSelectedTemplateId, setTemplateFiles]);
 
+  useEffect(() => {
+    if (templateFiles.length === 0) {
+      return;
+    }
+
+    const timeout = window.setTimeout(async () => {
+      const elements = document.querySelectorAll<HTMLElement>(
+        "[data-template-snapshot-id]",
+      );
+
+      const nextSnapshots: Record<string, string> = {};
+
+      for (const element of elements) {
+        const templateId = element.dataset.templateSnapshotId;
+
+        if (!templateId) {
+          continue;
+        }
+
+        try {
+          nextSnapshots[templateId] = await toPng(element, {
+            cacheBust: true,
+            pixelRatio: 0.5,
+          });
+        } catch {
+          continue;
+        }
+      }
+
+      setTemplateSnapshots((current) => ({
+        ...current,
+        ...nextSnapshots,
+      }));
+    }, 0);
+
+    return () => {
+      window.clearTimeout(timeout);
+    };
+  }, [templateFiles]);
+
   return (
-    <div className="d-flex flex-column gap-3">
-      <div className="d-flex flex-wrap gap-2">
-        {templateFiles.map(({ name, data }) => (
-          <div
-            key={name}
-            style={{
-              width: 180,
-              flex: "0 0 180px",
-            }}
-          >
-            <TemplatePreviewCard
-              template={data}
-              selected={selectedTemplateId === data.id}
-              onSelect={() =>
-                setSelectedTemplateId(
-                  selectedTemplateId === data.id ? null : data.id,
-                )
-              }
-            />
-          </div>
-        ))}
+    <>
+      <div
+        style={{
+          position: "fixed",
+          left: -10000,
+          top: 0,
+          width: 960,
+          pointerEvents: "none",
+        }}
+      >
+        {templateFiles.map(({ name, data }) => {
+          const firstSlide = [...data.components]
+            .filter(isLayoutContainer)
+            .sort((a, b) => a.order - b.order)[0];
+
+          return (
+            <div
+              key={name}
+              data-template-snapshot-id={data.id}
+              style={{
+                width: 960,
+                height: 540,
+                overflow: "hidden",
+                background: "#fff",
+              }}
+            >
+              <TemplateCanvasPreviewCard
+                components={firstSlide ? [firstSlide] : []}
+              />
+            </div>
+          );
+        })}
       </div>
-    </div>
+
+      <div className="d-flex flex-column gap-3">
+        <div className="d-flex flex-wrap gap-2">
+          {templateFiles.map(({ name, data }) => (
+            <div
+              key={name}
+              style={{
+                width: 180,
+                flex: "0 0 180px",
+              }}
+            >
+              <TemplatePreviewCard
+                template={data}
+                snapshot={templateSnapshots[data.id]}
+                selected={selectedTemplateId === data.id}
+                onSelect={() =>
+                  setSelectedTemplateId(
+                    selectedTemplateId === data.id ? null : data.id,
+                  )
+                }
+              />
+            </div>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
 

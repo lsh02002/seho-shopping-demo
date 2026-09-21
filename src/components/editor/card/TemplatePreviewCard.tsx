@@ -1,13 +1,19 @@
 import { memo, useRef } from "react";
 import type { TemplateItem } from "../../../types/types";
-import TemplateCanvasPreviewCard from "./TemplateCanvasPreviewCard";
+
 type Props = {
   template: TemplateItem;
+  snapshot?: string;
   selected?: boolean;
   onSelect?: () => void;
 };
 
-function TemplatePreviewCard({ template, selected, onSelect }: Props) {
+function TemplatePreviewCard({
+  template,
+  snapshot,
+  selected,
+  onSelect,
+}: Props) {
   const dragOffsetRef = useRef({
     x: 0,
     y: 0,
@@ -27,9 +33,9 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
       }}
       onDragStart={(event) => {
         event.stopPropagation();
+        window.getSelection()?.removeAllRanges();
 
         event.dataTransfer.effectAllowed = "copy";
-
         event.dataTransfer.setData(
           "application/x-pagebuilder-template",
           JSON.stringify({
@@ -37,23 +43,6 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
             templateId: template.id,
           }),
         );
-
-        const element = event.currentTarget;
-        const dragImage = element.cloneNode(true) as HTMLElement;
-        dragImage.style.position = "fixed";
-        dragImage.style.width = `${element.offsetWidth}px`;
-        dragImage.style.height = `${element.offsetHeight}px`;
-        document.body.appendChild(dragImage);
-
-        event.dataTransfer.setDragImage(
-          dragImage,
-          dragOffsetRef.current.x,
-          dragOffsetRef.current.y,
-        );
-
-        requestAnimationFrame(() => {
-          dragImage.remove();
-        });
       }}
       style={{
         border: selected ? "2px solid #0d6efd" : "1px solid #dee2e6",
@@ -61,6 +50,7 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
         cursor: "grab",
         overflow: "hidden",
         background: "#fff",
+        userSelect: "none",
       }}
     >
       <div
@@ -71,16 +61,33 @@ function TemplatePreviewCard({ template, selected, onSelect }: Props) {
           position: "relative",
         }}
       >
-        <div
-          style={{
-            width: "100%",
-            transform: "scale(0.5)",
-            transformOrigin: "top left",
-            pointerEvents: "none",
-          }}
-        >
-          <TemplateCanvasPreviewCard components={template.components} />
-        </div>
+        {snapshot ? (
+          <img
+            src={snapshot}
+            alt={template.name}
+            draggable={false}
+            style={{
+              width: "100%",
+              height: "100%",
+              display: "block",
+              objectFit: "contain",
+              pointerEvents: "none",
+              userSelect: "none",
+            }}
+          />
+        ) : (
+          <div
+            className="
+              d-flex
+              align-items-center
+              justify-content-center
+              h-100
+              text-secondary
+            "
+          >
+            <small>Preview</small>
+          </div>
+        )}
       </div>
 
       <div className="p-2">

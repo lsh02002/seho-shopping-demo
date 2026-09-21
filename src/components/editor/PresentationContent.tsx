@@ -347,7 +347,7 @@ function PresentationContent() {
         ...current,
         ...nextSnapshots,
       }));
-    }, 500);
+    }, 0);
 
     return () => {
       window.clearTimeout(timeout);
