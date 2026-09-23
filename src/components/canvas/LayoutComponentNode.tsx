@@ -276,9 +276,7 @@ function LayoutComponentNode({
   const presentationEditStyle = !previewMode
     ? {
         opacity: 1,
-        zIndex: "auto",
         pointerEvents: "auto" as const,
-        transform: undefined,
       }
     : {};
 
