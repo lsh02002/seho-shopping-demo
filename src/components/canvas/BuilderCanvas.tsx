@@ -68,23 +68,6 @@ const SLIDE_WIDTH = 960;
 const SLIDE_HEIGHT = 540;
 const SLIDE_ASPECT_RATIO = `${SLIDE_WIDTH} / ${SLIDE_HEIGHT}`;
 
-type SlideTransition =
-  | "fade"
-  | "slide-left"
-  | "slide-right"
-  | "slide-up"
-  | "zoom"
-  | "flip";
-
-const SLIDE_TRANSITIONS: SlideTransition[] = [
-  "fade",
-  "slide-left",
-  "slide-right",
-  "slide-up",
-  "zoom",
-  "flip",
-];
-
 function BuilderCanvas({
   previewMode,
   canvasWidth,
@@ -113,21 +96,7 @@ function BuilderCanvas({
   onPointerDragCancel,
   snapLayout,
 }: Props) {
-  const [slideTransition, setSlideTransition] = useState("fade");
-
   const [transitionKey, setTransitionKey] = useState(0);
-
-  const randomTransition = useCallback(() => {
-    setSlideTransition(() => {
-      const available = SLIDE_TRANSITIONS.filter(
-        (transition) => transition !== slideTransition,
-      );
-
-      return available[Math.floor(Math.random() * available.length)];
-    });
-
-    setTransitionKey((current) => current + 1);
-  }, [slideTransition]);
 
   const sortedComponents = useMemo(
     () =>
@@ -147,28 +116,28 @@ function BuilderCanvas({
       return;
     }
 
-    randomTransition();
+    setTransitionKey((current) => current + 1);
 
     setActiveSlide((current) => {
       const safeCurrent = Math.min(current, slideCount - 1);
 
       return safeCurrent <= 0 ? slideCount - 1 : safeCurrent - 1;
     });
-  }, [randomTransition, setActiveSlide, slideCount]);
+  }, [setActiveSlide, slideCount]);
 
   const nextSlide = useCallback(() => {
     if (slideCount === 0) {
       return;
     }
 
-    randomTransition();
+    setTransitionKey((current) => current + 1);
 
     setActiveSlide((current) => {
       const safeCurrent = Math.min(current, slideCount - 1);
 
       return safeCurrent >= slideCount - 1 ? 0 : safeCurrent + 1;
     });
-  }, [randomTransition, setActiveSlide, slideCount]);
+  }, [setActiveSlide, slideCount]);
 
   const goToSlide = useCallback(
     (index: number) => {
@@ -178,11 +147,11 @@ function BuilderCanvas({
 
       const targetIndex = Math.max(0, Math.min(index, slideCount - 1));
 
-      randomTransition();
+      setTransitionKey((current) => current + 1);
 
       setActiveSlide(targetIndex);
     },
-    [randomTransition, setActiveSlide, slideCount],
+    [setActiveSlide, slideCount],
   );
 
   useEffect(() => {
@@ -351,7 +320,7 @@ function BuilderCanvas({
                 scrollMarginTop: "150px",
                 aspectRatio: SLIDE_ASPECT_RATIO,
                 overflow: "hidden",
-                animation: `builder-${slideTransition} 500ms ease both`,
+                animation: `builder-fade 200ms ease both`,
                 backgroundColor: "white",
               }}
             >
