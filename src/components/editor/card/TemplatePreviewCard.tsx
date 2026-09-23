@@ -1,4 +1,4 @@
-import { memo, useRef } from "react";
+import { memo } from "react";
 import type { TemplateItem } from "../../../types/types";
 
 type Props = {
@@ -14,23 +14,10 @@ function TemplatePreviewCard({
   selected,
   onSelect,
 }: Props) {
-  const dragOffsetRef = useRef({
-    x: 0,
-    y: 0,
-  });
-
   return (
     <div
       draggable
       onClick={onSelect}
-      onMouseDown={(event) => {
-        const rect = event.currentTarget.getBoundingClientRect();
-
-        dragOffsetRef.current = {
-          x: event.clientX - rect.left,
-          y: event.clientY - rect.top,
-        };
-      }}
       onDragStart={(event) => {
         event.stopPropagation();
 
