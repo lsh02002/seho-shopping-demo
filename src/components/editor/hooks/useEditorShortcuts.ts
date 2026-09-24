@@ -18,21 +18,17 @@ type Options = {
   setSelectedComponentIds: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
-const isTextEditingTarget = (target: EventTarget | null) => {
-  const element = target as HTMLElement | null;
-
-  if (!element) {
+export const isTextEditingTarget = (target: EventTarget | null) => {
+  if (!(target instanceof HTMLElement)) {
     return false;
   }
-
-  const tag = element.tagName.toLowerCase();
-
+  const tag = target.tagName.toLowerCase();
   return (
     tag === "input" ||
     tag === "textarea" ||
     tag === "select" ||
-    element.isContentEditable ||
-    !!element.closest(".ql-editor")
+    target.isContentEditable ||
+    !!target.closest(".ql-editor")
   );
 };
 

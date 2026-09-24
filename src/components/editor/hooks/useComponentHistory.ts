@@ -132,9 +132,9 @@ export const useComponentHistory = ({
       }
 
       const key = event.key.toLowerCase();
-      const target = event.target as HTMLElement | null;
+      const target = event.target;
 
-      if (target) {
+      if (target instanceof HTMLElement) {
         const tag = target.tagName.toLowerCase();
 
         if (
