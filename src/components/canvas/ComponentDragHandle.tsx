@@ -6,22 +6,15 @@ type Props = {
   component: LayoutComponent;
   draggingIds: string[];
   layerSearch: string;
-
   onDragStart: (event: DragEvent<HTMLElement>, componentId: string) => void;
-
   onDragEnd: () => void;
-
   onPointerDragStart: (
     event: PointerEvent<HTMLElement>,
     componentId: string,
   ) => void;
-
   onPointerDragMove: (event: PointerEvent<HTMLElement>) => void;
-
   onPointerDragEnd: (event: PointerEvent<HTMLElement>) => void;
-
   onPointerDragCancel: () => void;
-
   dragHandleLeft?: number;
 };
 
