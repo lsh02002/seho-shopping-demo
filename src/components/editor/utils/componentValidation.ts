@@ -10,7 +10,11 @@ const baseComponentSchema = z.object({
   id: z.string().trim().min(1, "id가 올바르지 않습니다."),
   name: z.string().trim().min(1, "name이 올바르지 않습니다.").optional(),
   customCss: z.string().optional(),
-  order: z.number().finite("order가 올바르지 않습니다."),
+  order: z
+    .number({
+      error: "order가 올바르지 않습니다.",
+    })
+    .finite("order가 올바르지 않습니다."),
   type: z.string().min(1, "type이 올바르지 않습니다."),
   props: z.unknown(),
   style: z.record(z.string(), z.unknown()).optional(),

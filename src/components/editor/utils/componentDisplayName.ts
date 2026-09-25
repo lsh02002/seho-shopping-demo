@@ -15,8 +15,7 @@ export function getComponentDisplayName(
 
   return (
     definition.getDisplayName?.(component) ??
-    component.name?.trim() ??
-    definition.label
+    (component.name?.trim() || definition.label)
   );
 }
 
