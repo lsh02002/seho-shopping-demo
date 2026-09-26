@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { LayoutComponent } from "../../../types/types";
+import type { ComponentJsAction, LayoutComponent } from "../../../types/types";
 import ComponentCodeModal from "./ComponentCodeModal";
 
 const mocks = vi.hoisted(() => ({
@@ -421,5 +421,126 @@ describe("ComponentCodeModal", () => {
     ]);
     render(<ComponentCodeModal {...props} />);
     expect(screen.getByText("2 components")).toBeInTheDocument();
+  });
+
+  it("상단 select에 전체 컴포넌트 목록을 표시한다", () => {
+    const props = createProps([
+      {
+        ...createHeading("heading-1"),
+        jsActions: [
+          {
+            id: "action-1",
+            event: "click",
+            code: "",
+            enabled: true,
+            stopPropagation: false,
+            preventDefault: false,
+          },
+        ],
+      },
+      createContainer("container-1", [createHeading("nested-heading")]),
+    ]);
+    render(<ComponentCodeModal {...props} />);
+    const select = screen.getByRole("combobox", {
+      name: "JS Action을 추가할 컴포넌트",
+    });
+    expect(select).toBeInTheDocument();
+    expect(select).toHaveValue("");
+    const options = screen.getAllByRole("option");
+    expect(options).toHaveLength(4);
+    expect(options[0]).toHaveValue("");
+    expect(options[0]).toHaveTextContent("컴포넌트를 선택하세요");
+    expect(options[1]).toHaveValue("heading-1");
+    expect(options[1]).toBeDisabled();
+    expect(options[1]).toHaveTextContent("(✓)");
+    expect(options[2]).toHaveValue("container-1");
+    expect(options[2]).not.toBeDisabled();
+    expect(options[2]).not.toHaveTextContent("(✓)");
+    expect(options[3]).toHaveValue("nested-heading");
+    expect(options[3]).not.toBeDisabled();
+    expect(options[3]).not.toHaveTextContent("(✓)");
+  });
+
+  it("컴포넌트를 선택하면 기본 click jsAction을 추가한다", () => {
+    let currentComponents = [createHeading("heading-1")];
+    const setComponents = vi.fn(
+      (updater: React.SetStateAction<LayoutComponent[]>) => {
+        currentComponents =
+          typeof updater === "function" ? updater(currentComponents) : updater;
+      },
+    );
+    render(
+      <ComponentCodeModal
+        show={true}
+        components={currentComponents}
+        setComponents={setComponents}
+        onClose={vi.fn()}
+      />,
+    );
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "JS Action을 추가할 컴포넌트",
+      }),
+      {
+        target: {
+          value: "heading-1",
+        },
+      },
+    );
+    expect(setComponents).toHaveBeenCalledTimes(1);
+    expect(currentComponents[0].jsActions).toHaveLength(1);
+    expect(currentComponents[0].jsActions?.[0]).toMatchObject({
+      event: "click",
+      code: "",
+      enabled: true,
+      stopPropagation: false,
+      preventDefault: false,
+    });
+  });
+
+  it("Delete 버튼을 누르면 해당 JS Action만 삭제한다", () => {
+    const action1: ComponentJsAction = {
+      id: "action-1",
+      event: "click",
+      code: "console.log('action 1')",
+      enabled: true,
+      stopPropagation: false,
+      preventDefault: false,
+    };
+    const action2: ComponentJsAction = {
+      id: "action-2",
+      event: "click",
+      code: "console.log('action 2')",
+      enabled: true,
+      stopPropagation: false,
+      preventDefault: false,
+    };
+    let currentComponents: LayoutComponent[] = [
+      {
+        ...createHeading("heading-1"),
+        jsActions: [action1, action2],
+      },
+    ];
+    const setComponents = vi.fn(
+      (updater: React.SetStateAction<LayoutComponent[]>) => {
+        currentComponents =
+          typeof updater === "function" ? updater(currentComponents) : updater;
+      },
+    );
+    render(
+      <ComponentCodeModal
+        show={true}
+        components={currentComponents}
+        setComponents={setComponents}
+        onClose={vi.fn()}
+      />,
+    );
+    const deleteButtons = screen.getAllByRole("button", {
+      name: "Delete",
+    });
+    fireEvent.click(deleteButtons[0]);
+    expect(setComponents).toHaveBeenCalledTimes(1);
+    expect(currentComponents[0].jsActions).toHaveLength(1);
+    expect(currentComponents[0].jsActions).toEqual([action2]);
   });
 });

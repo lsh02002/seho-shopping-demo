@@ -23,13 +23,52 @@ export default function ComponentCodeModal({
 }: Props) {
   const { components: componentRegistry } = useEditorConfig();
 
-  const codeComponents = useMemo(
-    () =>
-      flattenComponents(components).filter(
-        (component) => component.jsActions && component.jsActions.length > 0,
-      ),
+  const allComponents = useMemo(
+    () => flattenComponents(components),
     [components],
   );
+
+  const codeComponents = useMemo(
+    () =>
+      allComponents.filter(
+        (component) => component.jsActions && component.jsActions.length > 0,
+      ),
+    [allComponents],
+  );
+
+  const addJsAction = (componentId: string) => {
+    if (!componentId) {
+      return;
+    }
+
+    setComponents((current) =>
+      updateComponentRecursive(current, componentId, (component) => ({
+        ...component,
+        jsActions: [
+          ...(component.jsActions ?? []),
+          {
+            id: crypto.randomUUID(),
+            event: "click",
+            code: "",
+            enabled: true,
+            stopPropagation: false,
+            preventDefault: false,
+          },
+        ],
+      })),
+    );
+  };
+
+  const removeJsAction = (componentId: string, actionId: string) => {
+    setComponents((current) =>
+      updateComponentRecursive(current, componentId, (component) => ({
+        ...component,
+        jsActions: component.jsActions?.filter(
+          (action) => action.id !== actionId,
+        ),
+      })),
+    );
+  };
 
   if (!show) {
     return null;
@@ -81,6 +120,54 @@ export default function ComponentCodeModal({
               </div>
 
               <button type="button" className="btn-close" onClick={onClose} />
+            </div>
+
+            <div className="p-3">
+              <label
+                htmlFor="component-code-add-action"
+                className="form-label fw-semibold"
+              >
+                JS Action 추가
+              </label>
+
+              <select
+                id="component-code-add-action"
+                aria-label="JS Action을 추가할 컴포넌트"
+                className="form-select"
+                value=""
+                onChange={(event) => addJsAction(event.target.value)}
+              >
+                <option value="">컴포넌트를 선택하세요</option>
+
+                {allComponents.map((component) => {
+                  const displayName = getComponentDisplayName(
+                    componentRegistry,
+                    component,
+                  );
+                  const hasJsAction = (component.jsActions?.length ?? 0) > 0;
+                  const label =
+                    displayName.length > 18
+                      ? `${displayName.slice(0, 18)}...`
+                      : displayName;
+                  return (
+                    <option
+                      key={component.id}
+                      value={component.id}
+                      disabled={hasJsAction}
+                    >
+                      {label} - {component.type}
+                      {hasJsAction ? " (✓)" : ""}
+                    </option>
+                  );
+                })}
+              </select>
+
+              <small className="text-muted">
+                컴포넌트를 선택하면 기본 Click JS Action이 추가됩니다.
+                <br />
+                click 외 다른 이벤트를 추가하려면 오른쪽 에디터 창을
+                이용해주세요.
+              </small>
             </div>
 
             <div className="modal-body">
@@ -176,6 +263,15 @@ export default function ComponentCodeModal({
                                 <small className="text-muted">
                                   {action.id}
                                 </small>
+
+                                <button
+                                  className="m-1 btn btn-sm btn-outline-danger"
+                                  onClick={() =>
+                                    removeJsAction(component.id, action.id)
+                                  }
+                                >
+                                  Delete
+                                </button>
                               </div>
 
                               <CodeEditor
