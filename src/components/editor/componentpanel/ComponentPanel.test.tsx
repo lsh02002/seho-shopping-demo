@@ -76,6 +76,7 @@ describe("ComponentPanel", () => {
     render(<ComponentPanel />);
     expect(screen.getByText("컴포넌트")).toBeInTheDocument();
   });
+  
   it("드래그 안내 문구를 렌더링한다", () => {
     render(<ComponentPanel />);
     expect(
