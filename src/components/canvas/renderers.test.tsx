@@ -400,10 +400,8 @@ describe("CanvasComponentRenderers", () => {
         value: "바나나",
       });
       render(<SelectRenderer component={component} />);
-
       const options = screen.getAllByRole("option");
       expect(options).toHaveLength(3);
-
       const select = screen.getByRole("combobox");
       expect(select).toHaveValue("바나나");
     });
