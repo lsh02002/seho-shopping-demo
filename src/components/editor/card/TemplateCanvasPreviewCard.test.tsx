@@ -172,7 +172,6 @@ describe("TemplateCanvasPreviewCard", () => {
     );
     const content = screen.getByTestId("canvas-component-content");
     const wrapper = content.parentElement;
-
     expect(wrapper).toHaveStyle({
       position: "absolute",
       left: "120px",
@@ -204,14 +203,12 @@ describe("TemplateCanvasPreviewCard", () => {
     );
     const content = screen.getByText("child-1");
     const containerElement = content.parentElement?.parentElement;
-
     expect(containerElement).toHaveStyle({
       display: "flex",
       flexDirection: "column",
       gap: "8px",
       position: "relative",
     });
-
     expect(container.firstElementChild).toBeInTheDocument();
   });
 
@@ -246,10 +243,8 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const containerElement =
       screen.getByText("child-1").parentElement?.parentElement;
-
     expect(containerElement).toHaveStyle({
       position: "absolute",
       left: "30px",
@@ -270,18 +265,14 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const content = screen.getByText("child-1");
-
     const grid = content.parentElement?.parentElement;
-
     expect(grid).toHaveStyle({
       display: "grid",
       gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
       gap: "12px",
       position: "relative",
     });
-
     expect(container.firstElementChild).toBeInTheDocument();
   });
 
@@ -297,9 +288,7 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const elements = screen.getAllByTestId("canvas-component-content");
-
     expect(elements.map((element) => element.dataset.componentId)).toEqual([
       "first",
       "second",
@@ -325,14 +314,10 @@ describe("TemplateCanvasPreviewCard", () => {
         type: "grid";
       }
     >;
-
     grid.props.columns = undefined;
-
     render(<TemplateCanvasPreviewCard components={[grid]} />);
-
     const gridElement =
       screen.getByText("child-1").parentElement?.parentElement;
-
     expect(gridElement).toHaveStyle({
       gridTemplateColumns: "repeat(2, minmax(0, 1fr))",
     });
@@ -357,9 +342,7 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const flex = screen.getByText("child-1").parentElement?.parentElement;
-
     expect(flex).toHaveStyle({
       display: "flex",
       flexDirection: "column",
@@ -392,19 +375,12 @@ describe("TemplateCanvasPreviewCard", () => {
         type: "flex";
       }
     >;
-
     flex.props.direction = undefined;
-
     flex.props.justifyContent = undefined;
-
     flex.props.alignItems = undefined;
-
     flex.props.gap = undefined;
-
     render(<TemplateCanvasPreviewCard components={[flex]} />);
-
     const element = screen.getByText("child-1").parentElement?.parentElement;
-
     expect(element).toHaveStyle({
       flexDirection: "row",
       justifyContent: "flex-start",
@@ -424,9 +400,7 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const elements = screen.getAllByTestId("canvas-component-content");
-
     expect(elements.map((element) => element.dataset.componentId)).toEqual([
       "first",
       "second",
@@ -450,15 +424,10 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const form = container.querySelector("form");
-
     expect(form).toBeInTheDocument();
-
     expect(form).toHaveAttribute("action", "/submit");
-
     expect(form).toHaveAttribute("method", "post");
-
     expect(form).toHaveStyle({
       display: "flex",
       flexDirection: "row",
@@ -472,18 +441,13 @@ describe("TemplateCanvasPreviewCard", () => {
     const { container } = render(
       <TemplateCanvasPreviewCard components={[createForm("form-1")]} />,
     );
-
     const form = container.querySelector("form");
-
     expect(form).not.toBeNull();
-
     const submitEvent = new Event("submit", {
       bubbles: true,
       cancelable: true,
     });
-
     form!.dispatchEvent(submitEvent);
-
     expect(submitEvent.defaultPrevented).toBe(true);
   });
 
@@ -499,9 +463,7 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     const elements = screen.getAllByTestId("canvas-component-content");
-
     expect(elements.map((element) => element.dataset.componentId)).toEqual([
       "first",
       "second",
@@ -532,11 +494,9 @@ describe("TemplateCanvasPreviewCard", () => {
         type: "form";
       }
     >;
-
     const { container } = render(
       <TemplateCanvasPreviewCard components={[formComponent]} />,
     );
-
     expect(container.querySelector("form")).toHaveAttribute("method", "post");
   });
 
@@ -552,7 +512,6 @@ describe("TemplateCanvasPreviewCard", () => {
         ]}
       />,
     );
-
     expect(screen.getByTestId("canvas-component-content")).toHaveAttribute(
       "data-component-id",
       "heading-1",
@@ -574,7 +533,6 @@ describe("TemplateCanvasPreviewCard", () => {
     );
 
     const flex = screen.getByText("child-1").parentElement?.parentElement;
-
     expect(flex).toHaveStyle({
       backgroundColor: "rgb(255, 0, 0)",
       padding: "20px",

@@ -58,9 +58,7 @@ vi.mock("../utils/componentTree", () => ({
         component.children.forEach(visit);
       }
     };
-
     components.forEach(visit);
-
     return result;
   },
 
@@ -73,7 +71,6 @@ vi.mock("../utils/componentTree", () => ({
       if (component.id === id) {
         return updater(component);
       }
-
       if ("children" in component && Array.isArray(component.children)) {
         return {
           ...component,
@@ -86,7 +83,6 @@ vi.mock("../utils/componentTree", () => ({
           }),
         } as LayoutComponent;
       }
-
       return component;
     }),
 }));

@@ -95,16 +95,13 @@ const createChild = (
 
 const createProps = (component: LayoutComponent = createComponent()) => {
   const onLayoutChange = vi.fn();
-
   const onSelect = vi.fn();
   const onEdit = vi.fn();
   const onCopy = vi.fn();
   const onDelete = vi.fn();
   const onCreate = vi.fn();
   const onDrop = vi.fn();
-
   const executeJsActions = vi.fn();
-
   return {
     previewMode: false,
     canvasWidth: 960,
@@ -153,26 +150,20 @@ describe("ContentContainer", () => {
 
   it("container를 렌더링한다", () => {
     const component = createComponent();
-
     render(<ContentContainer {...createProps(component)} />);
-
     expect(
       document.querySelector(`[data-component-id="container-1"]`),
     ).toBeInTheDocument();
-
     expect(screen.getByTestId("div-box")).toBeInTheDocument();
   });
 
   it("자식 컴포넌트를 렌더링한다", () => {
     const child1 = createChild("child-1");
     const child2 = createChild("child-2");
-
     const component = createComponent({
       children: [child1, child2],
     });
-
     render(<ContentContainer {...createProps(component)} />);
-
     expect(screen.getByTestId("child-child-1")).toBeInTheDocument();
     expect(screen.getByTestId("child-child-2")).toBeInTheDocument();
   });
@@ -181,12 +172,9 @@ describe("ContentContainer", () => {
     const component = createComponent({
       children: [createChild("child-1"), createChild("child-2")],
     });
-
     render(<ContentContainer {...createProps(component)} />);
-
     const dropZones = screen.getAllByTestId("drop-zone");
     expect(dropZones).toHaveLength(2);
-
     expect(dropZones[0]).toHaveAttribute("data-index", "0");
     expect(dropZones[1]).toHaveAttribute("data-index", "2");
   });
@@ -199,12 +187,9 @@ describe("ContentContainer", () => {
       },
       children: [createChild("child-1"), createChild("child-2")],
     });
-
     render(<ContentContainer {...createProps(component)} />);
-
     const dropZones = screen.getAllByTestId("drop-zone");
     expect(dropZones).toHaveLength(3);
-
     expect(dropZones[0]).toHaveAttribute("data-index", "0");
     expect(dropZones[1]).toHaveAttribute("data-index", "1");
     expect(dropZones[2]).toHaveAttribute("data-index", "2");
@@ -218,7 +203,6 @@ describe("ContentContainer", () => {
       },
       children: [createChild("child-1")],
     });
-
     const { getAllByTestId } = render(
       <ContentContainer
         {...createProps(component)}
@@ -226,11 +210,8 @@ describe("ContentContainer", () => {
         isMobile={true}
       />,
     );
-
     const dropZones = getAllByTestId("drop-zone");
-
     expect(dropZones).toHaveLength(2);
-
     dropZones.forEach((dropZone) => {
       expect(dropZone).toHaveAttribute("data-direction", "column");
     });
@@ -244,7 +225,6 @@ describe("ContentContainer", () => {
       },
       children: [createChild("child-1")],
     });
-
     const { getAllByTestId } = render(
       <ContentContainer
         {...createProps(component)}
@@ -252,7 +232,6 @@ describe("ContentContainer", () => {
         isMobile={false}
       />,
     );
-
     getAllByTestId("drop-zone").forEach((dropZone: HTMLElement) => {
       expect(dropZone).toHaveAttribute("data-direction", "row");
     });
@@ -262,7 +241,6 @@ describe("ContentContainer", () => {
     const component = createComponent({
       children: [createChild("child-1")],
     });
-
     const { getAllByTestId } = render(
       <ContentContainer
         {...createProps(component)}
@@ -270,7 +248,6 @@ describe("ContentContainer", () => {
         isMobile={true}
       />,
     );
-
     getAllByTestId("drop-zone").forEach((dropZone: HTMLElement) => {
       expect(dropZone).toHaveAttribute("data-direction", "column");
     });
@@ -281,17 +258,13 @@ describe("ContentContainer", () => {
       props: { direction: "column" },
       children: [createChild("child-1", { position: "absolute" })],
     });
-
     render(<ContentContainer {...createProps(component)} />);
-
     expect(screen.queryAllByTestId("drop-zone")).toHaveLength(1);
   });
 
   it("선택된 컴포넌트에 파란 outline을 적용한다", () => {
     const component = createComponent();
-
     render(<ContentContainer {...createProps(component)} isSelected />);
-
     expect(screen.getByTestId("div-box")).toHaveStyle(
       "outline: 2px solid #0d6efd; outline-offset: 2px",
     );
@@ -299,9 +272,7 @@ describe("ContentContainer", () => {
 
   it("선택되지 않은 Edit 모드에서는 dashed outline을 적용한다", () => {
     const component = createComponent();
-
     render(<ContentContainer {...createProps(component)} />);
-
     expect(screen.getByTestId("div-box")).toHaveStyle({
       outline: "1px dashed #adb5bd",
     });
@@ -309,54 +280,38 @@ describe("ContentContainer", () => {
 
   it("select 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<ContentContainer {...props} />);
-
     fireEvent.click(screen.getByTestId("select"));
-
     expect(props.onSelect).toHaveBeenCalledWith("container-1", false, false);
   });
 
   it("edit 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<ContentContainer {...props} />);
-
     fireEvent.click(screen.getByTestId("edit"));
-
     expect(props.onEdit).toHaveBeenCalledWith("container-1");
   });
 
   it("copy 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<ContentContainer {...props} />);
-
     fireEvent.click(screen.getByTestId("copy"));
-
     expect(props.onCopy).toHaveBeenCalledWith("container-1");
   });
 
   it("delete 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<ContentContainer {...props} />);
-
     fireEvent.click(screen.getByTestId("delete"));
-
     expect(props.onDelete).toHaveBeenCalledWith("container-1");
   });
 
   it("컴포넌트 클릭 시 Js Action을 실행한다", () => {
     const props = createProps();
-
     render(<ContentContainer {...props} />);
-
     const element = document.querySelector(`[data-component-id="container-1"]`);
-
     expect(element).not.toBeNull();
     fireEvent.click(element!);
-
     expect(props.executeJsActions.mock.calls[0][0]).toBe("click");
   });
 
@@ -369,13 +324,10 @@ describe("ContentContainer", () => {
         method: "post",
       },
     });
-
     const { container } = render(
       <ContentContainer {...createProps(component)} />,
     );
-
     const form = container.querySelector("form");
-
     expect(form).toBeInTheDocument();
     expect(form).toHaveAttribute("action", "/submit");
     expect(form).toHaveAttribute("method", "post");
@@ -388,22 +340,16 @@ describe("ContentContainer", () => {
         direction: "column",
       },
     });
-
     const { container } = render(
       <ContentContainer {...createProps(component)} />,
     );
-
     const form = container.querySelector("form");
-
     expect(form).not.toBeNull();
-
     const submitEvent = new Event("submit", {
       bubbles: true,
       cancelable: true,
     });
-
     form!.dispatchEvent(submitEvent);
-
     expect(submitEvent.defaultPrevented).toBe(true);
   });
 });

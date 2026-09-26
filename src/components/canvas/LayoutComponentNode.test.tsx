@@ -208,12 +208,10 @@ const createProps = (component: LayoutComponent = createHeading()) => {
   const onDrop = vi.fn();
   const onDragStart = vi.fn();
   const onDragEnd = vi.fn();
-
   const onPointerDragStart = vi.fn();
   const onPointerDragMove = vi.fn();
   const onPointerDragEnd = vi.fn();
   const onPointerDragCancel = vi.fn();
-
   return {
     previewMode: false,
     canvasWidth: 960,
@@ -255,18 +253,14 @@ describe("LayoutComponentNode", () => {
 
   it("일반 컴포넌트를 렌더링한다", () => {
     const component = createHeading();
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     expect(screen.getByTestId("component-content")).toBeInTheDocument();
     expect(screen.getByText("Hello")).toBeInTheDocument();
   });
 
   it("컴포넌트 id를 DOM에 적용한다", () => {
     const component = createHeading();
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     expect(
       document.querySelector(`[data-component-id="heading-1"]`),
     ).toBeInTheDocument();
@@ -274,14 +268,12 @@ describe("LayoutComponentNode", () => {
 
   it("선택된 컴포넌트를 DivBox에 전달한다", () => {
     const component = createHeading();
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         selectedComponentIds={["heading-1"]}
       />,
     );
-
     expect(screen.getByTestId("div-box")).toHaveAttribute(
       "data-selected",
       "true",
@@ -301,30 +293,25 @@ describe("LayoutComponentNode", () => {
         }),
       ],
     });
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         selectedComponentIds={["heading-1", "heading-2"]}
       />,
     );
-
     const divBoxes = screen.getAllByTestId("div-box");
-
     expect(divBoxes[0]).toHaveAttribute("data-selected", "false");
     expect(divBoxes[1]).toHaveAttribute("data-selected", "true");
   });
 
   it("선택되지 않은 컴포넌트는 primary selected가 아니다", () => {
     const component = createHeading({ id: "heading-1" });
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         selectedComponentIds={["other"]}
       />,
     );
-
     expect(screen.getByTestId("div-box")).toHaveAttribute(
       "data-selected",
       "false",
@@ -333,14 +320,12 @@ describe("LayoutComponentNode", () => {
 
   it("Edit 모드에서 선택된 일반 컴포넌트에 outline을 적용한다", () => {
     const component = createHeading();
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         selectedComponentIds={["heading-1"]}
       />,
     );
-
     expect(screen.getByTestId("div-box")).toHaveStyle(
       "outline: 2px solid #0d6efd",
     );
@@ -348,41 +333,29 @@ describe("LayoutComponentNode", () => {
 
   it("일반 컴포넌트 선택 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<LayoutComponentNode {...props} />);
-
     fireEvent.click(screen.getByTestId("select"));
-
     expect(props.onSelect).toHaveBeenCalledWith("heading-1", false, false);
   });
 
   it("일반 컴포넌트 edit 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<LayoutComponentNode {...props} />);
-
     fireEvent.click(screen.getByTestId("edit"));
-
     expect(props.onEdit).toHaveBeenCalledWith("heading-1");
   });
 
   it("일반 컴포넌트 copy 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<LayoutComponentNode {...props} />);
-
     fireEvent.click(screen.getByTestId("copy"));
-
     expect(props.onCopy).toHaveBeenCalledWith("heading-1");
   });
 
   it("일반 컴포넌트 delete 이벤트를 전달한다", () => {
     const props = createProps();
-
     render(<LayoutComponentNode {...props} />);
-
     fireEvent.click(screen.getByTestId("delete"));
-
     expect(props.onDelete).toHaveBeenCalledWith("heading-1");
   });
 
@@ -390,11 +363,8 @@ describe("LayoutComponentNode", () => {
     const component = createHeading({
       layout: { position: "absolute", x: 120, y: 80, zIndex: 15 },
     });
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     const element = document.querySelector('[data-component-id="heading-1"]');
-
     expect(element).toHaveStyle({
       position: "absolute",
       left: "120px",
@@ -405,9 +375,7 @@ describe("LayoutComponentNode", () => {
 
   it("일반 컴포넌트는 relative 위치를 사용한다", () => {
     const component = createHeading();
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     expect(
       document.querySelector(`[data-component-id="heading-1"]`),
     ).toHaveStyle({
@@ -417,16 +385,13 @@ describe("LayoutComponentNode", () => {
 
   it("droppedIds에 포함된 컴포넌트에 drop animation을 적용한다", () => {
     const component = createHeading();
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         droppedIds={["heading-1"]}
       />,
     );
-
     const element = document.querySelector('[data-component-id="heading-1"]');
-
     expect(element).toHaveStyle({
       transform: "translateY(-6px) scale(1.015)",
     });
@@ -434,11 +399,8 @@ describe("LayoutComponentNode", () => {
 
   it("dropped 상태가 아니면 기본 transform을 적용한다", () => {
     const component = createHeading();
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     const element = document.querySelector('[data-component-id="heading-1"]');
-
     expect(element).toHaveStyle({
       transform: "translateY(0) scale(1)",
     });
@@ -446,62 +408,48 @@ describe("LayoutComponentNode", () => {
 
   it("visible state binding이 false이면 렌더링하지 않는다", () => {
     builderValues.set("visible", false);
-
     const component = createHeading({
       stateBindings: [{ target: "visible", stateKey: "visible" }],
     });
-
     const { container } = render(
       <LayoutComponentNode {...createProps(component)} previewMode />,
     );
-
     expect(container).toBeEmptyDOMElement();
   });
 
   it("visible state binding이 true이면 렌더링한다", () => {
     builderValues.set("visible", true);
-
     const component = createHeading({
       stateBindings: [{ target: "visible", stateKey: "visible" }],
     });
-
     render(<LayoutComponentNode {...createProps(component)} previewMode />);
-
     expect(screen.getByTestId("component-content")).toBeInTheDocument();
   });
 
   it("preview에서 text state binding을 적용한다", () => {
     builderValues.set("title", "Bound Text");
-
     const component = createHeading({
       stateBindings: [{ target: "text", stateKey: "title" }],
     });
-
     render(<LayoutComponentNode {...createProps(component)} previewMode />);
-
     expect(screen.getByText("Bound Text")).toBeInTheDocument();
   });
 
   it("Edit에서는 text state binding을 적용하지 않는다", () => {
     builderValues.set("title", "Bound Text");
-
     const component = createHeading({
       stateBindings: [{ target: "text", stateKey: "title" }],
     });
-
     render(
       <LayoutComponentNode {...createProps(component)} previewMode={false} />,
     );
-
     expect(screen.getByText("Hello")).toBeInTheDocument();
     expect(screen.queryByText("Bound Text")).not.toBeInTheDocument();
   });
 
   it("container 타입은 ContentContainer로 전달한다", () => {
     const component = createContainer();
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     expect(screen.getByTestId("content-container")).toHaveAttribute(
       "data-component-id",
       "container-1",
@@ -515,20 +463,15 @@ describe("LayoutComponentNode", () => {
         createHeading({ id: "heading-1", order: 1, props: { text: "First" } }),
       ],
     });
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     const contents = screen.getAllByTestId("component-content");
-
     expect(contents[0]).toHaveTextContent("First");
     expect(contents[1]).toHaveTextContent("Second");
   });
 
   it("빈 grid는 index 0 DropZone을 렌더링한다", () => {
     const component = createGrid();
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     const dropZones = screen.getAllByTestId("drop-zone");
     expect(dropZones).toHaveLength(1);
     expect(dropZones[0]).toHaveAttribute("data-index", "0");
@@ -542,9 +485,7 @@ describe("LayoutComponentNode", () => {
         createHeading({ id: "child-2" }),
       ],
     });
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     const dropZones = screen.getAllByTestId("drop-zone");
     expect(dropZones).toHaveLength(2);
     expect(dropZones[0]).toHaveAttribute("data-index", "1");
@@ -560,28 +501,23 @@ describe("LayoutComponentNode", () => {
         }),
       ],
     });
-
     render(<LayoutComponentNode {...createProps(component)} />);
-
     expect(screen.queryAllByTestId("drop-zone")).toHaveLength(0);
   });
 
   it("Edit 모드에서 선택된 일반 컴포넌트에 drag handle을 표시한다", () => {
     const component = createHeading();
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         selectedComponentIds={["heading-1"]}
       />,
     );
-
     expect(screen.getByTestId("drag-handle")).toBeInTheDocument();
   });
 
   it("Preview 모드에서는 drag handle을 표시하지 않는다", () => {
     const component = createHeading();
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
@@ -589,7 +525,6 @@ describe("LayoutComponentNode", () => {
         previewMode={true}
       />,
     );
-
     expect(screen.queryByTestId("drag-handle")).not.toBeInTheDocument();
   });
 
@@ -597,14 +532,12 @@ describe("LayoutComponentNode", () => {
     const component = createHeading({
       layout: { position: "absolute" },
     });
-
     render(
       <LayoutComponentNode
         {...createProps(component)}
         selectedComponentIds={["heading-1"]}
       />,
     );
-
     expect(screen.queryByTestId("drag-handle")).not.toBeInTheDocument();
   });
 });

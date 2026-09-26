@@ -114,7 +114,6 @@ const creatProps = (components: LayoutComponent[] = []) => ({
 describe("BuilderCanvas", () => {
   it("Edit 모드에서 builder canvas를 렌더링한다", () => {
     const { container } = render(<BuilderCanvas {...creatProps()} />);
-
     expect(
       container.querySelector("[data-builder-canvas]"),
     ).toBeInTheDocument();
@@ -122,9 +121,7 @@ describe("BuilderCanvas", () => {
 
   it("Edit 모드에서 모든 슬라이드를 렌더링한다", () => {
     const components = [createSlide("slide1", 0), createSlide("slide2", 1)];
-
     render(<BuilderCanvas {...creatProps(components)} />);
-
     expect(screen.getAllByTestId("layout-node")).toHaveLength(2);
   });
 
@@ -133,18 +130,14 @@ describe("BuilderCanvas", () => {
       createSlide("slide2", 2, "Slide 2"),
       createSlide("slide1", 1, "Slide 1"),
     ];
-
     render(<BuilderCanvas {...creatProps(components)} />);
-
     const layoutNodes = screen.getAllByTestId("layout-node");
-
     expect(layoutNodes[0]).toHaveAttribute("data-component-id", "slide1");
     expect(layoutNodes[1]).toHaveAttribute("data-component-id", "slide2");
   });
 
   it("Edit 모드에서 첫 root Dropzone을 렌더링한다", () => {
     render(<BuilderCanvas {...creatProps()} />);
-
     const dropzone = screen.getByTestId("drop-zone");
     expect(dropzone).toHaveAttribute("data-parent-id", "root");
     expect(dropzone).toHaveAttribute("data-index", "0");
@@ -152,9 +145,7 @@ describe("BuilderCanvas", () => {
 
   it("일반 슬라이드 뒤에 root Dropzone을 렌더링한다", () => {
     const components = [createSlide("slide1", 0), createSlide("slide2", 1)];
-
     render(<BuilderCanvas {...creatProps(components)} />);
-
     const dropzones = screen.getAllByTestId("drop-zone");
     expect(dropzones).toHaveLength(3);
     expect(dropzones[0]).toHaveAttribute("data-index", "0");
@@ -167,9 +158,7 @@ describe("BuilderCanvas", () => {
       ...createSlide("slide1", 0),
       layout: { position: "absolute" },
     } as LayoutComponent;
-
     render(<BuilderCanvas {...creatProps([slide])} />);
-
     const dropzones = screen.getAllByTestId("drop-zone");
     expect(dropzones).toHaveLength(1);
   });
@@ -178,7 +167,6 @@ describe("BuilderCanvas", () => {
     const { container } = render(
       <BuilderCanvas {...creatProps([createSlide("slide1", 0)])} />,
     );
-
     expect(
       container.querySelector("[data-builder-slide-id='slide1']"),
     ).toBeInTheDocument();
@@ -190,7 +178,6 @@ describe("BuilderCanvas", () => {
       createSlide("slide-2", 1, "Slide 2"),
     ]);
     render(<BuilderCanvas {...props} previewMode={true} activeSlide={1} />);
-
     const layoutNodes = screen.getAllByTestId("layout-node");
     expect(layoutNodes).toHaveLength(1);
     expect(layoutNodes[0]).toHaveAttribute("data-component-id", "slide-2");
@@ -208,7 +195,6 @@ describe("BuilderCanvas", () => {
         activeSlide={1}
       />,
     );
-
     expect(screen.getByText("2 / 2")).toBeInTheDocument();
   });
 
@@ -219,14 +205,12 @@ describe("BuilderCanvas", () => {
         previewMode={true}
       />,
     );
-
     expect(screen.queryByRole("button", { name: "←" })).not.toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "→" })).not.toBeInTheDocument();
   });
 
   it("다음 버튼 클릭 시 다음 슬라이드 index를 설정한다", () => {
     const setActiveSlide = vi.fn();
-
     render(
       <BuilderCanvas
         {...creatProps([createSlide("slide-1", 0), createSlide("slide-2", 1)])}
@@ -234,18 +218,15 @@ describe("BuilderCanvas", () => {
         setActiveSlide={setActiveSlide}
       />,
     );
-
     const nextButton = screen.getByRole("button", { name: "→" });
     fireEvent.click(nextButton);
     expect(setActiveSlide).toHaveBeenCalledTimes(1);
-
     const updater = setActiveSlide.mock.calls[0][0];
     expect(updater(0)).toBe(1);
   });
 
   it("마지막 슬라이드에서 다음 이동 시 첫 슬라이드로 순환한다", () => {
     const setActiveSlide = vi.fn();
-
     render(
       <BuilderCanvas
         {...creatProps([createSlide("slide-1", 0), createSlide("slide-2", 1)])}
@@ -254,18 +235,15 @@ describe("BuilderCanvas", () => {
         setActiveSlide={setActiveSlide}
       />,
     );
-
     const nextButton = screen.getByRole("button", { name: "→" });
     fireEvent.click(nextButton);
     expect(setActiveSlide).toHaveBeenCalledTimes(1);
-
     const updater = setActiveSlide.mock.calls[0][0];
     expect(updater(1)).toBe(0);
   });
 
   it("첫 슬라이드에서 이전 이동 시 마지막 슬라이드로 순환한다", () => {
     const setActiveSlide = vi.fn();
-
     render(
       <BuilderCanvas
         {...creatProps([
@@ -277,10 +255,8 @@ describe("BuilderCanvas", () => {
         setActiveSlide={setActiveSlide}
       />,
     );
-
     const prevButton = screen.getByRole("button", { name: "←" });
     fireEvent.click(prevButton);
-
     const updater = setActiveSlide.mock.calls[0][0];
     expect(updater(0)).toBe(2);
   });
@@ -292,7 +268,6 @@ describe("BuilderCanvas", () => {
         previewMode={true}
       />,
     );
-
     expect(mocks.resetBuilderState).toHaveBeenCalledTimes(1);
   });
 
@@ -303,7 +278,6 @@ describe("BuilderCanvas", () => {
         previewMode={false}
       />,
     );
-
     expect(mocks.resetBuilderState).not.toHaveBeenCalled();
   });
 
@@ -313,9 +287,7 @@ describe("BuilderCanvas", () => {
         {...creatProps([createSlide("slide-1", 0), createSlide("slide-2", 1)])}
       />,
     );
-
     expect(mocks.setBuilderSlideControls).toHaveBeenCalledTimes(1);
-
     const controls = mocks.setBuilderSlideControls.mock.calls[0][0];
     expect(controls.prevSlide).toEqual(expect.any(Function));
     expect(controls.nextSlide).toEqual(expect.any(Function));
@@ -324,7 +296,6 @@ describe("BuilderCanvas", () => {
 
   it("gotoSlide은 지정한 슬라이드로 이동한다", () => {
     const setActiveSlide = vi.fn();
-
     render(
       <BuilderCanvas
         {...creatProps([
@@ -335,16 +306,13 @@ describe("BuilderCanvas", () => {
         setActiveSlide={setActiveSlide}
       />,
     );
-
     const controls = mocks.setBuilderSlideControls.mock.calls[0][0];
     controls.goToSlide(2);
-
     expect(setActiveSlide).toHaveBeenCalledWith(2);
   });
 
   it("gotoSlide은 음수를 0으로 보정한다", () => {
     const setActiveSlide = vi.fn();
-
     render(
       <BuilderCanvas
         {...creatProps([
@@ -355,16 +323,13 @@ describe("BuilderCanvas", () => {
         setActiveSlide={setActiveSlide}
       />,
     );
-
     const controls = mocks.setBuilderSlideControls.mock.calls[0][0];
     controls.goToSlide(-10);
-
     expect(setActiveSlide).toHaveBeenCalledWith(0);
   });
 
   it("gotoSlide은 최대 슬라이드 수를 초과하면 마지막 슬라이드로 보정한다", () => {
     const setActiveSlide = vi.fn();
-
     render(
       <BuilderCanvas
         {...creatProps([
@@ -375,10 +340,8 @@ describe("BuilderCanvas", () => {
         setActiveSlide={setActiveSlide}
       />,
     );
-
     const controls = mocks.setBuilderSlideControls.mock.calls[0][0];
     controls.goToSlide(100);
-
     expect(setActiveSlide).toHaveBeenCalledWith(2);
   });
 
@@ -390,7 +353,6 @@ describe("BuilderCanvas", () => {
         activeSlide={100}
       />,
     );
-
     expect(screen.getByTestId("layout-node")).toHaveAttribute(
       "data-component-id",
       "slide-2",
@@ -402,10 +364,8 @@ describe("BuilderCanvas", () => {
     const { unmount } = render(
       <BuilderCanvas {...creatProps([createSlide("slide-1", 0)])} />,
     );
-
     mocks.setBuilderSlideControls.mockClear();
     unmount();
-
     expect(mocks.setBuilderSlideControls).toHaveBeenCalledWith(null);
   });
 });
