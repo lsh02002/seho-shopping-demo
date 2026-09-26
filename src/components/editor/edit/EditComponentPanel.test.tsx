@@ -207,72 +207,52 @@ const createComponent = (
 
 const createProps = (overrides: Record<string, unknown> = {}) => {
   const component = createComponent();
-
   return {
     components: [component],
     isMobile: false,
     showEditModal: true,
     setShowEditModal: vi.fn(),
-
     draftComponent: component,
     updateDraftComponent: vi.fn(),
-
     selectedComponentIds: ["button-1"],
-
     editorSyncKey: 0,
-
     editType: "button" as const,
     editComponentName: "테스트 버튼",
-
     editStyle: {
       backgroundColor: "red",
     } satisfies CSSProperties,
     setEditStyle: vi.fn(),
-
     editContentStyle: {
       color: "white",
     } satisfies CSSProperties,
     setEditContentStyle: vi.fn(),
-
     editCustomCss: "& { color: blue; }",
     setEditCustomCss: vi.fn(),
-
     resetEditPanelToSelected: vi.fn(),
-
     favoriteComponents: [],
     addSelectedComponentToFavorites: vi.fn(),
     insertFavoriteComponent: vi.fn(),
     removeFavoriteComponent: vi.fn(),
-
     editLayout: {
       position: "relative",
     } satisfies ComponentLayout,
     setEditLayout: vi.fn(),
     onLayoutChange: vi.fn(),
-
     templateFiles: [],
     setTemplateFiles: vi.fn(),
-
     selectedTemplateId: null,
     setSelectedTemplateId: vi.fn(),
-
     onImmediateChange: vi.fn(),
-
     onStyleApply: vi.fn(),
-
     onCustomCssApply: vi.fn(),
-
     saveEditedComponent: vi.fn(),
-
     positionParentOptions: [
       {
         id: "parent-1",
         label: "Parent 1",
       },
     ],
-
     onPositionParentChange: vi.fn(),
-
     ...overrides,
   };
 };
