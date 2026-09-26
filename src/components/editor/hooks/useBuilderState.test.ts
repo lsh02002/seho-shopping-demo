@@ -4,15 +4,12 @@ import { useBuilderState } from "./useBuilderState";
 
 const mocks = vi.hoisted(() => {
   let listener: (() => void) | null = null;
-
   const state = {
     count: 1,
   };
-
   const builderState = {
     subscribe: vi.fn((callback: () => void) => {
       listener = callback;
-
       return vi.fn();
     }),
     all: vi.fn(() => ({
