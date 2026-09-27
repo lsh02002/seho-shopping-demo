@@ -115,8 +115,6 @@ function SlideNavigatorPanel({
           event.preventDefault();
           event.stopPropagation();
 
-          event.dataTransfer.dropEffect = "move";
-
           setActiveDropIndex(index);
         }}
         onDragLeave={(event) => {
