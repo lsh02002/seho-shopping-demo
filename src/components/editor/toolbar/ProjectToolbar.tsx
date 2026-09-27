@@ -169,31 +169,33 @@ function ProjectToolbar({
           🆕 새프로젝트
         </button>
 
-        <button
-          type="button"
-          className="btn btn-success btn-sm"
-          onClick={onSaveProject}
-          title="Ctrl + S"
-        >
-          💾 프로젝트저장
-        </button>
+        <div className="position-relative">
+          <button
+            type="button"
+            className="btn btn-success btn-sm"
+            onClick={onSaveProject}
+            title="Ctrl + S"
+          >
+            💾 프로젝트저장
+          </button>
 
-        {hasUnsavedChanges && (
-          <span
-            title="저장되지 않은 변경사항 있음"
-            style={{
-              position: "absolute",
-              top: -4,
-              right: -4,
-              width: 9,
-              height: 9,
-              backgroundColor: "#dc3545",
-              borderRadius: "50%",
-              border: "2px solid white",
-              pointerEvents: "none",
-            }}
-          />
-        )}
+          {hasUnsavedChanges && (
+            <span
+              title="저장되지 않은 변경사항 있음"
+              style={{
+                position: "absolute",
+                top: -4,
+                right: -4,
+                width: 9,
+                height: 9,
+                backgroundColor: "#dc3545",
+                borderRadius: "50%",
+                border: "2px solid white",
+                pointerEvents: "none",
+              }}
+            />
+          )}
+        </div>
 
         <label
           className="btn btn-outline-success btn-sm mb-0"
