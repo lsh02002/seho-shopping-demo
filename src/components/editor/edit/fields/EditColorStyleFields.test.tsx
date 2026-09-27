@@ -82,24 +82,13 @@ describe("EditColorStyleFields", () => {
     expect(container.firstElementChild).not.toHaveClass("col-md-6");
   });
 
-  it("ApplyButton을 렌더링한다", () => {
+  it("color input에서 포커스를 잃으면 onApply를 호출한다", () => {
     const props = createProps();
-    render(<EditColorStyleFields {...props} />);
-    expect(
-      screen.getByRole("button", {
-        name: "apply",
-      }),
-    ).toBeInTheDocument();
-  });
-
-  it("ApplyButton을 클릭하면 onApply를 호출한다", () => {
-    const props = createProps();
-    render(<EditColorStyleFields {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "apply",
-      }),
-    );
+    const { container } = render(<EditColorStyleFields {...props} />);
+    const input = container.querySelector(
+      'input[type="color"]',
+    ) as HTMLInputElement;
+    fireEvent.blur(input);
     expect(props.onApply).toHaveBeenCalledTimes(1);
   });
 

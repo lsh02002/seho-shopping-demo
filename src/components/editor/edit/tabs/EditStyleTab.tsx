@@ -100,6 +100,34 @@ function EditStyleTab({
 
   return (
     <div className="row g-3">
+      <EditColorStyleFields
+        label="배경색"
+        value={
+          typeof backgroundStyle.backgroundColor === "string"
+            ? backgroundStyle.backgroundColor
+            : "#ffffff"
+        }
+        onChange={(value) => {
+          hideResizeMessage();
+          updateBackgroundStyle("backgroundColor", value);
+        }}
+        onApply={() => applyBackgroundStyle("backgroundColor")}
+      />
+
+      <EditColorStyleFields
+        label="글자색"
+        value={
+          typeof editContentStyle.color === "string"
+            ? editContentStyle.color
+            : "#000000"
+        }
+        onChange={(value) => {
+          hideResizeMessage();
+          updateContentStyle("color", value);
+        }}
+        onApply={() => onApply("contentStyle", "color", editContentStyle.color)}
+      />
+
       <EditWidthFields
         editLayout={editLayout}
         setEditLayout={setEditLayout}
@@ -142,34 +170,6 @@ function EditStyleTab({
         onApply={() =>
           onApply("contentStyle", "padding", editContentStyle.padding)
         }
-      />
-
-      <EditColorStyleFields
-        label="배경색"
-        value={
-          typeof backgroundStyle.backgroundColor === "string"
-            ? backgroundStyle.backgroundColor
-            : "#ffffff"
-        }
-        onChange={(value) => {
-          hideResizeMessage();
-          updateBackgroundStyle("backgroundColor", value);
-        }}
-        onApply={() => applyBackgroundStyle("backgroundColor")}
-      />
-
-      <EditColorStyleFields
-        label="글자색"
-        value={
-          typeof editContentStyle.color === "string"
-            ? editContentStyle.color
-            : "#000000"
-        }
-        onChange={(value) => {
-          hideResizeMessage();
-          updateContentStyle("color", value);
-        }}
-        onApply={() => onApply("contentStyle", "color", editContentStyle.color)}
       />
 
       <EditTextStyleFields
