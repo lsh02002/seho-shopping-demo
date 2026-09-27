@@ -138,8 +138,7 @@ function SlideNavigatorPanel({
         style={{
           position: "relative",
           width: "100%",
-          height: active ? 14 : 8,
-          transition: "height 120ms ease",
+          height: active ? 14 : 8,          
         }}
       >
         <div
