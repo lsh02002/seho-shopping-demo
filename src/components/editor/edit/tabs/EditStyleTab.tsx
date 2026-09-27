@@ -306,7 +306,7 @@ function EditStyleTab({
       <EditSelectStyleFields
         label="배경 반복"
         colClassName="col-md-12"
-        value={String(backgroundStyle.backgroundRepeat ?? "no-repeat")}
+        value={String(backgroundStyle.backgroundRepeat ?? "repeat")}
         options={[
           { value: "no-repeat", label: "반복 안함" },
           { value: "repeat", label: "반복" },
