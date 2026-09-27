@@ -106,6 +106,44 @@ vi.mock("../fields/EditTextStyleFields", () => ({
   ),
 }));
 
+vi.mock("../fields/EditSelectStyleFields", () => ({
+  default: ({
+    label,
+    value,
+    options,
+    onChange,
+    onApply,
+  }: {
+    label: string;
+    value: string;
+    options: {
+      value: string;
+      label: string;
+    }[];
+    onChange: (value: string) => void;
+    onApply: (value: string) => void;
+  }) => (
+    <div data-testid={`select-${label}`}>
+      <span>{value}</span>
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(event) => {
+          const nextValue = event.target.value;
+          onChange(nextValue);
+          onApply(nextValue);
+        }}
+      >
+        {options.map((option) => (
+          <option key={option.value} value={option.value}>
+            {option.label}
+          </option>
+        ))}
+      </select>
+    </div>
+  ),
+}));
+
 vi.mock("../fields/EditColorStyleFields", () => ({
   default: ({
     label,
@@ -120,67 +158,16 @@ vi.mock("../fields/EditColorStyleFields", () => ({
   }) => (
     <div data-testid={`color-${label}`}>
       <span>{value}</span>
-
-      <button
-        type="button"
-        onClick={() => onChange(label === "배경색" ? "#111111" : "#222222")}
-      >
-        change-{label}
-      </button>
-
-      <button type="button" onClick={onApply}>
-        apply-{label}
-      </button>
-    </div>
-  ),
-}));
-
-vi.mock("../fields/EditSelectStyleFields", () => ({
-  default: ({
-    label,
-    value,
-    options,
-    colClassName,
-    onChange,
-    onApply,
-  }: {
-    label: string;
-    value: string;
-    options: {
-      value: string;
-      label: string;
-    }[];
-    colClassName?: string;
-    onChange: (value: string) => void;
-    onApply: () => void;
-  }) => (
-    <div
-      data-testid={`select-${label}`}
-      data-options={JSON.stringify(options)}
-      data-col={colClassName ?? ""}
-    >
-      <span>{value}</span>
-
-      <button
-        type="button"
-        onClick={() =>
-          onChange(
-            label === "Text Align"
-              ? "center"
-              : label === "배경 크기"
-                ? "contain"
-                : label === "배경 위치"
-                  ? "top"
-                  : "repeat",
-          )
-        }
-      >
-        change-{label}
-      </button>
-
-      <button type="button" onClick={onApply}>
-        apply-{label}
-      </button>
+      <input
+        type="color"
+        aria-label={label}
+        value={value}
+        onChange={(event) => {
+          const nextValue = event.target.value;
+          onChange(nextValue);
+        }}
+        onBlur={onApply}
+      />
     </div>
   ),
 }));
@@ -308,11 +295,13 @@ describe("EditStyleTab", () => {
   it("글자색 변경 시 contentStyle을 변경한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-글자색",
-      }),
-    );
+    const input = screen.getByTestId("color-글자색").querySelector("input");
+    expect(input).not.toBeNull();
+    fireEvent.change(input!, {
+      target: {
+        value: "#222222",
+      },
+    });
     expect(runStyleUpdater(props.setEditContentStyle, {})).toEqual({
       color: "#222222",
     });
@@ -321,10 +310,15 @@ describe("EditStyleTab", () => {
   it("Text Align 변경 시 contentStyle을 변경한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-Text Align",
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "Text Align",
       }),
+      {
+        target: {
+          value: "center",
+        },
+      },
     );
     expect(runStyleUpdater(props.setEditContentStyle, {})).toEqual({
       textAlign: "center",
@@ -337,11 +331,13 @@ describe("EditStyleTab", () => {
     });
     render(<EditStyleTab {...props} />);
     expect(screen.getByTestId("color-배경색")).toHaveTextContent("#bbbbbb");
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-배경색",
-      }),
-    );
+    const input = screen.getByTestId("color-배경색").querySelector("input");
+    expect(input).not.toBeNull();
+    fireEvent.change(input!, {
+      target: {
+        value: "#111111",
+      },
+    });
     expect(props.setEditStyle).not.toHaveBeenCalled();
     expect(runStyleUpdater(props.setEditContentStyle, {})).toEqual({
       backgroundColor: "#111111",
@@ -354,11 +350,13 @@ describe("EditStyleTab", () => {
     });
     render(<EditStyleTab {...props} />);
     expect(screen.getByTestId("color-배경색")).toHaveTextContent("#aaaaaa");
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-배경색",
-      }),
-    );
+    const input = screen.getByTestId("color-배경색").querySelector("input");
+    expect(input).not.toBeNull();
+    fireEvent.change(input!, {
+      target: {
+        value: "#111111",
+      },
+    });
     expect(props.setEditContentStyle).not.toHaveBeenCalled();
     expect(runStyleUpdater(props.setEditStyle, {})).toEqual({
       backgroundColor: "#111111",
@@ -427,11 +425,9 @@ describe("EditStyleTab", () => {
   it("일반 컴포넌트 배경색 적용 시 contentStyle target을 사용한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "apply-배경색",
-      }),
-    );
+    const input = screen.getByTestId("color-배경색").querySelector("input");
+    expect(input).not.toBeNull();
+    fireEvent.blur(input!);
     expect(props.onApply).toHaveBeenCalledWith(
       "contentStyle",
       "backgroundColor",
@@ -444,11 +440,9 @@ describe("EditStyleTab", () => {
       isParentComponent: true,
     });
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "apply-배경색",
-      }),
-    );
+    const input = screen.getByTestId("color-배경색").querySelector("input");
+    expect(input).not.toBeNull();
+    fireEvent.blur(input!);
     expect(props.onApply).toHaveBeenCalledWith(
       "style",
       "backgroundColor",
@@ -471,18 +465,23 @@ describe("EditStyleTab", () => {
     );
   });
 
-  it("Text Align 적용 시 현재 값을 전달한다", () => {
+  it("Text Align 변경 시 선택한 값을 적용한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "apply-Text Align",
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "Text Align",
       }),
+      {
+        target: {
+          value: "center",
+        },
+      },
     );
     expect(props.onApply).toHaveBeenCalledWith(
       "contentStyle",
       "textAlign",
-      "left",
+      "center",
     );
   });
 
@@ -512,43 +511,73 @@ describe("EditStyleTab", () => {
     );
   });
 
-  it("배경 크기를 변경한다", () => {
+  it("배경 크기를 변경하고 적용한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-배경 크기",
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "배경 크기",
       }),
+      {
+        target: {
+          value: "auto",
+        },
+      },
     );
     expect(runStyleUpdater(props.setEditContentStyle, {})).toEqual({
-      backgroundSize: "contain",
+      backgroundSize: "auto",
     });
+    expect(props.onApply).toHaveBeenCalledWith(
+      "contentStyle",
+      "backgroundSize",
+      "auto",
+    );
   });
 
-  it("배경 위치를 변경한다", () => {
+  it("배경 위치를 변경하고 적용한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-배경 위치",
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "배경 위치",
       }),
+      {
+        target: {
+          value: "bottom",
+        },
+      },
     );
     expect(runStyleUpdater(props.setEditContentStyle, {})).toEqual({
-      backgroundPosition: "top",
+      backgroundPosition: "bottom",
     });
+    expect(props.onApply).toHaveBeenCalledWith(
+      "contentStyle",
+      "backgroundPosition",
+      "bottom",
+    );
   });
 
-  it("배경 반복을 변경한다", () => {
+  it("배경 반복을 변경하고 적용한다", () => {
     const props = createProps();
     render(<EditStyleTab {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "change-배경 반복",
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "배경 반복",
       }),
+      {
+        target: {
+          value: "repeat-x",
+        },
+      },
     );
     expect(runStyleUpdater(props.setEditContentStyle, {})).toEqual({
-      backgroundRepeat: "repeat",
+      backgroundRepeat: "repeat-x",
     });
+    expect(props.onApply).toHaveBeenCalledWith(
+      "contentStyle",
+      "backgroundRepeat",
+      "repeat-x",
+    );
   });
 
   it("스타일 변경 시 resize 메시지를 숨긴다", () => {

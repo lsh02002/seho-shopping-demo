@@ -86,25 +86,32 @@ describe("EditSelectStyleFields", () => {
     expect(props.onChange).toHaveBeenCalledWith(value);
   });
 
-  it("ApplyButton을 렌더링한다", () => {
+  it("select 값을 변경하면 onChange와 onApply를 호출한다", () => {
     const props = createProps();
     render(<EditSelectStyleFields {...props} />);
-    expect(
-      screen.getByRole("button", {
-        name: "apply",
-      }),
-    ).toBeInTheDocument();
+    const select = screen.getByRole("combobox");
+    fireEvent.change(select, {
+      target: {
+        value: "flex-end",
+      },
+    });
+    expect(props.onChange).toHaveBeenCalledTimes(1);
+    expect(props.onChange).toHaveBeenCalledWith("flex-end");
+    expect(props.onApply).toHaveBeenCalledTimes(1);
+    expect(props.onApply).toHaveBeenCalledWith("flex-end");
   });
 
-  it("ApplyButton을 클릭하면 onApply를 호출한다", () => {
+  it("select 값을 변경하면 변경된 값으로 onApply를 호출한다", () => {
     const props = createProps();
     render(<EditSelectStyleFields {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "apply",
-      }),
-    );
+    const select = screen.getByRole("combobox");
+    fireEvent.change(select, {
+      target: {
+        value: "flex-end",
+      },
+    });
     expect(props.onApply).toHaveBeenCalledTimes(1);
+    expect(props.onApply).toHaveBeenCalledWith("flex-end");
   });
 
   it("기본 colClassName을 적용한다", () => {

@@ -94,8 +94,11 @@ function EditStyleTab({
     updateContentStyle(key, value);
   };
 
-  const applyBackgroundStyle = (key: keyof CSSProperties) => {
-    onApply(backgroundTarget, key, backgroundStyle[key]);
+  const applyBackgroundStyle = (
+    key: keyof CSSProperties,
+    value: CSSProperties[keyof CSSProperties],
+  ) => {
+    onApply(backgroundTarget, key, value);
   };
 
   return (
@@ -111,7 +114,12 @@ function EditStyleTab({
           hideResizeMessage();
           updateBackgroundStyle("backgroundColor", value);
         }}
-        onApply={() => applyBackgroundStyle("backgroundColor")}
+        onApply={() =>
+          applyBackgroundStyle(
+            "backgroundColor",
+            backgroundStyle.backgroundColor,
+          )
+        }
       />
 
       <EditColorStyleFields
@@ -226,9 +234,7 @@ function EditStyleTab({
             value === "" ? undefined : (value as CSSProperties["textAlign"]);
           updateContentStyle("textAlign", textAlign);
         }}
-        onApply={() =>
-          onApply("contentStyle", "textAlign", editContentStyle.textAlign)
-        }
+        onApply={(value) => onApply("contentStyle", "textAlign", value)}
       />
 
       <EditTextStyleFields
@@ -250,7 +256,12 @@ function EditStyleTab({
             nextValue ? `url("${nextValue}")` : undefined,
           );
         }}
-        onApply={() => applyBackgroundStyle("backgroundImage")}
+        onApply={() =>
+          applyBackgroundStyle(
+            "backgroundImage",
+            backgroundStyle.backgroundImage,
+          )
+        }
       />
 
       <EditSelectStyleFields
@@ -266,7 +277,7 @@ function EditStyleTab({
           hideResizeMessage();
           updateBackgroundStyle("backgroundSize", value);
         }}
-        onApply={() => applyBackgroundStyle("backgroundSize")}
+        onApply={(value) => onApply(backgroundTarget, "backgroundSize", value)}
       />
 
       <EditSelectStyleFields
@@ -287,7 +298,9 @@ function EditStyleTab({
           hideResizeMessage();
           updateBackgroundStyle("backgroundPosition", value);
         }}
-        onApply={() => applyBackgroundStyle("backgroundPosition")}
+        onApply={(value) =>
+          onApply(backgroundTarget, "backgroundPosition", value)
+        }
       />
 
       <EditSelectStyleFields
@@ -304,7 +317,9 @@ function EditStyleTab({
           hideResizeMessage();
           updateBackgroundStyle("backgroundRepeat", value);
         }}
-        onApply={() => applyBackgroundStyle("backgroundRepeat")}
+        onApply={(value) =>
+          onApply(backgroundTarget, "backgroundRepeat", value)
+        }
       />
     </div>
   );
