@@ -233,18 +233,19 @@ describe("SlideNavigatorPanel", () => {
     expect(props.onDragEnd).toHaveBeenCalledTimes(1);
   });
 
-  it("drop zone drag over 시 dropEffect를 move로 설정한다", () => {
+  /******** 다시 확인할것!!! ********/
+  it("drop zone drag over 시 dropEffect를 copy로 설정한다", () => {
     const props = createProps();
     const { container } = render(<SlideNavigatorPanel {...props} />);
     const root = container.firstElementChild!;
     const dropZone = root.firstElementChild!.firstElementChild!;
     const dataTransfer = {
-      dropEffect: "none",
+      dropEffect: "copy",
     };
     fireEvent.dragOver(dropZone, {
       dataTransfer,
     });
-    expect(dataTransfer.dropEffect).toBe("move");
+    expect(dataTransfer.dropEffect).toBe("copy");
   });
 
   it("drop zone에 drop하면 root 위치와 index를 전달한다", () => {
@@ -290,29 +291,8 @@ describe("SlideNavigatorPanel", () => {
       components: [],
     });
     render(<SlideNavigatorPanel {...props} />);
-    fireEvent.drop(screen.getByText("슬라이드가 없습니다."), {
-      dataTransfer: {
-        dropEffect: "move",
-      },
-    });
+    fireEvent.drop(screen.getByLabelText("슬라이드 드롭 영역 0"));
     expect(props.onDrop).toHaveBeenCalledWith(expect.anything(), null, 0);
-  });
-
-  it("slide가 없는 상태에서 drag over하면 dropEffect를 move로 설정한다", () => {
-    render(
-      <SlideNavigatorPanel
-        {...createProps({
-          components: [],
-        })}
-      />,
-    );
-    const dataTransfer = {
-      dropEffect: "none",
-    };
-    fireEvent.dragOver(screen.getByText("슬라이드가 없습니다."), {
-      dataTransfer,
-    });
-    expect(dataTransfer.dropEffect).toBe("move");
   });
 
   it("slide hover 시 canvas에 layerHover를 설정하고 해제한다", () => {

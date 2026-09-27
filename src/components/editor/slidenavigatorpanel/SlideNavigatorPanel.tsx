@@ -105,6 +105,7 @@ function SlideNavigatorPanel({
 
     return (
       <div
+        aria-label={`슬라이드 드롭 영역 ${index}`}
         onDragEnter={(event) => {
           event.preventDefault();
           event.stopPropagation();
@@ -305,32 +306,23 @@ function SlideNavigatorPanel({
       {slides.length > 0 && renderDropZone(slides.length)}
 
       {slides.length === 0 && (
-        <div
-          onDragOver={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            event.dataTransfer.dropEffect = "move";
-          }}
-          onDrop={(event) => {
-            event.preventDefault();
-            event.stopPropagation();
-
-            onDrop(event, null, 0);
-          }}
-          className="text-secondary text-center"
-          style={{
-            width: "100%",
-            minHeight: 100,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            fontSize: 12,
-            padding: 20,
-          }}
-        >
-          슬라이드가 없습니다.
-        </div>
+        <>
+          <div
+            className="text-secondary text-center"
+            style={{
+              width: "100%",
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+              fontSize: 12,
+              margin: "8px 0",
+              borderRadius: 9999,
+            }}
+          >
+            슬라이드가 없습니다.
+          </div>
+          {renderDropZone(0)}
+        </>
       )}
     </div>
   );
