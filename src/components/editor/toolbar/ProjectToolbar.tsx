@@ -159,41 +159,41 @@ function ProjectToolbar({
         </button>
       </div>
 
-      <div className="d-flex align-items-center gap-1 pe-2 border-end">
-        <div style={{ position: "relative" }}>
-          <button
-            type="button"
-            className="btn btn-success btn-sm"
-            onClick={onCreateNewProject}
-            title="Ctrl + N"
-          >
-            🆕 새프로젝트
-          </button>
-          <button
-            type="button"
-            className="btn btn-success btn-sm"
-            onClick={onSaveProject}
-            title="Ctrl + S"
-          >
-            💾 프로젝트저장
-          </button>
-          {hasUnsavedChanges && (
-            <span
-              title="저장되지 않은 변경사항 있음"
-              style={{
-                position: "absolute",
-                top: -4,
-                right: -4,
-                width: 9,
-                height: 9,
-                backgroundColor: "#dc3545",
-                borderRadius: "50%",
-                border: "2px solid white",
-                pointerEvents: "none",
-              }}
-            />
-          )}
-        </div>
+      <div className="d-flex align-items-center gap-1 pe-2 border-end flex-wrap">
+        <button
+          type="button"
+          className="btn btn-success btn-sm"
+          onClick={onCreateNewProject}
+          title="Ctrl + N"
+        >
+          🆕 새프로젝트
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-success btn-sm"
+          onClick={onSaveProject}
+          title="Ctrl + S"
+        >
+          💾 프로젝트저장
+        </button>
+
+        {hasUnsavedChanges && (
+          <span
+            title="저장되지 않은 변경사항 있음"
+            style={{
+              position: "absolute",
+              top: -4,
+              right: -4,
+              width: 9,
+              height: 9,
+              backgroundColor: "#dc3545",
+              borderRadius: "50%",
+              border: "2px solid white",
+              pointerEvents: "none",
+            }}
+          />
+        )}
 
         <label
           className="btn btn-outline-success btn-sm mb-0"
