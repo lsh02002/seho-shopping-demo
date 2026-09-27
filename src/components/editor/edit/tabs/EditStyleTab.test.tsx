@@ -181,6 +181,8 @@ const createProps = (
   overrides: {
     editStyle?: CSSProperties;
     editContentStyle?: CSSProperties;
+    savedStyle?: CSSProperties;
+    savedContentStyle?: CSSProperties;
     isParentComponent?: boolean;
   } = {},
 ) => ({
@@ -207,6 +209,29 @@ const createProps = (
     backgroundRepeat: "repeat",
   },
   setEditContentStyle: vi.fn(),
+
+  savedStyle: overrides.savedStyle ?? {
+    backgroundColor: "#aaaaaa",
+    backgroundImage: 'url("https://parent.com/image.png")',
+    backgroundSize: "cover",
+    backgroundPosition: "center",
+    backgroundRepeat: "repeat",
+  },
+
+  savedContentStyle: overrides.savedContentStyle ?? {
+    margin: "16px",
+    padding: "8px",
+    backgroundColor: "#bbbbbb",
+    color: "#333333",
+    border: "1px solid #ddd",
+    borderRadius: "8px",
+    fontSize: "16px",
+    textAlign: "left",
+    backgroundImage: 'url("https://content.com/image.png")',
+    backgroundSize: "contain",
+    backgroundPosition: "top",
+    backgroundRepeat: "repeat",
+  },
   editLayout: {
     widthMode: "auto",
     heightMode: "auto",
@@ -501,14 +526,12 @@ describe("EditStyleTab", () => {
     expect(screen.getByTestId("select-배경 위치")).toHaveTextContent("center");
   });
 
-  it("배경 반복 기본값은 no-repeat이다", () => {
+  it("배경 반복 기본값은 repeat이다", () => {
     const props = createProps({
       editContentStyle: {},
     });
     render(<EditStyleTab {...props} />);
-    expect(screen.getByTestId("select-배경 반복")).toHaveTextContent(
-      "no-repeat",
-    );
+    expect(screen.getByTestId("select-배경 반복")).toHaveTextContent("repeat");
   });
 
   it("배경 크기를 변경하고 적용한다", () => {

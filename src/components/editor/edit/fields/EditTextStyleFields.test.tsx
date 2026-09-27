@@ -19,6 +19,7 @@ afterEach(() => {
 const createProps = () => ({
   label: "글꼴 크기",
   value: "16px",
+  savedValue: "16px",
   placeholder: "예: 16px",
   onChange: vi.fn(),
   onApply: vi.fn(),
@@ -151,5 +152,27 @@ describe("EditTextStyleFields", () => {
     render(<EditTextStyleFields {...props} />);
     expect(screen.getByText("글꼴")).toBeInTheDocument();
     expect(screen.getByDisplayValue("Arial")).toBeInTheDocument();
+  });
+
+  it("현재 값과 저장된 값이 다르면 저장되지 않은 변경 표시를 렌더링한다", () => {
+    const props = {
+      ...createProps(),
+      value: "24px",
+      savedValue: "16px",
+    };
+    render(<EditTextStyleFields {...props} />);
+    expect(screen.getByLabelText("저장되지 않은 변경사항")).toBeInTheDocument();
+  });
+
+  it("현재 값과 저장된 값이 같으면 저장되지 않은 변경 표시를 렌더링하지 않는다", () => {
+    const props = {
+      ...createProps(),
+      value: "16px",
+      savedValue: "16px",
+    };
+    render(<EditTextStyleFields {...props} />);
+    expect(
+      screen.queryByLabelText("저장되지 않은 변경사항"),
+    ).not.toBeInTheDocument();
   });
 });
