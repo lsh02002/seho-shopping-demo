@@ -33,7 +33,6 @@ const createProps = () => ({
       label: "끝",
     },
   ],
-  onChange: vi.fn(),
   onApply: vi.fn(),
 });
 
@@ -71,8 +70,8 @@ describe("EditSelectStyleFields", () => {
         value: "flex-end",
       },
     });
-    expect(props.onChange).toHaveBeenCalledTimes(1);
-    expect(props.onChange).toHaveBeenCalledWith("flex-end");
+    expect(props.onApply).toHaveBeenCalledTimes(1);
+    expect(props.onApply).toHaveBeenCalledWith("flex-end");
   });
 
   it.each(["flex-start", "center", "flex-end"])("%s 값을 전달한다", (value) => {
@@ -83,22 +82,7 @@ describe("EditSelectStyleFields", () => {
         value,
       },
     });
-    expect(props.onChange).toHaveBeenCalledWith(value);
-  });
-
-  it("select 값을 변경하면 onChange와 onApply를 호출한다", () => {
-    const props = createProps();
-    render(<EditSelectStyleFields {...props} />);
-    const select = screen.getByRole("combobox");
-    fireEvent.change(select, {
-      target: {
-        value: "flex-end",
-      },
-    });
-    expect(props.onChange).toHaveBeenCalledTimes(1);
-    expect(props.onChange).toHaveBeenCalledWith("flex-end");
-    expect(props.onApply).toHaveBeenCalledTimes(1);
-    expect(props.onApply).toHaveBeenCalledWith("flex-end");
+    expect(props.onApply).toHaveBeenCalledWith(value);
   });
 
   it("select 값을 변경하면 변경된 값으로 onApply를 호출한다", () => {

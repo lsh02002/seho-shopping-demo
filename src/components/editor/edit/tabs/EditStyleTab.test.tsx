@@ -111,7 +111,6 @@ vi.mock("../fields/EditSelectStyleFields", () => ({
     label,
     value,
     options,
-    onChange,
     onApply,
   }: {
     label: string;
@@ -120,7 +119,6 @@ vi.mock("../fields/EditSelectStyleFields", () => ({
       value: string;
       label: string;
     }[];
-    onChange: (value: string) => void;
     onApply: (value: string) => void;
   }) => (
     <div data-testid={`select-${label}`}>
@@ -130,7 +128,6 @@ vi.mock("../fields/EditSelectStyleFields", () => ({
         value={value}
         onChange={(event) => {
           const nextValue = event.target.value;
-          onChange(nextValue);
           onApply(nextValue);
         }}
       >

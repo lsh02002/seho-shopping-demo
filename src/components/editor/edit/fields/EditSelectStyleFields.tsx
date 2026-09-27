@@ -7,7 +7,6 @@ type Props = {
   label: string;
   value: string;
   options: Option[];
-  onChange: (value: string) => void;
   onApply: (value: string) => void;
   colClassName?: string;
 };
@@ -16,7 +15,6 @@ function EditSelectStyleFields({
   label,
   value,
   options,
-  onChange,
   onApply,
   colClassName = "col-md-6",
 }: Props) {
@@ -29,8 +27,6 @@ function EditSelectStyleFields({
           value={value}
           onChange={(event) => {
             event.stopPropagation();
-
-            onChange(event.target.value);
             onApply(event.target.value);
           }}
         >

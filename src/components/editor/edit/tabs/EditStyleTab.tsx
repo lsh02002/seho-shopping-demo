@@ -250,13 +250,13 @@ function EditStyleTab({
           { value: "center", label: "Center" },
           { value: "right", label: "Right" },
         ]}
-        onChange={(value) => {
+        onApply={(value) => {
           hideResizeMessage();
           const textAlign =
             value === "" ? undefined : (value as CSSProperties["textAlign"]);
           updateContentStyle("textAlign", textAlign);
+          onApply("contentStyle", "textAlign", textAlign);
         }}
-        onApply={(value) => onApply("contentStyle", "textAlign", value)}
       />
 
       <EditTextStyleFields
@@ -292,11 +292,15 @@ function EditStyleTab({
           { value: "auto", label: "Auto" },
           { value: "100% 100%", label: "Stretch" },
         ]}
-        onChange={(value) => {
+        onApply={(value) => {
           hideResizeMessage();
-          updateBackgroundStyle("backgroundSize", value);
+          const backgroundSize =
+            value === ""
+              ? undefined
+              : (value as CSSProperties["backgroundSize"]);
+          updateBackgroundStyle("backgroundSize", backgroundSize);
+          onApply(backgroundTarget, "backgroundSize", backgroundSize);
         }}
-        onApply={(value) => onApply(backgroundTarget, "backgroundSize", value)}
       />
 
       <EditSelectStyleFields
@@ -313,13 +317,15 @@ function EditStyleTab({
           { value: "bottom left", label: "Bottom Left" },
           { value: "bottom right", label: "Bottom Right" },
         ]}
-        onChange={(value) => {
+        onApply={(value) => {
           hideResizeMessage();
-          updateBackgroundStyle("backgroundPosition", value);
+          const backgroundPosition =
+            value === ""
+              ? undefined
+              : (value as CSSProperties["backgroundPosition"]);
+          updateBackgroundStyle("backgroundPosition", backgroundPosition);
+          onApply(backgroundTarget, "backgroundPosition", backgroundPosition);
         }}
-        onApply={(value) =>
-          onApply(backgroundTarget, "backgroundPosition", value)
-        }
       />
 
       <EditSelectStyleFields
@@ -332,13 +338,15 @@ function EditStyleTab({
           { value: "repeat-x", label: "가로 반복" },
           { value: "repeat-y", label: "세로 반복" },
         ]}
-        onChange={(value) => {
+        onApply={(value) => {
           hideResizeMessage();
-          updateBackgroundStyle("backgroundRepeat", value);
+          const backgroundRepeat =
+            value === ""
+              ? undefined
+              : (value as CSSProperties["backgroundRepeat"]);
+          updateBackgroundStyle("backgroundRepeat", backgroundRepeat);
+          onApply(backgroundTarget, "backgroundRepeat", backgroundRepeat);
         }}
-        onApply={(value) =>
-          onApply(backgroundTarget, "backgroundRepeat", value)
-        }
       />
     </div>
   );
