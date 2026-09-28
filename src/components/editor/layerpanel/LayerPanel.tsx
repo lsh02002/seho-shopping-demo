@@ -139,6 +139,24 @@ function LayerPanel({
 
   const lastSelectedIdRef = useRef<string | null>(null);
 
+  const draggingComponentIds = useMemo(() => {
+    const ids = new Set<string>();
+
+    draggingIds.forEach((draggingId) => {
+      const draggingComponent = findComponentRecursive(components, draggingId);
+
+      if (!draggingComponent) {
+        return;
+      }
+
+      collectComponentIds(draggingComponent).forEach((id) => {
+        ids.add(id);
+      });
+    });
+
+    return ids;
+  }, [components, draggingIds]);
+
   if (!visible) {
     return null;
   }
@@ -157,18 +175,6 @@ function LayerPanel({
     } else {
       delete element.dataset.layerHover;
     }
-  };
-
-  const isDraggingComponent = (componentId: string) => {
-    return draggingIds.some((draggingId) => {
-      const draggingComponent = findComponentRecursive(components, draggingId);
-
-      if (!draggingComponent) {
-        return false;
-      }
-
-      return collectComponentIds(draggingComponent).includes(componentId);
-    });
   };
 
   const renderDropZone = (
@@ -252,7 +258,7 @@ function LayerPanel({
         {sorted.map((component, index) => {
           const isParent = isLayoutContainer(component);
           const isSelected = selectedComponentIds.includes(component.id);
-          const isDragging = isDraggingComponent(component.id);
+          const isDragging = draggingComponentIds.has(component.id);
           return (
             <React.Fragment key={component.id}>
               <div
