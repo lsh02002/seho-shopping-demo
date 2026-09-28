@@ -2,6 +2,7 @@ import React, { memo, useMemo, useRef } from "react";
 import { isLayoutContainer, type LayoutComponent } from "../../../types/types";
 import { getComponentDisplayName } from "../utils/componentDisplayName";
 import { useEditorConfig } from "../../../context/usehooks";
+import { useComponentDrag } from "../../canvas/layoutNode/useComponentDrag";
 
 type DropTarget = {
   parentId: string | null;
@@ -111,6 +112,11 @@ function LayerPanel({
   onActiveDropTargetChange,
 }: LayerPanelProps) {
   const { components: componentRegistry } = useEditorConfig();
+  const { handleNativeDragStart, handleNativeDragEnd } = useComponentDrag({
+    selectedComponentIds,
+    onDragStart,
+    onDragEnd,
+  });
   const primarySelectedId = selectedComponentIds.at(-1) ?? null;
 
   const flatComponents = useMemo(
@@ -328,9 +334,9 @@ function LayerPanel({
                       return;
                     }
 
-                    onDragStart(event, component.id);
+                    handleNativeDragStart(event, component.id);
                   }}
-                  onDragEnd={onDragEnd}
+                  onDragEnd={handleNativeDragEnd}
                   onPointerDown={(event) => {
                     event.stopPropagation();
 
