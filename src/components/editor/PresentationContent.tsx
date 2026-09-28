@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import BuilderCanvas from "../canvas/BuilderCanvas";
 import LayerPanel from "./layerpanel/LayerPanel";
@@ -27,7 +27,11 @@ import { data } from "../../data/data";
 import { useComponentActions } from "./hooks/useComponentActions";
 import { useSnapLayout } from "./hooks/useSnapLayout";
 
-import type { CanvasViewport, LeftPanelTab } from "../../types/types";
+import type {
+  CanvasViewport,
+  LayoutComponent,
+  LeftPanelTab,
+} from "../../types/types";
 import { usePositionParent } from "./hooks/usePositionParent";
 import ComponentPanel from "./componentpanel/ComponentPanel";
 import { findComponentRecursive } from "./utils/componentTree";
@@ -305,6 +309,7 @@ function PresentationContent() {
   const [slideSnapshots, setSlideSnapshots] = useState<Record<string, string>>(
     {},
   );
+  const prevComponentsRef = useRef<LayoutComponent[]>([]);
 
   const handleSlideChange = useCallback((index: number) => {
     setActiveSlide(index);
@@ -315,21 +320,34 @@ function PresentationContent() {
       return;
     }
 
+    const prevComponents = prevComponentsRef.current;
+    prevComponentsRef.current = components;
+
+    const changedSlideIds = components
+      .filter((slide) => {
+        const prevSlide = prevComponents.find((prev) => prev.id === slide.id);
+
+        if (!prevSlide) {
+          return true;
+        }
+
+        return JSON.stringify(prevSlide) !== JSON.stringify(slide);
+      })
+      .map((slide) => slide.id);
+
+    if (changedSlideIds.length === 0) {
+      return;
+    }
+
     const timeout = window.setTimeout(async () => {
-      const elements = document.querySelectorAll<HTMLElement>(
-        "[data-builder-slide-id]",
-      );
-
-      if (elements.length === 0) {
-        return;
-      }
-
       const nextSnapshots: Record<string, string> = {};
 
-      for (const element of elements) {
-        const slideId = element.dataset.builderSlideId;
+      for (const slideId of changedSlideIds) {
+        const element = document.querySelector<HTMLElement>(
+          `[data-builder-slide-id="${CSS.escape(slideId)}"]`,
+        );
 
-        if (!slideId) {
+        if (!element) {
           continue;
         }
 
@@ -343,11 +361,15 @@ function PresentationContent() {
         }
       }
 
+      if (Object.keys(nextSnapshots).length === 0) {
+        return;
+      }
+
       setSlideSnapshots((current) => ({
         ...current,
         ...nextSnapshots,
       }));
-    }, 0);
+    }, 150);
 
     return () => {
       window.clearTimeout(timeout);
