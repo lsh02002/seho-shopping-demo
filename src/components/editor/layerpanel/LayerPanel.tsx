@@ -3,6 +3,7 @@ import { isLayoutContainer, type LayoutComponent } from "../../../types/types";
 import { getComponentDisplayName } from "../utils/componentDisplayName";
 import { useEditorConfig } from "../../../context/usehooks";
 import { useComponentDrag } from "../../canvas/layoutNode/useComponentDrag";
+import { findComponentRecursive } from "../utils/componentTree";
 
 type DropTarget = {
   parentId: string | null;
@@ -88,6 +89,13 @@ const flattenComponents = (items: LayoutComponent[]): LayoutComponent[] => {
   });
 };
 
+const collectComponentIds = (component: LayoutComponent): string[] => [
+  component.id,
+  ...("children" in component ? (component.children ?? []) : []).flatMap(
+    collectComponentIds,
+  ),
+];
+
 function LayerPanel({
   previewMode,
   visible,
@@ -149,6 +157,18 @@ function LayerPanel({
     } else {
       delete element.dataset.layerHover;
     }
+  };
+
+  const isDraggingComponent = (componentId: string) => {
+    return draggingIds.some((draggingId) => {
+      const draggingComponent = findComponentRecursive(components, draggingId);
+
+      if (!draggingComponent) {
+        return false;
+      }
+
+      return collectComponentIds(draggingComponent).includes(componentId);
+    });
   };
 
   const renderDropZone = (
@@ -232,7 +252,7 @@ function LayerPanel({
         {sorted.map((component, index) => {
           const isParent = isLayoutContainer(component);
           const isSelected = selectedComponentIds.includes(component.id);
-          const isDragging = draggingIds.includes(component.id);
+          const isDragging = isDraggingComponent(component.id);
           return (
             <React.Fragment key={component.id}>
               <div
