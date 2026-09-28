@@ -1,6 +1,7 @@
 import { memo, useEffect, useMemo, useState, type DragEvent } from "react";
 import { isLayoutContainer, type LayoutComponent } from "../../../types/types";
 import { containsComponent } from "../utils/componentTree";
+import { useComponentDrag } from "../../canvas/layoutNode/useComponentDrag";
 
 type Props = {
   components: LayoutComponent[];
@@ -38,6 +39,11 @@ function SlideNavigatorPanel({
   const primarySelectedId = selectedComponentIds.at(-1) ?? null;
   const [activeDropIndex, setActiveDropIndex] = useState<number | null>(null);
   const [hoveredSlideId, setHoveredSlideId] = useState<string | null>(null);
+  const { handleNativeDragStart, handleNativeDragEnd } = useComponentDrag({
+    selectedComponentIds,
+    onDragStart,
+    onDragEnd,
+  });
 
   const slides = useMemo(
     () => [...components].filter((component) => isLayoutContainer(component)),
@@ -138,7 +144,7 @@ function SlideNavigatorPanel({
         style={{
           position: "relative",
           width: "100%",
-          height: active ? 14 : 8,          
+          height: active ? 14 : 8,
         }}
       >
         <div
@@ -201,12 +207,11 @@ function SlideNavigatorPanel({
                 });
               }}
               onDragStart={(event) => {
-                onDragStart(event, slide.id);
+                handleNativeDragStart(event, slide.id);
               }}
               onDragEnd={() => {
                 setActiveDropIndex(null);
-
-                onDragEnd();
+                handleNativeDragEnd();
               }}
               style={{
                 width: "100%",
