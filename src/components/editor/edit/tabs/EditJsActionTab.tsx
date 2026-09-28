@@ -279,7 +279,9 @@ export const EditJsActionTab = ({
 
                 {componentOptions.map((option) => (
                   <option key={option.id} value={option.id}>
-                    {option.label}
+                    {option.label.length > 20
+                      ? option.label.slice(0, 20) + "..."
+                      : option.label}
                   </option>
                 ))}
               </select>
