@@ -694,39 +694,7 @@ function PresentationContent() {
 
         {previewMode && <BuilderConsolePanel />}
       </div>
-      <div className="editor-mobile-panel-buttons">
-        <button
-          type="button"
-          className={`btn btn-sm ${
-            showLayerPanel && leftPanelTab === "components"
-              ? "btn-dark"
-              : "btn-outline-dark"
-          }`}
-          onClick={() => {
-            setLeftPanelTab("components");
-            setShowLayerPanel(true);
-          }}
-          style={{ flex: 1 }}
-        >
-          컴포넌트
-        </button>
-
-        <button
-          type="button"
-          className={`btn btn-sm ${
-            showLayerPanel && leftPanelTab === "layers"
-              ? "btn-dark"
-              : "btn-outline-dark"
-          }`}
-          onClick={() => {
-            setLeftPanelTab("layers");
-            setShowLayerPanel(true);
-          }}
-          style={{ flex: 1 }}
-        >
-          레이어
-        </button>
-      </div>
+            
       <AutoSaveRestoreModal
         data={showRestoreModal ? restoreData : null}
         onRestore={restoreAutoSave}
