@@ -122,25 +122,25 @@ function CanvasDropZone({
           ? undefined
           : draggingIds.length > 0 || isActive
             ? 32
-            : 4,
+            : 2,
         minWidth: isRow
           ? draggingIds.length > 0 || isActive
             ? 32
-            : 4
+            : 2
           : undefined,
-        height: isRow ? undefined : draggingIds.length > 0 || isActive ? 32 : 4,
+        height: isRow ? undefined : draggingIds.length > 0 || isActive ? 32 : 2,
         width: isRow
           ? draggingIds.length > 0 || isActive
             ? 32
-            : 4
+            : 2
           : undefined,
         marginTop: !isRow && expanded ? -14 : 0,
-        marginBottom: !isRow && expanded ? -14 : 0,
-        flexShrink: 0,
-        margin: 0,
+        marginBottom: !isRow && expanded ? 14 : 0,
+        marginLeft: isRow && expanded ? -14 : 0,
+        marginRight: isRow && expanded ? -14 : 0,
+        flexShrink: 0,        
         borderRadius: 6,
         position: "relative",
-
         background: isActive ? "rgba(13, 110, 253, 0.16)" : "transparent",
         outline: "2px dashed",
         outlineColor: isActive ? "#0d6efd" : "transparent",
