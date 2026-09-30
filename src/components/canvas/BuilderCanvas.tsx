@@ -308,7 +308,7 @@ function BuilderCanvas({
             }
           }}
         >
-          <div style={{ height: "36px" }} />
+          <div style={{ height: "16px" }} />
 
           {component && (
             <div

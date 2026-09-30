@@ -168,15 +168,16 @@ describe("ContentContainer", () => {
     expect(screen.getByTestId("child-child-2")).toBeInTheDocument();
   });
 
-  it("row에서는 처음과 마지막에 DropZone을 렌더링한다", () => {
+  it("row에서는 처음과 중간 그리고 마지막에 DropZone을 렌더링한다", () => {
     const component = createComponent({
       children: [createChild("child-1"), createChild("child-2")],
     });
     render(<ContentContainer {...createProps(component)} />);
     const dropZones = screen.getAllByTestId("drop-zone");
-    expect(dropZones).toHaveLength(2);
+    expect(dropZones).toHaveLength(3);
     expect(dropZones[0]).toHaveAttribute("data-index", "0");
-    expect(dropZones[1]).toHaveAttribute("data-index", "2");
+    expect(dropZones[1]).toHaveAttribute("data-index", "1");
+    expect(dropZones[2]).toHaveAttribute("data-index", "2");
   });
 
   it("column에서는 각 자식 뒤에 DropZone을 렌더링한다", () => {

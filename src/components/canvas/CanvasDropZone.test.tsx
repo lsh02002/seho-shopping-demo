@@ -65,8 +65,8 @@ describe("CanvasDropZone", () => {
     render(<CanvasDropZone {...createProps()} direction="column" />);
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
       "flex-direction": "row",
-      "min-height": "24px",
-      height: "24px",
+      "min-height": "4px",
+      height: "4px",
     });
   });
 
@@ -74,8 +74,8 @@ describe("CanvasDropZone", () => {
     render(<CanvasDropZone {...createProps()} direction="row" />);
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
       "flex-direction": "column",
-      "min-width": "24px",
-      width: "24px",
+      "min-width": "4px",
+      width: "4px",
     });
   });
 

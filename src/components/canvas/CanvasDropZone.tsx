@@ -116,10 +116,22 @@ function CanvasDropZone({
         flexDirection: isRow ? "column" : "row",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: isRow ? undefined : draggingIds.length > 0 ? 32 : 24,
-        minWidth: isRow ? (draggingIds.length > 0 ? 32 : 24) : undefined,
-        height: isRow ? undefined : draggingIds.length > 0 ? 32 : 24,
-        width: isRow ? (draggingIds.length > 0 ? 32 : 24) : undefined,
+        minHeight: isRow
+          ? undefined
+          : draggingIds.length > 0 || isActive
+            ? 32
+            : 4,
+        minWidth: isRow
+          ? draggingIds.length > 0 || isActive
+            ? 32
+            : 4
+          : undefined,
+        height: isRow ? undefined : draggingIds.length > 0 || isActive ? 32 : 4,
+        width: isRow
+          ? draggingIds.length > 0 || isActive
+            ? 32
+            : 4
+          : undefined,
         flexShrink: 0,
         margin: 0,
         borderRadius: 6,
@@ -150,20 +162,24 @@ function CanvasDropZone({
         type="button"
         className="btn btn-sm"
         style={{
-          width: 24,
-          height: 24,
-          minWidth: 24,
-          minHeight: 24,
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          width: isRow ? (hovered || isActive ? 32 : 14) : 32,
+          height: isRow ? 32 : hovered || isActive ? 32 : 14,
+          minWidth: isRow ? (hovered || isActive ? 32 : 14) : 32,
+          minHeight: isRow ? 32 : hovered || isActive ? 32 : 14,
           padding: 0,
           border: !previewMode
             ? `1px solid ${hovered || isActive ? "#3b82f6" : "#cbd5e1"}`
             : "1px solid transparent",
-          borderRadius: 6,
+          borderRadius: 3,
           color: hovered || isActive ? "#2563eb" : "#64748b",
           pointerEvents: draggingIds.length > 0 ? "none" : "auto",
           transform: hovered || isActive ? "scale(1.08)" : "scale(1)",
           touchAction: "manipulation",
           zIndex: 10,
+          background: "white",
         }}
         onClick={(event) => {
           event.stopPropagation();

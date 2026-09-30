@@ -1,10 +1,11 @@
-import type {
-  ComponentProps,
-  CSSProperties,
-  HTMLAttributes,
-  ReactNode,
-  RefCallback,
-  SyntheticEvent,
+import {
+  Fragment,
+  type ComponentProps,
+  type CSSProperties,
+  type HTMLAttributes,
+  type ReactNode,
+  type RefCallback,
+  type SyntheticEvent,
 } from "react";
 import DivBox from "../DivBox";
 import CanvasDropZone, { type CanvasDropTarget } from "../CanvasDropZone";
@@ -110,17 +111,19 @@ export default function ContentContainer({
 
   const containerContent = (
     <>
-      <CanvasDropZone
-        previewMode={previewMode}
-        parentId={component.id}
-        index={0}
-        direction={direction}
-        draggingIds={draggingIds}
-        activeDropTarget={activeDropTarget}
-        setActiveDropTarget={setActiveDropTarget}
-        onDrop={onDrop}
-        onCreate={onCreate}
-      />
+      <div>
+        <CanvasDropZone
+          previewMode={previewMode}
+          parentId={component.id}
+          index={0}
+          direction={direction}
+          draggingIds={draggingIds}
+          activeDropTarget={activeDropTarget}
+          setActiveDropTarget={setActiveDropTarget}
+          onDrop={onDrop}
+          onCreate={onCreate}
+        />
+      </div>
 
       {children.map((child, index) => {
         const childIsAbsolute = child.layout?.position === "absolute";
@@ -194,27 +197,29 @@ export default function ContentContainer({
                 };
 
         return (
-          <div key={child.id} style={childWrapperStyle}>
-            {renderChildNode(child)}
+          <Fragment key={child.id}>
+            <div style={childWrapperStyle}>{renderChildNode(child)}</div>
 
-            {!childIsAbsolute && !isRow && (
-              <CanvasDropZone
-                previewMode={previewMode}
-                parentId={component.id}
-                index={index + 1}
-                direction={direction}
-                draggingIds={draggingIds}
-                activeDropTarget={activeDropTarget}
-                setActiveDropTarget={setActiveDropTarget}
-                onDrop={onDrop}
-                onCreate={onCreate}
-              />
-            )}
-          </div>
+            <div>
+              {!childIsAbsolute && (
+                <CanvasDropZone
+                  previewMode={previewMode}
+                  parentId={component.id}
+                  index={index + 1}
+                  direction={direction}
+                  draggingIds={draggingIds}
+                  activeDropTarget={activeDropTarget}
+                  setActiveDropTarget={setActiveDropTarget}
+                  onDrop={onDrop}
+                  onCreate={onCreate}
+                />
+              )}
+            </div>
+          </Fragment>
         );
       })}
 
-      {isRow && (
+      {isRow && children.length == 0 && (
         <CanvasDropZone
           previewMode={previewMode}
           parentId={component.id}
