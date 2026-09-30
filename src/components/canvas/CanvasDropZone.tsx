@@ -65,6 +65,8 @@ function CanvasDropZone({
     );
   };
 
+  const expanded = draggingIds.length > 0 || isActive;
+
   return (
     <div
       data-drop-zone="true"
@@ -132,6 +134,8 @@ function CanvasDropZone({
             ? 32
             : 4
           : undefined,
+        marginTop: !isRow && expanded ? -14 : 0,
+        marginBottom: !isRow && expanded ? -14 : 0,
         flexShrink: 0,
         margin: 0,
         borderRadius: 6,
@@ -141,8 +145,7 @@ function CanvasDropZone({
         outline: "2px dashed",
         outlineColor: isActive ? "#0d6efd" : "transparent",
 
-        transition:
-          "min-height 120ms ease, min-width 120ms ease, background 120ms ease",
+        transition: "background 120ms ease",
 
         visibility: previewMode ? "hidden" : "visible",
       }}
