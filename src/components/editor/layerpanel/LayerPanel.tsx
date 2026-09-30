@@ -543,12 +543,17 @@ function LayerPanel({
           renderTree(components)
         ) : (
           <div
-            className="text-secondary text-center"
-            style={{ padding: 20, fontSize: 13 }}
+            className="text-secondary text-center p-1"
+            style={{ fontSize: 13 }}
           >
-            {search
-              ? `"${search}" 검색 결과가 없습니다.`
-              : "컴포넌트가 없습니다."}
+            {search ? (
+              `"${search}" 검색 결과가 없습니다.`
+            ) : (
+              <>
+                <div className="mb-2">컴포넌트가 없습니다.</div>
+                {renderDropZone(null, 0, 0)}
+              </>
+            )}
           </div>
         )}
       </div>
