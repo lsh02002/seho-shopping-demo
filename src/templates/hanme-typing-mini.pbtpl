@@ -11,7 +11,7 @@
       "order": 0,
       "props": {
         "direction": "column",
-        "gap": 0,
+        "gap": 16,
         "justifyContent": "flex-start",
         "alignItems": "stretch"
       },
@@ -284,7 +284,7 @@
       "order": 1,
       "props": {
         "direction": "column",
-        "gap": 0,
+        "gap": 16,
         "justifyContent": "flex-start",
         "alignItems": "stretch"
       },
@@ -617,7 +617,7 @@
       "order": 2,
       "props": {
         "direction": "column",
-        "gap": 0,
+        "gap": 16,
         "justifyContent": "flex-start",
         "alignItems": "stretch"
       },
@@ -950,7 +950,7 @@
       "order": 3,
       "props": {
         "direction": "column",
-        "gap": 0,
+        "gap": 16,
         "justifyContent": "flex-start",
         "alignItems": "stretch"
       },
@@ -1283,7 +1283,7 @@
       "order": 4,
       "props": {
         "direction": "column",
-        "gap": 0,
+        "gap": 16,
         "justifyContent": "flex-start",
         "alignItems": "stretch"
       },
@@ -1534,7 +1534,7 @@
       "order": 5,
       "props": {
         "direction": "column",
-        "gap": 0,
+        "gap": 16,
         "justifyContent": "flex-start",
         "alignItems": "stretch"
       },
