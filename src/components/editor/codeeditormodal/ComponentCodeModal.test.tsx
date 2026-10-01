@@ -62,6 +62,27 @@ vi.mock("../utils/componentTree", () => ({
     return result;
   },
 
+  containsComponent: (
+    component: LayoutComponent,
+    componentId: string,
+  ): boolean => {
+    if (component.id === componentId) {
+      return true;
+    }
+    if ("children" in component && Array.isArray(component.children)) {
+      return component.children.some((child) =>
+        child.id === componentId
+          ? true
+          : "children" in child && Array.isArray(child.children)
+            ? child.children.some(
+                (nestedChild) => nestedChild.id === componentId,
+              )
+            : false,
+      );
+    }
+    return false;
+  },
+
   updateComponentRecursive: (
     components: LayoutComponent[],
     id: string,

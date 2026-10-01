@@ -1,7 +1,8 @@
 import { useMemo } from "react";
-import type { LayoutComponent } from "../../../types/types";
+import { isLayoutContainer, type LayoutComponent } from "../../../types/types";
 import CodeEditor from "../utils/codeEditor";
 import {
+  containsComponent,
   flattenComponents,
   updateComponentRecursive,
 } from "../utils/componentTree";
@@ -76,10 +77,6 @@ export default function ComponentCodeModal({
     );
   };
 
-  if (!show) {
-    return null;
-  }
-
   const updateCode = (componentId: string, actionId: string, code: string) => {
     setComponents((current) =>
       updateComponentRecursive(current, componentId, (component) => ({
@@ -95,6 +92,41 @@ export default function ComponentCodeModal({
       })),
     );
   };
+
+  const findRootSlide = (
+    components: LayoutComponent[],
+    targetId: string,
+  ): LayoutComponent | null => {
+    for (const component of components) {
+      if (
+        isLayoutContainer(component) &&
+        containsComponent(component, targetId)
+      ) {
+        return component;
+      }
+    }
+
+    return null;
+  };
+
+  const codeComponentItems = useMemo(
+    () =>
+      codeComponents.map((component) => {
+        const rootSlide = findRootSlide(allComponents, component.id);
+
+        return {
+          component,
+          rootSlideDisplayName: rootSlide
+            ? getComponentDisplayName(componentRegistry, rootSlide)
+            : "",
+        };
+      }),
+    [codeComponents, allComponents, componentRegistry],
+  );
+
+  if (!show) {
+    return null;
+  }
 
   return (
     <>
@@ -195,129 +227,140 @@ export default function ComponentCodeModal({
                     gap: "24px",
                   }}
                 >
-                  {codeComponents.map((component) => {
-                    const isSelected = selectedComponentIds?.includes(
-                      component.id,
-                    );
+                  {codeComponentItems.map(
+                    ({ component, rootSlideDisplayName }) => {
+                      const isSelected = selectedComponentIds?.includes(
+                        component.id,
+                      );
 
-                    return (
-                      <div
-                        key={component.id}
-                        className="card"
-                        onClick={() => {
-                          setSelectedComponentIds([component.id]);
-                          scrollToCanvasComponent(component.id);
-                        }}
-                      >
+                      return (
                         <div
-                          className="card-header"
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            justifyContent: "space-between",
-                            gap: "16px",
-                            border: isSelected
-                              ? "1px solid var(--bs-primary)"
-                              : "1px solid transparent",
-                            background: isSelected
-                              ? "rgba(0, 123, 255, 0.1)"
-                              : "transparent",
-                            borderRadius: isSelected ? "4px" : "0px",
+                          key={component.id}
+                          className="card"
+                          onClick={() => {
+                            setSelectedComponentIds([component.id]);
+                            scrollToCanvasComponent(component.id);
                           }}
                         >
                           <div
+                            className="card-header"
                             style={{
                               display: "flex",
                               alignItems: "center",
-                              gap: "8px",
+                              justifyContent: "space-between",
+                              gap: "16px",
+                              border: isSelected
+                                ? "1px solid var(--bs-primary)"
+                                : "1px solid transparent",
+                              background: isSelected
+                                ? "rgba(0, 123, 255, 0.1)"
+                                : "transparent",
+                              borderRadius: isSelected ? "4px" : "0px",
                             }}
                           >
-                            <strong>
-                              {getComponentDisplayName(
-                                componentRegistry,
-                                component,
-                              )}
-                            </strong>
+                            <div
+                              style={{
+                                display: "flex",
+                                alignItems: "center",
+                                gap: "8px",
+                              }}
+                            >
+                              <strong>
+                                (
+                                {rootSlideDisplayName.length > 16
+                                  ? rootSlideDisplayName.slice(0, 16) + "..."
+                                  : rootSlideDisplayName}
+                                )
+                              </strong>
+                              <strong>
+                                {getComponentDisplayName(
+                                  componentRegistry,
+                                  component,
+                                )}
+                              </strong>
 
-                            <span className="badge text-bg-secondary">
-                              {component.type}
-                            </span>
+                              <span className="badge text-bg-secondary">
+                                {component.type}
+                              </span>
+                            </div>
+
+                            <small className="text-muted">{component.id}</small>
                           </div>
 
-                          <small className="text-muted">{component.id}</small>
-                        </div>
-
-                        <div className="card-body">
-                          <div
-                            style={{
-                              display: "flex",
-                              flexDirection: "column",
-                              gap: "20px",
-                            }}
-                          >
-                            {component.jsActions?.map((action) => (
-                              <div key={action.id}>
-                                <div
-                                  style={{
-                                    display: "flex",
-                                    alignItems: "center",
-                                    justifyContent: "space-between",
-                                    marginBottom: "8px",
-                                  }}
-                                >
+                          <div className="card-body">
+                            <div
+                              style={{
+                                display: "flex",
+                                flexDirection: "column",
+                                gap: "20px",
+                              }}
+                            >
+                              {component.jsActions?.map((action) => (
+                                <div key={action.id}>
                                   <div
                                     style={{
                                       display: "flex",
                                       alignItems: "center",
-                                      gap: "8px",
+                                      justifyContent: "space-between",
+                                      marginBottom: "8px",
                                     }}
                                   >
-                                    <strong>{action.event}</strong>
+                                    <div
+                                      style={{
+                                        display: "flex",
+                                        alignItems: "center",
+                                        gap: "8px",
+                                      }}
+                                    >
+                                      <strong>{action.event}</strong>
 
-                                    <span
-                                      className={
-                                        action.enabled
-                                          ? "badge text-bg-success"
-                                          : "badge text-bg-secondary"
+                                      <span
+                                        className={
+                                          action.enabled
+                                            ? "badge text-bg-success"
+                                            : "badge text-bg-secondary"
+                                        }
+                                      >
+                                        {action.enabled
+                                          ? "enabled"
+                                          : "disabled"}
+                                      </span>
+                                    </div>
+
+                                    <small className="text-muted">
+                                      {action.id}
+                                    </small>
+
+                                    <button
+                                      className="m-1 btn btn-sm btn-outline-danger"
+                                      onClick={() =>
+                                        removeJsAction(component.id, action.id)
                                       }
                                     >
-                                      {action.enabled ? "enabled" : "disabled"}
-                                    </span>
+                                      Delete
+                                    </button>
                                   </div>
 
-                                  <small className="text-muted">
-                                    {action.id}
-                                  </small>
-
-                                  <button
-                                    className="m-1 btn btn-sm btn-outline-danger"
-                                    onClick={() =>
-                                      removeJsAction(component.id, action.id)
+                                  <CodeEditor
+                                    data={action.code}
+                                    setData={(value) =>
+                                      updateCode(
+                                        component.id,
+                                        action.id,
+                                        value ?? "",
+                                      )
                                     }
-                                  >
-                                    Delete
-                                  </button>
+                                    height="120px"
+                                    language="javascript"
+                                  />
                                 </div>
-
-                                <CodeEditor
-                                  data={action.code}
-                                  setData={(value) =>
-                                    updateCode(
-                                      component.id,
-                                      action.id,
-                                      value ?? "",
-                                    )
-                                  }
-                                  height="120px"
-                                  language="javascript"
-                                />
-                              </div>
-                            ))}
+                              ))}
+                            </div>
                           </div>
                         </div>
-                      </div>
-                    );
-                  })}
+                      );
+                    },
+                  )}
                 </div>
               )}
             </div>
