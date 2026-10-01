@@ -37,7 +37,7 @@
           "order": 0,
           "props": {
             "direction": "column",
-            "gap": 0,
+            "gap": 8,
             "justifyContent": "center",
             "alignItems": "stretch"
           },
