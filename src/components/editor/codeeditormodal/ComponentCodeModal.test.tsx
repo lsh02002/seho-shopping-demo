@@ -78,7 +78,6 @@ vi.mock("../utils/componentTree", () => ({
             if (child.id === id) {
               return updater(child);
             }
-
             return child;
           }),
         } as LayoutComponent;
@@ -132,12 +131,17 @@ const createClickAction = (overrides: Record<string, unknown> = {}) =>
     event: "click",
     code: "console.log('hello')",
     enabled: true,
+    stopPropagation: false,
+    preventDefault: false,
     ...overrides,
   }) as NonNullable<LayoutComponent["jsActions"]>[number];
 
 const createProps = (components: LayoutComponent[] = []) => ({
   show: true,
   components,
+  selectedComponentIds: [],
+  setSelectedComponentIds: vi.fn(),
+  scrollToCanvasComponent: vi.fn(),
   setComponents: vi.fn(),
   onClose: vi.fn(),
 });
@@ -156,7 +160,6 @@ describe("ComponentCodeModal", () => {
     const props = createProps();
     render(<ComponentCodeModal {...props} />);
     expect(screen.getByText("Component Code")).toBeInTheDocument();
-
     expect(screen.getByText("0 components")).toBeInTheDocument();
   });
 
@@ -177,6 +180,7 @@ describe("ComponentCodeModal", () => {
       createHeading("without-code"),
       createHeading("with-code", [createClickAction()]),
     ]);
+
     render(<ComponentCodeModal {...props} />);
     expect(screen.getByText("1 components")).toBeInTheDocument();
     expect(screen.getByText("Display with-code")).toBeInTheDocument();
@@ -309,19 +313,19 @@ describe("ComponentCodeModal", () => {
         code: "old-code",
       }),
     ]);
-    let currentComponents = [component];
+    let currentComponents: LayoutComponent[] = [component];
     const setComponents = vi.fn(
       (updater: React.SetStateAction<LayoutComponent[]>) => {
         currentComponents =
           typeof updater === "function" ? updater(currentComponents) : updater;
       },
     );
+    const props = createProps(currentComponents);
     render(
       <ComponentCodeModal
-        show={true}
+        {...props}
         components={currentComponents}
         setComponents={setComponents}
-        onClose={vi.fn()}
       />,
     );
     fireEvent.click(
@@ -341,19 +345,19 @@ describe("ComponentCodeModal", () => {
         code: "old-code",
       }),
     ]);
-    let currentComponents = [component];
+    let currentComponents: LayoutComponent[] = [component];
     const setComponents = vi.fn(
       (updater: React.SetStateAction<LayoutComponent[]>) => {
         currentComponents =
           typeof updater === "function" ? updater(currentComponents) : updater;
       },
     );
+    const props = createProps(currentComponents);
     render(
       <ComponentCodeModal
-        show={true}
+        {...props}
         components={currentComponents}
         setComponents={setComponents}
-        onClose={vi.fn()}
       />,
     );
     fireEvent.click(
@@ -437,7 +441,7 @@ describe("ComponentCodeModal", () => {
             preventDefault: false,
           },
         ],
-      },
+      } as LayoutComponent,
       createContainer("container-1", [createHeading("nested-heading")]),
     ]);
     render(<ComponentCodeModal {...props} />);
@@ -462,19 +466,19 @@ describe("ComponentCodeModal", () => {
   });
 
   it("컴포넌트를 선택하면 기본 click jsAction을 추가한다", () => {
-    let currentComponents = [createHeading("heading-1")];
+    let currentComponents: LayoutComponent[] = [createHeading("heading-1")];
     const setComponents = vi.fn(
       (updater: React.SetStateAction<LayoutComponent[]>) => {
         currentComponents =
           typeof updater === "function" ? updater(currentComponents) : updater;
       },
     );
+    const props = createProps(currentComponents);
     render(
       <ComponentCodeModal
-        show={true}
+        {...props}
         components={currentComponents}
         setComponents={setComponents}
-        onClose={vi.fn()}
       />,
     );
     fireEvent.change(
@@ -498,6 +502,22 @@ describe("ComponentCodeModal", () => {
     });
   });
 
+  it("빈 컴포넌트 id를 선택하면 jsAction을 추가하지 않는다", () => {
+    const props = createProps([createHeading("heading-1")]);
+    render(<ComponentCodeModal {...props} />);
+    fireEvent.change(
+      screen.getByRole("combobox", {
+        name: "JS Action을 추가할 컴포넌트",
+      }),
+      {
+        target: {
+          value: "",
+        },
+      },
+    );
+    expect(props.setComponents).not.toHaveBeenCalled();
+  });
+
   it("Delete 버튼을 누르면 해당 JS Action만 삭제한다", () => {
     const action1: ComponentJsAction = {
       id: "action-1",
@@ -519,7 +539,7 @@ describe("ComponentCodeModal", () => {
       {
         ...createHeading("heading-1"),
         jsActions: [action1, action2],
-      },
+      } as LayoutComponent,
     ];
     const setComponents = vi.fn(
       (updater: React.SetStateAction<LayoutComponent[]>) => {
@@ -527,12 +547,12 @@ describe("ComponentCodeModal", () => {
           typeof updater === "function" ? updater(currentComponents) : updater;
       },
     );
+    const props = createProps(currentComponents);
     render(
       <ComponentCodeModal
-        show={true}
+        {...props}
         components={currentComponents}
         setComponents={setComponents}
-        onClose={vi.fn()}
       />,
     );
     const deleteButtons = screen.getAllByRole("button", {
@@ -542,5 +562,63 @@ describe("ComponentCodeModal", () => {
     expect(setComponents).toHaveBeenCalledTimes(1);
     expect(currentComponents[0].jsActions).toHaveLength(1);
     expect(currentComponents[0].jsActions).toEqual([action2]);
+  });
+
+  it("코드 컴포넌트 카드를 클릭하면 해당 컴포넌트를 선택한다", () => {
+    const component = createHeading("heading-1", [createClickAction()]);
+    const setSelectedComponentIds = vi.fn();
+    const props = {
+      ...createProps([component]),
+      setSelectedComponentIds,
+    };
+    render(<ComponentCodeModal {...props} />);
+    fireEvent.click(screen.getByText("Display heading-1"));
+    expect(setSelectedComponentIds).toHaveBeenCalledTimes(1);
+    expect(setSelectedComponentIds).toHaveBeenCalledWith(["heading-1"]);
+  });
+
+  it("코드 컴포넌트 카드를 클릭하면 캔버스의 해당 컴포넌트로 스크롤한다", () => {
+    const component = createHeading("heading-1", [createClickAction()]);
+    const scrollToCanvasComponent = vi.fn();
+    const props = {
+      ...createProps([component]),
+      scrollToCanvasComponent,
+    };
+    render(<ComponentCodeModal {...props} />);
+    fireEvent.click(screen.getByText("Display heading-1"));
+    expect(scrollToCanvasComponent).toHaveBeenCalledTimes(1);
+    expect(scrollToCanvasComponent).toHaveBeenCalledWith("heading-1");
+  });
+
+  it("선택된 코드 컴포넌트는 primary 스타일을 표시한다", () => {
+    const component = createHeading("heading-1", [createClickAction()]);
+    const props = {
+      ...createProps([component]),
+      selectedComponentIds: ["heading-1"],
+    };
+    render(<ComponentCodeModal {...props} />);
+    const cardHeader = screen
+      .getByText("Display heading-1")
+      .closest(".card-header") as HTMLElement;
+    expect(cardHeader).not.toBeNull();
+    expect(cardHeader.style.border).toBe("1px solid var(--bs-primary)");
+    expect(cardHeader.style.background).toBe("rgba(0, 123, 255, 0.1)");
+    expect(cardHeader.style.borderRadius).toBe("4px");
+  });
+
+  it("선택되지 않은 코드 컴포넌트는 primary 스타일을 표시하지 않는다", () => {
+    const component = createHeading("heading-1", [createClickAction()]);
+    const props = {
+      ...createProps([component]),
+      selectedComponentIds: [],
+    };
+    render(<ComponentCodeModal {...props} />);
+    const cardHeader = screen
+      .getByText("Display heading-1")
+      .closest(".card-header") as HTMLElement;
+    expect(cardHeader).not.toBeNull();
+    expect(cardHeader.style.border).toBe("1px solid transparent");
+    expect(cardHeader.style.background).toBe("transparent");
+    expect(cardHeader.style.borderRadius).toBe("0px");
   });
 });

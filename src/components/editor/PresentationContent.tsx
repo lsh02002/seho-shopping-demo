@@ -694,7 +694,7 @@ function PresentationContent() {
 
         {previewMode && <BuilderConsolePanel />}
       </div>
-            
+
       <AutoSaveRestoreModal
         data={showRestoreModal ? restoreData : null}
         onRestore={restoreAutoSave}
@@ -710,7 +710,10 @@ function PresentationContent() {
       />
       <ComponentCodeModal
         show={showComponentCodeModal}
+        selectedComponentIds={selectedComponentIds}
         components={components}
+        setSelectedComponentIds={setSelectedComponentIds}
+        scrollToCanvasComponent={scrollToCanvasComponent}
         setComponents={setComponents}
         onClose={() => setShowComponentCodeModal(false)}
       />

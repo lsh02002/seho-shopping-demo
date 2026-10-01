@@ -10,7 +10,10 @@ import { useEditorConfig } from "../../../context/usehooks";
 
 type Props = {
   show: boolean;
+  selectedComponentIds: string[];
   components: LayoutComponent[];
+  setSelectedComponentIds: React.Dispatch<React.SetStateAction<string[]>>;
+  scrollToCanvasComponent: (componentId: string) => void;
   setComponents: React.Dispatch<React.SetStateAction<LayoutComponent[]>>;
   onClose: () => void;
 };
@@ -18,7 +21,10 @@ type Props = {
 export default function ComponentCodeModal({
   show,
   components,
+  selectedComponentIds,
+  setSelectedComponentIds,
   setComponents,
+  scrollToCanvasComponent,
   onClose,
 }: Props) {
   const { components: componentRegistry } = useEditorConfig();
@@ -189,109 +195,129 @@ export default function ComponentCodeModal({
                     gap: "24px",
                   }}
                 >
-                  {codeComponents.map((component) => (
-                    <div key={component.id} className="card">
+                  {codeComponents.map((component) => {
+                    const isSelected = selectedComponentIds?.includes(
+                      component.id,
+                    );
+
+                    return (
                       <div
-                        className="card-header"
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          gap: "16px",
+                        key={component.id}
+                        className="card"
+                        onClick={() => {
+                          setSelectedComponentIds([component.id]);
+                          scrollToCanvasComponent(component.id);
                         }}
                       >
                         <div
+                          className="card-header"
                           style={{
                             display: "flex",
                             alignItems: "center",
-                            gap: "8px",
+                            justifyContent: "space-between",
+                            gap: "16px",
+                            border: isSelected
+                              ? "1px solid var(--bs-primary)"
+                              : "1px solid transparent",
+                            background: isSelected
+                              ? "rgba(0, 123, 255, 0.1)"
+                              : "transparent",
+                            borderRadius: isSelected ? "4px" : "0px",
                           }}
                         >
-                          <strong>
-                            {getComponentDisplayName(
-                              componentRegistry,
-                              component,
-                            )}
-                          </strong>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: "8px",
+                            }}
+                          >
+                            <strong>
+                              {getComponentDisplayName(
+                                componentRegistry,
+                                component,
+                              )}
+                            </strong>
 
-                          <span className="badge text-bg-secondary">
-                            {component.type}
-                          </span>
+                            <span className="badge text-bg-secondary">
+                              {component.type}
+                            </span>
+                          </div>
+
+                          <small className="text-muted">{component.id}</small>
                         </div>
 
-                        <small className="text-muted">{component.id}</small>
-                      </div>
-
-                      <div className="card-body">
-                        <div
-                          style={{
-                            display: "flex",
-                            flexDirection: "column",
-                            gap: "20px",
-                          }}
-                        >
-                          {component.jsActions?.map((action) => (
-                            <div key={action.id}>
-                              <div
-                                style={{
-                                  display: "flex",
-                                  alignItems: "center",
-                                  justifyContent: "space-between",
-                                  marginBottom: "8px",
-                                }}
-                              >
+                        <div className="card-body">
+                          <div
+                            style={{
+                              display: "flex",
+                              flexDirection: "column",
+                              gap: "20px",
+                            }}
+                          >
+                            {component.jsActions?.map((action) => (
+                              <div key={action.id}>
                                 <div
                                   style={{
                                     display: "flex",
                                     alignItems: "center",
-                                    gap: "8px",
+                                    justifyContent: "space-between",
+                                    marginBottom: "8px",
                                   }}
                                 >
-                                  <strong>{action.event}</strong>
+                                  <div
+                                    style={{
+                                      display: "flex",
+                                      alignItems: "center",
+                                      gap: "8px",
+                                    }}
+                                  >
+                                    <strong>{action.event}</strong>
 
-                                  <span
-                                    className={
-                                      action.enabled
-                                        ? "badge text-bg-success"
-                                        : "badge text-bg-secondary"
+                                    <span
+                                      className={
+                                        action.enabled
+                                          ? "badge text-bg-success"
+                                          : "badge text-bg-secondary"
+                                      }
+                                    >
+                                      {action.enabled ? "enabled" : "disabled"}
+                                    </span>
+                                  </div>
+
+                                  <small className="text-muted">
+                                    {action.id}
+                                  </small>
+
+                                  <button
+                                    className="m-1 btn btn-sm btn-outline-danger"
+                                    onClick={() =>
+                                      removeJsAction(component.id, action.id)
                                     }
                                   >
-                                    {action.enabled ? "enabled" : "disabled"}
-                                  </span>
+                                    Delete
+                                  </button>
                                 </div>
 
-                                <small className="text-muted">
-                                  {action.id}
-                                </small>
-
-                                <button
-                                  className="m-1 btn btn-sm btn-outline-danger"
-                                  onClick={() =>
-                                    removeJsAction(component.id, action.id)
+                                <CodeEditor
+                                  data={action.code}
+                                  setData={(value) =>
+                                    updateCode(
+                                      component.id,
+                                      action.id,
+                                      value ?? "",
+                                    )
                                   }
-                                >
-                                  Delete
-                                </button>
+                                  height="120px"
+                                  language="javascript"
+                                />
                               </div>
-
-                              <CodeEditor
-                                data={action.code}
-                                setData={(value) =>
-                                  updateCode(
-                                    component.id,
-                                    action.id,
-                                    value ?? "",
-                                  )
-                                }
-                                height="120px"
-                                language="javascript"
-                              />
-                            </div>
-                          ))}
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    </div>
-                  ))}
+                    );
+                  })}
                 </div>
               )}
             </div>
