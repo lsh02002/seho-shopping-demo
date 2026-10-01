@@ -504,7 +504,23 @@ function DivBox({
       if (isAbsolute && resizeTop) {
         nextLayout.y = drag.currentY;
       }
+
+      const originalLayout: Partial<ComponentLayout> = {};
+      if (resizeLeft || resizeRight) {
+        originalLayout.width = drag.originalWidth;
+      }
+      if (resizeTop || resizeBottom) {
+        originalLayout.height = drag.originalHeight;
+      }
+      if (isAbsolute && resizeLeft) {
+        originalLayout.x = drag.originalX;
+      }
+      if (isAbsolute && resizeTop) {
+        originalLayout.y = drag.originalY;
+      }
+      onLayoutChange?.(originalLayout, false);
       onLayoutChange?.(nextLayout, true);
+
       resizeDragRef.current = null;
       resizeElementRef.current = null;
     },
