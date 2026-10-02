@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { isLayoutContainer, type LayoutComponent } from "../../../types/types";
 import CodeEditor from "../utils/codeEditor";
 import {
@@ -29,6 +29,9 @@ export default function ComponentCodeModal({
   onClose,
 }: Props) {
   const { components: componentRegistry } = useEditorConfig();
+  const [hoveredComponentId, setHoveredComponentId] = useState<string | null>(
+    null,
+  );
 
   const allComponents = useMemo(
     () => flattenComponents(components),
@@ -237,6 +240,10 @@ export default function ComponentCodeModal({
                         <div
                           key={component.id}
                           className="card"
+                          onMouseEnter={() =>
+                            setHoveredComponentId(component.id)
+                          }
+                          onMouseLeave={() => setHoveredComponentId(null)}
                           onClick={() => {
                             setSelectedComponentIds([component.id]);
                             scrollToCanvasComponent(component.id);
@@ -249,13 +256,19 @@ export default function ComponentCodeModal({
                               alignItems: "center",
                               justifyContent: "space-between",
                               gap: "16px",
-                              border: isSelected
-                                ? "1px solid var(--bs-primary)"
-                                : "1px solid transparent",
+                              border:
+                                hoveredComponentId === component.id ||
+                                isSelected
+                                  ? "1px solid rgba(13, 110, 253, 0.35)"
+                                  : "1px solid transparent",
                               background: isSelected
-                                ? "rgba(0, 123, 255, 0.1)"
+                                ? "rgba(13, 110, 253, 0.12)"
                                 : "transparent",
-                              borderRadius: isSelected ? "4px" : "0px",
+                              borderRadius:
+                                hoveredComponentId === component.id ||
+                                isSelected
+                                  ? "4px"
+                                  : "0px",
                             }}
                           >
                             <div
