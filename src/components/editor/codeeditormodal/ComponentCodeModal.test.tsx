@@ -622,8 +622,8 @@ describe("ComponentCodeModal", () => {
       .getByText("Display heading-1")
       .closest(".card-header") as HTMLElement;
     expect(cardHeader).not.toBeNull();
-    expect(cardHeader.style.border).toBe("1px solid var(--bs-primary)");
-    expect(cardHeader.style.background).toBe("rgba(0, 123, 255, 0.1)");
+    expect(cardHeader.style.border).toBe("1px solid rgba(13, 110, 253, 0.35)");
+    expect(cardHeader.style.background).toBe("rgba(13, 110, 253, 0.12)");
     expect(cardHeader.style.borderRadius).toBe("4px");
   });
 
