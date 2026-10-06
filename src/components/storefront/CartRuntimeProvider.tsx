@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
-import { getGuestCart, getGuestCartToken } from "../../api/cart-api";
+
+import { getGuestCart } from "../../api/cart-api";
+import type { CartResponse } from "../../types/types";
+import { getGuestCartToken } from "../editor/utils/guestCart";
 import { CartRuntimeContext } from "./CartRuntimeContext";
 
 type Props = {
@@ -8,24 +11,34 @@ type Props = {
 };
 
 function CartRuntimeProvider({ storeId, children }: Props) {
-  const [totalQuantity, setTotalQuantity] = useState(0);
+  const [cart, setCart] = useState<CartResponse | null>(null);
+  const [loading, setLoading] = useState(false);
 
   const refreshCart = useCallback(async () => {
     const guestToken = getGuestCartToken(storeId);
 
     if (!guestToken) {
-      setTotalQuantity(0);
+      setCart(null);
       return;
     }
 
     try {
-      const cart = await getGuestCart(storeId, guestToken);
-      setTotalQuantity(cart.totalQuantity);
+      setLoading(true);
+
+      const nextCart = await getGuestCart(storeId, guestToken);
+
+      setCart(nextCart);
     } catch (error) {
       console.error("장바구니 조회 실패", error);
-      setTotalQuantity(0);
+      setCart(null);
+    } finally {
+      setLoading(false);
     }
   }, [storeId]);
+
+  const clearCart = useCallback(() => {
+    setCart(null);
+  }, []);
 
   useEffect(() => {
     const guestToken = getGuestCartToken(storeId);
@@ -37,17 +50,13 @@ function CartRuntimeProvider({ storeId, children }: Props) {
     let cancelled = false;
 
     getGuestCart(storeId, guestToken)
-      .then((cart) => {
+      .then((nextCart) => {
         if (!cancelled) {
-          setTotalQuantity(cart.totalQuantity);
+          setCart(nextCart);
         }
       })
       .catch((error) => {
         console.error("장바구니 조회 실패", error);
-
-        if (!cancelled) {
-          setTotalQuantity(0);
-        }
       });
 
     return () => {
@@ -58,8 +67,13 @@ function CartRuntimeProvider({ storeId, children }: Props) {
   return (
     <CartRuntimeContext.Provider
       value={{
-        totalQuantity,
+        cart,
+        setCart,
+        totalQuantity: cart?.totalQuantity ?? 0,
+        loading,
+        setLoading,
         refreshCart,
+        clearCart,
       }}
     >
       {children}

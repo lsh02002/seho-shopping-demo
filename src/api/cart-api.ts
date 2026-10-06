@@ -44,10 +44,6 @@ export function getGuestCartToken(storeId: number): string | null {
   return localStorage.getItem(`${GUEST_CART_TOKEN_PREFIX}:${storeId}`);
 }
 
-export function setGuestCartToken(storeId: number, guestToken: string): void {
-  localStorage.setItem(`${GUEST_CART_TOKEN_PREFIX}:${storeId}`, guestToken);
-}
-
 export function removeGuestCartToken(storeId: number): void {
   localStorage.removeItem(`${GUEST_CART_TOKEN_PREFIX}:${storeId}`);
 }

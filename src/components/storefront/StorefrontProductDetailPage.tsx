@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
+import { useCartRuntime } from "./useCartRuntime";
 
 import { getStorefrontProduct } from "../../api/product-api";
 import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
@@ -12,6 +13,7 @@ import {
 function StorefrontProductDetailPage() {
   const navigate = useNavigate();
   const { storeId, slug } = useParams();
+  const { refreshCart } = useCartRuntime();
 
   const parsedStoreId = Number(storeId);
 
@@ -144,6 +146,8 @@ function StorefrontProductDetailPage() {
         variantId: selectedVariantId,
         quantity,
       });
+
+      await refreshCart();
 
       setCartMessage("장바구니에 담았습니다.");
     } catch (error) {

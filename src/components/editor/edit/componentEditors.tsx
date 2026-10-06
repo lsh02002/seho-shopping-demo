@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import type {
   ComponentType,
   LayoutComponent,
   ProductCardTemplateItem,
+  StorefrontCategory,
 } from "../../../types/types";
 
 import EditButtonFields from "./fields/EditButtonFields";
@@ -25,6 +26,8 @@ import { type ComponentField } from "../registry/componentRegistry";
 import EditComponentNameField from "./fields/EditComponentNameField";
 import EditFieldFields from "./fields/EditFieldFields";
 import { defaultProductCardTemplate } from "../../storefront/productCardTemplate";
+import { useStorefrontRuntime } from "../../storefront/useStorefrontRuntime";
+import { getStorefrontCategories } from "../../../api/category-api";
 
 type ComponentOf<T extends ComponentType> = Extract<
   LayoutComponent,
@@ -645,6 +648,42 @@ export default function RegistryFieldsEditor({
 
 export function ProductListEditor(context: EditBasicContext) {
   const { component } = context;
+  const { storeId } = useStorefrontRuntime();
+
+  const [categories, setCategories] = useState<StorefrontCategory[]>([]);
+  const [categoryLoading, setCategoryLoading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadCategories = async () => {
+      try {
+        setCategoryLoading(true);
+
+        const data = await getStorefrontCategories(storeId);
+
+        if (!cancelled) {
+          setCategories(data);
+        }
+      } catch (error) {
+        console.error("카테고리 목록 조회 실패", error);
+
+        if (!cancelled) {
+          setCategories([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setCategoryLoading(false);
+        }
+      }
+    };
+
+    void loadCategories();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId]);
 
   if (component.type !== "productList") {
     return null;
@@ -780,6 +819,137 @@ export function ProductListEditor(context: EditBasicContext) {
           ))}
         </div>
       </div>
+      <div>
+        <label>
+          열 개수
+          <input
+            type="number"
+            min={1}
+            max={6}
+            value={component.props.columns ?? 4}
+            onChange={(event) => {
+              patchProps(context, "productList", {
+                columns: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          카드 간격
+          <input
+            type="number"
+            min={0}
+            max={100}
+            value={component.props.gap ?? 16}
+            onChange={(event) => {
+              patchProps(context, "productList", {
+                gap: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          카드 내부 여백
+          <input
+            type="number"
+            min={0}
+            max={100}
+            value={component.props.cardPadding ?? 16}
+            onChange={(event) => {
+              patchProps(context, "productList", {
+                cardPadding: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          카드 모서리
+          <input
+            type="number"
+            min={0}
+            max={100}
+            value={component.props.cardBorderRadius ?? 8}
+            onChange={(event) => {
+              patchProps(context, "productList", {
+                cardBorderRadius: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label>
+          상품 정렬
+          <select
+            value={component.props.sort ?? "latest"}
+            onChange={(event) => {
+              patchProps<"productList">(context, "productList", {
+                sort: event.target.value as
+                  | "latest"
+                  | "priceAsc"
+                  | "priceDesc"
+                  | "nameAsc",
+              });
+            }}
+          >
+            <option value="latest">최신순</option>
+            <option value="priceAsc">낮은 가격순</option>
+            <option value="priceDesc">높은 가격순</option>
+            <option value="nameAsc">상품명순</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            checked={component.props.showSoldOut ?? true}
+            onChange={(event) => {
+              patchProps<"productList">(context, "productList", {
+                showSoldOut: event.target.checked,
+              });
+            }}
+          />
+          품절 상품 표시
+        </label>
+      </div>
+      <div>
+        <label>
+          카테고리
+          <select
+            value={component.props.categoryId ?? ""}
+            disabled={categoryLoading}
+            onChange={(event) => {
+              const value = event.target.value;
+
+              patchProps<"productList">(context, "productList", {
+                categoryId: value === "" ? null : Number(value),
+              });
+            }}
+          >
+            <option value="">
+              {categoryLoading ? "카테고리 불러오는 중..." : "전체 상품"}
+            </option>
+
+            {categories.map((category) => (
+              <option key={category.categoryId} value={category.categoryId}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
     </div>
   );
 }
@@ -862,6 +1032,10 @@ function ProductCardItemEditor({
 
       {item.enabled !== false && item.type === "variantSelector" && (
         <VariantSelectorItemEditor item={item} onChange={onChange} />
+      )}
+
+      {item.enabled !== false && item.type === "productDetailButton" && (
+        <ProductDetailButtonItemEditor item={item} onChange={onChange} />
       )}
     </div>
   );
@@ -1116,8 +1290,40 @@ function VariantSelectorItemEditor({
   );
 }
 
+function ProductDetailButtonItemEditor({
+  item,
+  onChange,
+}: {
+  item: Extract<ProductCardTemplateItem, { type: "productDetailButton" }>;
+  onChange: (item: ProductCardTemplateItem) => void;
+}) {
+  return (
+    <div style={{ marginTop: 8 }}>
+      <label>
+        버튼 문구
+        <input
+          type="text"
+          value={item.props.label}
+          onChange={(event) => {
+            onChange({
+              ...item,
+              props: {
+                ...item.props,
+                label: event.target.value,
+              },
+            });
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
 function getProductCardItemLabel(type: ProductCardTemplateItem["type"]) {
   switch (type) {
+    case "productDetailButton":
+      return "상품 상세 버튼";
+
     case "variantSelector":
       return "상품 옵션";
 

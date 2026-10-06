@@ -17,12 +17,11 @@ import { useNavigate } from "react-router-dom";
 import { useProductRuntime } from "../storefront/useProductRuntime";
 import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
 import { defaultProductCardTemplate } from "../storefront/productCardTemplate";
-import { getGuestCartToken } from "../editor/utils/guestCart";
 import {
-  addGuestCartItem,
-  createGuestCart,
-  setGuestCartToken,
-} from "../../api/cart-api";
+  getGuestCartToken,
+  saveGuestCartToken,
+} from "../editor/utils/guestCart";
+import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/useCartRuntime";
 
 export type CanvasComponentType = CanvasComponent["type"];
@@ -588,24 +587,67 @@ export function ProductListRenderer({
   component: ComponentOf<"productList">;
 }) {
   const navigate = useNavigate();
-
   const { storeId, mode } = useStorefrontRuntime();
 
   const [products, setProducts] = useState<StorefrontProduct[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
 
-  const { title, limit, cardTemplate } = component.props;
+  const {
+    title,
+    limit,
+    categoryId,
+    columns = 4,
+    gap = 16,
+    cardPadding = 16,
+    cardBorderRadius = 8,
+    sort = "latest",
+    showSoldOut = true,
+    cardTemplate,
+  } = component.props;
 
   useEffect(() => {
     let cancelled = false;
 
     const loadProducts = async () => {
       try {
-        const data = await getStorefrontProducts(storeId);
+        setLoading(true);
+        setError(false);
+
+        const data = await getStorefrontProducts(storeId, categoryId);
+
+        let nextProducts = [...data];
+
+        if (!showSoldOut) {
+          nextProducts = nextProducts.filter((product) =>
+            product.variants.some((variant) => variant.availableQuantity > 0),
+          );
+        }
+
+        switch (sort) {
+          case "priceAsc":
+            nextProducts.sort(
+              (a, b) => Number(a.basePrice) - Number(b.basePrice),
+            );
+            break;
+
+          case "priceDesc":
+            nextProducts.sort(
+              (a, b) => Number(b.basePrice) - Number(a.basePrice),
+            );
+            break;
+
+          case "nameAsc":
+            nextProducts.sort((a, b) => a.name.localeCompare(b.name, "ko"));
+            break;
+
+          case "latest":
+          default:
+            break;
+        }
 
         if (!cancelled) {
-          setProducts(data.slice(0, limit));
+          setProducts(nextProducts.slice(0, limit));
         }
       } catch (error) {
         console.error("상품 목록 조회 실패", error);
@@ -625,7 +667,7 @@ export function ProductListRenderer({
     return () => {
       cancelled = true;
     };
-  }, [storeId, limit]);
+  }, [storeId, limit, showSoldOut, sort, categoryId]);
 
   const handleProductClick = (product: StorefrontProduct) => {
     if (mode === "builder") {
@@ -665,8 +707,8 @@ export function ProductListRenderer({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
-            gap: 16,
+            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+            gap,
           }}
         >
           {products.map((product) => (
@@ -675,15 +717,14 @@ export function ProductListRenderer({
                 onClick={() => handleProductClick(product)}
                 style={{
                   minWidth: 0,
-                  cursor: mode === "storefront" ? "pointer" : "default",
+                  padding: cardPadding,
+                  borderRadius: cardBorderRadius,
+                  border: "1px solid #e5e7eb",
+                  cursor: mode === "builder" ? "default" : "pointer",
                 }}
               >
                 <ProductCardTemplateRenderer
-                  items={
-                    Array.isArray(cardTemplate)
-                      ? cardTemplate
-                      : defaultProductCardTemplate
-                  }
+                  items={cardTemplate ?? defaultProductCardTemplate}
                 />
               </article>
             </ProductRuntimeProvider>
@@ -795,6 +836,13 @@ export function ProductCardTemplateRenderer({
         }
 
         switch (item.type) {
+          case "productDetailButton":
+            return (
+              <ProductDetailButtonRenderer
+                key={item.id}
+                label={item.props.label}
+              />
+            );
           case "variantSelector":
             return (
               <ProductVariantSelectorRenderer
@@ -934,7 +982,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
         const cart = await createGuestCart(storeId);
 
         guestToken = cart.guestToken;
-        setGuestCartToken(storeId, guestToken);
+        saveGuestCartToken(storeId, guestToken);
       }
 
       await addGuestCartItem(storeId, guestToken, {
@@ -987,7 +1035,11 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
   );
 }
 
-export function ProductVariantSelectorRenderer({ placeholder }: { placeholder: string }) {
+export function ProductVariantSelectorRenderer({
+  placeholder,
+}: {
+  placeholder: string;
+}) {
   const { product, selectedVariant, setSelectedVariant } = useProductRuntime();
 
   const { mode } = useStorefrontRuntime();
@@ -1035,5 +1087,35 @@ export function ProductVariantSelectorRenderer({ placeholder }: { placeholder: s
         );
       })}
     </select>
+  );
+}
+
+export function ProductDetailButtonRenderer({ label }: { label: string }) {
+  const navigate = useNavigate();
+  const { product } = useProductRuntime();
+  const { storeId, mode } = useStorefrontRuntime();
+
+  const handleClick = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+
+    if (mode === "builder") {
+      return;
+    }
+
+    navigate(`/store/${storeId}/products/${product.slug}`);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      style={{
+        width: "100%",
+        padding: "10px 14px",
+        cursor: mode === "builder" ? "default" : "pointer",
+      }}
+    >
+      {label}
+    </button>
   );
 }

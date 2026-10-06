@@ -2407,10 +2407,26 @@ const config = {
       propsSchema: z.object({
         title: z.string(),
         limit: z.number().int().min(1).max(100),
+        categoryId: z.number().int().positive().nullable().optional(),
+        columns: z.number().int().min(1).max(6).optional(),
+        gap: z.number().min(0).max(100).optional(),
+        cardPadding: z.number().min(0).max(100).optional(),
+        cardBorderRadius: z.number().min(0).max(100).optional(),
+
+        sort: z.enum(["latest", "priceAsc", "priceDesc", "nameAsc"]).optional(),
+        showSoldOut: z.boolean().optional(),
 
         cardTemplate: z
           .array(
             z.discriminatedUnion("type", [
+              z.object({
+                id: z.string(),
+                type: z.literal("productDetailButton"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  label: z.string(),
+                }),
+              }),
               z.object({
                 id: z.string(),
                 type: z.literal("variantSelector"),
@@ -2488,6 +2504,13 @@ const config = {
       defaultProps: {
         title: "상품",
         limit: 8,
+        categoryId: null,
+        columns: 4,
+        gap: 16,
+        cardPadding: 16,
+        cardBorderRadius: 8,
+        sort: "latest",
+        showSoldOut: true,
         cardTemplate: defaultProductCardTemplate,
       },
 

@@ -1,28 +1,23 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-
 import {
   changeGuestCartItemQuantity,
   deleteGuestCartItem,
   getGuestCart,
 } from "../../api/cart-api";
 import { getGuestCartToken } from "../editor/utils/guestCart";
-import type { CartResponse } from "../../types/types";
 import { useCartRuntime } from "./useCartRuntime";
 
 function StorefrontCartPage() {
   const { storeId } = useParams();
-  const { refreshCart } = useCartRuntime();
+  const { cart, setCart, loading, setLoading, refreshCart } = useCartRuntime();
+
   const navigate = useNavigate();
 
   const parsedStoreId = Number(storeId);
-
   const invalidParams = !Number.isInteger(parsedStoreId) || parsedStoreId <= 0;
-
   const guestToken = invalidParams ? null : getGuestCartToken(parsedStoreId);
 
-  const [cart, setCart] = useState<CartResponse | null>(null);
-  const [loading, setLoading] = useState(Boolean(guestToken));
   const [error, setError] = useState(false);
   const [updatingItemId, setUpdatingItemId] = useState<number | null>(null);
 
@@ -58,7 +53,7 @@ function StorefrontCartPage() {
     return () => {
       cancelled = true;
     };
-  }, [guestToken, invalidParams, parsedStoreId]);
+  }, [guestToken, invalidParams, parsedStoreId, setCart, setLoading]);
 
   const handleQuantityChange = async (itemId: number, quantity: number) => {
     if (quantity < 1) {
@@ -81,7 +76,7 @@ function StorefrontCartPage() {
         quantity,
       );
 
-      await Promise.all([refreshCart()]);
+      await refreshCart();
     } catch (error) {
       console.error("장바구니 수량 변경 실패", error);
     } finally {
@@ -101,7 +96,7 @@ function StorefrontCartPage() {
     try {
       await deleteGuestCartItem(parsedStoreId, currentGuestToken, itemId);
 
-      await Promise.all([refreshCart()]);
+      await refreshCart();
     } catch (error) {
       console.error("장바구니 상품 삭제 실패", error);
     } finally {

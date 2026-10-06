@@ -407,6 +407,14 @@ export interface ShapeComponent extends BaseComponent {
 export type ProductCardTemplateItem =
   | {
       id: string;
+      type: "productDetailButton";
+      enabled: boolean;
+      props: {
+        label: string;
+      };
+    }
+  | {
+      id: string;
       type: "variantSelector";
       enabled: boolean;
       props: {
@@ -463,7 +471,14 @@ export interface ProductListComponent extends BaseComponent {
   props: {
     title: string;
     limit: number;
-    cardTemplate: ProductCardTemplateItem[];
+    categoryId?: number | null;
+    columns?: number;
+    gap?: number;
+    cardPadding?: number;
+    cardBorderRadius?: number;
+    sort?: "latest" | "priceAsc" | "priceDesc" | "nameAsc";
+    showSoldOut?: boolean;
+    cardTemplate?: ProductCardTemplateItem[];
   };
 }
 
@@ -657,6 +672,11 @@ export interface StorefrontProduct {
   currency: string;
   imageUrl: string | null;
   variants: StorefrontProductVariant[];
+}
+
+export interface StorefrontCategory {
+  categoryId: number;
+  name: string;
 }
 
 export interface CartItemResponse {

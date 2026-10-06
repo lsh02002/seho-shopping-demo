@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
+import { useCartRuntime } from "./useCartRuntime";
 
 import { createGuestOrder } from "../../api/order-api";
 import {
@@ -14,6 +15,7 @@ import { saveGuestOrderToken } from "../editor/utils/guestOrder";
 
 function StorefrontCheckoutPage() {
   const { storeId } = useParams();
+  const { clearCart } = useCartRuntime();
   const navigate = useNavigate();
 
   const parsedStoreId = Number(storeId);
@@ -101,6 +103,8 @@ function StorefrontCheckoutPage() {
 
       saveGuestOrderToken(parsedStoreId, order.orderId, order.guestOrderToken);
       removeGuestCartToken(parsedStoreId);
+      clearCart();
+
       navigate(`/store/${parsedStoreId}/orders/${order.orderId}/complete`, {
         replace: true,
       });
