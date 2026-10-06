@@ -154,55 +154,6 @@ describe("CreateComponentModal", () => {
     ).toBeInTheDocument();
   });
 
-  it("부모가 root이면 container 타입만 표시한다", () => {
-    mocks.isParentIdNull = true;
-    const props = {
-      ...createProps(),
-      newType: "container" as const,
-    };
-    render(<CreateComponentModal {...props} />);
-    expect(
-      screen.getByRole("option", {
-        name: "컨테이너",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("option", {
-        name: "그리드",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("option", {
-        name: "플렉스",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("option", {
-        name: "폼",
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("option", {
-        name: "제목",
-      }),
-    ).not.toBeInTheDocument();
-    expect(
-      screen.queryByRole("option", {
-        name: "버튼",
-      }),
-    ).not.toBeInTheDocument();
-  });
-
-  it("root에서는 4개의 container 타입만 표시한다", () => {
-    mocks.isParentIdNull = true;
-    const props = {
-      ...createProps(),
-      newType: "container" as const,
-    };
-    render(<CreateComponentModal {...props} />);
-    expect(screen.getAllByRole("option")).toHaveLength(4);
-  });
-
   it("타입을 변경하면 setNewType을 호출한다", () => {
     const props = createProps();
     render(<CreateComponentModal {...props} />);

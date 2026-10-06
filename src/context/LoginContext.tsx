@@ -12,8 +12,6 @@ export type LoginContextValue = {
   setIsLogin: Dispatch<SetStateAction<boolean>>;
   editTab: EditTab;
   setEditTab: React.Dispatch<React.SetStateAction<EditTab>>;
-  isParentIdNull: boolean;
-  setIsParentIdNull: Dispatch<SetStateAction<boolean>>;
   resetLoginContext: () => void;
 };
 
@@ -21,11 +19,8 @@ export const LoginProvider = ({ children }: { children: ReactNode }) => {
   const [isLogin, setIsLogin] = useState(false);
   const [editTab, setEditTab] = useState<EditTab>("basic");
 
-  const [isParentIdNull, setIsParentIdNull] = useState(false);
-
   const resetLoginContext = () => {
     setIsLogin(false);
-    setIsParentIdNull(false);
   };
 
   const value: LoginContextValue = {
@@ -33,8 +28,6 @@ export const LoginProvider = ({ children }: { children: ReactNode }) => {
     setIsLogin,
     editTab,
     setEditTab,
-    isParentIdNull,
-    setIsParentIdNull,
     resetLoginContext,
   };
 

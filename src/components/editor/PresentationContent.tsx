@@ -28,11 +28,7 @@ import { data } from "../../data/data";
 import { useComponentActions } from "./hooks/useComponentActions";
 import { useSnapLayout } from "./hooks/useSnapLayout";
 
-import type {
-  CanvasViewport,
-  LayoutComponent,
-  LeftPanelTab,
-} from "../../types/types";
+import type { CanvasViewport, LeftPanelTab } from "../../types/types";
 import { usePositionParent } from "./hooks/usePositionParent";
 import ComponentPanel from "./componentpanel/ComponentPanel";
 import { findComponentRecursive } from "./utils/componentTree";
@@ -40,8 +36,6 @@ import { useEditorConfig } from "../../context/usehooks";
 import ComponentCodeModal from "../editor/codeeditormodal/ComponentCodeModal";
 import { resetBuilderState } from "./utils/builderState";
 import BuilderConsolePanel from "../editor/builderconsolepanel/BuilderConsolePanel";
-import SlideNavigatorPanel from "./slidenavigatorpanel/SlideNavigatorPanel";
-import { toPng } from "html-to-image";
 import {
   getPageVersion,
   savePageVersion,
@@ -350,77 +344,6 @@ function PresentationContent({
       updateLayout,
     });
 
-  const [activeSlide, setActiveSlide] = useState(0);
-  const [slideSnapshots, setSlideSnapshots] = useState<Record<string, string>>(
-    {},
-  );
-  const prevComponentsRef = useRef<LayoutComponent[]>([]);
-
-  const handleSlideChange = useCallback((index: number) => {
-    setActiveSlide(index);
-  }, []);
-
-  useEffect(() => {
-    if (previewMode) {
-      return;
-    }
-
-    const prevComponents = prevComponentsRef.current;
-    prevComponentsRef.current = components;
-
-    const changedSlideIds = components
-      .filter((slide) => {
-        const prevSlide = prevComponents.find((prev) => prev.id === slide.id);
-
-        if (!prevSlide) {
-          return true;
-        }
-
-        return JSON.stringify(prevSlide) !== JSON.stringify(slide);
-      })
-      .map((slide) => slide.id);
-
-    if (changedSlideIds.length === 0) {
-      return;
-    }
-
-    const timeout = window.setTimeout(async () => {
-      const nextSnapshots: Record<string, string> = {};
-
-      for (const slideId of changedSlideIds) {
-        const element = document.querySelector<HTMLElement>(
-          `[data-builder-slide-id="${CSS.escape(slideId)}"]`,
-        );
-
-        if (!element) {
-          continue;
-        }
-
-        try {
-          nextSnapshots[slideId] = await toPng(element, {
-            cacheBust: true,
-            pixelRatio: 0.5,
-          });
-        } catch {
-          continue;
-        }
-      }
-
-      if (Object.keys(nextSnapshots).length === 0) {
-        return;
-      }
-
-      setSlideSnapshots((current) => ({
-        ...current,
-        ...nextSnapshots,
-      }));
-    }, 150);
-
-    return () => {
-      window.clearTimeout(timeout);
-    };
-  }, [components, previewMode]);
-
   const handleServerSave = useCallback(async () => {
     setServerSaveStatus("saving");
 
@@ -482,9 +405,6 @@ function PresentationContent({
     setSelectedComponentIds([]);
     setDraggingIds([]);
     setDroppedIds([]);
-
-    setSlideSnapshots({});
-    setActiveSlide(0);
 
     resetBuilderState();
   }, [setComponents, setDraggingIds, setDroppedIds]);
@@ -572,16 +492,6 @@ function PresentationContent({
             <button
               type="button"
               className={`btn btn-sm ${
-                leftPanelTab === "slides" ? "btn-dark" : "btn-outline-secondary"
-              }`}
-              onClick={() => setLeftPanelTab("slides")}
-            >
-              슬라이드
-            </button>
-
-            <button
-              type="button"
-              className={`btn btn-sm ${
                 leftPanelTab === "layers" ? "btn-dark" : "btn-outline-secondary"
               }`}
               style={{ flex: 1 }}
@@ -621,20 +531,7 @@ function PresentationContent({
               position: "relative",
             }}
           >
-            {leftPanelTab === "slides" ? (
-              <SlideNavigatorPanel
-                components={components}
-                activeSlide={activeSlide}
-                snapshots={slideSnapshots}
-                selectedComponentIds={selectedComponentIds}
-                onSlideChange={handleSlideChange}
-                onSelect={selectComponent}
-                scrollToCanvasComponent={scrollToCanvasComponent}
-                onDragStart={handleDragStart}
-                onDragEnd={handleDragEnd}
-                onDrop={handleDrop}
-              />
-            ) : leftPanelTab === "components" ? (
+            {leftPanelTab === "components" ? (
               <ComponentPanel />
             ) : (
               <div
@@ -754,8 +651,6 @@ function PresentationContent({
           draggingIds={draggingIds}
           layerSearch={layerSearch}
           activeDropTarget={activeDropTarget}
-          activeSlide={activeSlide}
-          setActiveSlide={setActiveSlide}
           setActiveDropTarget={setActiveDropTarget}
           onLayoutChange={updateLayout}
           onSelect={selectComponent}

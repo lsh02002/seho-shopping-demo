@@ -318,21 +318,6 @@ describe("CanvasDropZone", () => {
     expect(props.onCreate).toHaveBeenCalledWith("container-1", 2);
   });
 
-  it("root + 버튼 클릭 시 parentId null 상태를 설정한다", () => {
-    const props = createProps();
-    render(<CanvasDropZone {...props} parentId={null} />);
-    fireEvent.click(screen.getByRole("button", { name: "+" }));
-    expect(mocks.setIsParentIdNull).toHaveBeenCalledWith(true);
-    expect(props.onCreate).toHaveBeenCalledWith(null, 2);
-  });
-
-  it("자식 DropZone + 버튼 클릭시 parentId null 상태를 false로 설정한다", () => {
-    const props = createProps();
-    render(<CanvasDropZone {...props} parentId="container-1" />);
-    fireEvent.click(screen.getByRole("button", { name: "+" }));
-    expect(mocks.setIsParentIdNull).toHaveBeenCalledWith(false);
-  });
-
   it("드래그 중이면 + 버튼 pointerEvents를 none으로 설정한다", () => {
     const props = createProps();
     render(<CanvasDropZone {...props} draggingIds={["component-1"]} />);

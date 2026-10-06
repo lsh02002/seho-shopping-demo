@@ -1,14 +1,9 @@
 import { useEffect, useState } from "react";
-import CartRuntimeProvider from "./CartRuntimeProvider";
 import { useParams } from "react-router-dom";
-
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
-
 import type { LayoutComponent } from "../../types/types";
-
 import StorefrontRenderer from "./StorefrontRenderer";
 import { getPublicStorefrontPage } from "../../api/storefrontpage-api";
-import StorefrontRuntimeProvider from "./StorefrontRuntimeProvider";
 
 function StorefrontPage() {
   const { storeId, slug } = useParams<{
@@ -76,13 +71,7 @@ function StorefrontPage() {
     return <div>페이지를 불러올 수 없습니다.</div>;
   }
 
-  return (
-    <StorefrontRuntimeProvider storeId={parsedStoreId} mode="storefront">
-      <CartRuntimeProvider storeId={parsedStoreId}>
-        <StorefrontRenderer components={components} />
-      </CartRuntimeProvider>
-    </StorefrontRuntimeProvider>
-  );
+  return <StorefrontRenderer components={components} />;
 }
 
 export default StorefrontPage;

@@ -8,9 +8,11 @@ import {
 } from "../../api/cart-api";
 import { getGuestCartToken } from "../editor/utils/guestCart";
 import type { CartResponse } from "../../types/types";
+import { useCartRuntime } from "./useCartRuntime";
 
 function StorefrontCartPage() {
   const { storeId } = useParams();
+  const { refreshCart } = useCartRuntime();
   const navigate = useNavigate();
 
   const parsedStoreId = Number(storeId);
@@ -58,18 +60,6 @@ function StorefrontCartPage() {
     };
   }, [guestToken, invalidParams, parsedStoreId]);
 
-  const refreshCart = async () => {
-    const currentGuestToken = getGuestCartToken(parsedStoreId);
-
-    if (!currentGuestToken) {
-      return;
-    }
-
-    const data = await getGuestCart(parsedStoreId, currentGuestToken);
-
-    setCart(data);
-  };
-
   const handleQuantityChange = async (itemId: number, quantity: number) => {
     if (quantity < 1) {
       return;
@@ -91,7 +81,7 @@ function StorefrontCartPage() {
         quantity,
       );
 
-      await refreshCart();
+      await Promise.all([refreshCart()]);
     } catch (error) {
       console.error("장바구니 수량 변경 실패", error);
     } finally {
@@ -111,7 +101,7 @@ function StorefrontCartPage() {
     try {
       await deleteGuestCartItem(parsedStoreId, currentGuestToken, itemId);
 
-      await refreshCart();
+      await Promise.all([refreshCart()]);
     } catch (error) {
       console.error("장바구니 상품 삭제 실패", error);
     } finally {

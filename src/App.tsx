@@ -84,6 +84,7 @@ import StorefrontCartPage from "./components/storefront/StorefrontCartPage";
 import StorefrontOrderCompletePage from "./components/storefront/StorefrontOrderCompletePage";
 import StorefrontCheckoutPage from "./components/storefront/StorefrontCheckoutPage";
 import { defaultProductCardTemplate } from "./components/storefront/productCardTemplate";
+import StorefrontLayout from "./components/storefront/StorefrontLayout";
 
 const config = {
   components: {
@@ -2630,20 +2631,19 @@ function App() {
         path="/builder/store/:storeId/:pageId/:versionId"
         element={<PresentationEditor config={config} />}
       />
-      <Route path="/store/:storeId/:slug" element={<StorefrontPage />} />
-      <Route
-        path="/store/:storeId/products/:slug"
-        element={<StorefrontProductDetailPage />}
-      />
-      <Route path="/store/:storeId/cart" element={<StorefrontCartPage />} />
-      <Route
-        path="/store/:storeId/checkout"
-        element={<StorefrontCheckoutPage />}
-      />
-      <Route
-        path="/store/:storeId/orders/:orderId/complete"
-        element={<StorefrontOrderCompletePage />}
-      />
+      <Route path="/store/:storeId" element={<StorefrontLayout />}>
+        <Route path=":slug" element={<StorefrontPage />} />
+        <Route
+          path="products/:slug"
+          element={<StorefrontProductDetailPage />}
+        />
+        <Route path="cart" element={<StorefrontCartPage />} />
+        <Route path="checkout" element={<StorefrontCheckoutPage />} />
+        <Route
+          path="orders/:orderId/complete"
+          element={<StorefrontOrderCompletePage />}
+        />
+      </Route>
     </Routes>
   );
 }

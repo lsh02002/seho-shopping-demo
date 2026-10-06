@@ -1,5 +1,4 @@
 import { memo, useState, type DragEvent } from "react";
-import { useLogin } from "../../context/usehooks";
 import type { ContainerDirection } from "../../types/types";
 
 export type CanvasDropTarget = {
@@ -35,8 +34,7 @@ function CanvasDropZone({
   onDrop,
   onCreate,
 }: Props) {
-  const [hovered, setHovered] = useState(false);
-  const { setIsParentIdNull } = useLogin();
+  const [hovered, setHovered] = useState(false);  
 
   const isRow = direction === "row";
   const isActive =
@@ -185,8 +183,7 @@ function CanvasDropZone({
           background: "white",
         }}
         onClick={(event) => {
-          event.stopPropagation();
-          setIsParentIdNull(parentId === null);
+          event.stopPropagation();          
           onCreate(parentId, index);
         }}
         onPointerDown={(event) => event.stopPropagation()}

@@ -8,7 +8,7 @@ import {
 } from "react";
 
 import { type LayoutComponent, isLayoutContainer } from "../../../types/types";
-import { type CommitHistory, CONTAINER_TYPES } from "../../../types/types";
+import { type CommitHistory } from "../../../types/types";
 import type { RegistryComponentType } from "../registry/componentRegistry";
 
 import {
@@ -451,18 +451,6 @@ export const useComponentDragDrop = ({
         "application/x-component-type",
       ) as RegistryComponentType;
       if (componentType) {
-        if (
-          parentId === null &&
-          componentType &&
-          !CONTAINER_TYPES.includes(
-            componentType as (typeof CONTAINER_TYPES)[number],
-          )
-        ) {
-          alert("루트에 드롭할 수 없는 컴포넌트입니다.");
-          clearDraggingState();
-          return;
-        }
-
         const newComponent = makeComponentByType(componentType);
         commitHistory((prev) =>
           insertComponentRecursive(prev, parentId, index, newComponent),
@@ -493,26 +481,6 @@ export const useComponentDragDrop = ({
               (id): id is string => typeof id === "string",
             );
           }
-
-          const hasInvalidComponent = draggedIds.some((id) => {
-            const component = findComponentRecursive(components, id);
-
-            return (
-              parentId === null &&
-              component?.type &&
-              !CONTAINER_TYPES.includes(
-                component.type as (typeof CONTAINER_TYPES)[number],
-              )
-            );
-          });
-
-          if (parentId === null && draggedIds.length > 1) {
-            if (hasInvalidComponent) {
-              alert("루트에 드롭할 수 없는 컴포넌트가 포함되어 있습니다.");
-              clearDraggingState();
-              return;
-            }
-          }
         } catch {
           draggedIds = [];
         }
@@ -538,35 +506,13 @@ export const useComponentDragDrop = ({
         return;
       }
 
-      if (parentId === null) {
-        const draggedIdComponent = findComponentRecursive(
-          components,
-          draggedId,
-        );
-
-        if (
-          parentId === null &&
-          draggedIdComponent?.type &&
-          !CONTAINER_TYPES.includes(
-            draggedIdComponent?.type as (typeof CONTAINER_TYPES)[number],
-          )
-        ) {
-          alert("루트에 드롭할 수 없는 컴포넌트입니다.");
-          clearDraggingState();
-          return;
-        }
-      }
-
       moveComponent(draggedId, parentId, index);
-
       triggerDropAnimation([draggedId]);
-
       clearDraggingState();
     },
     [
       clearDraggingState,
       commitHistory,
-      components,
       draggingIds,
       dropTemplate,
       makeComponentByType,

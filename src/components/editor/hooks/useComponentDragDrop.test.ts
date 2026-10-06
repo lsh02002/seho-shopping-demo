@@ -376,22 +376,6 @@ describe("useComponentDragDrop", () => {
       ]);
     });
 
-    it("루트에 일반 component를 새로 drop할 수 없다", () => {
-      const options = createOptions();
-      const { event } = createDragEvent({
-        "application/x-component-type": "button",
-      });
-      const { result } = renderHook(() => useComponentDragDrop(options));
-      act(() => {
-        result.current.handleDrop(event, null, 0);
-      });
-      expect(alert).toHaveBeenCalledWith(
-        "루트에 드롭할 수 없는 컴포넌트입니다.",
-      );
-      expect(options.makeComponentByType).not.toHaveBeenCalled();
-      expect(options.commitHistory).not.toHaveBeenCalled();
-    });
-
     it("자식 위치에는 일반 component를 drop할 수 있다", () => {
       const newComponent = createComponent("button-1", "button");
       const options = createOptions({
@@ -438,23 +422,6 @@ describe("useComponentDragDrop", () => {
         result.current.handleDrop(event, null, 2);
       });
       expect(options.commitHistory).toHaveBeenCalled();
-    });
-
-    it("일반 component를 root로 이동할 수 없다", () => {
-      const component = createComponent("button-1", "button");
-      mocks.findComponentRecursive.mockReturnValue(component);
-      const options = createOptions();
-      const { event } = createDragEvent({
-        "application/x-layout-component-id": "button-1",
-      });
-      const { result } = renderHook(() => useComponentDragDrop(options));
-      act(() => {
-        result.current.handleDrop(event, null, 0);
-      });
-      expect(alert).toHaveBeenCalledWith(
-        "루트에 드롭할 수 없는 컴포넌트입니다.",
-      );
-      expect(options.commitHistory).not.toHaveBeenCalled();
     });
 
     it("drop id가 없으면 active target만 초기화한다", () => {
