@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import CartRuntimeProvider from "./CartRuntimeProvider";
 import { useParams } from "react-router-dom";
 
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
@@ -77,7 +78,9 @@ function StorefrontPage() {
 
   return (
     <StorefrontRuntimeProvider storeId={parsedStoreId} mode="storefront">
-      <StorefrontRenderer components={components} />
+      <CartRuntimeProvider storeId={parsedStoreId}>
+        <StorefrontRenderer components={components} />
+      </CartRuntimeProvider>
     </StorefrontRuntimeProvider>
   );
 }

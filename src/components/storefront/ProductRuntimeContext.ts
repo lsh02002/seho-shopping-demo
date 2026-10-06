@@ -1,8 +1,12 @@
 import { createContext } from "react";
-import type { StorefrontProduct } from "../../types/types";
+import type { StorefrontProduct, StorefrontProductVariant } from "../../types/types";
 
 export type ProductRuntimeContextValue = {
   product: StorefrontProduct;
+  selectedVariant: StorefrontProductVariant | null;
+  setSelectedVariant: (
+    variant: StorefrontProductVariant | null,
+  ) => void;
 };
 
 export const ProductRuntimeContext =

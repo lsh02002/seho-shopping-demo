@@ -38,6 +38,20 @@ export async function addGuestCartItem(
   return response.data;
 }
 
+const GUEST_CART_TOKEN_PREFIX = "seho-guest-cart-token";
+
+export function getGuestCartToken(storeId: number): string | null {
+  return localStorage.getItem(`${GUEST_CART_TOKEN_PREFIX}:${storeId}`);
+}
+
+export function setGuestCartToken(storeId: number, guestToken: string): void {
+  localStorage.setItem(`${GUEST_CART_TOKEN_PREFIX}:${storeId}`, guestToken);
+}
+
+export function removeGuestCartToken(storeId: number): void {
+  localStorage.removeItem(`${GUEST_CART_TOKEN_PREFIX}:${storeId}`);
+}
+
 export async function getGuestCart(
   storeId: number,
   guestToken: string,

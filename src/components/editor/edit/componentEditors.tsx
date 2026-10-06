@@ -849,8 +849,19 @@ function ProductCardItemEditor({
         <ProductImageItemEditor item={item} onChange={onChange} />
       )}
 
-      {item.enabled !== false && item.type !== "productImage" && (
-        <ProductTextItemEditor item={item} onChange={onChange} />
+      {item.enabled !== false &&
+        (item.type === "productName" ||
+          item.type === "productBrand" ||
+          item.type === "price") && (
+          <ProductTextItemEditor item={item} onChange={onChange} />
+        )}
+
+      {item.enabled !== false && item.type === "addToCartButton" && (
+        <AddToCartButtonItemEditor item={item} onChange={onChange} />
+      )}
+
+      {item.enabled !== false && item.type === "variantSelector" && (
+        <VariantSelectorItemEditor item={item} onChange={onChange} />
       )}
     </div>
   );
@@ -936,9 +947,11 @@ function ProductImageItemEditor({
   );
 }
 
-type ProductTextTemplateItem = Exclude<
+type ProductTextTemplateItem = Extract<
   ProductCardTemplateItem,
-  { type: "productImage" }
+  {
+    type: "productName" | "productBrand" | "price";
+  }
 >;
 
 function ProductTextItemEditor({
@@ -1010,17 +1023,9 @@ function ProductTextItemEditor({
   };
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        gap: 8,
-        marginTop: 10,
-      }}
-    >
+    <div style={{ marginTop: 8 }}>
       <label>
-        <div>글자 크기</div>
-
+        글자 크기
         <input
           type="number"
           min={8}
@@ -1034,8 +1039,7 @@ function ProductTextItemEditor({
 
       {(item.type === "productName" || item.type === "price") && (
         <label>
-          <div>글자 굵기</div>
-
+          글자 굵기
           <select
             value={item.props.fontWeight}
             onChange={(event) => {
@@ -1054,8 +1058,72 @@ function ProductTextItemEditor({
   );
 }
 
+function AddToCartButtonItemEditor({
+  item,
+  onChange,
+}: {
+  item: Extract<ProductCardTemplateItem, { type: "addToCartButton" }>;
+  onChange: (item: ProductCardTemplateItem) => void;
+}) {
+  return (
+    <div style={{ marginTop: 8 }}>
+      <label>
+        버튼 문구
+        <input
+          type="text"
+          value={item.props.label}
+          onChange={(event) => {
+            onChange({
+              ...item,
+              props: {
+                ...item.props,
+                label: event.target.value,
+              },
+            });
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
+function VariantSelectorItemEditor({
+  item,
+  onChange,
+}: {
+  item: Extract<ProductCardTemplateItem, { type: "variantSelector" }>;
+  onChange: (item: ProductCardTemplateItem) => void;
+}) {
+  return (
+    <div style={{ marginTop: 8 }}>
+      <label>
+        안내 문구
+        <input
+          type="text"
+          value={item.props.placeholder}
+          onChange={(event) => {
+            onChange({
+              ...item,
+              props: {
+                ...item.props,
+                placeholder: event.target.value,
+              },
+            });
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
 function getProductCardItemLabel(type: ProductCardTemplateItem["type"]) {
   switch (type) {
+    case "variantSelector":
+      return "상품 옵션";
+
+    case "addToCartButton":
+      return "장바구니 버튼";
+
     case "productImage":
       return "상품 이미지";
 

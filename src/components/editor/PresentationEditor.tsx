@@ -1,5 +1,6 @@
 import type { EditorConfig } from "./registry/componentRegistry";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
+import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
 import { useParams } from "react-router-dom";
 import PresentationContent from "./PresentationContent";
 import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
@@ -21,13 +22,15 @@ function PresentationEditor({ config }: { config: EditorConfig }) {
 
   return (
     <StorefrontRuntimeProvider storeId={Number(storeId)} mode="builder">
-      <EditorConfigProvider config={config}>
-        <PresentationContent
-          storeId={Number(storeId)}
-          pageId={Number(pageId)}
-          versionId={Number(versionId)}
-        />
-      </EditorConfigProvider>
+      <CartRuntimeProvider storeId={Number(storeId)}>
+        <EditorConfigProvider config={config}>
+          <PresentationContent
+            storeId={Number(storeId)}
+            pageId={Number(pageId)}
+            versionId={Number(versionId)}
+          />
+        </EditorConfigProvider>
+      </CartRuntimeProvider>
     </StorefrontRuntimeProvider>
   );
 }

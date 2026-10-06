@@ -17,6 +17,13 @@ import { useNavigate } from "react-router-dom";
 import { useProductRuntime } from "../storefront/useProductRuntime";
 import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
 import { defaultProductCardTemplate } from "../storefront/productCardTemplate";
+import { getGuestCartToken } from "../editor/utils/guestCart";
+import {
+  addGuestCartItem,
+  createGuestCart,
+  setGuestCartToken,
+} from "../../api/cart-api";
+import { useCartRuntime } from "../storefront/useCartRuntime";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -693,20 +700,34 @@ export function CartButtonRenderer({
   component: ComponentOf<"cartButton">;
 }) {
   const navigate = useNavigate();
-  const { storeId } = useStorefrontRuntime();
+
+  const { storeId, mode } = useStorefrontRuntime();
+  const { totalQuantity } = useCartRuntime();
+
+  const handleClick = () => {
+    if (mode === "builder") {
+      return;
+    }
+
+    navigate(`/store/${storeId}/cart`);
+  };
 
   return (
     <button
       type="button"
+      onClick={handleClick}
       style={{
         width: "100%",
         height: "100%",
-        cursor: "pointer",
+        cursor: mode === "builder" ? "default" : "pointer",
         ...component.contentStyle,
       }}
-      onClick={() => navigate(`/store/${storeId}/cart`)}
     >
       {component.props.title}
+
+      {totalQuantity > 0 && (
+        <span style={{ marginLeft: 6 }}>({totalQuantity})</span>
+      )}
     </button>
   );
 }
@@ -774,6 +795,18 @@ export function ProductCardTemplateRenderer({
         }
 
         switch (item.type) {
+          case "variantSelector":
+            return (
+              <ProductVariantSelectorRenderer
+                key={item.id}
+                placeholder={item.props.placeholder}
+              />
+            );
+          case "addToCartButton":
+            return (
+              <AddToCartButtonRenderer key={item.id} label={item.props.label} />
+            );
+
           case "productImage":
             return (
               <div
@@ -815,7 +848,7 @@ export function ProductCardTemplateRenderer({
                 )}
               </div>
             );
-            
+
           case "productName":
             return (
               <div
@@ -861,5 +894,146 @@ export function ProductCardTemplateRenderer({
         }
       })}
     </>
+  );
+}
+
+export function AddToCartButtonRenderer({ label }: { label: string }) {
+  const { selectedVariant } = useProductRuntime();
+  const { refreshCart } = useCartRuntime();
+  const { storeId, mode } = useStorefrontRuntime();
+
+  const [adding, setAdding] = useState(false);
+  const [message, setMessage] = useState("");
+
+  const soldOut = !selectedVariant;
+
+  const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.stopPropagation();
+
+    if (mode === "builder" || adding) {
+      return;
+    }
+
+    if (!selectedVariant) {
+      setMessage("옵션을 선택해주세요.");
+      return;
+    }
+
+    if (selectedVariant.availableQuantity <= 0) {
+      setMessage("품절된 옵션입니다.");
+      return;
+    }
+
+    setAdding(true);
+    setMessage("");
+
+    try {
+      let guestToken = getGuestCartToken(storeId);
+
+      if (!guestToken) {
+        const cart = await createGuestCart(storeId);
+
+        guestToken = cart.guestToken;
+        setGuestCartToken(storeId, guestToken);
+      }
+
+      await addGuestCartItem(storeId, guestToken, {
+        variantId: selectedVariant.id,
+        quantity: 1,
+      });
+
+      await refreshCart();
+
+      setMessage("장바구니에 담았습니다.");
+    } catch (error) {
+      console.error("장바구니 추가 실패", error);
+      setMessage("장바구니 추가에 실패했습니다.");
+    } finally {
+      setAdding(false);
+    }
+  };
+
+  const buttonLabel = soldOut ? "품절" : adding ? "담는 중..." : label;
+
+  return (
+    <div>
+      <button
+        type="button"
+        disabled={mode !== "builder" && (adding || soldOut)}
+        onClick={handleClick}
+        style={{
+          width: "100%",
+          padding: "10px 14px",
+          border: 0,
+          borderRadius: 6,
+          cursor: mode === "builder" || soldOut ? "default" : "pointer",
+          opacity: soldOut ? 0.5 : 1,
+        }}
+      >
+        {buttonLabel}
+      </button>
+
+      {message && (
+        <div
+          style={{
+            marginTop: 6,
+            fontSize: 12,
+          }}
+        >
+          {message}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ProductVariantSelectorRenderer({ placeholder }: { placeholder: string }) {
+  const { product, selectedVariant, setSelectedVariant } = useProductRuntime();
+
+  const { mode } = useStorefrontRuntime();
+
+  if (product.variants.length === 0) {
+    return null;
+  }
+
+  return (
+    <select
+      value={selectedVariant?.id ?? ""}
+      onClick={(event) => {
+        event.stopPropagation();
+      }}
+      onChange={(event) => {
+        event.stopPropagation();
+
+        if (mode === "builder") {
+          return;
+        }
+
+        const variantId = Number(event.target.value);
+
+        const variant =
+          product.variants.find((variant) => variant.id === variantId) ?? null;
+
+        setSelectedVariant(variant);
+      }}
+      style={{
+        width: "100%",
+        padding: "8px 10px",
+      }}
+    >
+      <option value="">{placeholder}</option>
+
+      {product.variants.map((variant) => {
+        const soldOut = variant.availableQuantity <= 0;
+
+        return (
+          <option key={variant.id} value={variant.id} disabled={soldOut}>
+            {variant.optionName}
+            {variant.optionValue ? ` - ${variant.optionValue}` : ""}
+            {soldOut ? " (품절)" : ""}
+          </option>
+        );
+      })}
+    </select>
   );
 }

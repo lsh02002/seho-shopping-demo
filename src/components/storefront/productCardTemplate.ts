@@ -2,6 +2,22 @@ import type { ProductCardTemplateItem } from "../../types/types";
 
 export const defaultProductCardTemplate: ProductCardTemplateItem[] = [
   {
+    id: "variant-selector",
+    type: "variantSelector",
+    enabled: true,
+    props: {
+      placeholder: "옵션 선택",
+    },
+  },
+  {
+    id: "add-to-cart",
+    type: "addToCartButton",
+    enabled: true,
+    props: {
+      label: "장바구니 담기",
+    },
+  },
+  {
     id: "product-image",
     type: "productImage",
     enabled: true,

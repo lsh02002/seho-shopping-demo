@@ -2412,6 +2412,22 @@ const config = {
             z.discriminatedUnion("type", [
               z.object({
                 id: z.string(),
+                type: z.literal("variantSelector"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  placeholder: z.string(),
+                }),
+              }),
+              z.object({
+                id: z.string(),
+                type: z.literal("addToCartButton"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  label: z.string(),
+                }),
+              }),
+              z.object({
+                id: z.string(),
                 type: z.literal("productImage"),
                 enabled: z.boolean().optional(),
                 props: z.object({
@@ -2420,7 +2436,7 @@ const config = {
                   borderRadius: z.number().min(0).max(100),
                 }),
               }),
-              
+
               z.object({
                 id: z.string(),
                 type: z.literal("productName"),

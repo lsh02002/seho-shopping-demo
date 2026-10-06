@@ -1,6 +1,9 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 
-import type { StorefrontProduct } from "../../types/types";
+import type {
+  StorefrontProduct,
+  StorefrontProductVariant,
+} from "../../types/types";
 import { ProductRuntimeContext } from "./ProductRuntimeContext";
 
 type Props = {
@@ -9,8 +12,12 @@ type Props = {
 };
 
 export function ProductRuntimeProvider({ product, children }: Props) {
+  const [selectedVariant, setSelectedVariant] =
+    useState<StorefrontProductVariant | null>(null);
   return (
-    <ProductRuntimeContext.Provider value={{ product }}>
+    <ProductRuntimeContext.Provider
+      value={{ product, selectedVariant, setSelectedVariant }}
+    >
       {children}
     </ProductRuntimeContext.Provider>
   );

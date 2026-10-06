@@ -407,6 +407,22 @@ export interface ShapeComponent extends BaseComponent {
 export type ProductCardTemplateItem =
   | {
       id: string;
+      type: "variantSelector";
+      enabled: boolean;
+      props: {
+        placeholder: string;
+      };
+    }
+  | {
+      id: string;
+      type: "addToCartButton";
+      enabled: boolean;
+      props: {
+        label: string;
+      };
+    }
+  | {
+      id: string;
       type: "productImage";
       enabled: boolean;
       props: {
