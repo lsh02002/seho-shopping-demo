@@ -404,6 +404,60 @@ export interface ShapeComponent extends BaseComponent {
   };
 }
 
+export type ProductCardTemplateItem =
+  | {
+      id: string;
+      type: "productImage";
+      enabled: boolean;
+      props: {
+        height: number;
+        objectFit: "cover" | "contain";
+        borderRadius: number;
+      };
+    }
+  | {
+      id: string;
+      type: "productName";
+      enabled: boolean;
+      props: {
+        fontSize: number;
+        fontWeight: number;
+      };
+    }
+  | {
+      id: string;
+      type: "productBrand";
+      enabled: boolean;
+      props: {
+        fontSize: number;
+      };
+    }
+  | {
+      id: string;
+      type: "price";
+      enabled: boolean;
+      props: {
+        fontSize: number;
+        fontWeight: number;
+      };
+    };
+
+export interface ProductListComponent extends BaseComponent {
+  type: "productList";
+  props: {
+    title: string;
+    limit: number;
+    cardTemplate: ProductCardTemplateItem[];
+  };
+}
+
+export interface CartButtonComponent extends BaseComponent {
+  type: "cartButton";
+  props: {
+    title: string;
+  };
+}
+
 export type LayoutComponent =
   | ButtonComponent
   | HeadingComponent
@@ -428,7 +482,9 @@ export type LayoutComponent =
   | AlertComponent
   | BadgeComponent
   | ContainerComponent
-  | ShapeComponent;
+  | ShapeComponent
+  | ProductListComponent
+  | CartButtonComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
@@ -521,3 +577,141 @@ export type SelectionSetter = Dispatch<SetStateAction<string | null>>;
 export type BooleanSetter = Dispatch<SetStateAction<boolean>>;
 export type InsertTargetSetter = Dispatch<SetStateAction<InsertTarget>>;
 export type FavoriteSetter = Dispatch<SetStateAction<FavoriteComponent[]>>;
+
+export interface StorefrontPageVersion {
+  id: number;
+  versionNo: number;
+  publishStatus: string;
+  contentJson: string;
+  createdAt: string;
+}
+
+export interface StorefrontPage {
+  id: number;
+  storeId: number;
+  name: string;
+  slug: string;
+  pageType: string;
+  versions?: StorefrontPageVersion[];
+}
+
+export interface StorefrontPageVersionResponse {
+  id: number;
+  pageId: number;
+  versionNo: number;
+  publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
+  contentJson: string | null;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface StorefrontContent {
+  schemaVersion: number;
+  components: LayoutComponent[];
+}
+
+export type ServerSaveStatus = "idle" | "saving" | "saved" | "error";
+
+export interface PublicStorefrontPageResponse {
+  pageId: number;
+  storeId: number;
+  slug: string;
+  pageType: string;
+  versionId: number;
+  versionNo: number;
+  contentJson: string;
+}
+
+export interface StorefrontProductVariant {
+  id: number;
+  optionName: string;
+  optionValue: string | null;
+  sku: string;
+  price: number;
+  availableQuantity: number;
+}
+
+export interface StorefrontProduct {
+  id: number;
+  name: string;
+  slug: string;
+  brand: string | null;
+  description: string | null;
+  basePrice: number;
+  currency: string;
+  imageUrl: string | null;
+  variants: StorefrontProductVariant[];
+}
+
+export interface CartItemResponse {
+  itemId: number;
+  variantId: number;
+  productId: number;
+  productName: string;
+  variantName: string;
+  quantity: number;
+  unitPrice: number;
+  totalPrice: number;
+}
+export interface CartResponse {
+  cartId: number | null;
+  storeId: number | null;
+  customerId: number | null;
+  items: CartItemResponse[];
+  totalQuantity: number;
+  totalPrice: number;
+}
+
+export interface GuestCartResponse {
+  id: number;
+  guestToken: string;
+}
+
+export interface AddGuestCartItemRequest {
+  variantId: number;
+  quantity: number;
+}
+
+export interface GuestOrderRequest {
+  couponCode: string | null;
+  buyerName: string;
+  buyerEmail: string;
+  recipientName: string;
+  recipientPhone: string;
+  postalCode: string;
+  address1: string;
+  address2: string;
+  deliveryMemo: string;
+}
+
+export interface OrderItemResponse {
+  id?: number;
+  productName?: string;
+  variantName?: string;
+  quantity?: number;
+  unitPrice?: number;
+  totalPrice?: number;
+}
+
+export interface OrderResponse {
+  orderId: number;
+  orderNumber: string;
+  storeId: number;
+  customerId: number | null;
+  buyerName: string;
+  buyerEmail: string;
+  status: string;
+  totalAmount: number;
+  guestOrderToken: string;
+  items: OrderItemResponse[];
+  createdAt: string;
+}
+
+export interface PaymentResponse {
+  paymentId: number;
+  orderId: number;
+  orderNumber: string;
+  amount: number;
+  status: string;
+  createdAt: string;
+}

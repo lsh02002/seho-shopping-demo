@@ -1,11 +1,22 @@
-import type { JSX } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import ImageGallery from "../editor/utils/ImageGallery";
 import ImageSlider from "../editor/utils/ImageSlider";
 import CodeEditor from "../editor/utils/codeEditor";
 import { getLinkHref } from "../editor/utils/linkUtils";
 import { FAKE_IMAGE_URL } from "../../data/data";
-import type { CanvasComponent, ShapeType } from "../../types/types";
+import type {
+  CanvasComponent,
+  ProductCardTemplateItem,
+  ShapeType,
+  StorefrontProduct,
+} from "../../types/types";
 import { getShapePoints } from "../editor/utils/shape";
+import { useStorefrontRuntime } from "../storefront/useStorefrontRuntime";
+import { getStorefrontProducts } from "../../api/product-api";
+import { useNavigate } from "react-router-dom";
+import { useProductRuntime } from "../storefront/useProductRuntime";
+import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
+import { defaultProductCardTemplate } from "../storefront/productCardTemplate";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -36,7 +47,13 @@ export function HeadingRenderer({
 }: {
   component: ComponentOf<"heading">;
 }) {
-  const Tag = `h${component.props.level}` as keyof JSX.IntrinsicElements;
+  const Tag = `h${component.props.level}` as
+    | "h1"
+    | "h2"
+    | "h3"
+    | "h4"
+    | "h5"
+    | "h6";
 
   const defaultFontSize =
     {
@@ -555,5 +572,294 @@ export function ShapeRenderer({
         }}
       />
     </div>
+  );
+}
+
+export function ProductListRenderer({
+  component,
+}: {
+  component: ComponentOf<"productList">;
+}) {
+  const navigate = useNavigate();
+
+  const { storeId, mode } = useStorefrontRuntime();
+
+  const [products, setProducts] = useState<StorefrontProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const { title, limit, cardTemplate } = component.props;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadProducts = async () => {
+      try {
+        const data = await getStorefrontProducts(storeId);
+
+        if (!cancelled) {
+          setProducts(data.slice(0, limit));
+        }
+      } catch (error) {
+        console.error("상품 목록 조회 실패", error);
+
+        if (!cancelled) {
+          setError(true);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadProducts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId, limit]);
+
+  const handleProductClick = (product: StorefrontProduct) => {
+    if (mode === "builder") {
+      return;
+    }
+
+    navigate(`/store/${storeId}/products/${product.slug}`);
+  };
+
+  if (loading) {
+    return <div>상품을 불러오는 중입니다.</div>;
+  }
+
+  if (error) {
+    return <div>상품을 불러올 수 없습니다.</div>;
+  }
+
+  return (
+    <section
+      style={{
+        width: "100%",
+      }}
+    >
+      {title && (
+        <h2
+          style={{
+            margin: "0 0 16px",
+          }}
+        >
+          {title}
+        </h2>
+      )}
+
+      {products.length === 0 ? (
+        <div>등록된 상품이 없습니다.</div>
+      ) : (
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))",
+            gap: 16,
+          }}
+        >
+          {products.map((product) => (
+            <ProductRuntimeProvider key={product.id} product={product}>
+              <article
+                onClick={() => handleProductClick(product)}
+                style={{
+                  minWidth: 0,
+                  cursor: mode === "storefront" ? "pointer" : "default",
+                }}
+              >
+                <ProductCardTemplateRenderer
+                  items={
+                    Array.isArray(cardTemplate)
+                      ? cardTemplate
+                      : defaultProductCardTemplate
+                  }
+                />
+              </article>
+            </ProductRuntimeProvider>
+          ))}
+        </div>
+      )}
+    </section>
+  );
+}
+
+export function CartButtonRenderer({
+  component,
+}: {
+  component: ComponentOf<"cartButton">;
+}) {
+  const navigate = useNavigate();
+  const { storeId } = useStorefrontRuntime();
+
+  return (
+    <button
+      type="button"
+      style={{
+        width: "100%",
+        height: "100%",
+        cursor: "pointer",
+        ...component.contentStyle,
+      }}
+      onClick={() => navigate(`/store/${storeId}/cart`)}
+    >
+      {component.props.title}
+    </button>
+  );
+}
+
+export function ProductCardRenderer({ children }: { children: ReactNode }) {
+  const navigate = useNavigate();
+
+  const { product } = useProductRuntime();
+  const { storeId, mode } = useStorefrontRuntime();
+
+  const handleClick = () => {
+    if (mode === "builder") {
+      return;
+    }
+
+    navigate(`/store/${storeId}/products/${product.slug}`);
+  };
+
+  return (
+    <article
+      onClick={handleClick}
+      style={{
+        minWidth: 0,
+        cursor: mode === "storefront" ? "pointer" : "default",
+      }}
+    >
+      {children}
+    </article>
+  );
+}
+
+function PriceRenderer({
+  fontSize = 16,
+  fontWeight = 700,
+}: {
+  fontSize?: number;
+  fontWeight?: number;
+}) {
+  const { product } = useProductRuntime();
+
+  return (
+    <div
+      style={{
+        fontSize,
+        fontWeight,
+      }}
+    >
+      {product.basePrice.toLocaleString()} {product.currency}
+    </div>
+  );
+}
+
+export function ProductCardTemplateRenderer({
+  items,
+}: {
+  items: ProductCardTemplateItem[];
+}) {
+  const { product } = useProductRuntime();
+
+  return (
+    <>
+      {items.map((item) => {
+        if (item.enabled === false) {
+          return null;
+        }
+
+        switch (item.type) {
+          case "productImage":
+            return (
+              <div
+                key={item.id}
+                style={{
+                  width: "100%",
+                  height: item.props.height,
+                  marginBottom: 10,
+                  overflow: "hidden",
+                  borderRadius: item.props.borderRadius,
+                }}
+              >
+                {product.imageUrl ? (
+                  <img
+                    src={product.imageUrl}
+                    alt={product.name}
+                    draggable={false}
+                    style={{
+                      display: "block",
+                      width: "100%",
+                      height: "100%",
+                      objectFit: item.props.objectFit,
+                    }}
+                  />
+                ) : (
+                  <div
+                    style={{
+                      width: "100%",
+                      height: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      background: "#f3f4f6",
+                      fontSize: 13,
+                    }}
+                  >
+                    이미지 없음
+                  </div>
+                )}
+              </div>
+            );
+            
+          case "productName":
+            return (
+              <div
+                key={item.id}
+                style={{
+                  fontSize: item.props.fontSize,
+                  fontWeight: item.props.fontWeight,
+                  marginBottom: 6,
+                }}
+              >
+                {product.name}
+              </div>
+            );
+
+          case "productBrand":
+            if (!product.brand) {
+              return null;
+            }
+
+            return (
+              <div
+                key={item.id}
+                style={{
+                  fontSize: item.props.fontSize,
+                  marginBottom: 6,
+                }}
+              >
+                {product.brand}
+              </div>
+            );
+
+          case "price":
+            return (
+              <PriceRenderer
+                key={item.id}
+                fontSize={item.props.fontSize}
+                fontWeight={item.props.fontWeight}
+              />
+            );
+
+          default:
+            return null;
+        }
+      })}
+    </>
   );
 }

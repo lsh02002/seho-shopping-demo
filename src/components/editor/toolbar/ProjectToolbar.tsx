@@ -1,6 +1,7 @@
 import React, { memo } from "react";
 import type { CanvasViewport } from "../../../types/types";
 import type { ComponentRegistry } from "../registry/componentRegistry";
+import type { ServerSaveStatus } from "../../../types/types";
 import { useEditorConfig } from "../../../context/usehooks";
 
 type ProjectToolbarProps = {
@@ -35,6 +36,11 @@ type ProjectToolbarProps = {
     componentRegistry: ComponentRegistry,
     event: React.ChangeEvent<HTMLInputElement>,
   ) => void;
+
+  serverSaveStatus: ServerSaveStatus;
+  publishing: boolean;
+  onServerSave: () => Promise<void>;
+  onPublish: () => Promise<void>;
 };
 
 function ProjectToolbar({
@@ -64,6 +70,10 @@ function ProjectToolbar({
   onOpenProjectTemplate,
   onOpenSelectedTemplate,
   onLoadTemplate,
+  serverSaveStatus,
+  publishing,
+  onServerSave,
+  onPublish,
 }: ProjectToolbarProps) {
   const { components: componentRegistry } = useEditorConfig();
 
@@ -291,10 +301,35 @@ function ProjectToolbar({
           </button>
         </div>
       )}
+      <div className="d-flex align-items-center gap-1 pe-2 border-end">
+        <button
+          type="button"
+          className="btn btn-sm btn-outline-primary"
+          disabled={serverSaveStatus === "saving" || publishing}
+          onClick={() => void onServerSave()}
+        >
+          {serverSaveStatus === "saving" ? "저장 중..." : "서버 저장"}
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-sm btn-primary"
+          disabled={serverSaveStatus === "saving" || publishing}
+          onClick={() => void onPublish()}
+        >
+          {publishing ? "게시 중..." : "게시"}
+        </button>
+      </div>
       <div
         className="ms-auto d-flex align-items-center"
         style={{ minHeight: 31 }}
       >
+        {serverSaveStatus === "saved" && (
+          <span className="small text-success">저장됨</span>
+        )}
+        {serverSaveStatus === "error" && (
+          <span className="small text-danger">저장 실패</span>
+        )}
         {lastAutoSavedAt ? (
           <small
             className="text-secondary"

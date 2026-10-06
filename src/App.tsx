@@ -15,6 +15,7 @@ import {
   MoveVertical,
   PlaySquare,
   ShapesIcon,
+  ShoppingCart,
   TextQuote,
 } from "lucide-react";
 import { z } from "zod";
@@ -24,6 +25,7 @@ import RegistryFieldsEditor, {
   ImageEditor,
   ImageGalleryEditor,
   ImageSliderEditor,
+  ProductListEditor,
   VideoEditor,
 } from "./components/editor/edit/componentEditors";
 import {
@@ -44,6 +46,8 @@ import {
   TextareaRenderer,
   VideoRenderer,
   ShapeRenderer,
+  ProductListRenderer,
+  CartButtonRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -73,6 +77,13 @@ import {
 } from "./components/editor/utils/htmlexport/htmlExporters";
 import type { EditorConfig } from "./components/editor/registry/componentRegistry";
 import type { AlertVariant, BadgeVariant } from "./types/types";
+import { Routes, Route } from "react-router-dom";
+import StorefrontPage from "./components/storefront/StorefrontPage";
+import StorefrontProductDetailPage from "./components/storefront/StorefrontProductDetailPage";
+import StorefrontCartPage from "./components/storefront/StorefrontCartPage";
+import StorefrontOrderCompletePage from "./components/storefront/StorefrontOrderCompletePage";
+import StorefrontCheckoutPage from "./components/storefront/StorefrontCheckoutPage";
+import { defaultProductCardTemplate } from "./components/storefront/productCardTemplate";
 
 const config = {
   components: {
@@ -2386,11 +2397,239 @@ const config = {
       },
       exportHtml: exportShapeHtml,
     },
+    productList: {
+      label: "Product List",
+      description: "스토어 상품 목록",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+        limit: z.number().int().min(1).max(100),
+
+        cardTemplate: z
+          .array(
+            z.discriminatedUnion("type", [
+              z.object({
+                id: z.string(),
+                type: z.literal("productImage"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  height: z.number().min(40).max(1000),
+                  objectFit: z.enum(["cover", "contain"]),
+                  borderRadius: z.number().min(0).max(100),
+                }),
+              }),
+              
+              z.object({
+                id: z.string(),
+                type: z.literal("productName"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  fontSize: z.number(),
+                  fontWeight: z.number(),
+                }),
+              }),
+
+              z.object({
+                id: z.string(),
+                type: z.literal("productBrand"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  fontSize: z.number(),
+                }),
+              }),
+
+              z.object({
+                id: z.string(),
+                type: z.literal("price"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  fontSize: z.number(),
+                  fontWeight: z.number(),
+                }),
+              }),
+            ]),
+          )
+          .optional(),
+      }),
+
+      fields: {
+        title: {
+          type: "text",
+          label: "제목",
+          placeholder: "상품",
+        },
+        limit: {
+          type: "number",
+          label: "상품 개수",
+          min: 1,
+          max: 100,
+        },
+      },
+
+      defaultProps: {
+        title: "상품",
+        limit: 8,
+        cardTemplate: defaultProductCardTemplate,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "ProductList",
+        type: "productList" as const,
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+        style: {
+          width: "100%",
+        },
+      }),
+
+      editor: (context) => createElement(ProductListEditor, context),
+      canvas: (component) => {
+        if (component.type !== "productList") {
+          return null;
+        }
+
+        return createElement(ProductListRenderer, {
+          component,
+        });
+      },
+
+      getSearchText: (component) => {
+        if (component.type !== "productList") {
+          return "";
+        }
+
+        return [
+          component.props.title,
+          "product",
+          "product list",
+          "상품",
+          "상품 목록",
+        ]
+          .filter(Boolean)
+          .join(" ");
+      },
+
+      getDisplayName: (component) => {
+        if (component.type !== "productList") {
+          return "";
+        }
+
+        return (
+          component.props.title?.trim() ||
+          component.name?.trim() ||
+          "ProductList"
+        );
+      },
+
+      exportHtml: () => {
+        return "";
+      },
+    },
+    cartButton: {
+      label: "장바구니 버튼",
+      description: "스토어 장바구니 페이지로 이동하는 버튼입니다.",
+      icon: ShoppingCart,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+      }),
+
+      fields: {
+        title: {
+          label: "버튼 텍스트",
+          type: "text",
+        },
+      },
+
+      defaultProps: {
+        title: "장바구니",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "장바구니 버튼",
+        type: "cartButton",
+        order: 0,
+        props,
+        layout: {
+          x: 0,
+          y: 0,
+          w: 160,
+          h: 48,
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "cartButton") {
+          return null;
+        }
+
+        return createElement(CartButtonRenderer, {
+          component,
+        });
+      },
+
+      getSearchText: (component) => {
+        if (component.type !== "cartButton") {
+          return "";
+        }
+
+        return [component.props.title].filter(Boolean).join(" ");
+      },
+
+      getDisplayName: (component) => {
+        if (component.type !== "cartButton") {
+          return "";
+        }
+
+        return component.props.title?.trim() || component.name?.trim();
+      },
+
+      exportHtml: () => {
+        return "";
+      },
+    },
   } satisfies EditorConfig["components"],
 } satisfies EditorConfig;
 
 function App() {
-  return <PresentationEditor config={config} />;
+  return (
+    <Routes>
+      <Route path="/" element={<div>메인페이지</div>} />
+      <Route
+        path="/builder/store/:storeId/:pageId/:versionId"
+        element={<PresentationEditor config={config} />}
+      />
+      <Route path="/store/:storeId/:slug" element={<StorefrontPage />} />
+      <Route
+        path="/store/:storeId/products/:slug"
+        element={<StorefrontProductDetailPage />}
+      />
+      <Route path="/store/:storeId/cart" element={<StorefrontCartPage />} />
+      <Route
+        path="/store/:storeId/checkout"
+        element={<StorefrontCheckoutPage />}
+      />
+      <Route
+        path="/store/:storeId/orders/:orderId/complete"
+        element={<StorefrontOrderCompletePage />}
+      />
+    </Routes>
+  );
 }
 
 export default App;

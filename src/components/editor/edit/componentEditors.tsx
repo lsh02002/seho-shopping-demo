@@ -1,6 +1,10 @@
 import { useState } from "react";
 
-import type { ComponentType, LayoutComponent } from "../../../types/types";
+import type {
+  ComponentType,
+  LayoutComponent,
+  ProductCardTemplateItem,
+} from "../../../types/types";
 
 import EditButtonFields from "./fields/EditButtonFields";
 import EditCodeEditorFields from "./fields/EditCodeEditorFields";
@@ -20,6 +24,7 @@ import type { EditBasicContext } from "./types/editBasicContext";
 import { type ComponentField } from "../registry/componentRegistry";
 import EditComponentNameField from "./fields/EditComponentNameField";
 import EditFieldFields from "./fields/EditFieldFields";
+import { defaultProductCardTemplate } from "../../storefront/productCardTemplate";
 
 type ComponentOf<T extends ComponentType> = Extract<
   LayoutComponent,
@@ -636,4 +641,431 @@ export default function RegistryFieldsEditor({
       ))}
     </>
   );
+}
+
+export function ProductListEditor(context: EditBasicContext) {
+  const { component } = context;
+
+  if (component.type !== "productList") {
+    return null;
+  }
+
+  const items = component.props.cardTemplate ?? defaultProductCardTemplate;
+
+  const updateItems = (nextItems: ProductCardTemplateItem[]) => {
+    patchProps(context, "productList", {
+      cardTemplate: nextItems,
+    });
+  };
+
+  const updateItem = (
+    id: string,
+    updater: (item: ProductCardTemplateItem) => ProductCardTemplateItem,
+  ) => {
+    const nextItems = items.map((item) =>
+      item.id === id ? updater(item) : item,
+    );
+
+    updateItems(nextItems);
+  };
+
+  const moveItem = (index: number, direction: -1 | 1) => {
+    const targetIndex = index + direction;
+
+    if (targetIndex < 0 || targetIndex >= items.length) {
+      return;
+    }
+
+    const nextItems = [...items];
+    const [movedItem] = nextItems.splice(index, 1);
+
+    if (!movedItem) {
+      return;
+    }
+
+    nextItems.splice(targetIndex, 0, movedItem);
+
+    updateItems(nextItems);
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 16,
+      }}
+    >
+      <label>
+        <div>컴포넌트 이름</div>
+
+        <input
+          type="text"
+          value={component.name ?? ""}
+          onChange={(event) => {
+            updateName(context, event.target.value);
+          }}
+        />
+      </label>
+
+      <label>
+        <div>제목</div>
+
+        <input
+          type="text"
+          value={component.props.title}
+          onChange={(event) => {
+            patchProps(context, "productList", {
+              title: event.target.value,
+            });
+          }}
+        />
+      </label>
+
+      <label>
+        <div>상품 개수</div>
+
+        <input
+          type="number"
+          min={1}
+          max={100}
+          value={component.props.limit}
+          onChange={(event) => {
+            const limit = Number(event.target.value);
+
+            if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+              return;
+            }
+
+            patchProps(context, "productList", {
+              limit,
+            });
+          }}
+        />
+      </label>
+
+      <div>
+        <div
+          style={{
+            fontWeight: 600,
+            marginBottom: 8,
+          }}
+        >
+          상품 카드
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          {items.map((item, index) => (
+            <ProductCardItemEditor
+              key={item.id}
+              item={item}
+              first={index === 0}
+              last={index === items.length - 1}
+              onChange={(nextItem) => {
+                updateItem(item.id, () => nextItem);
+              }}
+              onMoveUp={() => {
+                moveItem(index, -1);
+              }}
+              onMoveDown={() => {
+                moveItem(index, 1);
+              }}
+            />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function ProductCardItemEditor({
+  item,
+  first,
+  last,
+  onChange,
+  onMoveUp,
+  onMoveDown,
+}: {
+  item: ProductCardTemplateItem;
+  first: boolean;
+  last: boolean;
+  onChange: (item: ProductCardTemplateItem) => void;
+  onMoveUp: () => void;
+  onMoveDown: () => void;
+}) {
+  return (
+    <div
+      style={{
+        border: "1px solid #ddd",
+        borderRadius: 6,
+        padding: 10,
+      }}
+    >
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          gap: 8,
+        }}
+      >
+        <label>
+          <input
+            type="checkbox"
+            checked={item.enabled !== false}
+            onChange={(event) => {
+              onChange({
+                ...item,
+                enabled: event.target.checked,
+              });
+            }}
+          />{" "}
+          {getProductCardItemLabel(item.type)}
+        </label>
+
+        <div
+          style={{
+            display: "flex",
+            gap: 4,
+          }}
+        >
+          <button type="button" disabled={first} onClick={onMoveUp}>
+            ↑
+          </button>
+
+          <button type="button" disabled={last} onClick={onMoveDown}>
+            ↓
+          </button>
+        </div>
+      </div>
+
+      {item.enabled !== false && item.type === "productImage" && (
+        <ProductImageItemEditor item={item} onChange={onChange} />
+      )}
+
+      {item.enabled !== false && item.type !== "productImage" && (
+        <ProductTextItemEditor item={item} onChange={onChange} />
+      )}
+    </div>
+  );
+}
+
+function ProductImageItemEditor({
+  item,
+  onChange,
+}: {
+  item: Extract<ProductCardTemplateItem, { type: "productImage" }>;
+  onChange: (item: ProductCardTemplateItem) => void;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        marginTop: 10,
+      }}
+    >
+      <label>
+        <div>이미지 높이</div>
+
+        <input
+          type="number"
+          min={40}
+          max={1000}
+          value={item.props.height}
+          onChange={(event) => {
+            onChange({
+              ...item,
+              props: {
+                ...item.props,
+                height: Number(event.target.value),
+              },
+            });
+          }}
+        />
+      </label>
+
+      <label>
+        <div>이미지 맞춤</div>
+
+        <select
+          value={item.props.objectFit}
+          onChange={(event) => {
+            onChange({
+              ...item,
+              props: {
+                ...item.props,
+                objectFit: event.target.value as "cover" | "contain",
+              },
+            });
+          }}
+        >
+          <option value="cover">Cover</option>
+
+          <option value="contain">Contain</option>
+        </select>
+      </label>
+
+      <label>
+        <div>모서리</div>
+
+        <input
+          type="number"
+          min={0}
+          max={100}
+          value={item.props.borderRadius}
+          onChange={(event) => {
+            onChange({
+              ...item,
+              props: {
+                ...item.props,
+                borderRadius: Number(event.target.value),
+              },
+            });
+          }}
+        />
+      </label>
+    </div>
+  );
+}
+
+type ProductTextTemplateItem = Exclude<
+  ProductCardTemplateItem,
+  { type: "productImage" }
+>;
+
+function ProductTextItemEditor({
+  item,
+  onChange,
+}: {
+  item: ProductTextTemplateItem;
+  onChange: (item: ProductCardTemplateItem) => void;
+}) {
+  const updateFontSize = (fontSize: number) => {
+    switch (item.type) {
+      case "productName":
+        onChange({
+          ...item,
+          props: {
+            ...item.props,
+            fontSize,
+          },
+        });
+        break;
+
+      case "productBrand":
+        onChange({
+          ...item,
+          props: {
+            ...item.props,
+            fontSize,
+          },
+        });
+        break;
+
+      case "price":
+        onChange({
+          ...item,
+          props: {
+            ...item.props,
+            fontSize,
+          },
+        });
+        break;
+    }
+  };
+
+  const updateFontWeight = (fontWeight: number) => {
+    switch (item.type) {
+      case "productName":
+        onChange({
+          ...item,
+          props: {
+            ...item.props,
+            fontWeight,
+          },
+        });
+        break;
+
+      case "price":
+        onChange({
+          ...item,
+          props: {
+            ...item.props,
+            fontWeight,
+          },
+        });
+        break;
+
+      case "productBrand":
+        break;
+    }
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 8,
+        marginTop: 10,
+      }}
+    >
+      <label>
+        <div>글자 크기</div>
+
+        <input
+          type="number"
+          min={8}
+          max={72}
+          value={item.props.fontSize}
+          onChange={(event) => {
+            updateFontSize(Number(event.target.value));
+          }}
+        />
+      </label>
+
+      {(item.type === "productName" || item.type === "price") && (
+        <label>
+          <div>글자 굵기</div>
+
+          <select
+            value={item.props.fontWeight}
+            onChange={(event) => {
+              updateFontWeight(Number(event.target.value));
+            }}
+          >
+            <option value={400}>400</option>
+            <option value={500}>500</option>
+            <option value={600}>600</option>
+            <option value={700}>700</option>
+            <option value={800}>800</option>
+          </select>
+        </label>
+      )}
+    </div>
+  );
+}
+
+function getProductCardItemLabel(type: ProductCardTemplateItem["type"]) {
+  switch (type) {
+    case "productImage":
+      return "상품 이미지";
+
+    case "productName":
+      return "상품명";
+
+    case "productBrand":
+      return "브랜드";
+
+    case "price":
+      return "가격";
+  }
 }

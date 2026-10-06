@@ -10,6 +10,7 @@ import { useComponentHistory } from "./hooks/useComponentHistory";
 import { useComponentDragDrop } from "./hooks/useComponentDragDrop";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useAutoSave } from "./hooks/useAutoSave";
+import type { ServerSaveStatus } from "../../types/types";
 import { useCreateComponentForm } from "./hooks/useCreateComponentForm";
 import CreateComponentModal from "./create/CreateComponentModal";
 import { useEditComponentForm } from "./hooks/useEditComponentForm";
@@ -41,10 +42,29 @@ import { resetBuilderState } from "./utils/builderState";
 import BuilderConsolePanel from "../editor/builderconsolepanel/BuilderConsolePanel";
 import SlideNavigatorPanel from "./slidenavigatorpanel/SlideNavigatorPanel";
 import { toPng } from "html-to-image";
+import {
+  getPageVersion,
+  savePageVersion,
+  publishPageVersion,
+} from "../../api/storefrontpage-api";
+import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 
-function PresentationContent() {
+function PresentationContent({
+  storeId,
+  pageId,
+  versionId,
+}: {
+  storeId: number;
+  pageId: number;
+  versionId: number;
+}) {
   const { components: componentRegistry } = useEditorConfig();
   const [previewMode, setPreviewMode] = useState(false);
+
+  const [serverSaveStatus, setServerSaveStatus] =
+    useState<ServerSaveStatus>("idle");
+  const [publishing, setPublishing] = useState(false);
+  const loadedRef = useRef(false);
 
   const [canvasViewport, setCanvasViewport] =
     useState<CanvasViewport>("desktop");
@@ -123,6 +143,31 @@ function PresentationContent() {
     updateDraftComponent,
     resetEditForm,
   } = useEditComponentForm({ setComponents });
+
+  useEffect(() => {
+    const loadPage = async () => {
+      try {
+        const version = await getPageVersion(storeId, pageId, versionId);
+        const content = parseStorefrontContent(version.contentJson);
+
+        resetHistory(content.components);
+        setSelectedComponentIds([]);
+        setServerSaveStatus("saved");
+        loadedRef.current = true;
+      } catch (error) {
+        console.error("페이지 불러오기 실패", error);
+      }
+    };
+
+    void loadPage();
+  }, [storeId, pageId, versionId, resetHistory, setSelectedComponentIds]);
+
+  useEffect(() => {
+    if (!loadedRef.current) {
+      return;
+    }
+    setServerSaveStatus((current) => (current === "saved" ? "idle" : current));
+  }, [components]);
 
   useEffect(() => {
     if (!draftComponent) {
@@ -375,6 +420,38 @@ function PresentationContent() {
       window.clearTimeout(timeout);
     };
   }, [components, previewMode]);
+
+  const handleServerSave = useCallback(async () => {
+    setServerSaveStatus("saving");
+
+    try {
+      await savePageVersion(storeId, pageId, versionId, components);
+
+      setServerSaveStatus("saved");
+    } catch (error) {
+      setServerSaveStatus("error");
+      console.error("페이지 저장 실패", error);
+      throw error;
+    }
+  }, [storeId, pageId, versionId, components]);
+
+  const handlePublish = useCallback(async () => {
+    if (publishing) {
+      return;
+    }
+    setPublishing(true);
+
+    try {
+      await handleServerSave();
+      await publishPageVersion(storeId, pageId, versionId);
+      alert("페이지가 게시되었습니다.");
+    } catch (error) {
+      console.error("페이지 게시 실패", error);
+      alert("페이지 게시에 실패했습니다.");
+    } finally {
+      setPublishing(false);
+    }
+  }, [publishing, handleServerSave, storeId, pageId, versionId]);
 
   const handleUndo = useCallback(() => {
     undo();
@@ -661,6 +738,10 @@ function PresentationContent() {
           onOpenProjectTemplate={saveProjectTemplate}
           onOpenSelectedTemplate={saveSelectedTemplate}
           onLoadTemplate={loadTemplateFile}
+          serverSaveStatus={serverSaveStatus}
+          publishing={publishing}
+          onServerSave={handleServerSave}
+          onPublish={handlePublish}
         />
 
         <BuilderCanvas
