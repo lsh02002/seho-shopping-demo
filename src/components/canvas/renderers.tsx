@@ -926,14 +926,21 @@ export function ProductCardTemplateRenderer({
 }
 
 export function AddToCartButtonRenderer({ label }: { label: string }) {
-  const { selectedVariant, quantity } = useProductRuntime();
+  const { selectedVariant, quantity, setQuantity } = useProductRuntime();
   const { refreshCart } = useCartRuntime();
   const { storeId, mode } = useStorefrontRuntime();
 
   const [adding, setAdding] = useState(false);
   const [message, setMessage] = useState("");
 
-  const soldOut = !selectedVariant;
+  const soldOut =
+    selectedVariant != null && selectedVariant.availableQuantity <= 0;
+
+  const disabled =
+    !selectedVariant ||
+    soldOut ||
+    quantity <= 0 ||
+    quantity > selectedVariant.availableQuantity;
 
   const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
@@ -972,6 +979,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
 
       await refreshCart();
 
+      setQuantity(1);
       setMessage("장바구니에 담았습니다.");
     } catch (error) {
       console.error("장바구니 추가 실패", error);
@@ -987,7 +995,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
     <div>
       <button
         type="button"
-        disabled={mode !== "builder" && (adding || soldOut)}
+        disabled={mode !== "builder" && (adding || soldOut || disabled)}
         onClick={handleClick}
         style={{
           width: "100%",
@@ -1228,7 +1236,7 @@ export function ProductQuantityRenderer({
 
   const { mode } = useStorefrontRuntime();
 
-  const maxQuantity = selectedVariant?.availableQuantity ?? 0;
+  const maxQuantity = selectedVariant?.availableQuantity ?? 1;
 
   return (
     <label>

@@ -748,6 +748,7 @@ export interface CartItemResponse {
   quantity: number;
   unitPrice: number;
   totalPrice: number;
+  availableQuantity: number;
 }
 export interface CartResponse {
   cartId: number | null;
@@ -781,12 +782,13 @@ export interface GuestOrderRequest {
 }
 
 export interface OrderItemResponse {
-  id?: number;
+  orderItemId?: number;
+  variantId?: number;
   productName?: string;
   variantName?: string;
   quantity?: number;
-  unitPrice?: number;
-  totalPrice?: number;
+  unitPrice: number;
+  totalPrice: number;
 }
 
 export interface OrderResponse {

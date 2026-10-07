@@ -239,13 +239,26 @@ function StorefrontCartPage() {
 
                 <button
                   type="button"
-                  disabled={updating}
+                  disabled={updating || item.quantity >= item.availableQuantity}
                   onClick={() =>
                     handleQuantityChange(item.itemId, item.quantity + 1)
                   }
                 >
                   +
                 </button>
+              </div>
+
+              <div
+                style={{
+                  marginBottom: 12,
+                  fontSize: 13,
+                }}
+              >
+                {item.availableQuantity <= 0
+                  ? "품절"
+                  : item.quantity >= item.availableQuantity
+                    ? "최대 구매 가능 수량입니다."
+                    : `구매 가능 ${item.availableQuantity}개`}
               </div>
 
               <div

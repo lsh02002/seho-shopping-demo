@@ -46,6 +46,7 @@ import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
 import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
 import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
 import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
+import { useNavigate } from "react-router-dom";
 
 function PresentationContent({
   storeId,
@@ -56,6 +57,7 @@ function PresentationContent({
   pageId: number;
   versionId: number;
 }) {
+  const navigate = useNavigate();
   const { components: componentRegistry } = useEditorConfig();
   const [previewMode, setPreviewMode] = useState(false);
 
@@ -371,6 +373,8 @@ function PresentationContent({
     try {
       await handleServerSave();
       await publishPageVersion(storeId, pageId, versionId);
+
+      navigate(`/admin/store/${storeId}/storefront`, { replace: true });
       alert("페이지가 게시되었습니다.");
     } catch (error) {
       console.error("페이지 게시 실패", error);
@@ -378,7 +382,7 @@ function PresentationContent({
     } finally {
       setPublishing(false);
     }
-  }, [publishing, handleServerSave, storeId, pageId, versionId]);
+  }, [publishing, handleServerSave, storeId, pageId, versionId, navigate]);
 
   const handleUndo = useCallback(() => {
     undo();

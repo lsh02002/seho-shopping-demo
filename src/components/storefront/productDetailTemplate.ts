@@ -90,6 +90,14 @@ export function createDefaultProductDetailTemplate(
     },
   ) as LayoutComponent;
 
+  const cartButton = createComponentFromProps(
+  componentRegistry,
+  "cartButton",
+  {
+    title: "장바구니",
+  },
+) as LayoutComponent;
+
   productInfo.children = [
     productName,
     productPrice,
@@ -97,6 +105,7 @@ export function createDefaultProductDetailTemplate(
     productVariantSelector,
     productQuantity,
     productAddToCart,
+    cartButton,
   ].map((component, index) => ({
     ...component,
     order: index,

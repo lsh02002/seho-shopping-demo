@@ -20,7 +20,15 @@ export function ProductRuntimeProvider({ product, children }: Props) {
     variant: StorefrontProductVariant | null,
   ) => {
     setSelectedVariant(variant);
-    setQuantity(1);
+    
+    if (!variant) {
+      setQuantity(1);
+      return;
+    }
+
+    setQuantity((current) =>
+      Math.max(1, Math.min(current, variant.availableQuantity)),
+    );
   };
 
   return (

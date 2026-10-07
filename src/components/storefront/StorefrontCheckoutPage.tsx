@@ -89,6 +89,8 @@ function StorefrontCheckoutPage() {
         deliveryMemo: deliveryMemo.trim(),
       });
 
+      saveGuestOrderToken(parsedStoreId, order.orderId, order.guestOrderToken);
+
       const payment = await createGuestPayment(
         parsedStoreId,
         order.orderId,
@@ -100,8 +102,7 @@ function StorefrontCheckoutPage() {
         payment.paymentId,
         order.guestOrderToken,
       );
-
-      saveGuestOrderToken(parsedStoreId, order.orderId, order.guestOrderToken);
+      
       removeGuestCartToken(parsedStoreId);
       clearCart();
 

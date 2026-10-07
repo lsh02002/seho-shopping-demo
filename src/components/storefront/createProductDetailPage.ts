@@ -1,3 +1,4 @@
+import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 import {
   createPageVersion,
   createStorefrontPage,
@@ -25,19 +26,37 @@ export async function createOrGetProductDetailPage(
 
   const versions = await getPageVersions(storeId, page.id);
 
-  if (versions.length > 0) {
-    const latestVersion = [...versions].sort(
-      (a, b) => b.version - a.version,
-    )[0];
+  const draftVersion = versions
+    .filter((version) => version.publishStatus === "DRAFT")
+    .sort((a, b) => b.version - a.version)[0];
+
+  if (draftVersion) {
+    return {
+      page,
+      version: draftVersion,
+    };
+  }
+
+  const publishedVersion = versions
+    .filter((version) => version.publishStatus === "PUBLISHED")
+    .sort((a, b) => b.version - a.version)[0];
+
+  if (publishedVersion) {
+    const content = parseStorefrontContent(publishedVersion.contentJson);
+
+    const version = await createPageVersion(
+      storeId,
+      page.id,
+      content.components,
+    );
 
     return {
       page,
-      version: latestVersion,
+      version,
     };
   }
 
   const components = createDefaultProductDetailTemplate(componentRegistry);
-
   const version = await createPageVersion(storeId, page.id, components);
 
   return {

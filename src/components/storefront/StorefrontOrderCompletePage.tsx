@@ -120,6 +120,65 @@ function StorefrontOrderCompletePage() {
 
       <div>주문 상태: {order.status}</div>
 
+      <div style={{ marginTop: 24 }}>
+        <h2>주문 상품</h2>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 12,
+          }}
+        >
+          {order.items.map((item) => (
+            <div
+              key={item.orderItemId}
+              style={{
+                padding: 16,
+                border: "1px solid #ddd",
+                borderRadius: 8,
+              }}
+            >
+              <div
+                style={{
+                  fontWeight: 700,
+                }}
+              >
+                {item.productName}
+              </div>
+
+              {item.variantName && (
+                <div
+                  style={{
+                    marginTop: 4,
+                    fontSize: 14,
+                  }}
+                >
+                  옵션: {item.variantName}
+                </div>
+              )}
+
+              <div
+                style={{
+                  marginTop: 8,
+                }}
+              >
+                {item.unitPrice.toLocaleString()}원 × {item.quantity}개
+              </div>
+
+              <div
+                style={{
+                  marginTop: 4,
+                  fontWeight: 700,
+                }}
+              >
+                {item.totalPrice.toLocaleString()}원
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {cancellable && (
         <button
           type="button"
