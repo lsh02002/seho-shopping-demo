@@ -689,7 +689,7 @@ export interface StorefrontPage {
 export interface StorefrontPageVersionResponse {
   id: number;
   pageId: number;
-  versionNo: number;
+  version: number;
   publishStatus: "DRAFT" | "PUBLISHED" | "ARCHIVED";
   contentJson: string | null;
   createdAt: string;
@@ -817,3 +817,9 @@ export type StorefrontProductSort =
   | "PRICE_ASC"
   | "PRICE_DESC"
   | "NAME_ASC";
+
+export interface CreateStorefrontPageRequest {  
+  name: string;
+  slug: string;
+  pageType: "PRODUCT_DETAIL" | "LANDING" | "HOME" | "CATEGORY" | "CUSTOM";
+}

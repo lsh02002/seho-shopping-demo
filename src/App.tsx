@@ -94,6 +94,7 @@ import { defaultProductCardTemplate } from "./components/storefront/productCardT
 import StorefrontLayout from "./components/storefront/StorefrontLayout";
 import AdminLoginPage from "./components/user/AdminLoginPage";
 import ProtectedAdminRoute from "./components/user/ProtectedAdminRoute";
+import StorefrontAdminPage from "./components/storefront/StorefrontAdminPage";
 
 const config = {
   components: {
@@ -3069,6 +3070,12 @@ function App() {
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route element={<ProtectedAdminRoute />}>
         <Route
+          path="/admin/store/:storeId/storefront"
+          element={
+            <StorefrontAdminPage componentRegistry={config.components} />
+          }
+        />
+        <Route
           path="/builder/store/:storeId/:pageId/:versionId"
           element={<PresentationEditor config={config} />}
         />
@@ -3077,7 +3084,7 @@ function App() {
         <Route path=":slug" element={<StorefrontPage />} />
         <Route
           path="products/:slug"
-          element={<StorefrontProductDetailPage />}
+          element={<StorefrontProductDetailPage config={config} />}
         />
         <Route path="cart" element={<StorefrontCartPage />} />
         <Route path="checkout" element={<StorefrontCheckoutPage />} />

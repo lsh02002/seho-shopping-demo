@@ -1,115 +1,117 @@
-import type { LayoutComponent } from "../../types/types";
+import type { GridComponent, LayoutComponent } from "../../types/types";
+import {
+  createComponentFromProps,
+  type ComponentRegistry,
+} from "../editor/registry/componentRegistry";
+import type { FlexComponent } from "../../types/types";
 
-export function createDefaultProductDetailTemplate(): LayoutComponent[] {
-  return [
+export function createDefaultProductDetailTemplate(
+  componentRegistry: ComponentRegistry,
+): LayoutComponent[] {
+  const grid = createComponentFromProps(
+    componentRegistry,
+    "grid",
     {
-      id: crypto.randomUUID(),
-      name: "상품 상세",
-      type: "grid",
+      columns: 2,
+      gap: 24,
+    },
+    "상품 상세",
+  ) as GridComponent;
+
+  const productImage = createComponentFromProps(
+    componentRegistry,
+    "productImage",
+    {
+      height: 480,
+      objectFit: "cover",
+      borderRadius: 8,
+    },
+  ) as LayoutComponent;
+
+  const productInfo = createComponentFromProps(
+    componentRegistry,
+    "flex",
+    {
+      direction: "column",
+      gap: 16,
+      justifyContent: "flex-start",
+      alignItems: "stretch",
+    },
+    "상품 정보",
+  ) as FlexComponent;
+
+  const productName = createComponentFromProps(
+    componentRegistry,
+    "productName",
+    {
+      fontSize: 28,
+      fontWeight: 700,
+    },
+  ) as LayoutComponent;
+
+  const productPrice = createComponentFromProps(
+    componentRegistry,
+    "productPrice",
+    {
+      fontSize: 24,
+      fontWeight: 700,
+    },
+  ) as LayoutComponent;
+
+  const productDescription = createComponentFromProps(
+    componentRegistry,
+    "productDescription",
+    {
+      fontSize: 14,
+    },
+  ) as LayoutComponent;
+
+  const productVariantSelector = createComponentFromProps(
+    componentRegistry,
+    "productVariantSelector",
+    {
+      placeholder: "옵션 선택",
+    },
+  ) as LayoutComponent;
+
+  const productQuantity = createComponentFromProps(
+    componentRegistry,
+    "productQuantity",
+    {
+      label: "수량",
+    },
+  ) as LayoutComponent;
+
+  const productAddToCart = createComponentFromProps(
+    componentRegistry,
+    "productAddToCart",
+    {
+      label: "장바구니 담기",
+    },
+  ) as LayoutComponent;
+
+  productInfo.children = [
+    productName,
+    productPrice,
+    productDescription,
+    productVariantSelector,
+    productQuantity,
+    productAddToCart,
+  ].map((component, index) => ({
+    ...component,
+    order: index,
+  }));
+
+  grid.children = [
+    {
+      ...productImage,
       order: 0,
-      props: {
-        columns: 2,
-        gap: 32,
-      },
-      layout: {
-        widthMode: "fill",
-        heightMode: "auto",
-      },
-      style: {
-        width: "100%",
-      },
-      children: [
-        {
-          id: crypto.randomUUID(),
-          name: "상품 이미지",
-          type: "productImage",
-          order: 0,
-          props: {
-            height: 520,
-            objectFit: "cover",
-            borderRadius: 8,
-          },
-          layout: {
-            widthMode: "fill",
-            heightMode: "auto",
-          },
-        },
-        {
-          id: crypto.randomUUID(),
-          name: "상품 정보",
-          type: "flex",
-          order: 1,
-          props: {
-            direction: "column",
-            gap: 16,
-          },
-          layout: {
-            widthMode: "fill",
-            heightMode: "auto",
-          },
-          style: {
-            width: "100%",
-          },
-          children: [
-            {
-              id: crypto.randomUUID(),
-              name: "상품명",
-              type: "productName",
-              order: 0,
-              props: {
-                fontSize: 32,
-                fontWeight: 700,
-              },
-            },
-            {
-              id: crypto.randomUUID(),
-              name: "상품 가격",
-              type: "productPrice",
-              order: 1,
-              props: {
-                fontSize: 24,
-                fontWeight: 700,
-              },
-            },
-            {
-              id: crypto.randomUUID(),
-              name: "상품 설명",
-              type: "productDescription",
-              order: 2,
-              props: {
-                fontSize: 14,
-              },
-            },
-            {
-              id: crypto.randomUUID(),
-              name: "상품 옵션",
-              type: "productVariantSelector",
-              order: 3,
-              props: {
-                placeholder: "옵션을 선택하세요",
-              },
-            },
-            {
-              id: crypto.randomUUID(),
-              name: "상품 수량",
-              type: "productQuantity",
-              order: 4,
-              props: {
-                label: "수량",
-              },
-            },
-            {
-              id: crypto.randomUUID(),
-              name: "장바구니",
-              type: "productAddToCart",
-              order: 5,
-              props: {
-                label: "장바구니 담기",
-              },
-            },
-          ],
-        },
-      ],
+    },
+    {
+      ...productInfo,
+      order: 1,
     },
   ];
+
+  return [grid];
 }

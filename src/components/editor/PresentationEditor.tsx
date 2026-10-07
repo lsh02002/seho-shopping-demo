@@ -4,6 +4,8 @@ import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
 import { useParams } from "react-router-dom";
 import PresentationContent from "./PresentationContent";
 import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
+import ProductRuntimeProvider from "../storefront/ProductRuntimeProvider";
+import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
 
 function PresentationEditor({ config }: { config: EditorConfig }) {
   const { storeId, pageId, versionId } = useParams();
@@ -22,15 +24,17 @@ function PresentationEditor({ config }: { config: EditorConfig }) {
 
   return (
     <StorefrontRuntimeProvider storeId={Number(storeId)} mode="builder">
-      <CartRuntimeProvider storeId={Number(storeId)}>
-        <EditorConfigProvider config={config}>
-          <PresentationContent
-            storeId={Number(storeId)}
-            pageId={Number(pageId)}
-            versionId={Number(versionId)}
-          />
-        </EditorConfigProvider>
-      </CartRuntimeProvider>
+      <ProductRuntimeProvider product={builderPreviewProduct}>
+        <CartRuntimeProvider storeId={Number(storeId)}>
+          <EditorConfigProvider config={config}>
+            <PresentationContent
+              storeId={Number(storeId)}
+              pageId={Number(pageId)}
+              versionId={Number(versionId)}
+            />
+          </EditorConfigProvider>
+        </CartRuntimeProvider>
+      </ProductRuntimeProvider>
     </StorefrontRuntimeProvider>
   );
 }

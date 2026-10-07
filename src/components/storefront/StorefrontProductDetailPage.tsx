@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import type { EditorConfig } from "../../components/editor/registry/componentRegistry";
 
 import { getStorefrontProduct } from "../../api/product-api";
 import { getPublicStorefrontPage } from "../../api/storefrontpage-api";
@@ -9,8 +10,9 @@ import type { LayoutComponent, StorefrontProduct } from "../../types/types";
 
 import ProductRuntimeProvider from "./ProductRuntimeProvider";
 import StorefrontRenderer from "./StorefrontRenderer";
+import { EditorConfigProvider } from "../../context/EditorConfigContext";
 
-function StorefrontProductDetailPage() {
+function StorefrontProductDetailPage({ config }: { config: EditorConfig }) {
   const { storeId, slug } = useParams<{
     storeId: string;
     slug: string;
@@ -88,9 +90,11 @@ function StorefrontProductDetailPage() {
   }
 
   return (
-    <ProductRuntimeProvider product={product}>
-      <StorefrontRenderer components={components} />
-    </ProductRuntimeProvider>
+    <EditorConfigProvider config={config}>
+      <ProductRuntimeProvider product={product}>
+        <StorefrontRenderer components={components} />
+      </ProductRuntimeProvider>
+    </EditorConfigProvider>
   );
 }
 
