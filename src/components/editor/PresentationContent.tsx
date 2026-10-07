@@ -42,6 +42,10 @@ import {
   publishPageVersion,
 } from "../../api/storefrontpage-api";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
+import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
+import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
+import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
+import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
 
 function PresentationContent({
   storeId,
@@ -436,6 +440,35 @@ function PresentationContent({
     setShowLayerPanel(false);
   }, []);
 
+  const builderCanvas = (
+    <BuilderCanvas
+      previewMode={previewMode}
+      canvasWidth={canvasWidth}
+      isMobile={isMobile}
+      components={components}
+      droppedIds={droppedIds}
+      selectedComponentIds={selectedComponentIds}
+      draggingIds={draggingIds}
+      layerSearch={layerSearch}
+      activeDropTarget={activeDropTarget}
+      setActiveDropTarget={setActiveDropTarget}
+      onLayoutChange={updateLayout}
+      onSelect={selectComponent}
+      onEdit={editComponent}
+      onCopy={copyComponent}
+      onDelete={deleteComponent}
+      onCreate={openCreateModal}
+      onDrop={handleDrop}
+      onDragStart={handleDragStart}
+      onDragEnd={handleDragEnd}
+      onPointerDragStart={handlePointerDragStart}
+      onPointerDragMove={handlePointerDragMove}
+      onPointerDragEnd={handlePointerDragEnd}
+      onPointerDragCancel={handlePointerDragCancel}
+      snapLayout={snapLayout}
+    />
+  );
+
   return (
     <>
       <LayoutEditorStyles />
@@ -641,32 +674,13 @@ function PresentationContent({
           onPublish={handlePublish}
         />
 
-        <BuilderCanvas
-          previewMode={previewMode}
-          canvasWidth={canvasWidth}
-          isMobile={isMobile}
-          components={components}
-          droppedIds={droppedIds}
-          selectedComponentIds={selectedComponentIds}
-          draggingIds={draggingIds}
-          layerSearch={layerSearch}
-          activeDropTarget={activeDropTarget}
-          setActiveDropTarget={setActiveDropTarget}
-          onLayoutChange={updateLayout}
-          onSelect={selectComponent}
-          onEdit={editComponent}
-          onCopy={copyComponent}
-          onDelete={deleteComponent}
-          onCreate={openCreateModal}
-          onDrop={handleDrop}
-          onDragStart={handleDragStart}
-          onDragEnd={handleDragEnd}
-          onPointerDragStart={handlePointerDragStart}
-          onPointerDragMove={handlePointerDragMove}
-          onPointerDragEnd={handlePointerDragEnd}
-          onPointerDragCancel={handlePointerDragCancel}
-          snapLayout={snapLayout}
-        />
+        <StorefrontRuntimeProvider storeId={storeId} mode="builder">
+          <CartRuntimeProvider storeId={storeId}>
+            <ProductRuntimeProvider product={builderPreviewProduct}>
+              {builderCanvas}
+            </ProductRuntimeProvider>
+          </CartRuntimeProvider>
+        </StorefrontRuntimeProvider>
 
         {previewMode && <BuilderConsolePanel />}
       </div>

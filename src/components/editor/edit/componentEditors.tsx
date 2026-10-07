@@ -28,6 +28,7 @@ import EditFieldFields from "./fields/EditFieldFields";
 import { defaultProductCardTemplate } from "../../storefront/productCardTemplate";
 import { useStorefrontRuntime } from "../../storefront/useStorefrontRuntime";
 import { getStorefrontCategories } from "../../../api/category-api";
+import { getCachedCategories } from "../../../api/storefront-query-cache";
 
 type ComponentOf<T extends ComponentType> = Extract<
   LayoutComponent,
@@ -660,7 +661,9 @@ export function ProductListEditor(context: EditBasicContext) {
       try {
         setCategoryLoading(true);
 
-        const data = await getStorefrontCategories(storeId);
+        const data = await getCachedCategories(storeId, () =>
+          getStorefrontCategories(storeId),
+        );
 
         if (!cancelled) {
           setCategories(data);
@@ -891,21 +894,21 @@ export function ProductListEditor(context: EditBasicContext) {
         <label>
           상품 정렬
           <select
-            value={component.props.sort ?? "latest"}
+            value={component.props.sort ?? "LATEST"}
             onChange={(event) => {
               patchProps<"productList">(context, "productList", {
                 sort: event.target.value as
-                  | "latest"
-                  | "priceAsc"
-                  | "priceDesc"
-                  | "nameAsc",
+                  | "LATEST"
+                  | "PRICE_ASC"
+                  | "PRICE_DESC"
+                  | "NAME_ASC",
               });
             }}
           >
-            <option value="latest">최신순</option>
-            <option value="priceAsc">낮은 가격순</option>
-            <option value="priceDesc">높은 가격순</option>
-            <option value="nameAsc">상품명순</option>
+            <option value="LATEST">최신순</option>
+            <option value="PRICE_ASC">낮은 가격순</option>
+            <option value="PRICE_DESC">높은 가격순</option>
+            <option value="NAME_ASC">상품명순</option>
           </select>
         </label>
       </div>

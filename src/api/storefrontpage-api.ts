@@ -4,6 +4,7 @@ import type {
   LayoutComponent,
   StorefrontPageVersionResponse,
   PublicStorefrontPageResponse,
+  StorefrontPage,
 } from "../types/types";
 import { serializeStorefrontContent } from "./storefrontcontent-api";
 
@@ -50,6 +51,14 @@ export async function publishPageVersion(
 export async function getPublicStorefrontPage(storeId: number, slug: string) {
   const response = await api.get<PublicStorefrontPageResponse>(
     `/storefront/stores/${storeId}/pages/${slug}`,
+  );
+
+  return response.data;
+}
+
+export async function getStorefrontPage(storeId: number, pageId: number) {
+  const response = await api.get<StorefrontPage>(
+    `/admin/stores/${storeId}/storefront/pages/${pageId}`,
   );
 
   return response.data;

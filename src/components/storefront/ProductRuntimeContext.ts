@@ -7,6 +7,8 @@ export type ProductRuntimeContextValue = {
   setSelectedVariant: (
     variant: StorefrontProductVariant | null,
   ) => void;
+  quantity: number;
+  setQuantity: (quantity: number) => void;
 };
 
 export const ProductRuntimeContext =

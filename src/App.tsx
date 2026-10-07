@@ -48,6 +48,13 @@ import {
   ShapeRenderer,
   ProductListRenderer,
   CartButtonRenderer,
+  ProductPriceRenderer,
+  ProductNameRenderer,
+  ProductDescriptionRenderer,
+  ProductAddToCartRenderer,
+  ProductQuantityRenderer,
+  ProductVariantSelectorComponentRenderer,
+  ProductImageRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -85,6 +92,8 @@ import StorefrontOrderCompletePage from "./components/storefront/StorefrontOrder
 import StorefrontCheckoutPage from "./components/storefront/StorefrontCheckoutPage";
 import { defaultProductCardTemplate } from "./components/storefront/productCardTemplate";
 import StorefrontLayout from "./components/storefront/StorefrontLayout";
+import AdminLoginPage from "./components/user/AdminLoginPage";
+import ProtectedAdminRoute from "./components/user/ProtectedAdminRoute";
 
 const config = {
   components: {
@@ -2413,7 +2422,9 @@ const config = {
         cardPadding: z.number().min(0).max(100).optional(),
         cardBorderRadius: z.number().min(0).max(100).optional(),
 
-        sort: z.enum(["latest", "priceAsc", "priceDesc", "nameAsc"]).optional(),
+        sort: z
+          .enum(["LATEST", "PRICE_ASC", "PRICE_DESC", "NAME_ASC"])
+          .optional(),
         showSoldOut: z.boolean().optional(),
 
         cardTemplate: z
@@ -2509,7 +2520,7 @@ const config = {
         gap: 16,
         cardPadding: 16,
         cardBorderRadius: 8,
-        sort: "latest",
+        sort: "LATEST",
         showSoldOut: true,
         cardTemplate: defaultProductCardTemplate,
       },
@@ -2643,6 +2654,411 @@ const config = {
         return "";
       },
     },
+    productName: {
+      label: "상품명",
+      description: "현재 상품의 이름",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        fontSize: z.number().min(8).max(100),
+        fontWeight: z.number().min(100).max(900),
+      }),
+
+      fields: {
+        fontSize: {
+          type: "number",
+          label: "글자 크기",
+          min: 8,
+          max: 100,
+        },
+        fontWeight: {
+          type: "number",
+          label: "글자 굵기",
+          min: 100,
+          max: 900,
+        },
+      },
+
+      defaultProps: {
+        fontSize: 28,
+        fontWeight: 700,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품명",
+        type: "productName",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productName") {
+          return null;
+        }
+
+        return createElement(ProductNameRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+
+    productDescription: {
+      label: "상품 설명",
+      description: "현재 상품의 설명",
+      icon: AlignLeft,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        fontSize: z.number().min(8).max(100),
+      }),
+
+      fields: {
+        fontSize: {
+          type: "number",
+          label: "글자 크기",
+          min: 8,
+          max: 100,
+        },
+      },
+
+      defaultProps: {
+        fontSize: 14,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 설명",
+        type: "productDescription",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productDescription") {
+          return null;
+        }
+
+        return createElement(ProductDescriptionRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+
+    productPrice: {
+      label: "상품 가격",
+      description: "현재 상품 또는 선택 옵션의 가격",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        fontSize: z.number().min(8).max(100),
+        fontWeight: z.number().min(100).max(900),
+      }),
+
+      fields: {
+        fontSize: {
+          type: "number",
+          label: "글자 크기",
+          min: 8,
+          max: 100,
+        },
+        fontWeight: {
+          type: "number",
+          label: "글자 굵기",
+          min: 100,
+          max: 900,
+        },
+      },
+
+      defaultProps: {
+        fontSize: 24,
+        fontWeight: 700,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 가격",
+        type: "productPrice",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productPrice") {
+          return null;
+        }
+
+        return createElement(ProductPriceRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+    productImage: {
+      label: "상품 이미지",
+      description: "현재 상품의 대표 이미지",
+      icon: ImageIcon,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        height: z.number().min(40).max(1000),
+        objectFit: z.enum(["cover", "contain"]),
+        borderRadius: z.number().min(0).max(100),
+      }),
+
+      fields: {
+        height: {
+          type: "number",
+          label: "높이",
+          min: 40,
+          max: 1000,
+        },
+        objectFit: {
+          type: "select",
+          label: "이미지 맞춤",
+          options: [
+            { label: "Cover", value: "cover" },
+            { label: "Contain", value: "contain" },
+          ],
+        },
+        borderRadius: {
+          type: "number",
+          label: "둥근 모서리",
+          min: 0,
+          max: 100,
+        },
+      },
+
+      defaultProps: {
+        height: 480,
+        objectFit: "cover",
+        borderRadius: 8,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 이미지",
+        type: "productImage",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productImage") {
+          return null;
+        }
+
+        return createElement(ProductImageRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+
+    productVariantSelector: {
+      label: "상품 옵션",
+      description: "현재 상품의 옵션 선택",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        placeholder: z.string(),
+      }),
+
+      fields: {
+        placeholder: {
+          type: "text",
+          label: "안내 문구",
+          placeholder: "옵션 선택",
+        },
+      },
+
+      defaultProps: {
+        placeholder: "옵션 선택",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 옵션",
+        type: "productVariantSelector",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productVariantSelector") {
+          return null;
+        }
+
+        return createElement(ProductVariantSelectorComponentRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+
+    productQuantity: {
+      label: "상품 수량",
+      description: "장바구니에 담을 상품 수량",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        label: z.string(),
+      }),
+
+      fields: {
+        label: {
+          type: "text",
+          label: "라벨",
+        },
+      },
+
+      defaultProps: {
+        label: "수량",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 수량",
+        type: "productQuantity",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productQuantity") {
+          return null;
+        }
+
+        return createElement(ProductQuantityRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+
+    productAddToCart: {
+      label: "상품 장바구니",
+      description: "현재 상품을 장바구니에 추가",
+      icon: ShoppingCart,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        label: z.string(),
+      }),
+
+      fields: {
+        label: {
+          type: "text",
+          label: "버튼 텍스트",
+        },
+      },
+
+      defaultProps: {
+        label: "장바구니 담기",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 장바구니",
+        type: "productAddToCart",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productAddToCart") {
+          return null;
+        }
+
+        return createElement(ProductAddToCartRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
   } satisfies EditorConfig["components"],
 } satisfies EditorConfig;
 
@@ -2650,10 +3066,13 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<div>메인페이지</div>} />
-      <Route
-        path="/builder/store/:storeId/:pageId/:versionId"
-        element={<PresentationEditor config={config} />}
-      />
+      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route element={<ProtectedAdminRoute />}>
+        <Route
+          path="/builder/store/:storeId/:pageId/:versionId"
+          element={<PresentationEditor config={config} />}
+        />
+      </Route>
       <Route path="/store/:storeId" element={<StorefrontLayout />}>
         <Route path=":slug" element={<StorefrontPage />} />
         <Route

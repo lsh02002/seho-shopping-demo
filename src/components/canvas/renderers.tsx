@@ -23,6 +23,7 @@ import {
 } from "../editor/utils/guestCart";
 import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/useCartRuntime";
+import { getCachedProducts } from "../../api/storefront-query-cache";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -601,7 +602,7 @@ export function ProductListRenderer({
     gap = 16,
     cardPadding = 16,
     cardBorderRadius = 8,
-    sort = "latest",
+    sort = "LATEST",
     showSoldOut = true,
     cardTemplate,
   } = component.props;
@@ -614,40 +615,19 @@ export function ProductListRenderer({
         setLoading(true);
         setError(false);
 
-        const data = await getStorefrontProducts(storeId, categoryId);
+        const query = {
+          categoryId,
+          sort,
+          limit,
+          showSoldOut,
+        };
 
-        let nextProducts = [...data];
-
-        if (!showSoldOut) {
-          nextProducts = nextProducts.filter((product) =>
-            product.variants.some((variant) => variant.availableQuantity > 0),
-          );
-        }
-
-        switch (sort) {
-          case "priceAsc":
-            nextProducts.sort(
-              (a, b) => Number(a.basePrice) - Number(b.basePrice),
-            );
-            break;
-
-          case "priceDesc":
-            nextProducts.sort(
-              (a, b) => Number(b.basePrice) - Number(a.basePrice),
-            );
-            break;
-
-          case "nameAsc":
-            nextProducts.sort((a, b) => a.name.localeCompare(b.name, "ko"));
-            break;
-
-          case "latest":
-          default:
-            break;
-        }
+        const data = await getCachedProducts(storeId, query, () =>
+          getStorefrontProducts(storeId, query),
+        );
 
         if (!cancelled) {
-          setProducts(nextProducts.slice(0, limit));
+          setProducts(data);
         }
       } catch (error) {
         console.error("상품 목록 조회 실패", error);
@@ -712,7 +692,7 @@ export function ProductListRenderer({
           }}
         >
           {products.map((product) => (
-            <ProductRuntimeProvider key={product.id} product={product}>
+            <ProductRuntimeProvider key={product.productId} product={product}>
               <article
                 onClick={() => handleProductClick(product)}
                 style={{
@@ -946,7 +926,7 @@ export function ProductCardTemplateRenderer({
 }
 
 export function AddToCartButtonRenderer({ label }: { label: string }) {
-  const { selectedVariant } = useProductRuntime();
+  const { selectedVariant, quantity } = useProductRuntime();
   const { refreshCart } = useCartRuntime();
   const { storeId, mode } = useStorefrontRuntime();
 
@@ -987,7 +967,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
 
       await addGuestCartItem(storeId, guestToken, {
         variantId: selectedVariant.id,
-        quantity: 1,
+        quantity,
       });
 
       await refreshCart();
@@ -1118,4 +1098,175 @@ export function ProductDetailButtonRenderer({ label }: { label: string }) {
       {label}
     </button>
   );
+}
+
+export function ProductNameRenderer({
+  component,
+}: {
+  component: ComponentOf<"productName">;
+}) {
+  const { product } = useProductRuntime();
+
+  return (
+    <div
+      style={{
+        fontSize: component.props.fontSize,
+        fontWeight: component.props.fontWeight,
+      }}
+    >
+      {product.name}
+    </div>
+  );
+}
+
+export function ProductDescriptionRenderer({
+  component,
+}: {
+  component: ComponentOf<"productDescription">;
+}) {
+  const { product } = useProductRuntime();
+
+  if (!product.description) {
+    return null;
+  }
+
+  return (
+    <div
+      style={{
+        fontSize: component.props.fontSize,
+        whiteSpace: "pre-wrap",
+      }}
+    >
+      {product.description}
+    </div>
+  );
+}
+
+export function ProductPriceRenderer({
+  component,
+}: {
+  component: ComponentOf<"productPrice">;
+}) {
+  const { product, selectedVariant } = useProductRuntime();
+
+  const price = selectedVariant?.price ?? product.basePrice;
+
+  return (
+    <div
+      style={{
+        fontSize: component.props.fontSize,
+        fontWeight: component.props.fontWeight,
+      }}
+    >
+      {price.toLocaleString()} {product.currency}
+    </div>
+  );
+}
+
+export function ProductImageRenderer({
+  component,
+}: {
+  component: ComponentOf<"productImage">;
+}) {
+  const { product } = useProductRuntime();
+
+  return (
+    <div
+      style={{
+        width: "100%",
+        height: component.props.height,
+        overflow: "hidden",
+        borderRadius: component.props.borderRadius,
+      }}
+    >
+      {product.imageUrl ? (
+        <img
+          src={product.imageUrl}
+          alt={product.name}
+          draggable={false}
+          style={{
+            display: "block",
+            width: "100%",
+            height: "100%",
+            objectFit: component.props.objectFit,
+          }}
+        />
+      ) : (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "#f3f4f6",
+          }}
+        >
+          이미지 없음
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function ProductVariantSelectorComponentRenderer({
+  component,
+}: {
+  component: ComponentOf<"productVariantSelector">;
+}) {
+  return (
+    <ProductVariantSelectorRenderer placeholder={component.props.placeholder} />
+  );
+}
+
+export function ProductQuantityRenderer({
+  component,
+}: {
+  component: ComponentOf<"productQuantity">;
+}) {
+  const { selectedVariant, quantity, setQuantity } = useProductRuntime();
+
+  const { mode } = useStorefrontRuntime();
+
+  const maxQuantity = selectedVariant?.availableQuantity ?? 0;
+
+  return (
+    <label>
+      <div
+        style={{
+          marginBottom: 6,
+          fontWeight: 600,
+        }}
+      >
+        {component.props.label}
+      </div>
+
+      <input
+        type="number"
+        min={1}
+        max={maxQuantity || undefined}
+        value={quantity}
+        disabled={mode === "builder" || !selectedVariant || maxQuantity <= 0}
+        onChange={(event) => {
+          const value = Number(event.target.value);
+
+          if (!Number.isInteger(value)) {
+            return;
+          }
+
+          const nextQuantity = Math.max(1, Math.min(value, maxQuantity));
+
+          setQuantity(nextQuantity);
+        }}
+      />
+    </label>
+  );
+}
+
+export function ProductAddToCartRenderer({
+  component,
+}: {
+  component: ComponentOf<"productAddToCart">;
+}) {
+  return <AddToCartButtonRenderer label={component.props.label} />;
 }

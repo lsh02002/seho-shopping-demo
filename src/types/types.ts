@@ -476,7 +476,7 @@ export interface ProductListComponent extends BaseComponent {
     gap?: number;
     cardPadding?: number;
     cardBorderRadius?: number;
-    sort?: "latest" | "priceAsc" | "priceDesc" | "nameAsc";
+    sort?: "LATEST" | "PRICE_ASC" | "PRICE_DESC" | "NAME_ASC";
     showSoldOut?: boolean;
     cardTemplate?: ProductCardTemplateItem[];
   };
@@ -486,6 +486,59 @@ export interface CartButtonComponent extends BaseComponent {
   type: "cartButton";
   props: {
     title: string;
+  };
+}
+
+export interface ProductNameComponent extends BaseComponent {
+  type: "productName";
+  props: {
+    fontSize: number;
+    fontWeight: number;
+  };
+}
+
+export interface ProductDescriptionComponent extends BaseComponent {
+  type: "productDescription";
+  props: {
+    fontSize: number;
+  };
+}
+
+export interface ProductPriceComponent extends BaseComponent {
+  type: "productPrice";
+  props: {
+    fontSize: number;
+    fontWeight: number;
+  };
+}
+
+export interface ProductImageComponent extends BaseComponent {
+  type: "productImage";
+  props: {
+    height: number;
+    objectFit: "cover" | "contain";
+    borderRadius: number;
+  };
+}
+
+export interface ProductVariantSelectorComponent extends BaseComponent {
+  type: "productVariantSelector";
+  props: {
+    placeholder: string;
+  };
+}
+
+export interface ProductQuantityComponent extends BaseComponent {
+  type: "productQuantity";
+  props: {
+    label: string;
+  };
+}
+
+export interface ProductAddToCartComponent extends BaseComponent {
+  type: "productAddToCart";
+  props: {
+    label: string;
   };
 }
 
@@ -515,7 +568,14 @@ export type LayoutComponent =
   | ContainerComponent
   | ShapeComponent
   | ProductListComponent
-  | CartButtonComponent;
+  | CartButtonComponent
+  | ProductNameComponent
+  | ProductDescriptionComponent
+  | ProductPriceComponent
+  | ProductImageComponent
+  | ProductVariantSelectorComponent
+  | ProductQuantityComponent
+  | ProductAddToCartComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
@@ -663,7 +723,7 @@ export interface StorefrontProductVariant {
 }
 
 export interface StorefrontProduct {
-  id: number;
+  productId: number;
   name: string;
   slug: string;
   brand: string | null;
@@ -751,3 +811,9 @@ export interface PaymentResponse {
   status: string;
   createdAt: string;
 }
+
+export type StorefrontProductSort =
+  | "LATEST"
+  | "PRICE_ASC"
+  | "PRICE_DESC"
+  | "NAME_ASC";

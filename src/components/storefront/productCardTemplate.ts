@@ -2,30 +2,6 @@ import type { ProductCardTemplateItem } from "../../types/types";
 
 export const defaultProductCardTemplate: ProductCardTemplateItem[] = [
   {
-    id: "product-detail-button",
-    type: "productDetailButton",
-    enabled: true,
-    props: {
-      label: "상품 보기",
-    },
-  },
-  {
-    id: "variant-selector",
-    type: "variantSelector",
-    enabled: true,
-    props: {
-      placeholder: "옵션 선택",
-    },
-  },
-  {
-    id: "add-to-cart",
-    type: "addToCartButton",
-    enabled: true,
-    props: {
-      label: "장바구니 담기",
-    },
-  },
-  {
     id: "product-image",
     type: "productImage",
     enabled: true,
@@ -59,6 +35,30 @@ export const defaultProductCardTemplate: ProductCardTemplateItem[] = [
     props: {
       fontSize: 16,
       fontWeight: 700,
+    },
+  },
+  {
+    id: "variant-selector",
+    type: "variantSelector",
+    enabled: true,
+    props: {
+      placeholder: "옵션 선택",
+    },
+  },
+  {
+    id: "product-detail-button",
+    type: "productDetailButton",
+    enabled: true,
+    props: {
+      label: "상품 보기",
+    },
+  },
+  {
+    id: "add-to-cart",
+    type: "addToCartButton",
+    enabled: true,
+    props: {
+      label: "장바구니 담기",
     },
   },
 ];

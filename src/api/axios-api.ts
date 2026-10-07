@@ -1,4 +1,9 @@
 import axios from "axios";
+import {
+  getAdminAccessToken,
+  getAdminRefreshToken,
+  saveAdminTokens,
+} from "../components/editor/utils/admin-token";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8090";
@@ -11,14 +16,36 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const accessToken = localStorage.getItem("accessToken");
+  const accessToken = getAdminAccessToken();
+  const refreshToken = getAdminRefreshToken();
 
   if (accessToken) {
-    config.headers.Authorization = `Bearer ${accessToken}`;
+    config.headers.accessToken = accessToken;
+  }
+
+  if (refreshToken) {
+    config.headers.refreshToken = refreshToken;
   }
 
   return config;
 });
+
+api.interceptors.response.use(
+  (response) => {
+    const newAccessToken = response.headers["accesstoken"];
+
+    if (newAccessToken) {
+      const refreshToken = getAdminRefreshToken();
+
+      if (refreshToken) {
+        saveAdminTokens(newAccessToken, refreshToken);
+      }
+    }
+
+    return response;
+  },
+  (error) => Promise.reject(error),
+);
 
 export async function request<T>(
   url: string,
