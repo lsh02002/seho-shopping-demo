@@ -30,9 +30,7 @@ function StorefrontCartPage() {
 
     getGuestCart(parsedStoreId, guestToken)
       .then((data) => {
-        if (cancelled) {
-          return;
-        }
+        if (cancelled) return;
 
         setCart(data);
         setError(false);

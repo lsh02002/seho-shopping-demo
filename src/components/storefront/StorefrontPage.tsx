@@ -4,8 +4,10 @@ import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 import type { LayoutComponent } from "../../types/types";
 import StorefrontRenderer from "./StorefrontRenderer";
 import { getPublicStorefrontPage } from "../../api/storefrontpage-api";
+import { EditorConfigProvider } from "../../context/EditorConfigContext";
+import type { EditorConfig } from "../editor/registry/componentRegistry";
 
-function StorefrontPage() {
+function StorefrontPage({ config }: { config: EditorConfig }) {
   const { storeId, slug } = useParams<{
     storeId: string;
     slug: string;
@@ -71,7 +73,11 @@ function StorefrontPage() {
     return <div>페이지를 불러올 수 없습니다.</div>;
   }
 
-  return <StorefrontRenderer components={components} />;
+  return (
+    <EditorConfigProvider config={config}>
+      <StorefrontRenderer components={components} />
+    </EditorConfigProvider>
+  );
 }
 
 export default StorefrontPage;

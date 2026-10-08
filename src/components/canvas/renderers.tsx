@@ -24,6 +24,7 @@ import {
 import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/useCartRuntime";
 import { getCachedProducts } from "../../api/storefront-query-cache";
+import { useMediaQuery } from "../editor/hooks/useMediaQuery";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -607,6 +608,22 @@ export function ProductListRenderer({
     cardTemplate,
   } = component.props;
 
+  const isMobile = useMediaQuery("(max-width: 767.98px)");
+  const isTablet = useMediaQuery(
+    "(min-width: 768px) and (max-width: 1023.98px)",
+  );
+
+  const responsiveColumns = isMobile
+    ? Math.min(columns, 2)
+    : isTablet
+      ? Math.min(columns, 3)
+      : columns;
+
+  const responsiveGap = isMobile ? Math.min(gap, 12) : gap;
+  const responsiveCardPadding = isMobile
+    ? Math.min(cardPadding, 12)
+    : cardPadding;
+
   useEffect(() => {
     let cancelled = false;
 
@@ -627,6 +644,10 @@ export function ProductListRenderer({
         );
 
         if (!cancelled) {
+            console.log(
+    "SEHO 기본 티셔츠 2:",
+    data.find((product) => product.name === "SEHO 기본 티셔츠 2"),
+  );
           setProducts(data);
         }
       } catch (error) {
@@ -687,8 +708,8 @@ export function ProductListRenderer({
         <div
           style={{
             display: "grid",
-            gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
-            gap,
+            gridTemplateColumns: `repeat(${responsiveColumns}, minmax(0, 1fr))`,
+            gap: responsiveGap,
           }}
         >
           {products.map((product) => (
@@ -697,7 +718,7 @@ export function ProductListRenderer({
                 onClick={() => handleProductClick(product)}
                 style={{
                   minWidth: 0,
-                  padding: cardPadding,
+                  padding: responsiveCardPadding,
                   borderRadius: cardBorderRadius,
                   border: "1px solid #e5e7eb",
                   cursor: mode === "builder" ? "default" : "pointer",
@@ -959,6 +980,11 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
       return;
     }
 
+    if (quantity <= 0 || quantity > selectedVariant.availableQuantity) {
+      setMessage("구매 가능한 수량을 확인해주세요.");
+      return;
+    }
+
     setAdding(true);
     setMessage("");
 
@@ -973,14 +999,18 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
       }
 
       await addGuestCartItem(storeId, guestToken, {
-        variantId: selectedVariant.id,
+        variantId: selectedVariant.variantId,
         quantity,
       });
 
-      await refreshCart();
-
       setQuantity(1);
       setMessage("장바구니에 담았습니다.");
+
+      try {
+        await refreshCart();
+      } catch (refreshError) {
+        console.error("장바구니 새로고침 실패", refreshError);
+      }
     } catch (error) {
       console.error("장바구니 추가 실패", error);
       setMessage("장바구니 추가에 실패했습니다.");
@@ -1002,7 +1032,8 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
           padding: "10px 14px",
           border: 0,
           borderRadius: 6,
-          cursor: mode === "builder" || soldOut ? "default" : "pointer",
+          cursor:
+            mode === "builder" || adding || disabled ? "default" : "pointer",
           opacity: soldOut ? 0.5 : 1,
         }}
       >
@@ -1038,7 +1069,7 @@ export function ProductVariantSelectorRenderer({
 
   return (
     <select
-      value={selectedVariant?.id ?? ""}
+      value={selectedVariant?.variantId ?? ""}
       onClick={(event) => {
         event.stopPropagation();
       }}
@@ -1052,7 +1083,8 @@ export function ProductVariantSelectorRenderer({
         const variantId = Number(event.target.value);
 
         const variant =
-          product.variants.find((variant) => variant.id === variantId) ?? null;
+          product.variants.find((variant) => variant.variantId === variantId) ??
+          null;
 
         setSelectedVariant(variant);
       }}
@@ -1067,7 +1099,11 @@ export function ProductVariantSelectorRenderer({
         const soldOut = variant.availableQuantity <= 0;
 
         return (
-          <option key={variant.id} value={variant.id} disabled={soldOut}>
+          <option
+            key={variant.variantId}
+            value={variant.variantId}
+            disabled={soldOut}
+          >
             {variant.optionName}
             {variant.optionValue ? ` - ${variant.optionValue}` : ""}
             {soldOut ? " (품절)" : ""}

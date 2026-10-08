@@ -1,66 +1,67 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState, useEffect } from "react";
 
 import LayoutComponentNode from "../canvas/LayoutComponentNode";
-
-import { isLayoutContainer, type LayoutComponent } from "../../types/types";
+import { useMediaQuery } from "../editor/hooks/useMediaQuery";
+import type { LayoutComponent } from "../../types/types";
 
 type Props = {
   components: LayoutComponent[];
 };
 
-const STOREFRONT_WIDTH = 960;
-const STOREFRONT_ASPECT_RATIO = "960 / 540";
+const STOREFRONT_WIDTH = 1100;
 
 function StorefrontRenderer({ components }: Props) {
-  const [activeSlide, setActiveSlide] = useState(0);
+  const isMobile = useMediaQuery("(max-width: 767.98px)");
 
   const sortedComponents = useMemo(
-    () =>
-      [...components]
-        .filter((component) => isLayoutContainer(component))
-        .sort((a, b) => a.order - b.order),
+    () => [...components].sort((a, b) => a.order - b.order),
     [components],
   );
 
-  const slideCount = sortedComponents.length;
+  const containerRef = useRef<HTMLDivElement>(null);
+  const [containerWidth, setContainerWidth] = useState(STOREFRONT_WIDTH);
 
-  if (slideCount === 0) {
-    return <div>표시할 콘텐츠가 없습니다.</div>;
-  }
+  useEffect(() => {
+    const element = containerRef.current;
 
-  const currentSlide = Math.min(activeSlide, slideCount - 1);
-  const component = sortedComponents[currentSlide];
+    if (!element) {
+      return;
+    }
+
+    const observer = new ResizeObserver(([entry]) => {
+      setContainerWidth(entry.contentRect.width);
+    });
+
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, []);
+
+  const canvasWidth = Math.min(containerWidth, STOREFRONT_WIDTH);
 
   const noop = () => {};
   const snapLayout = <T,>(layout: T): T => layout;
 
+  if (sortedComponents.length === 0) {
+    return null;
+  }
+
   return (
-    <main
-      style={{
-        width: "100%",
-        minHeight: "100vh",
-      }}
-    >
-      <div
-        style={{
-          width: "100%",
-          maxWidth: STOREFRONT_WIDTH,
-          margin: "0 auto",
-        }}
-      >
+    <div style={{ width: "100%" }}>
+      {sortedComponents.map((component) => (
         <div
+          key={component.id}
+          ref={containerRef}
           style={{
-            position: "relative",
             width: "100%",
-            aspectRatio: STOREFRONT_ASPECT_RATIO,
-            overflow: "hidden",
-            backgroundColor: "white",
+            maxWidth: STOREFRONT_WIDTH,
+            margin: "0 auto",
           }}
         >
           <LayoutComponentNode
             previewMode
-            canvasWidth={STOREFRONT_WIDTH}
-            isMobile={false}
+            canvasWidth={canvasWidth}
+            isMobile={isMobile}
             component={component}
             selectedComponentIds={[]}
             draggingIds={[]}
@@ -84,46 +85,8 @@ function StorefrontRenderer({ components }: Props) {
             snapLayout={snapLayout}
           />
         </div>
-
-        {slideCount > 1 && (
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "center",
-              alignItems: "center",
-              gap: 12,
-              marginTop: 20,
-            }}
-          >
-            <button
-              type="button"
-              onClick={() =>
-                setActiveSlide((current) =>
-                  current <= 0 ? slideCount - 1 : current - 1,
-                )
-              }
-            >
-              ←
-            </button>
-
-            <span>
-              {currentSlide + 1} / {slideCount}
-            </span>
-
-            <button
-              type="button"
-              onClick={() =>
-                setActiveSlide((current) =>
-                  current >= slideCount - 1 ? 0 : current + 1,
-                )
-              }
-            >
-              →
-            </button>
-          </div>
-        )}
-      </div>
-    </main>
+      ))}
+    </div>
   );
 }
 

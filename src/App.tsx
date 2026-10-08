@@ -95,6 +95,7 @@ import StorefrontLayout from "./components/storefront/StorefrontLayout";
 import AdminLoginPage from "./components/user/AdminLoginPage";
 import ProtectedAdminRoute from "./components/user/ProtectedAdminRoute";
 import StorefrontAdminPage from "./components/storefront/StorefrontAdminPage";
+import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 
 const config = {
   components: {
@@ -3081,7 +3082,8 @@ function App() {
         />
       </Route>
       <Route path="/store/:storeId" element={<StorefrontLayout />}>
-        <Route path=":slug" element={<StorefrontPage />} />
+        <Route index element={<StorefrontMainPage config={config} />} />
+        <Route path=":slug" element={<StorefrontPage config={config} />} />
         <Route
           path="products/:slug"
           element={<StorefrontProductDetailPage config={config} />}

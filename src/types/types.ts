@@ -714,7 +714,7 @@ export interface PublicStorefrontPageResponse {
 }
 
 export interface StorefrontProductVariant {
-  id: number;
+  variantId: number;
   optionName: string;
   optionValue: string | null;
   sku: string;

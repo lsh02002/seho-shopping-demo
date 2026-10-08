@@ -15,7 +15,7 @@ import { saveGuestOrderToken } from "../editor/utils/guestOrder";
 
 function StorefrontCheckoutPage() {
   const { storeId } = useParams();
-  const { clearCart } = useCartRuntime();
+  const { cart, clearCart } = useCartRuntime();
   const navigate = useNavigate();
 
   const parsedStoreId = Number(storeId);
@@ -41,8 +41,8 @@ function StorefrontCheckoutPage() {
       return;
     }
 
-    if (!buyerEmail.trim()) {
-      setErrorMessage("구매자 이메일을 입력해주세요.");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(buyerEmail.trim())) {
+      setErrorMessage("올바른 이메일 주소를 입력해주세요.");
       return;
     }
 
@@ -63,6 +63,11 @@ function StorefrontCheckoutPage() {
 
     if (!address1.trim()) {
       setErrorMessage("주소를 입력해주세요.");
+      return;
+    }
+
+    if (!cart || cart.items.length === 0) {
+      setErrorMessage("장바구니가 비어 있습니다.");
       return;
     }
 
@@ -102,7 +107,7 @@ function StorefrontCheckoutPage() {
         payment.paymentId,
         order.guestOrderToken,
       );
-      
+
       removeGuestCartToken(parsedStoreId);
       clearCart();
 
@@ -130,6 +135,42 @@ function StorefrontCheckoutPage() {
       }}
     >
       <h1>주문하기</h1>
+
+      <section
+        style={{
+          marginBottom: 32,
+          padding: 20,
+          border: "1px solid #e5e7eb",
+          borderRadius: 8,
+        }}
+      >
+        <h2>주문 상품</h2>
+
+        {cart?.items.map((item) => (
+          <div
+            key={item.itemId}
+            style={{
+              padding: "12px 0",
+              borderBottom: "1px solid #e5e7eb",
+            }}
+          >
+            <div style={{ fontWeight: 600 }}>{item.productName}</div>
+            <div>옵션: {item.variantName}</div>
+            <div>수량: {item.quantity}개</div>
+            <div>금액: {item.totalPrice.toLocaleString()}원</div>
+          </div>
+        ))}
+
+        <div
+          style={{
+            marginTop: 20,
+            fontWeight: 700,
+            fontSize: 20,
+          }}
+        >
+          총 상품금액: {(cart?.totalPrice ?? 0).toLocaleString()}원
+        </div>
+      </section>
 
       <div
         style={{
@@ -221,7 +262,11 @@ function StorefrontCheckoutPage() {
 
         {errorMessage && <div>{errorMessage}</div>}
 
-        <button type="button" disabled={submitting} onClick={handleSubmit}>
+        <button
+          type="button"
+          disabled={submitting || !cart || cart.items.length === 0}
+          onClick={handleSubmit}
+        >
           {submitting ? "결제 처리 중..." : "결제하기"}
         </button>
       </div>

@@ -13,14 +13,24 @@ type Props = {
 
 export function ProductRuntimeProvider({ product, children }: Props) {
   const [selectedVariant, setSelectedVariant] =
-    useState<StorefrontProductVariant | null>(null);
+    useState<StorefrontProductVariant | null>(() => {
+      const variants = product.variants ?? [];
+
+      // 옵션이 정확히 1개인 경우에만 자동 선택
+      if (variants.length === 1) {
+        return variants[0];
+      }
+
+      return null;
+    });
+
   const [quantity, setQuantity] = useState(1);
 
   const handleSetSelectedVariant = (
     variant: StorefrontProductVariant | null,
   ) => {
     setSelectedVariant(variant);
-    
+
     if (!variant) {
       setQuantity(1);
       return;

@@ -1,6 +1,7 @@
 import { useParams } from "react-router-dom";
 import ProductDetailPageSetupButton from "../../components/storefront/ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../editor/registry/componentRegistry";
+import MainPageSetupButton from "./MainPageSetupButton";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -18,6 +19,11 @@ export default function StorefrontAdminPage({
     <main>
       <h1>스토어프론트 관리</h1>
 
+      <MainPageSetupButton
+        storeId={parsedStoreId}
+        componentRegistry={componentRegistry}
+      />
+      
       <ProductDetailPageSetupButton
         storeId={parsedStoreId}
         componentRegistry={componentRegistry}
