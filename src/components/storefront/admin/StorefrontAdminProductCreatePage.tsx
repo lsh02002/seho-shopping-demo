@@ -266,7 +266,7 @@ const StorefrontAdminProductCreatePage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const listPath = `/admin/store/${parsedStoreId}/products`;
+  const listPath = `/admin/store/${parsedStoreId}/storefront`;
 
   useEffect(() => {
     if (!validStoreId) return;

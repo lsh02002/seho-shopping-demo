@@ -5,8 +5,9 @@ import MainPageSetupButton from "../MainPageSetupButton";
 import { useState } from "react";
 import StorefrontAdminProductPage from "./StorefrontAdminProductPage";
 import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
+import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
 
-type MENU_TAB = "member-management" | "product-management";
+type MENU_TAB = "member-management" | "product-management" | "order-management";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -58,6 +59,13 @@ export default function StorefrontAdminPage({
             상품 관리
           </button>
           <button
+            className={`w-100 btn ${activeTab?.value === "order-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            type="button"
+            onClick={() => setActiveTab({ value: "order-management" })}
+          >
+            주문 관리
+          </button>
+          <button
             className={`w-100 btn ${activeTab?.value === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
             onClick={() => setActiveTab({ value: "member-management" })}
@@ -73,6 +81,9 @@ export default function StorefrontAdminPage({
           )}
           {activeTab?.value === "product-management" && (
             <StorefrontAdminProductPage />
+          )}
+          {activeTab?.value === "order-management" && (
+            <StorefrontAdminOrderPage />
           )}
         </div>
       </main>
