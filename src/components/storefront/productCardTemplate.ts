@@ -6,7 +6,7 @@ export const defaultProductCardTemplate: ProductCardTemplateItem[] = [
     type: "productImage",
     enabled: true,
     props: {
-      height: 220,
+      height: 160,
       objectFit: "cover",
       borderRadius: 8,
     },

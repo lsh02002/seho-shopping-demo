@@ -303,6 +303,7 @@ export function LinkRenderer({
       href={href}
       target={openNewWindow ? "_blank" : undefined}
       rel={openNewWindow ? "noopener noreferrer" : undefined}
+      className="text-black text-decoration-none link-underline link-underline-opacity-0"
       style={{
         ...component.contentStyle,
         display: "inline-block",
@@ -644,10 +645,6 @@ export function ProductListRenderer({
         );
 
         if (!cancelled) {
-            console.log(
-    "SEHO 기본 티셔츠 2:",
-    data.find((product) => product.name === "SEHO 기본 티셔츠 2"),
-  );
           setProducts(data);
         }
       } catch (error) {
@@ -758,6 +755,7 @@ export function CartButtonRenderer({
     <button
       type="button"
       onClick={handleClick}
+      className="btn btn-outline-primary btn-sm"
       style={{
         width: "100%",
         height: "100%",
@@ -1027,10 +1025,11 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
         type="button"
         disabled={mode !== "builder" && (adding || soldOut || disabled)}
         onClick={handleClick}
+        className="btn btn-outline-primary btn-sm"
         style={{
           width: "100%",
-          padding: "10px 14px",
-          border: 0,
+          padding: "5px 14px",
+          margin: "5px 0",
           borderRadius: 6,
           cursor:
             mode === "builder" || adding || disabled ? "default" : "pointer",
@@ -1090,7 +1089,8 @@ export function ProductVariantSelectorRenderer({
       }}
       style={{
         width: "100%",
-        padding: "8px 10px",
+        padding: "5px 10px",
+        margin: "5px 0",
       }}
     >
       <option value="">{placeholder}</option>
@@ -1133,9 +1133,11 @@ export function ProductDetailButtonRenderer({ label }: { label: string }) {
     <button
       type="button"
       onClick={handleClick}
+      className="btn btn-success btn-sm"
       style={{
         width: "100%",
-        padding: "10px 14px",
+        padding: "5px 14px",
+        margin: "5px 0",
         cursor: mode === "builder" ? "default" : "pointer",
       }}
     >
