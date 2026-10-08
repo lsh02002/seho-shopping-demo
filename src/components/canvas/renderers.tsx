@@ -710,7 +710,7 @@ export function ProductListRenderer({
           }}
         >
           {products.map((product) => (
-            <ProductRuntimeProvider key={product.productId} product={product}>
+            <ProductRuntimeProvider key={product.id} product={product}>
               <article
                 onClick={() => handleProductClick(product)}
                 style={{
@@ -866,9 +866,9 @@ export function ProductCardTemplateRenderer({
                   borderRadius: item.props.borderRadius,
                 }}
               >
-                {product.imageUrl ? (
+                {product.imageUrls?.[0] ? (
                   <img
-                    src={product.imageUrl}
+                    src={product.imageUrls[0]}
                     alt={product.name}
                     draggable={false}
                     style={{
@@ -1225,9 +1225,9 @@ export function ProductImageRenderer({
         borderRadius: component.props.borderRadius,
       }}
     >
-      {product.imageUrl ? (
+      {product.imageUrls ? (
         <img
-          src={product.imageUrl}
+          src={product.imageUrls[0]}
           alt={product.name}
           draggable={false}
           style={{

@@ -18,7 +18,7 @@ export default function StorefrontAdminPage({
 
   const [activeTab, setActiveTab] = useState<{
     value: MENU_TAB;
-  } | null>({ value: "member-management" });
+  } | null>({ value: "product-management" });
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
     return <div>잘못된 스토어입니다.</div>;
@@ -51,18 +51,18 @@ export default function StorefrontAdminPage({
 
         <div className="my-3">
           <button
-            className={`w-100 btn ${activeTab?.value === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
-            type="button"
-            onClick={() => setActiveTab({ value: "member-management" })}
-          >
-            회원 관리
-          </button>
-          <button
             className={`w-100 btn ${activeTab?.value === "product-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
             onClick={() => setActiveTab({ value: "product-management" })}
           >
             상품 관리
+          </button>
+          <button
+            className={`w-100 btn ${activeTab?.value === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            type="button"
+            onClick={() => setActiveTab({ value: "member-management" })}
+          >
+            회원 관리
           </button>
         </div>
       </aside>

@@ -3,7 +3,11 @@ import type { CSSProperties, FormEvent } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
 import { createAdminProduct } from "../../../api/admin-product-api";
-import type { StorefrontProduct } from "../../../types/types";
+import type {
+  StorefrontCategory,
+  StorefrontProduct,
+} from "../../../types/types";
+import { getStorefrontCategories } from "../../../api/category-api";
 
 const styles: Record<string, CSSProperties> = {
   page: {
@@ -255,11 +259,34 @@ const StorefrontAdminProductCreatePage = () => {
   const validStoreId = Number.isInteger(parsedStoreId) && parsedStoreId > 0;
 
   const [form, setForm] = useState<FormState>(initialForm);
+  const [categoryOptions, setCategoryOptions] = useState<StorefrontCategory[]>(
+    [],
+  );
   const [files, setFiles] = useState<File[]>([]);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
   const listPath = `/admin/store/${parsedStoreId}/products`;
+
+  useEffect(() => {
+    if (!validStoreId) return;
+
+    let cancelled = false;
+
+    getStorefrontCategories(parsedStoreId)
+      .then((data) => {
+        if (cancelled) return;
+
+        setCategoryOptions(data);
+      })
+      .catch((err) => {
+        console.error("카테고리 조회 실패", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [parsedStoreId, validStoreId]);
 
   const updateField = (key: keyof FormState, value: string) => {
     setForm((current) => ({
@@ -414,19 +441,22 @@ const StorefrontAdminProductCreatePage = () => {
 
             <label style={styles.field}>
               <span style={styles.label}>
-                카테고리 ID <span style={styles.required}>*</span>
+                카테고리 <span style={styles.required}>*</span>
               </span>
-              <input
+              <select
                 style={styles.input}
-                type="number"
-                min={1}
-                step={1}
                 value={form.categoryId}
                 onChange={(e) => updateField("categoryId", e.target.value)}
-                placeholder="예: 2"
                 disabled={submitting}
                 required
-              />
+              >
+                <option value="">카테고리를 선택하세요</option>
+                {categoryOptions.map((category) => (
+                  <option key={category.categoryId} value={category.categoryId}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
             </label>
 
             <label style={styles.field}>

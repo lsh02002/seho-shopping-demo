@@ -7,7 +7,11 @@ import {
   getAdminProducts,
 } from "../../../api/admin-product-api";
 
-import type { StorefrontProduct } from "../../../types/types";
+import type {
+  StorefrontCategory,
+  StorefrontProduct,
+} from "../../../types/types";
+import { getStorefrontCategories } from "../../../api/category-api";
 
 const styles: Record<string, CSSProperties> = {
   page: {
@@ -338,6 +342,9 @@ const StorefrontAdminProductPage = () => {
   const validStoreId = Number.isInteger(parsedStoreId) && parsedStoreId > 0;
 
   const [products, setProducts] = useState<StorefrontProduct[]>([]);
+  const [categoryOptions, setCategoryOptions] = useState<StorefrontCategory[]>(
+    [],
+  );
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
@@ -375,6 +382,26 @@ const StorefrontAdminProductPage = () => {
     };
   }, [parsedStoreId, validStoreId]);
 
+  useEffect(() => {
+    if (!validStoreId) return;
+
+    let cancelled = false;
+
+    getStorefrontCategories(parsedStoreId)
+      .then((data) => {
+        if (cancelled) return;
+
+        setCategoryOptions(data);
+      })
+      .catch((err) => {
+        console.error("카테고리 조회 실패", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [parsedStoreId, validStoreId]);
+
   const filteredProducts = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
@@ -389,6 +416,11 @@ const StorefrontAdminProductPage = () => {
       ].some((value) => value.toLowerCase().includes(keyword)),
     );
   }, [products, search]);
+
+  const selectedCategory = (product: StorefrontProduct) =>
+    categoryOptions.find(
+      (category) => category.categoryId === product.categoryId,
+    );
 
   const registeredCount = products.filter(
     (product) => (product.variants?.length ?? 0) > 0,
@@ -514,6 +546,7 @@ const StorefrontAdminProductPage = () => {
                 <tr>
                   <th style={styles.th}>상품 정보</th>
                   <th style={styles.th}>ID</th>
+                  <th style={styles.th}>카테고리</th>
                   <th style={styles.th}>브랜드</th>
                   <th style={styles.th}>기본 가격</th>
                   <th style={styles.th}>옵션</th>
@@ -578,6 +611,9 @@ const StorefrontAdminProductPage = () => {
                         #{product.id}
                       </td>
 
+                      <td style={styles.td}>
+                        {selectedCategory(product)?.name ?? "-"}
+                      </td>
                       <td style={styles.td}>{product.brand || "-"}</td>
 
                       <td

@@ -7,7 +7,11 @@ import {
   updateAdminProduct,
 } from "../../../api/admin-product-api";
 
-import type { StorefrontProduct } from "../../../types/types";
+import type {
+  StorefrontCategory,
+  StorefrontProduct,
+} from "../../../types/types";
+import { getStorefrontCategories } from "../../../api/category-api";
 
 const styles: Record<string, CSSProperties> = {
   page: {
@@ -254,6 +258,9 @@ const StorefrontAdminProductUpdatePage = () => {
 
   const [form, setForm] = useState<FormState>(emptyForm);
   const [product, setProduct] = useState<StorefrontProduct | null>(null);
+  const [categoryOptions, setCategoryOptions] = useState<StorefrontCategory[]>(
+    [],
+  );
   const [images, setImages] = useState<SelectedImage[]>([]);
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
@@ -295,6 +302,26 @@ const StorefrontAdminProductUpdatePage = () => {
       cancelled = true;
     };
   }, [parsedStoreId, parsedProductId, validIds]);
+
+  useEffect(() => {
+    if (!validIds) return;
+
+    let cancelled = false;
+
+    getStorefrontCategories(parsedStoreId)
+      .then((data) => {
+        if (cancelled) return;
+
+        setCategoryOptions(data);
+      })
+      .catch((err) => {
+        console.error("카테고리 조회 실패", err);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [parsedStoreId, validIds]);
 
   // 선택된 이미지의 Object URL은 생성 시 보관하고
   // 제거 및 언마운트 시 해제한다.
@@ -470,18 +497,22 @@ const StorefrontAdminProductUpdatePage = () => {
 
             <label style={styles.field}>
               <span style={styles.label}>
-                카테고리 ID <span style={styles.required}>*</span>
+                카테고리 <span style={styles.required}>*</span>
               </span>
-              <input
-                type="number"
-                min={1}
-                step={1}
+              <select
                 style={styles.input}
                 value={form.categoryId}
                 onChange={(e) => updateField("categoryId", e.target.value)}
                 disabled={submitting}
                 required
-              />
+              >
+                <option value="">카테고리를 선택하세요</option>
+                {categoryOptions.map((category) => (
+                  <option key={category.categoryId} value={category.categoryId}>
+                    {category.name}
+                  </option>
+                ))}
+              </select>
             </label>
 
             <label style={styles.field}>
