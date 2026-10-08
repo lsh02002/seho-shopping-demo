@@ -34,7 +34,12 @@ function ProductDetailPageSetupButton({ storeId, componentRegistry }: Props) {
   };
 
   return (
-    <button type="button" onClick={handleCreate} disabled={creating}>
+    <button
+      className="w-100 btn btn-secondary btn-sm my-1"
+      type="button"
+      onClick={handleCreate}
+      disabled={creating}
+    >
       {creating ? "생성 중..." : "상품 상세 페이지 만들기"}
     </button>
   );

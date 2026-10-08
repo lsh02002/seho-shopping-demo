@@ -723,14 +723,16 @@ export interface StorefrontProductVariant {
 }
 
 export interface StorefrontProduct {
-  productId: number;
+  id: number;
+  storeId: number;
+  categoryId: number | null;
   name: string;
   slug: string;
   brand: string | null;
   description: string | null;
   basePrice: number;
   currency: string;
-  imageUrl: string | null;
+  imageUrls: string[];
   variants: StorefrontProductVariant[];
 }
 
@@ -825,3 +827,25 @@ export interface CreateStorefrontPageRequest {
   slug: string;
   pageType: "PRODUCT_DETAIL" | "LANDING" | "HOME" | "CATEGORY" | "CUSTOM";
 }
+
+
+export type AdminProductRequest = {
+  categoryId: number | null;
+  name: string;
+  slug: string;
+  brand: string;
+  description: string;
+  basePrice: number;
+  currency: string;
+};
+
+
+export type AdminCustomerResponse = {
+  customerId: number;
+  storeId: number;
+  email: string;
+  name: string;
+  phone?: string | null;
+  createdAt?: string | null;
+  status: string;
+};

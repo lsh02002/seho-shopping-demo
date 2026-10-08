@@ -1,0 +1,66 @@
+import api from "./axios-api";
+
+export async function getAdminProducts<T>(storeId: number): Promise<T[]> {
+  const response = await api.get<T[]>(`/products/store/${storeId}`);
+
+  return response.data;
+}
+
+export async function getAdminProduct<T>(
+  storeId: number,
+  productId: number,
+): Promise<T> {
+  const response = await api.get<T>(`/products/${storeId}/${productId}`);
+
+  return response.data;
+}
+
+export async function createAdminProduct<T>(
+  request: unknown,
+  files: File[] = [],
+): Promise<T> {
+  const formData = new FormData();
+
+  formData.append(
+    "request",
+    new Blob([JSON.stringify(request)], { type: "application/json" }),
+  );
+
+  files.forEach((file) => {
+    formData.append("files", file);
+  });
+
+  const response = await api.post<T>("/products", formData);
+
+  return response.data;
+}
+
+export async function updateAdminProduct<T>(
+  productId: number,
+  request: unknown,
+  files: File[] = [],
+): Promise<T> {
+  const formData = new FormData();
+
+  formData.append(
+    "request",
+    new Blob([JSON.stringify(request)], { type: "application/json" }),
+  );
+
+  files.forEach((file) => {
+    formData.append("files", file);
+  });
+
+  const response = await api.put<T>(`/products/${productId}`, formData);
+
+  return response.data;
+}
+
+export async function deleteAdminProduct(
+  storeId: number,
+  productId: number,
+): Promise<void> {
+  await api.delete(`/products/${productId}`, {
+    params: { storeId },
+  });
+}
