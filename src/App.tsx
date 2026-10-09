@@ -19,7 +19,7 @@ import {
   TextQuote,
 } from "lucide-react";
 import { z } from "zod";
-import PresentationEditor from "./components/editor/PresentationEditor";
+import ShoppingmallEditor from "./components/editor/ShoppingmallEditor";
 import { FAKE_IMAGE_SLIDER_URLS, FAKE_IMAGE_URL } from "./data/data";
 import RegistryFieldsEditor, {
   ImageEditor,
@@ -3080,7 +3080,7 @@ function App() {
         />
         <Route
           path="/builder/store/:storeId/:pageId/:versionId"
-          element={<PresentationEditor config={config} />}
+          element={<ShoppingmallEditor config={config} />}
         />
       </Route>
       <Route

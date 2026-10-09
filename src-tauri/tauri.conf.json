@@ -1,8 +1,8 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "seho-presentation",
+  "productName": "seho-shoppingmall",
   "version": "0.1.0",
-  "identifier": "com.seho.presentation",
+  "identifier": "com.seho.shoppingmall",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "seho-presentation",
+        "title": "seho-shoppingmall",
         "maximized": true,
         "decorations": true,
         "fullscreen": false,

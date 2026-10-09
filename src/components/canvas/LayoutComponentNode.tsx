@@ -273,7 +273,7 @@ function LayoutComponentNode({
     />
   );
 
-  const presentationEditStyle = !previewMode
+  const shoppingmallEditStyle = !previewMode
     ? {
         opacity: 1,
         pointerEvents: "auto" as const,
@@ -321,7 +321,7 @@ function LayoutComponentNode({
     height: "100%",
     minHeight: "100%",
 
-    ...presentationEditStyle,
+    ...shoppingmallEditStyle,
   };
 
   const dragHandleView =
@@ -559,7 +559,7 @@ function LayoutComponentNode({
         dragHandleView={dragHandleView}
         isPrimarySelected={isPrimarySelected}
         isSelected={isSelected}
-        presentationEditStyle={presentationEditStyle}
+        shoppingmallEditStyle={shoppingmallEditStyle}
         setEditToolbarVisible={setEditToolbarVisible}
         renderChildNode={renderChildNode}
       />

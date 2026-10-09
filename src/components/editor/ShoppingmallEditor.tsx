@@ -2,12 +2,12 @@ import type { EditorConfig } from "./registry/componentRegistry";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
 import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
 import { useParams } from "react-router-dom";
-import PresentationContent from "./PresentationContent";
+import ShoppingmallContent from "./ShoppingmallContent";
 import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
 import ProductRuntimeProvider from "../storefront/ProductRuntimeProvider";
 import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
 
-function PresentationEditor({ config }: { config: EditorConfig }) {
+function ShoppingmallEditor({ config }: { config: EditorConfig }) {
   const { storeId, pageId, versionId } = useParams();
 
   const isValidParams =
@@ -27,7 +27,7 @@ function PresentationEditor({ config }: { config: EditorConfig }) {
       <ProductRuntimeProvider product={builderPreviewProduct}>
         <CartRuntimeProvider storeId={Number(storeId)}>
           <EditorConfigProvider config={config}>
-            <PresentationContent
+            <ShoppingmallContent
               storeId={Number(storeId)}
               pageId={Number(pageId)}
               versionId={Number(versionId)}
@@ -39,4 +39,4 @@ function PresentationEditor({ config }: { config: EditorConfig }) {
   );
 }
 
-export default PresentationEditor;
+export default ShoppingmallEditor;

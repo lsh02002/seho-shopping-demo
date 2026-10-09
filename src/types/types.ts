@@ -639,7 +639,7 @@ export type FavoriteComponent = {
   component: LayoutComponent;
 };
 
-export const AUTOSAVE_KEY = "seho-presentation-autosave";
+export const AUTOSAVE_KEY = "seho-shoppingmall-autosave";
 
 export type AutoSaveData = {
   version: 1;
@@ -823,12 +823,11 @@ export type StorefrontProductSort =
   | "PRICE_DESC"
   | "NAME_ASC";
 
-export interface CreateStorefrontPageRequest {  
+export interface CreateStorefrontPageRequest {
   name: string;
   slug: string;
   pageType: "PRODUCT_DETAIL" | "LANDING" | "HOME" | "CATEGORY" | "CUSTOM";
 }
-
 
 export type AdminProductRequest = {
   categoryId: number | null;
@@ -840,7 +839,6 @@ export type AdminProductRequest = {
   currency: string;
 };
 
-
 export type AdminCustomerResponse = {
   customerId: number;
   storeId: number;
@@ -851,11 +849,16 @@ export type AdminCustomerResponse = {
   status: string;
 };
 
-export type AdminTenantResponse = {  
+export type AdminTenantResponse = {
   storeId: number;
   tenantId: number;
   email: string;
-  name: string;  
+  name: string;
   createdAt?: string | null;
   role?: string;
 };
+
+export type MENU_TAB =
+  | "member-management"
+  | "product-management"
+  | "order-management";

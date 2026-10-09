@@ -58,7 +58,7 @@ type Props = {
   dragHandleView: ReactNode;
   isPrimarySelected: boolean;
   isSelected: boolean;
-  presentationEditStyle: CSSProperties;
+  shoppingmallEditStyle: CSSProperties;
   setEditToolbarVisible: (visible: boolean) => void;
   renderChildNode: (child: LayoutComponent) => ReactNode;
 };
@@ -88,7 +88,7 @@ export default function ContentContainer({
   dragHandleView,
   isPrimarySelected,
   isSelected,
-  presentationEditStyle,
+  shoppingmallEditStyle,
   setEditToolbarVisible,
   renderChildNode,
 }: Props) {
@@ -270,7 +270,7 @@ export default function ContentContainer({
                 : component.style?.outline,
           outlineOffset: !previewMode && isSelected ? "2px" : "-1px",
 
-          ...presentationEditStyle,
+          ...shoppingmallEditStyle,
         }}
       >
         <div style={{ position: "relative", width: "100%" }}>

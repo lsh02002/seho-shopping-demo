@@ -48,7 +48,7 @@ import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
 import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
 import { useNavigate } from "react-router-dom";
 
-function PresentationContent({
+function ShoppingmallContent({
   storeId,
   pageId,
   versionId,
@@ -762,4 +762,4 @@ function PresentationContent({
   );
 }
 
-export default PresentationContent;
+export default ShoppingmallContent;

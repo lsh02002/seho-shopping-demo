@@ -2,12 +2,10 @@ import { useParams } from "react-router-dom";
 import ProductDetailPageSetupButton from "../ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
 import MainPageSetupButton from "../MainPageSetupButton";
-import { useState } from "react";
 import StorefrontAdminProductPage from "./StorefrontAdminProductPage";
 import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
-
-type MENU_TAB = "member-management" | "product-management" | "order-management";
+import { useLogin } from "../../../context/usehooks";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -17,9 +15,7 @@ export default function StorefrontAdminPage({
   const { storeId } = useParams();
   const parsedStoreId = Number(storeId);
 
-  const [activeTab, setActiveTab] = useState<{
-    value: MENU_TAB;
-  } | null>({ value: "product-management" });
+  const { managementTab, setManagementTab } = useLogin();
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
     return <div>잘못된 스토어입니다.</div>;
@@ -52,23 +48,23 @@ export default function StorefrontAdminPage({
 
         <div className="my-3">
           <button
-            className={`w-100 btn ${activeTab?.value === "product-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            className={`w-100 btn ${managementTab === "product-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
-            onClick={() => setActiveTab({ value: "product-management" })}
+            onClick={() => setManagementTab("product-management")}
           >
             상품 관리
           </button>
           <button
-            className={`w-100 btn ${activeTab?.value === "order-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            className={`w-100 btn ${managementTab === "order-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
-            onClick={() => setActiveTab({ value: "order-management" })}
+            onClick={() => setManagementTab("order-management")}
           >
             주문 관리
           </button>
           <button
-            className={`w-100 btn ${activeTab?.value === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            className={`w-100 btn ${managementTab === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
-            onClick={() => setActiveTab({ value: "member-management" })}
+            onClick={() => setManagementTab("member-management")}
           >
             회원 관리
           </button>
@@ -76,15 +72,13 @@ export default function StorefrontAdminPage({
       </aside>
       <main style={{ marginLeft: "280px" }}>
         <div className="vh-100">
-          {activeTab?.value === "member-management" && (
+          {managementTab === "member-management" && (
             <StorefrontAdminMembershipPage />
           )}
-          {activeTab?.value === "product-management" && (
+          {managementTab === "product-management" && (
             <StorefrontAdminProductPage />
           )}
-          {activeTab?.value === "order-management" && (
-            <StorefrontAdminOrderPage />
-          )}
+          {managementTab === "order-management" && <StorefrontAdminOrderPage />}
         </div>
       </main>
     </div>

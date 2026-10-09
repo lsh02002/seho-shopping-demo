@@ -131,7 +131,7 @@ const createProps = (component: LayoutComponent = createComponent()) => {
     dragHandleView: <div data-testid="drag-handle">drag</div>,
     isPrimarySelected: false,
     isSelected: false,
-    presentationEditStyle: {},
+    shoppingmallEditStyle: {},
     setEditToolbarVisible: vi.fn(),
     renderChildNode: (child: LayoutComponent) => (
       <div data-testid={`child-${child.id}`}>{child.id}</div>
