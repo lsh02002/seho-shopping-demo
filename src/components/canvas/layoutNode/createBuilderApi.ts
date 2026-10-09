@@ -1,7 +1,6 @@
 import { builderConsole } from "../../editor/utils/builderConsole";
 import {
   builderState,
-  getBuilderSlideControls,
 } from "../../editor/utils/builderState";
 
 export const createBuilderApi = () => {
@@ -450,16 +449,7 @@ export const createBuilderApi = () => {
 
       element.disabled = !element.disabled;
     },
-    prevSlide() {
-      getBuilderSlideControls()?.prevSlide();
-    },
-    nextSlide() {
-      getBuilderSlideControls()?.nextSlide();
-    },
-    goToSlide(index: number) {
-      getBuilderSlideControls()?.goToSlide(index);
-    },
-    log(...values: unknown[]) {
+   log(...values: unknown[]) {
       builderConsole.log(
         values
           .map((value) =>

@@ -24,14 +24,6 @@ vi.mock("../../context/usehooks", () => ({
   }),
 }));
 
-vi.mock("./layoutNode/createBuilderApi", () => ({
-  createBuilderApi: vi.fn(() => ({
-    nextSlide: vi.fn(),
-    prevSlide: vi.fn(),
-    gotoSlide: vi.fn(),
-  })),
-}));
-
 vi.mock("./layoutNode/usePositionParent", () => ({
   usePositionParent: vi.fn(() => ({
     componentRef: {
