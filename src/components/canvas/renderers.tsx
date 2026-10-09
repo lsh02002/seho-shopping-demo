@@ -665,7 +665,7 @@ export function ProductListRenderer({
     return () => {
       cancelled = true;
     };
-  }, [storeId, limit, showSoldOut, sort, categoryId]);
+  }, [storeId, limit, showSoldOut, sort, categoryId, products]);
 
   const handleProductClick = (product: StorefrontProduct) => {
     if (mode === "builder") {
@@ -710,7 +710,7 @@ export function ProductListRenderer({
           }}
         >
           {products.map((product) => (
-            <ProductRuntimeProvider key={product.id} product={product}>
+            <ProductRuntimeProvider key={product.productId} product={product}>
               <article
                 onClick={() => handleProductClick(product)}
                 style={{
@@ -1062,28 +1062,40 @@ export function ProductVariantSelectorRenderer({
 
   const { mode } = useStorefrontRuntime();
 
-  if (product.variants.length === 0) {
+  if (!product.variants?.length) {
     return null;
   }
 
+  const selectedIndex = selectedVariant
+    ? product.variants.findIndex(
+        (variant) =>
+          variant === selectedVariant ||
+          (variant.variantId != null &&
+            variant.variantId === selectedVariant.variantId) ||
+          (variant.optionName === selectedVariant.optionName &&
+            variant.optionValue === selectedVariant.optionValue),
+      )
+    : -1;
+
   return (
     <select
-      value={selectedVariant?.variantId ?? ""}
+      value={selectedIndex >= 0 ? String(selectedIndex) : ""}
       onClick={(event) => {
         event.stopPropagation();
       }}
       onChange={(event) => {
         event.stopPropagation();
 
-        if (mode === "builder") {
+        if (mode === "builder") return;
+
+        if (event.target.value === "") {
+          setSelectedVariant(null);
           return;
         }
 
-        const variantId = Number(event.target.value);
+        const index = Number(event.target.value);
 
-        const variant =
-          product.variants.find((variant) => variant.variantId === variantId) ??
-          null;
+        const variant = product.variants[index] ?? null;
 
         setSelectedVariant(variant);
       }}
@@ -1093,15 +1105,21 @@ export function ProductVariantSelectorRenderer({
         margin: "5px 0",
       }}
     >
-      <option value="">{placeholder}</option>
+      <option key="placeholder" value="">
+        {placeholder}
+      </option>
 
-      {product.variants.map((variant) => {
+      {product.variants.map((variant, index) => {
         const soldOut = variant.availableQuantity <= 0;
 
         return (
           <option
-            key={variant.variantId}
-            value={variant.variantId}
+            key={
+              variant.variantId != null
+                ? `variant-${variant.variantId}`
+                : `temp-${variant.optionName}-${variant.optionValue}-${index}`
+            }
+            value={String(index)}
             disabled={soldOut}
           >
             {variant.optionName}

@@ -715,6 +715,7 @@ export interface PublicStorefrontPageResponse {
 
 export interface StorefrontProductVariant {
   variantId: number;
+  productId: number;
   optionName: string;
   optionValue: string | null;
   sku: string;
@@ -723,7 +724,7 @@ export interface StorefrontProductVariant {
 }
 
 export interface StorefrontProduct {
-  id: number;
+  productId: number;
   storeId: number;
   categoryId: number | null;
   name: string;

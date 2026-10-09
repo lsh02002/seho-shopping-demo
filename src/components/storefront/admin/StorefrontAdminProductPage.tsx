@@ -412,7 +412,7 @@ const StorefrontAdminProductPage = () => {
         product.name,
         product.brand ?? "",
         product.slug,
-        String(product.id),
+        String(product.productId),
       ].some((value) => value.toLowerCase().includes(keyword)),
     );
   }, [products, search]);
@@ -443,14 +443,14 @@ const StorefrontAdminProductPage = () => {
 
     if (!confirmed) return;
 
-    setDeletingId(product.id);
+    setDeletingId(product.productId);
     setError("");
 
     try {
-      await deleteAdminProduct(parsedStoreId, product.id);
+      await deleteAdminProduct(parsedStoreId, product.productId);
 
       setProducts((current) =>
-        current.filter((item) => item.id !== product.id),
+        current.filter((item) => item.productId !== product.productId),
       );
     } catch (err) {
       console.error("상품 삭제 실패", err);
@@ -565,10 +565,10 @@ const StorefrontAdminProductPage = () => {
                 {filteredProducts.map((product) => {
                   const variantCount = product.variants?.length ?? 0;
 
-                  const isDeleting = deletingId === product.id;
+                  const isDeleting = deletingId === product.productId;
 
                   return (
-                    <tr key={product.id}>
+                    <tr key={product.productId}>
                       <td style={styles.td}>
                         <div style={styles.productCell}>
                           <div style={styles.imageBox}>
@@ -608,7 +608,7 @@ const StorefrontAdminProductPage = () => {
                           ...styles.muted,
                         }}
                       >
-                        #{product.id}
+                        #{product.productId}
                       </td>
 
                       <td style={styles.td}>
@@ -653,7 +653,7 @@ const StorefrontAdminProductPage = () => {
                                 : {}),
                             }}
                             disabled={deletingId !== null}
-                            onClick={() => handleEdit(product.id)}
+                            onClick={() => handleEdit(product.productId)}
                           >
                             수정
                           </button>
