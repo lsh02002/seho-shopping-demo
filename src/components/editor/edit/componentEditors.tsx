@@ -738,11 +738,12 @@ export function ProductListEditor(context: EditBasicContext) {
         gap: 16,
       }}
     >
-      <label>
+      <label className="form-label">
         <div>컴포넌트 이름</div>
 
         <input
           type="text"
+          className="form-control"
           value={component.name ?? ""}
           onChange={(event) => {
             updateName(context, event.target.value);
@@ -750,11 +751,12 @@ export function ProductListEditor(context: EditBasicContext) {
         />
       </label>
 
-      <label>
+      <label className="form-label">
         <div>제목</div>
 
         <input
           type="text"
+          className="form-control"
           value={component.props.title}
           onChange={(event) => {
             patchProps(context, "productList", {
@@ -764,11 +766,12 @@ export function ProductListEditor(context: EditBasicContext) {
         />
       </label>
 
-      <label>
+      <label className="form-label">
         <div>상품 개수</div>
 
         <input
           type="number"
+          className="form-control"
           min={1}
           max={100}
           value={component.props.limit}
@@ -823,10 +826,11 @@ export function ProductListEditor(context: EditBasicContext) {
         </div>
       </div>
       <div>
-        <label>
+        <label className="form-label">
           열 개수
           <input
             type="number"
+            className="form-control"
             min={1}
             max={6}
             value={component.props.columns ?? 4}
@@ -840,10 +844,11 @@ export function ProductListEditor(context: EditBasicContext) {
       </div>
 
       <div>
-        <label>
+        <label className="form-label">
           카드 간격
           <input
             type="number"
+            className="form-control"
             min={0}
             max={100}
             value={component.props.gap ?? 16}
@@ -857,10 +862,11 @@ export function ProductListEditor(context: EditBasicContext) {
       </div>
 
       <div>
-        <label>
+        <label className="form-label">
           카드 내부 여백
           <input
             type="number"
+            className="form-control"
             min={0}
             max={100}
             value={component.props.cardPadding ?? 16}
@@ -874,10 +880,11 @@ export function ProductListEditor(context: EditBasicContext) {
       </div>
 
       <div>
-        <label>
+        <label className="form-label">
           카드 모서리
           <input
             type="number"
+            className="form-control"
             min={0}
             max={100}
             value={component.props.cardBorderRadius ?? 8}
@@ -891,9 +898,10 @@ export function ProductListEditor(context: EditBasicContext) {
       </div>
 
       <div>
-        <label>
+        <label className="form-label">
           상품 정렬
           <select
+            className="form-select"
             value={component.props.sort ?? "LATEST"}
             onChange={(event) => {
               patchProps<"productList">(context, "productList", {
@@ -914,9 +922,10 @@ export function ProductListEditor(context: EditBasicContext) {
       </div>
 
       <div>
-        <label>
+        <label className="form-label">
           <input
             type="checkbox"
+            className="form-check-input"
             checked={component.props.showSoldOut ?? true}
             onChange={(event) => {
               patchProps<"productList">(context, "productList", {
@@ -928,9 +937,10 @@ export function ProductListEditor(context: EditBasicContext) {
         </label>
       </div>
       <div>
-        <label>
+        <label className="form-label">
           카테고리
           <select
+            className="form-select"
             value={component.props.categoryId ?? ""}
             disabled={categoryLoading}
             onChange={(event) => {
@@ -988,9 +998,10 @@ function ProductCardItemEditor({
           gap: 8,
         }}
       >
-        <label>
+        <label className="form-label">
           <input
             type="checkbox"
+            className="form-check-input"
             checked={item.enabled !== false}
             onChange={(event) => {
               onChange({
@@ -1008,11 +1019,21 @@ function ProductCardItemEditor({
             gap: 4,
           }}
         >
-          <button type="button" disabled={first} onClick={onMoveUp}>
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            disabled={first}
+            onClick={onMoveUp}
+          >
             ↑
           </button>
 
-          <button type="button" disabled={last} onClick={onMoveDown}>
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm"
+            disabled={last}
+            onClick={onMoveDown}
+          >
             ↓
           </button>
         </div>
@@ -1060,11 +1081,12 @@ function ProductImageItemEditor({
         marginTop: 10,
       }}
     >
-      <label>
+      <label className="form-label">
         <div>이미지 높이</div>
 
         <input
           type="number"
+          className="form-control"
           min={40}
           max={1000}
           value={item.props.height}
@@ -1080,10 +1102,11 @@ function ProductImageItemEditor({
         />
       </label>
 
-      <label>
+      <label className="form-label">
         <div>이미지 맞춤</div>
 
         <select
+          className="form-select"
           value={item.props.objectFit}
           onChange={(event) => {
             onChange({
@@ -1101,10 +1124,11 @@ function ProductImageItemEditor({
         </select>
       </label>
 
-      <label>
+      <label className="form-label">
         <div>모서리</div>
 
         <input
+          className="form-control"
           type="number"
           min={0}
           max={100}
@@ -1200,10 +1224,11 @@ function ProductTextItemEditor({
   };
 
   return (
-    <div style={{ marginTop: 8 }}>
-      <label>
+    <div style={{ marginTop: 8, display: "flex", gap: 8 }}>
+      <label className="form-label">
         글자 크기
         <input
+          className="form-control"
           type="number"
           min={8}
           max={72}
@@ -1215,9 +1240,10 @@ function ProductTextItemEditor({
       </label>
 
       {(item.type === "productName" || item.type === "price") && (
-        <label>
+        <label className="form-label">
           글자 굵기
           <select
+            className="form-select"
             value={item.props.fontWeight}
             onChange={(event) => {
               updateFontWeight(Number(event.target.value));
@@ -1244,9 +1270,10 @@ function AddToCartButtonItemEditor({
 }) {
   return (
     <div style={{ marginTop: 8 }}>
-      <label>
+      <label className="form-label">
         버튼 문구
         <input
+          className="form-control"
           type="text"
           value={item.props.label}
           onChange={(event) => {
@@ -1273,9 +1300,10 @@ function VariantSelectorItemEditor({
 }) {
   return (
     <div style={{ marginTop: 8 }}>
-      <label>
+      <label className="form-label">
         안내 문구
         <input
+          className="form-control"
           type="text"
           value={item.props.placeholder}
           onChange={(event) => {
@@ -1302,9 +1330,10 @@ function ProductDetailButtonItemEditor({
 }) {
   return (
     <div style={{ marginTop: 8 }}>
-      <label>
+      <label className="form-label">
         버튼 문구
         <input
+          className="form-control"
           type="text"
           value={item.props.label}
           onChange={(event) => {

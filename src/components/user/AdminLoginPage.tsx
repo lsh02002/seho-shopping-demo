@@ -49,10 +49,11 @@ function AdminLoginPage() {
 
       <form onSubmit={handleSubmit}>
         <div>
-          <label>
+          <label className="w-100 mt-4 form-label">
             이메일
             <input
               type="email"
+              className="form-control"
               value={email}
               onChange={(event) => setEmail(event.target.value)}
               autoComplete="email"
@@ -61,10 +62,11 @@ function AdminLoginPage() {
         </div>
 
         <div>
-          <label>
+          <label className="w-100 form-label">
             비밀번호
             <input
               type="password"
+              className="form-control"
               value={password}
               onChange={(event) => setPassword(event.target.value)}
               autoComplete="current-password"
@@ -74,7 +76,11 @@ function AdminLoginPage() {
 
         {error && <p>{error}</p>}
 
-        <button type="submit" disabled={loading}>
+        <button
+          className="w-100 mt-4 btn btn-primary"
+          type="submit"
+          disabled={loading}
+        >
           {loading ? "로그인 중..." : "로그인"}
         </button>
       </form>
