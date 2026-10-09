@@ -925,7 +925,3 @@ export type AdminPaymentResponse = {
   status: string;
   createdAt: string;
 };
-
-export type AdminPaymentListResponse =
-  | AdminPaymentResponse[]
-  | SpringPage<AdminPaymentResponse>;

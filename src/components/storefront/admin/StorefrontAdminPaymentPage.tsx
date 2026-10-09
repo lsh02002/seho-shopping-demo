@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams } from "react-router-dom";
 
-import {
-  type AdminPaymentResponse,
-  type AdminPaymentListResponse,
-} from "../../../types/types";
+import { type AdminPaymentResponse } from "../../../types/types";
 import { getAdminPayments } from "../../../api/admin-payment-api";
 
 // 실제 프로젝트의 API 파일 위치에 맞게 import 경로 수정
 
 type PaymentFilter = "ALL" | string;
+
+const PAGE_SIZE = 20;
 
 const pageStyle: React.CSSProperties = {
   minHeight: "100%",
@@ -63,16 +62,6 @@ const tdStyle: React.CSSProperties = {
   fontSize: "13px",
   whiteSpace: "nowrap",
 };
-
-function normalizePayments(
-  response: AdminPaymentListResponse,
-): AdminPaymentResponse[] {
-  if (Array.isArray(response)) {
-    return response;
-  }
-
-  return response.content ?? [];
-}
 
 function formatAmount(amount: number): string {
   return new Intl.NumberFormat("ko-KR", {
@@ -247,6 +236,9 @@ export default function StorefrontAdminPaymentPage() {
   const validStoreId = Number.isInteger(storeId) && storeId > 0;
 
   const [payments, setPayments] = useState<AdminPaymentResponse[]>([]);
+  const [page, setPage] = useState(0);
+  const [totalElements, setTotalElements] = useState(0);
+  const [totalPages, setTotalPages] = useState(0);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -259,17 +251,20 @@ export default function StorefrontAdminPaymentPage() {
   // useEffect 내부에서 동기적으로 setState를 호출하지 않도록
   // API 요청 완료 시점에만 상태를 업데이트함.
   useEffect(() => {
-    if (!validStoreId) {
-      return;
-    }
+    if (!validStoreId) return;
 
     let cancelled = false;
 
-    getAdminPayments(storeId)
+    getAdminPayments(storeId, {
+      page,
+      size: PAGE_SIZE,
+    })
       .then((response) => {
         if (cancelled) return;
 
-        setPayments(normalizePayments(response));
+        setPayments(response.content);
+        setTotalElements(response.totalElements);
+        setTotalPages(response.totalPages);
         setError(null);
         setLastUpdated(new Date());
       })
@@ -281,14 +276,13 @@ export default function StorefrontAdminPaymentPage() {
       })
       .finally(() => {
         if (cancelled) return;
-
         setLoading(false);
       });
 
     return () => {
       cancelled = true;
     };
-  }, [storeId, validStoreId]);
+  }, [storeId, validStoreId, page]);
 
   const refreshPayments = useCallback(async () => {
     if (!validStoreId || refreshing) return;
@@ -297,9 +291,14 @@ export default function StorefrontAdminPaymentPage() {
     setError(null);
 
     try {
-      const response = await getAdminPayments(storeId);
+      const response = await getAdminPayments(storeId, {
+        page,
+        size: PAGE_SIZE,
+      });
 
-      setPayments(normalizePayments(response));
+      setPayments(response.content);
+      setTotalElements(response.totalElements);
+      setTotalPages(response.totalPages);
       setLastUpdated(new Date());
     } catch (err) {
       console.error("결제 목록 새로고침 실패:", err);
@@ -307,7 +306,24 @@ export default function StorefrontAdminPaymentPage() {
     } finally {
       setRefreshing(false);
     }
-  }, [storeId, validStoreId, refreshing]);
+  }, [storeId, validStoreId, refreshing, page]);
+
+  const changePage = (nextPage: number) => {
+    if (
+      loading ||
+      refreshing ||
+      nextPage < 0 ||
+      nextPage >= totalPages ||
+      nextPage === page
+    ) {
+      return;
+    }
+
+    setLoading(true);
+    setPage(nextPage);
+    setSearchKeyword("");
+    setStatusFilter("ALL");
+  };
 
   const statuses = useMemo(() => {
     return [...new Set(payments.map((payment) => payment.status))]
@@ -715,9 +731,75 @@ export default function StorefrontAdminPaymentPage() {
             color: "#64748b",
           }}
         >
-          <span>총 {payments.length.toLocaleString()}건의 결제 내역</span>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: "16px",
+              flexWrap: "wrap",
+              width: "100%",
+            }}
+          >
+            <span>
+              전체 {totalElements.toLocaleString()}건 · 현재 표시{" "}
+              {filteredPayments.length.toLocaleString()}건
+            </span>
 
-          <span>현재 표시 {filteredPayments.length.toLocaleString()}건</span>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+              }}
+            >
+              <button
+                type="button"
+                onClick={() => changePage(page - 1)}
+                disabled={loading || refreshing || page === 0}
+                style={{
+                  ...buttonStyle,
+                  opacity: loading || refreshing || page === 0 ? 0.5 : 1,
+                }}
+              >
+                이전
+              </button>
+
+              <span
+                style={{
+                  minWidth: "100px",
+                  textAlign: "center",
+                  fontWeight: 700,
+                  color: "#334155",
+                }}
+              >
+                {totalPages === 0 ? 0 : page + 1} / {totalPages}
+              </span>
+
+              <button
+                type="button"
+                onClick={() => changePage(page + 1)}
+                disabled={
+                  loading ||
+                  refreshing ||
+                  totalPages === 0 ||
+                  page >= totalPages - 1
+                }
+                style={{
+                  ...buttonStyle,
+                  opacity:
+                    loading ||
+                    refreshing ||
+                    totalPages === 0 ||
+                    page >= totalPages - 1
+                      ? 0.5
+                      : 1,
+                }}
+              >
+                다음
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

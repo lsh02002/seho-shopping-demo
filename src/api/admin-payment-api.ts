@@ -1,14 +1,17 @@
-import type { AdminPaymentListResponse } from "../types/types";
+import type { SpringPage, AdminPaymentResponse } from "../types/types";
 import api from "./axios-api";
 
 export async function getAdminPayments(
   storeId: number,
-): Promise<AdminPaymentListResponse> {
-  const response = await api.get<AdminPaymentListResponse>(
+  params: {
+    page?: number;
+    size?: number;
+  } = {},
+): Promise<SpringPage<AdminPaymentResponse>> {
+  const response = await api.get<SpringPage<AdminPaymentResponse>>(
     `/admin/stores/${storeId}/payments`,
+    { params },
   );
-
-  console.log(response.data);
 
   return response.data;
 }
