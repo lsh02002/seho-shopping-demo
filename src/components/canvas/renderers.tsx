@@ -517,6 +517,7 @@ export function ShapeRenderer({
         position: "relative",
         width: "100%",
         height: "100%",
+        ...component.contentStyle,
       }}
     >
       <svg
@@ -687,6 +688,7 @@ export function ProductListRenderer({
     <section
       style={{
         width: "100%",
+        ...component.contentStyle,
       }}
     >
       {title && (
@@ -1174,6 +1176,7 @@ export function ProductNameRenderer({
   return (
     <div
       style={{
+        ...component.contentStyle,
         fontSize: component.props.fontSize,
         fontWeight: component.props.fontWeight,
       }}
@@ -1197,6 +1200,7 @@ export function ProductDescriptionRenderer({
   return (
     <div
       style={{
+        ...component.contentStyle,
         fontSize: component.props.fontSize,
         whiteSpace: "pre-wrap",
       }}
@@ -1218,6 +1222,7 @@ export function ProductPriceRenderer({
   return (
     <div
       style={{
+        ...component.contentStyle,
         fontSize: component.props.fontSize,
         fontWeight: component.props.fontWeight,
       }}
@@ -1238,8 +1243,9 @@ export function ProductImageRenderer({
     <div
       style={{
         width: "100%",
-        height: component.props.height,
         overflow: "hidden",
+        ...component.contentStyle,
+        height: component.props.height,
         borderRadius: component.props.borderRadius,
       }}
     >
@@ -1279,7 +1285,11 @@ export function ProductVariantSelectorComponentRenderer({
   component: ComponentOf<"productVariantSelector">;
 }) {
   return (
-    <ProductVariantSelectorRenderer placeholder={component.props.placeholder} />
+    <div style={{ ...component.contentStyle }}>
+      <ProductVariantSelectorRenderer
+        placeholder={component.props.placeholder}
+      />
+    </div>
   );
 }
 
@@ -1300,6 +1310,7 @@ export function ProductQuantityRenderer({
         style={{
           marginBottom: 6,
           fontWeight: 600,
+          ...component.contentStyle,
         }}
       >
         {component.props.label}
@@ -1332,5 +1343,9 @@ export function ProductAddToCartRenderer({
 }: {
   component: ComponentOf<"productAddToCart">;
 }) {
-  return <AddToCartButtonRenderer label={component.props.label} />;
+  return (
+    <div style={{ ...component.contentStyle }}>
+      <AddToCartButtonRenderer label={component.props.label} />
+    </div>
+  );
 }
