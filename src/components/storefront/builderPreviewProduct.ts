@@ -22,7 +22,7 @@ export const builderPreviewProduct: StorefrontProduct = {
       availableQuantity: 10,
     },
     {
-      variantId: 0,
+      variantId: 1,
       productId: 0,
       optionName: "색상",
       optionValue: "화이트",
