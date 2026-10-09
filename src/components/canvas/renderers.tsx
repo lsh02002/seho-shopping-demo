@@ -1243,7 +1243,7 @@ export function ProductImageRenderer({
         borderRadius: component.props.borderRadius,
       }}
     >
-      {product.imageUrls ? (
+      {product.imageUrls?.[0] ? (
         <img
           src={product.imageUrls[0]}
           alt={product.name}
