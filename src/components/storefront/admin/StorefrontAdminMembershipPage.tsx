@@ -1,7 +1,13 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { useParams } from "react-router-dom";
-import { getCustomersByStore } from "../../../api/admin-membership-api";
-import type { AdminCustomerResponse } from "../../../types/types";
+import {
+  getCustomersByStore,
+  getTenantsByStore,
+} from "../../../api/admin-membership-api";
+import type {
+  AdminCustomerResponse,
+  AdminTenantResponse,
+} from "../../../types/types";
 
 const styles: Record<string, CSSProperties> = {
   page: {
@@ -209,32 +215,53 @@ const styles: Record<string, CSSProperties> = {
 
 const StorefrontAdminMembershipPage = () => {
   const { storeId } = useParams();
-  const [membership, setMembership] = useState<AdminCustomerResponse[]>([]);
+  const [tenantMembership, setTenantMembership] = useState<
+    AdminTenantResponse[]
+  >([]);
+  const [customerMembership, setCustomerMembership] = useState<
+    AdminCustomerResponse[]
+  >([]);
   const parsedStoreId = Number(storeId);
 
   const validStoreId = Number.isInteger(parsedStoreId) && parsedStoreId > 0;
 
-  getCustomersByStore(parsedStoreId)
-    .then((data) => {
-      setMembership(data);
-    })
-    .catch((error) => {
-      console.error(error);
-    });
+  useEffect(() => {
+    if (!validStoreId) return;
+
+    getTenantsByStore(parsedStoreId)
+      .then((data) => {
+        setTenantMembership(data);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }, [parsedStoreId, validStoreId]);
+
+  useEffect(() => {
+    if (!validStoreId) return;
+
+    getCustomersByStore(parsedStoreId)
+      .then((data) => {
+        setCustomerMembership(data);
+      })
+      .catch((error) => {
+        console.error(error);
+      });
+  }, [parsedStoreId, validStoreId]);
 
   const [search, setSearch] = useState("");
 
   const filteredCustomers = useMemo(() => {
     const keyword = search.trim().toLowerCase();
 
-    if (!keyword) return membership;
+    if (!keyword) return customerMembership;
 
-    return membership.filter((customer) =>
+    return customerMembership.filter((customer) =>
       [customer.name, customer.email, String(customer.customerId)].some(
         (value) => value.toLowerCase().includes(keyword),
       ),
     );
-  }, [membership, search]);
+  }, [customerMembership, search]);
 
   if (!validStoreId) {
     return <div style={styles.message}>잘못된 스토어 주소입니다.</div>;
@@ -252,14 +279,68 @@ const StorefrontAdminMembershipPage = () => {
         </p>
       </header>
 
+      <section style={styles.tenantPanel}>
+        <div style={styles.toolbar}>
+          <div>
+            <h2 style={styles.toolbarTitle}>Tenant 목록</h2>
+
+            <p style={styles.toolbarDescription}>
+              전체 {tenantMembership.length}명
+            </p>
+          </div>
+        </div>
+
+        {tenantMembership.length === 0 ? (
+          <div style={styles.message}>Tenant 데이터가 연결되지 않았습니다.</div>
+        ) : (
+          <div style={styles.tableScroll}>
+            <table style={styles.table}>
+              <thead>
+                <tr>
+                  <th style={styles.th}>Tenant ID</th>
+                  <th style={styles.th}>이름</th>
+                  <th style={styles.th}>이메일</th>
+                  <th style={styles.th}>전화번호</th>
+                  <th style={styles.th}>가입일</th>
+                  <th style={styles.th}>역할</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {tenantMembership.map((tenant) => (
+                  <tr key={tenant.tenantId}>
+                    <td style={styles.td}>
+                      <span style={styles.customerId}>#{tenant.tenantId}</span>
+                    </td>
+
+                    <td style={styles.td}>
+                      <strong style={styles.customerName}>{tenant.name}</strong>
+                    </td>
+
+                    <td style={styles.td}>{tenant.email}</td>
+
+                    <td style={styles.td}>-</td>
+
+                    <td style={styles.td}>
+                      {tenant.createdAt?.toLocaleLowerCase() ?? "-"}
+                    </td>
+                    <td style={styles.td}>{tenant.role}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </section>
+
       <section style={styles.customerPanel}>
         <div style={styles.toolbar}>
           <div>
             <h2 style={styles.toolbarTitle}>Customer 목록</h2>
 
             <p style={styles.toolbarDescription}>
-              전체 {membership.length}명 · 검색 결과 {filteredCustomers.length}
-              명
+              전체 {customerMembership.length}명 · 검색 결과{" "}
+              {filteredCustomers.length}명
             </p>
           </div>
 
@@ -325,7 +406,7 @@ const StorefrontAdminMembershipPage = () => {
         <footer style={styles.footer}>
           <span>SEHO SHOPPING · MEMBERSHIP ADMIN</span>
           <span>
-            {filteredCustomers.length} / {membership.length}명
+            {filteredCustomers.length} / {customerMembership.length}명
           </span>
         </footer>
       </section>

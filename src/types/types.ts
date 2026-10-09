@@ -850,3 +850,12 @@ export type AdminCustomerResponse = {
   createdAt?: string | null;
   status: string;
 };
+
+export type AdminTenantResponse = {  
+  storeId: number;
+  tenantId: number;
+  email: string;
+  name: string;  
+  createdAt?: string | null;
+  role?: string;
+};
