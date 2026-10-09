@@ -925,3 +925,21 @@ export type AdminPaymentResponse = {
   status: string;
   createdAt: string;
 };
+
+export interface AdminLoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface AddGuestCartItemRequest {
+  variantId: number;
+  quantity: number;
+}
+
+
+export type StorefrontProductQuery = {
+  categoryId?: number | null;
+  sort?: "LATEST" | "PRICE_ASC" | "PRICE_DESC" | "NAME_ASC";
+  limit?: number;
+  showSoldOut?: boolean;
+};

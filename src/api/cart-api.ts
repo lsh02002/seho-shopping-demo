@@ -3,12 +3,8 @@ import type {
   CartItemResponse,
   GuestCartResponse,
   CartResponse,
+  AddGuestCartItemRequest,
 } from "../types/types";
-
-export interface AddGuestCartItemRequest {
-  variantId: number;
-  quantity: number;
-}
 
 export async function createGuestCart(
   storeId: number,

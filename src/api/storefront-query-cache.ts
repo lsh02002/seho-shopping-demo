@@ -1,4 +1,8 @@
-import type { StorefrontCategory, StorefrontProduct } from "../types/types";
+import type {
+  StorefrontCategory,
+  StorefrontProduct,
+  StorefrontProductQuery,
+} from "../types/types";
 
 const PRODUCT_CACHE_TTL = 30_000;
 const CATEGORY_CACHE_TTL = 5 * 60_000;
@@ -6,13 +10,6 @@ const CATEGORY_CACHE_TTL = 5 * 60_000;
 type CacheEntry<T> = {
   data: Promise<T>;
   expiresAt: number;
-};
-
-export type StorefrontProductQuery = {
-  categoryId?: number | null;
-  sort?: "LATEST" | "PRICE_ASC" | "PRICE_DESC" | "NAME_ASC";
-  limit?: number;
-  showSoldOut?: boolean;
 };
 
 const productCache = new Map<string, CacheEntry<StorefrontProduct[]>>();
