@@ -16,7 +16,7 @@ import type {
   AdminOrderDetail,
   OrderStatus,
   ShipmentResponse,
-} from "../../../api/admin-order-api";
+} from "../../../types/types";
 
 const PAGE_SIZE = 20;
 

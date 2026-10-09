@@ -357,9 +357,7 @@ const StorefrontAdminProductPage = () => {
 
     getAdminProducts<StorefrontProduct>(parsedStoreId)
       .then((data) => {
-        if (cancelled) return;
-
-        console.log(data);
+        if (cancelled) return;        
 
         setProducts(data);
         setError("");

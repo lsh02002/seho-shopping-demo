@@ -1,57 +1,12 @@
 import api from "./axios-api";
-
-export type OrderStatus =
-  | "PENDING"
-  | "PAID"
-  | "PAYMENT_FAILED"
-  | "CANCELLED"
-  | "PREPARING"
-  | "SHIPPED"
-  | "DELIVERED";
-
-export type AdminOrderSummary = {
-  orderId: number;
-  orderNumber: string;
-  storeId?: number;
-  customerId?: number | null;
-  buyerName?: string;
-  buyerEmail?: string;
-  status: OrderStatus;
-  totalAmount: number;
-  createdAt: string;
-};
-
-export type AdminOrderDetail = AdminOrderSummary & {
-  items?: {
-    orderItemId: number;
-    productName?: string;
-    quantity?: number;
-    unitPrice?: number;
-  }[];
-};
-
-export type SpringPage<T> = {
-  content: T[];
-  totalElements: number;
-  totalPages: number;
-  number: number;
-  size: number;
-  first: boolean;
-  last: boolean;
-  empty: boolean;
-};
-
-export type ShipmentRequest = {
-  carrier: string;
-  trackingNumber: string;
-};
-
-export type ShipmentResponse = {
-  shipmentId?: number;
-  carrier?: string;
-  trackingNumber?: string;
-  status?: string;
-};
+import type {
+  OrderStatus,
+  AdminOrderSummary,
+  AdminOrderDetail,
+  SpringPage,
+  ShipmentRequest,
+  ShipmentResponse,
+} from "../types/types";
 
 export async function getAdminOrders(
   storeId: number,

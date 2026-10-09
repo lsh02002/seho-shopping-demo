@@ -6,6 +6,7 @@ import StorefrontAdminProductPage from "./StorefrontAdminProductPage";
 import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
 import { useLogin } from "../../../context/usehooks";
+import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -62,6 +63,13 @@ export default function StorefrontAdminPage({
             주문 관리
           </button>
           <button
+            className={`w-100 btn ${managementTab === "payment-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            type="button"
+            onClick={() => setManagementTab("payment-management")}
+          >
+            결제 관리
+          </button>
+          <button
             className={`w-100 btn ${managementTab === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
             onClick={() => setManagementTab("member-management")}
@@ -79,6 +87,9 @@ export default function StorefrontAdminPage({
             <StorefrontAdminProductPage />
           )}
           {managementTab === "order-management" && <StorefrontAdminOrderPage />}
+          {managementTab === "payment-management" && (
+            <StorefrontAdminPaymentPage />
+          )}
         </div>
       </main>
     </div>
