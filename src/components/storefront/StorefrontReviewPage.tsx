@@ -295,6 +295,18 @@ function StorefrontReviewContent({ storeId }: { storeId: number }) {
                 구매 인증
               </span>
 
+              <span
+                style={{
+                  display: "inline-block",
+                  padding: "5px 9px",
+                  fontSize: 11,
+                  fontWeight: 700,
+                  marginBottom: 14,
+                }}
+              >
+                {review.customerName}
+              </span>
+
               <p
                 style={{
                   margin: "0 0 20px",
@@ -303,7 +315,7 @@ function StorefrontReviewContent({ storeId }: { storeId: number }) {
                   color: "#374151",
                   whiteSpace: "pre-wrap",
                   overflowWrap: "anywhere",
-                  minHeight: 70,
+                  minHeight: 20,
                 }}
               >
                 {review.content}
@@ -322,7 +334,10 @@ function StorefrontReviewContent({ storeId }: { storeId: number }) {
                   fontSize: 12,
                 }}
               >
-                <span>상품 #{review.productId}</span>
+                <div className="d-flex gap-3">
+                  <span>상품 #{review.productId} :</span>
+                  <span>{review.productName}</span>
+                </div>
 
                 <span>리뷰 #{review.reviewId}</span>
               </div>

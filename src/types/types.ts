@@ -956,7 +956,9 @@ export type StorefrontProductQuery = {
 export type ReviewResponse = {
   reviewId: number;
   productId: number;
+  productName: string;
   customerId: number;
+  customerName: string;
   rating: number;
   content: string;
   createdAt: string;
