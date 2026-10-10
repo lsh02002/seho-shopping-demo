@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import type { CanvasViewport } from "../../../types/types";
+import type { CanvasViewport, ServerSaveStatus } from "../../../types/types";
 import type { ComponentRegistry } from "../registry/componentRegistry";
 import ProjectToolbar from "./ProjectToolbar";
 
@@ -48,6 +48,10 @@ const createProps = (
   onOpenProjectTemplate: vi.fn(),
   onOpenSelectedTemplate: vi.fn(),
   onLoadTemplate: vi.fn(),
+  serverSaveStatus: "idle" as ServerSaveStatus,
+  publishing: false,
+  onServerSave: vi.fn(),
+  onPublish: vi.fn(),
   ...overrides,
 });
 
