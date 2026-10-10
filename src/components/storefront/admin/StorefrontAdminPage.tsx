@@ -1,4 +1,4 @@
-import { useParams } from "react-router-dom";
+import { useParams, useNavigate } from "react-router-dom";
 import ProductDetailPageSetupButton from "../ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
 import MainPageSetupButton from "../MainPageSetupButton";
@@ -7,6 +7,7 @@ import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
 import { useLogin } from "../../../context/usehooks";
 import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
+import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -17,6 +18,7 @@ export default function StorefrontAdminPage({
   const parsedStoreId = Number(storeId);
 
   const { managementTab, setManagementTab } = useLogin();
+  const navigate = useNavigate();
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
     return <div>잘못된 스토어입니다.</div>;
@@ -36,6 +38,14 @@ export default function StorefrontAdminPage({
         }}
       >
         <h4 className="mb-3">스토어프론트 관리</h4>
+
+        <button
+          className={`w-100 btn btn-secondary btn-sm mb-3`}
+          type="button"
+          onClick={() => navigate(`/store/${parsedStoreId}`)}
+        >
+          홈 페이지로 이동
+        </button>
 
         <MainPageSetupButton
           storeId={parsedStoreId}
@@ -70,6 +80,13 @@ export default function StorefrontAdminPage({
             결제 관리
           </button>
           <button
+            className={`w-100 btn ${managementTab === "review-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            type="button"
+            onClick={() => setManagementTab("review-management")}
+          >
+            리뷰 관리
+          </button>
+          <button
             className={`w-100 btn ${managementTab === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
             onClick={() => setManagementTab("member-management")}
@@ -89,6 +106,9 @@ export default function StorefrontAdminPage({
           {managementTab === "order-management" && <StorefrontAdminOrderPage />}
           {managementTab === "payment-management" && (
             <StorefrontAdminPaymentPage />
+          )}
+          {managementTab === "review-management" && (
+            <StorefrontAdminReviewPage />
           )}
         </div>
       </main>

@@ -872,8 +872,8 @@ export type MENU_TAB =
   | "member-management"
   | "product-management"
   | "order-management"
-  | "payment-management";
-
+  | "payment-management"
+  | "review-management";
 export type OrderStatus =
   | "PENDING"
   | "PAID"
@@ -946,14 +946,12 @@ export interface AddGuestCartItemRequest {
   quantity: number;
 }
 
-
 export type StorefrontProductQuery = {
   categoryId?: number | null;
   sort?: "LATEST" | "PRICE_ASC" | "PRICE_DESC" | "NAME_ASC";
   limit?: number;
   showSoldOut?: boolean;
 };
-
 
 export type ReviewResponse = {
   reviewId: number;
@@ -968,4 +966,14 @@ export type ReviewResponse = {
 export type ReviewSummaryResponse = {
   totalReviews: number;
   averageRating: number;
+};
+
+export type AdminReviewPageResponse = {
+  content: ReviewResponse[];
+  totalElements: number;
+  totalPages: number;
+  number: number;
+  size: number;
+  first: boolean;
+  last: boolean;
 };
