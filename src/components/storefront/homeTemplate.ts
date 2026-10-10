@@ -33,13 +33,22 @@ export function createDefaultHomeTemplate(
     "스토어 로고",
   ) as LayoutComponent;
 
+  const reviewButton = createComponentFromProps(componentRegistry, "link", {
+    title: "리뷰",
+    linkType: "url",
+    value: `${window.location.origin}/store/${storeId}/reviews`,
+    newWindow: false,
+    disabled: false,
+  }) as LayoutComponent;
+
   const cartButton = createComponentFromProps(componentRegistry, "cartButton", {
     title: "장바구니",
   }) as LayoutComponent;
 
   header.children = [
     { ...storeName, order: 0 },
-    { ...cartButton, order: 1 },
+    { ...reviewButton, order: 1 },
+    { ...cartButton, order: 2 },
   ];
 
   const hero = createComponentFromProps(

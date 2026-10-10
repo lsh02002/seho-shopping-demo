@@ -5,6 +5,15 @@ import type {
   ReviewSummaryResponse,
 } from "../types/types";
 
+export async function getReviewsByStore(storeId: number, page = 0) {
+  const response = await api.get<SpringPage<ReviewResponse>>(
+    `/storefront/stores/${storeId}/reviews`,
+    { params: { page, size: 10 } },
+  );
+
+  return response.data;
+}
+
 export async function getProductReviews(
   storeId: number,
   productId: number,

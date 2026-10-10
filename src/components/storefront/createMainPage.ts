@@ -40,9 +40,7 @@ export async function createOrGetHomePage(
       };
     }
 
-    // 빈 DRAFT는 그대로 반환하지 않고 새 버전에 기본 템플릿 생성
     const components = createDefaultHomeTemplate(componentRegistry, storeId);
-
     const version = await createPageVersion(storeId, page.id, components);
 
     return {
@@ -70,8 +68,12 @@ export async function createOrGetHomePage(
     };
   }
 
-  const components = createDefaultHomeTemplate(componentRegistry, storeId);
-  const version = await createPageVersion(storeId, page.id, components);
+  const defaultComponents = createDefaultHomeTemplate(
+    componentRegistry,
+    storeId,
+  );
+
+  const version = await createPageVersion(storeId, page.id, defaultComponents);
 
   return {
     page,

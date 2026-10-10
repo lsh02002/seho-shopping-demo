@@ -99,6 +99,7 @@ import StorefrontAdminPage from "./components/storefront/admin/StorefrontAdminPa
 import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 import StorefrontAdminProductCreatePage from "./components/storefront/admin/StorefrontAdminProductCreatePage";
 import StorefrontAdminProductUpdatePage from "./components/storefront/admin/StorefrontAdminProductUpdatePage";
+import StorefrontReviewPage from "./components/storefront/StorefrontReviewPage";
 
 const config = {
   components: {
@@ -3169,6 +3170,7 @@ function App() {
           path="orders/:orderId/complete"
           element={<StorefrontOrderCompletePage />}
         />
+        <Route path="reviews" element={<StorefrontReviewPage />} />
       </Route>
     </Routes>
   );
