@@ -542,6 +542,15 @@ export interface ProductAddToCartComponent extends BaseComponent {
   };
 }
 
+export interface ProductReviewListComponent extends BaseComponent {
+  type: "productReviewList";
+  props: {
+    title: string;
+    showSummary: boolean;
+    showDate: boolean;
+  };
+}
+
 export type LayoutComponent =
   | ButtonComponent
   | HeadingComponent
@@ -575,7 +584,8 @@ export type LayoutComponent =
   | ProductImageComponent
   | ProductVariantSelectorComponent
   | ProductQuantityComponent
-  | ProductAddToCartComponent;
+  | ProductAddToCartComponent
+  | ProductReviewListComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
@@ -942,4 +952,20 @@ export type StorefrontProductQuery = {
   sort?: "LATEST" | "PRICE_ASC" | "PRICE_DESC" | "NAME_ASC";
   limit?: number;
   showSoldOut?: boolean;
+};
+
+
+export type ReviewResponse = {
+  reviewId: number;
+  productId: number;
+  customerId: number;
+  rating: number;
+  content: string;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type ReviewSummaryResponse = {
+  totalReviews: number;
+  averageRating: number;
 };

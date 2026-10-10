@@ -90,13 +90,20 @@ export function createDefaultProductDetailTemplate(
     },
   ) as LayoutComponent;
 
-  const cartButton = createComponentFromProps(
-  componentRegistry,
-  "cartButton",
-  {
+  const cartButton = createComponentFromProps(componentRegistry, "cartButton", {
     title: "장바구니",
-  },
-) as LayoutComponent;
+  }) as LayoutComponent;
+
+  const productReviewList = createComponentFromProps(
+    componentRegistry,
+    "productReviewList",
+    {
+      title: "상품 리뷰",
+      showSummary: true,
+      showDate: true,
+    },
+    "상품 리뷰 목록",
+  ) as LayoutComponent;
 
   productInfo.children = [
     productName,
@@ -122,5 +129,5 @@ export function createDefaultProductDetailTemplate(
     },
   ];
 
-  return [grid];
+  return [grid, productReviewList];
 }

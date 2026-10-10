@@ -25,6 +25,7 @@ import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/context/useCartRuntime.ts";
 import { getCachedProducts } from "../../api/storefront-query-cache";
 import { useMediaQuery } from "../editor/hooks/useMediaQuery";
+import ProductReviewSection from "../storefront/ProductReviewSection.tsx";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -1347,5 +1348,68 @@ export function ProductAddToCartRenderer({
     <div style={{ ...component.contentStyle }}>
       <AddToCartButtonRenderer label={component.props.label} />
     </div>
+  );
+}
+
+export default function ProductReviewListRenderer({
+  component,
+}: {
+  component: ComponentOf<"productReviewList">;
+}) {
+  const { product } = useProductRuntime();
+  const { storeId, mode } = useStorefrontRuntime();
+
+  const { title, showSummary, showDate } = component.props;
+
+  if (mode === "builder") {
+    return (
+      <section
+        style={{
+          padding: 24,
+          ...component.contentStyle,
+        }}
+      >
+        <h2 style={{ marginTop: 0 }}>{title || "상품 리뷰"}</h2>
+
+        {showSummary && (
+          <div style={{ marginBottom: 20 }}>
+            <strong style={{ fontSize: 26 }}>4.8</strong>
+            <span style={{ color: "#f59e0b", marginLeft: 12 }}>★★★★★</span>
+            <span style={{ marginLeft: 12, color: "#6b7280" }}>리뷰 24개</span>
+          </div>
+        )}
+
+        <div
+          style={{
+            border: "1px solid #e5e7eb",
+            borderRadius: 10,
+            padding: 18,
+          }}
+        >
+          <div style={{ color: "#f59e0b" }}>★★★★★</div>
+
+          <p>상품 리뷰가 표시되는 영역입니다.</p>
+
+          {showDate && (
+            <span style={{ color: "#9ca3af", fontSize: 12 }}>2026.10.10</span>
+          )}
+        </div>
+      </section>
+    );
+  }
+
+  if (!product.productId || !storeId) {
+    return null;
+  }
+
+  return (
+    <ProductReviewSection
+      key={`${storeId}-${product.productId}`}
+      storeId={storeId}
+      productId={product.productId}
+      title={title}
+      showSummary={showSummary}
+      showDate={showDate}
+    />
   );
 }

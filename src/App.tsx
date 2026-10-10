@@ -10,6 +10,7 @@ import {
   ImageIcon,
   Images,
   Link2,
+  MessageSquareText,
   Minus,
   MousePointerClick,
   MoveVertical,
@@ -28,7 +29,7 @@ import RegistryFieldsEditor, {
   ProductListEditor,
   VideoEditor,
 } from "./components/editor/edit/componentEditors";
-import {
+import ProductReviewListRenderer, {
   ButtonRenderer,
   CheckboxRenderer,
   CodeEditorRenderer,
@@ -92,8 +93,8 @@ import StorefrontOrderCompletePage from "./components/storefront/StorefrontOrder
 import StorefrontCheckoutPage from "./components/storefront/StorefrontCheckoutPage";
 import { defaultProductCardTemplate } from "./components/storefront/productCardTemplate";
 import StorefrontLayout from "./components/storefront/StorefrontLayout";
-import AdminLoginPage from "./components/user/AdminLoginPage";
-import ProtectedAdminRoute from "./components/user/ProtectedAdminRoute";
+import AdminLoginPage from "./components/pages/AdminLoginPage";
+import ProtectedAdminRoute from "./components/pages/ProtectedAdminRoute";
 import StorefrontAdminPage from "./components/storefront/admin/StorefrontAdminPage";
 import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 import StorefrontAdminProductCreatePage from "./components/storefront/admin/StorefrontAdminProductCreatePage";
@@ -3057,6 +3058,70 @@ const config = {
         }
 
         return createElement(ProductAddToCartRenderer, {
+          component,
+        });
+      },
+
+      exportHtml: () => "",
+    },
+    productReviewList: {
+      label: "상품 리뷰 목록",
+      description: "현재 상품의 리뷰 카드와 평균 별점을 표시합니다.",
+      icon: MessageSquareText,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+        showSummary: z.boolean(),
+        showDate: z.boolean(),
+      }),
+
+      fields: {
+        title: {
+          type: "text",
+          label: "제목",
+          placeholder: "상품 리뷰",
+        },
+        showSummary: {
+          type: "checkbox",
+          label: "평균 별점 표시",
+        },
+        showDate: {
+          type: "checkbox",
+          label: "작성 날짜 표시",
+        },
+      },
+
+      defaultProps: {
+        title: "상품 리뷰",
+        showSummary: true,
+        showDate: true,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "상품 리뷰 목록",
+        type: "productReviewList",
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "productReviewList") {
+          return null;
+        }
+
+        return createElement(ProductReviewListRenderer, {
           component,
         });
       },
