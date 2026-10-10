@@ -22,6 +22,7 @@ import { useCartRuntime } from "../storefront/context/useCartRuntime.ts";
 import { getCachedProducts } from "../../api/storefront-query-cache";
 import { useMediaQuery } from "../editor/hooks/useMediaQuery";
 import ProductReviewSection from "../storefront/ProductReviewSection.tsx";
+import { useLogin } from "../../context/usehooks.ts";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -587,8 +588,8 @@ export function ProductListRenderer({
 }: {
   component: ComponentOf<"productList">;
 }) {
-  const navigate = useNavigate();
-  const { storeId, mode } = useStorefrontRuntime();
+  const { canvasViewport, setCanvasViewport } = useLogin();
+  const { storeId } = useStorefrontRuntime();
 
   const [products, setProducts] = useState<StorefrontProduct[]>([]);
   const [loading, setLoading] = useState(true);
@@ -607,10 +608,15 @@ export function ProductListRenderer({
     cardTemplate,
   } = component.props;
 
-  const isMobile = useMediaQuery("(max-width: 767.98px)");
-  const isTablet = useMediaQuery(
-    "(min-width: 768px) and (max-width: 1023.98px)",
-  );
+  useEffect(() => {
+    setCanvasViewport("desktop");
+  }, [setCanvasViewport]);
+
+  const isMobile =
+    useMediaQuery("(max-width: 420px)") || canvasViewport === "mobile";
+  const isTablet =
+    useMediaQuery("(min-width: 421px) and (max-width: 769px)") ||
+    canvasViewport === "tablet";
 
   const responsiveColumns = isMobile
     ? Math.min(columns, 1)
@@ -665,14 +671,6 @@ export function ProductListRenderer({
     };
   }, [storeId, limit, showSoldOut, sort, categoryId, products]);
 
-  const handleProductClick = (product: StorefrontProduct) => {
-    if (mode === "builder") {
-      return;
-    }
-
-    navigate(`/store/${storeId}/products/${product.slug}`);
-  };
-
   if (loading) {
     return <div>상품을 불러오는 중입니다.</div>;
   }
@@ -711,13 +709,11 @@ export function ProductListRenderer({
           {products.map((product) => (
             <ProductRuntimeProvider key={product.productId} product={product}>
               <article
-                onClick={() => handleProductClick(product)}
                 style={{
                   minWidth: 0,
                   padding: responsiveCardPadding,
                   borderRadius: cardBorderRadius,
                   border: "1px solid #e5e7eb",
-                  cursor: mode === "builder" ? "default" : "pointer",
                 }}
               >
                 <ProductCardTemplateRenderer

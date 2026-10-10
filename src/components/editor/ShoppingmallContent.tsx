@@ -32,7 +32,7 @@ import type { CanvasViewport, LeftPanelTab } from "../../types/types";
 import { usePositionParent } from "./hooks/usePositionParent";
 import ComponentPanel from "./componentpanel/ComponentPanel";
 import { findComponentRecursive } from "./utils/componentTree";
-import { useEditorConfig } from "../../context/usehooks";
+import { useEditorConfig, useLogin } from "../../context/usehooks";
 import ComponentCodeModal from "../editor/codeeditormodal/ComponentCodeModal";
 import { resetBuilderState } from "./utils/builderState";
 import BuilderConsolePanel from "../editor/builderconsolepanel/BuilderConsolePanel";
@@ -66,8 +66,7 @@ function ShoppingmallContent({
   const [publishing, setPublishing] = useState(false);
   const loadedRef = useRef(false);
 
-  const [canvasViewport, setCanvasViewport] =
-    useState<CanvasViewport>("desktop");
+  const { canvasViewport, setCanvasViewport } = useLogin();
 
   const canvasWidthMap: Record<CanvasViewport, number> = {
     desktop: 1100,

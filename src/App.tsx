@@ -85,7 +85,7 @@ import {
 } from "./components/editor/utils/htmlexport/htmlExporters";
 import type { EditorConfig } from "./components/editor/registry/componentRegistry";
 import type { AlertVariant, BadgeVariant } from "./types/types";
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, BrowserRouter } from "react-router-dom";
 import StorefrontPage from "./components/storefront/StorefrontPage";
 import StorefrontProductDetailPage from "./components/storefront/StorefrontProductDetailPage";
 import StorefrontCartPage from "./components/storefront/StorefrontCartPage";
@@ -102,6 +102,8 @@ import StorefrontAdminProductUpdatePage from "./components/storefront/admin/Stor
 import StorefrontReviewPage from "./components/storefront/StorefrontReviewPage";
 import CustomerLoginPage from "./components/pages/CustomerLoginPage";
 import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
+import { LoginProvider } from "./context/LoginContext";
+import { ModalProvider } from "./context/ModalContext";
 
 const config = {
   components: {
@@ -3136,53 +3138,65 @@ const config = {
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<div>메인페이지</div>} />
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/customer/login/:storeId" element={<CustomerLoginPage />} />
-      <Route element={<ProtectedAdminRoute />}>
-        <Route
-          path="/admin/store/:storeId/storefront"
-          element={
-            <StorefrontAdminPage componentRegistry={config.components} />
-          }
-        />
-        <Route
-          path="/builder/store/:storeId/:pageId/:versionId"
-          element={<ShoppingmallEditor config={config} />}
-        />
-      </Route>
-      <Route
-        path="/admin/store/:storeId/products/new"
-        element={<StorefrontAdminProductCreatePage />}
-      />
-      <Route
-        path="/admin/store/:storeId/products/:productId/edit"
-        element={<StorefrontAdminProductUpdatePage />}
-      />
-      <Route
-        path="/store/:storeId"
-        element={
-          <CartRuntimeProvider>
-            <StorefrontLayout />
-          </CartRuntimeProvider>
-        }
-      >
-        <Route index element={<StorefrontMainPage config={config} />} />
-        <Route path=":slug" element={<StorefrontPage config={config} />} />
-        <Route
-          path="products/:slug"
-          element={<StorefrontProductDetailPage config={config} />}
-        />
-        <Route path="cart" element={<StorefrontCartPage />} />
-        <Route path="checkout" element={<StorefrontCheckoutPage />} />
-        <Route
-          path="orders/:orderId/complete"
-          element={<StorefrontOrderCompletePage />}
-        />
-        <Route path="reviews" element={<StorefrontReviewPage />} />
-      </Route>
-    </Routes>
+    <LoginProvider>
+      <ModalProvider>
+        <BrowserRouter>
+          <Routes>
+            <Route path="/" element={<div>메인페이지</div>} />
+            <Route path="/admin/login" element={<AdminLoginPage />} />
+            <Route
+              path="/customer/login/:storeId"
+              element={<CustomerLoginPage />}
+            />
+            <Route element={<ProtectedAdminRoute />}>
+              <Route
+                path="/admin/store/:storeId/storefront"
+                element={
+                  <StorefrontAdminPage componentRegistry={config.components} />
+                }
+              />
+              <Route
+                path="/builder/store/:storeId/:pageId/:versionId"
+                element={<ShoppingmallEditor config={config} />}
+              />
+            </Route>
+            <Route
+              path="/admin/store/:storeId/products/new"
+              element={<StorefrontAdminProductCreatePage />}
+            />
+            <Route
+              path="/admin/store/:storeId/products/:productId/edit"
+              element={<StorefrontAdminProductUpdatePage />}
+            />
+            <Route
+              path="/store/:storeId"
+              element={
+                <CartRuntimeProvider>
+                  <StorefrontLayout />
+                </CartRuntimeProvider>
+              }
+            >
+              <Route index element={<StorefrontMainPage config={config} />} />
+              <Route
+                path=":slug"
+                element={<StorefrontPage config={config} />}
+              />
+              <Route
+                path="products/:slug"
+                element={<StorefrontProductDetailPage config={config} />}
+              />
+              <Route path="cart" element={<StorefrontCartPage />} />
+              <Route path="checkout" element={<StorefrontCheckoutPage />} />
+              <Route
+                path="orders/:orderId/complete"
+                element={<StorefrontOrderCompletePage />}
+              />
+              <Route path="reviews" element={<StorefrontReviewPage />} />
+            </Route>
+          </Routes>
+        </BrowserRouter>
+      </ModalProvider>
+    </LoginProvider>
   );
 }
 
