@@ -1,10 +1,10 @@
 import type { EditorConfig } from "./registry/componentRegistry";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
-import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
+import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useParams } from "react-router-dom";
 import ShoppingmallContent from "./ShoppingmallContent";
-import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
-import ProductRuntimeProvider from "../storefront/ProductRuntimeProvider";
+import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
+import ProductRuntimeProvider from "../storefront/context/ProductRuntimeProvider.tsx";
 import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
 
 function ShoppingmallEditor({ config }: { config: EditorConfig }) {

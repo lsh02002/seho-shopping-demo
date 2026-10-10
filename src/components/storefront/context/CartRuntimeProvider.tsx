@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 
-import { getGuestCart } from "../../api/cart-api";
-import type { CartResponse } from "../../types/types";
-import { getGuestCartToken } from "../editor/utils/guestCart";
-import { CartRuntimeContext } from "./CartRuntimeContext";
+import { getGuestCart } from "../../../api/cart-api.ts";
+import type { CartResponse } from "../../../types/types.ts";
+import { getGuestCartToken } from "../../editor/utils/guestCart.ts";
+import { CartRuntimeContext } from "./CartRuntimeContext.ts";
 
 type Props = {
   storeId: number;

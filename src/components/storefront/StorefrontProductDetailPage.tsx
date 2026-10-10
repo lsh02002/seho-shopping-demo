@@ -8,7 +8,7 @@ import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 
 import type { LayoutComponent, StorefrontProduct } from "../../types/types";
 
-import ProductRuntimeProvider from "./ProductRuntimeProvider";
+import ProductRuntimeProvider from "./context/ProductRuntimeProvider.tsx";
 import StorefrontRenderer from "./StorefrontRenderer";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
 

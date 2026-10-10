@@ -42,10 +42,10 @@ import {
   publishPageVersion,
 } from "../../api/storefrontpage-api";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
-import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
+import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
 import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
-import StorefrontRuntimeProvider from "../storefront/StorefrontRuntimeProvider";
-import CartRuntimeProvider from "../storefront/CartRuntimeProvider";
+import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
+import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useNavigate } from "react-router-dom";
 
 function ShoppingmallContent({

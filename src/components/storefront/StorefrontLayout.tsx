@@ -1,7 +1,7 @@
 import { Outlet, useParams } from "react-router-dom";
 
-import StorefrontRuntimeProvider from "./StorefrontRuntimeProvider";
-import CartRuntimeProvider from "./CartRuntimeProvider";
+import StorefrontRuntimeProvider from "./context/StorefrontRuntimeProvider.tsx";
+import CartRuntimeProvider from "./context/CartRuntimeProvider.tsx";
 
 function StorefrontLayout() {
   const { storeId } = useParams();

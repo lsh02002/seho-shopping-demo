@@ -3,8 +3,8 @@ import { useState, type ReactNode } from "react";
 import type {
   StorefrontProduct,
   StorefrontProductVariant,
-} from "../../types/types";
-import { ProductRuntimeContext } from "./ProductRuntimeContext";
+} from "../../../types/types.ts";
+import { ProductRuntimeContext } from "./ProductRuntimeContext.ts";
 
 type Props = {
   product: StorefrontProduct;

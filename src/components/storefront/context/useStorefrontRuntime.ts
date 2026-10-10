@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { StorefrontRuntimeContext } from "./StorefrontRuntimeContext";
+import { StorefrontRuntimeContext } from "./StorefrontRuntimeContext.tsx";
 
 export function useStorefrontRuntime() {
   const context = useContext(StorefrontRuntimeContext);

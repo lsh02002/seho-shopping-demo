@@ -1,6 +1,6 @@
 import { useContext } from "react";
 
-import { ProductRuntimeContext } from "./ProductRuntimeContext";
+import { ProductRuntimeContext } from "./ProductRuntimeContext.ts";
 
 export function useProductRuntime() {
   const context = useContext(ProductRuntimeContext);

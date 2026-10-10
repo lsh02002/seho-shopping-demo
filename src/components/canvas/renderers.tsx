@@ -11,18 +11,18 @@ import type {
   StorefrontProduct,
 } from "../../types/types";
 import { getShapePoints } from "../editor/utils/shape";
-import { useStorefrontRuntime } from "../storefront/useStorefrontRuntime";
+import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime.ts";
 import { getStorefrontProducts } from "../../api/product-api";
 import { useNavigate } from "react-router-dom";
-import { useProductRuntime } from "../storefront/useProductRuntime";
-import { ProductRuntimeProvider } from "../storefront/ProductRuntimeProvider";
+import { useProductRuntime } from "../storefront/context/useProductRuntime.ts";
+import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
 import { defaultProductCardTemplate } from "../storefront/productCardTemplate";
 import {
   getGuestCartToken,
   saveGuestCartToken,
 } from "../editor/utils/guestCart";
 import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
-import { useCartRuntime } from "../storefront/useCartRuntime";
+import { useCartRuntime } from "../storefront/context/useCartRuntime.ts";
 import { getCachedProducts } from "../../api/storefront-query-cache";
 import { useMediaQuery } from "../editor/hooks/useMediaQuery";
 

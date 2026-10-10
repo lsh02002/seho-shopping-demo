@@ -6,7 +6,7 @@ import {
   getGuestCart,
 } from "../../api/cart-api";
 import { getGuestCartToken } from "../editor/utils/guestCart";
-import { useCartRuntime } from "./useCartRuntime";
+import { useCartRuntime } from "./context/useCartRuntime.ts";
 
 function StorefrontCartPage() {
   const { storeId } = useParams();

@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import type { CartResponse } from "../../types/types";
+import type { CartResponse } from "../../../types/types.ts";
 
 export type CartRuntimeContextValue = {
   cart: CartResponse | null;

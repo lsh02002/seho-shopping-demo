@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-import { StorefrontRuntimeContext } from "./StorefrontRuntimeContext";
+import { StorefrontRuntimeContext } from "./StorefrontRuntimeContext.tsx";
 
 type Props = {
   storeId: number;

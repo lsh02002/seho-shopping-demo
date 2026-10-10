@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { CartRuntimeContext } from "./CartRuntimeContext";
+import { CartRuntimeContext } from "./CartRuntimeContext.ts";
 
 export function useCartRuntime() {
   const context = useContext(CartRuntimeContext);

@@ -26,7 +26,7 @@ import { type ComponentField } from "../registry/componentRegistry";
 import EditComponentNameField from "./fields/EditComponentNameField";
 import EditFieldFields from "./fields/EditFieldFields";
 import { defaultProductCardTemplate } from "../../storefront/productCardTemplate";
-import { useStorefrontRuntime } from "../../storefront/useStorefrontRuntime";
+import { useStorefrontRuntime } from "../../storefront/context/useStorefrontRuntime.ts";
 import { getStorefrontCategories } from "../../../api/category-api";
 import { getCachedCategories } from "../../../api/storefront-query-cache";
 
