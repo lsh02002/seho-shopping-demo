@@ -115,10 +115,9 @@ export default function ProductReviewSection({
   return (
     <section
       style={{
-        width: "100%",
         minWidth: 0,
-        marginTop: 32,
-        paddingTop: 24,
+        marginTop: 14,
+        padding: 14,
         borderTop: "1px solid #e5e7eb",
         boxSizing: "border-box",
       }}

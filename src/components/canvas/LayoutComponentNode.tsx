@@ -478,7 +478,7 @@ function LayoutComponentNode({
             <div
               style={{
                 display: "grid",
-                gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                gridTemplateColumns: `repeat(${isMobile ? 1 : columns}, minmax(0, 1fr))`,
                 gap,
                 width: "100%",
                 minWidth: 0,

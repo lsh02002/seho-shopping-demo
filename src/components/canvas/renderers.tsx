@@ -617,9 +617,9 @@ export function ProductListRenderer({
   );
 
   const responsiveColumns = isMobile
-    ? Math.min(columns, 2)
+    ? Math.min(columns, 1)
     : isTablet
-      ? Math.min(columns, 3)
+      ? Math.min(columns, 2)
       : columns;
 
   const responsiveGap = isMobile ? Math.min(gap, 12) : gap;
