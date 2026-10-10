@@ -4,8 +4,6 @@ import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useParams } from "react-router-dom";
 import ShoppingmallContent from "./ShoppingmallContent";
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
-import ProductRuntimeProvider from "../storefront/context/ProductRuntimeProvider.tsx";
-import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
 
 function ShoppingmallEditor({ config }: { config: EditorConfig }) {
   const { storeId, pageId, versionId } = useParams();
@@ -24,17 +22,15 @@ function ShoppingmallEditor({ config }: { config: EditorConfig }) {
 
   return (
     <StorefrontRuntimeProvider storeId={Number(storeId)} mode="builder">
-      <ProductRuntimeProvider product={builderPreviewProduct}>
-        <CartRuntimeProvider storeId={Number(storeId)}>
-          <EditorConfigProvider config={config}>
-            <ShoppingmallContent
-              storeId={Number(storeId)}
-              pageId={Number(pageId)}
-              versionId={Number(versionId)}
-            />
-          </EditorConfigProvider>
-        </CartRuntimeProvider>
-      </ProductRuntimeProvider>
+      <CartRuntimeProvider storeId={Number(storeId)}>
+        <EditorConfigProvider config={config}>
+          <ShoppingmallContent
+            storeId={Number(storeId)}
+            pageId={Number(pageId)}
+            versionId={Number(versionId)}
+          />
+        </EditorConfigProvider>
+      </CartRuntimeProvider>
     </StorefrontRuntimeProvider>
   );
 }
