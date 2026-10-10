@@ -91,7 +91,7 @@ import StorefrontProductDetailPage from "./components/storefront/StorefrontProdu
 import StorefrontCartPage from "./components/storefront/StorefrontCartPage";
 import StorefrontOrderCompletePage from "./components/storefront/StorefrontOrderCompletePage";
 import StorefrontCheckoutPage from "./components/storefront/StorefrontCheckoutPage";
-import { defaultProductCardTemplate } from "./components/storefront/productCardTemplate";
+import { defaultProductCardTemplate } from "./components/storefront/template/productCardTemplate";
 import StorefrontLayout from "./components/storefront/StorefrontLayout";
 import AdminLoginPage from "./components/pages/AdminLoginPage";
 import ProtectedAdminRoute from "./components/pages/ProtectedAdminRoute";

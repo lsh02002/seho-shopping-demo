@@ -1,11 +1,11 @@
-import { parseStorefrontContent } from "../../api/storefrontcontent-api";
+import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
 import {
   createPageVersion,
   createStorefrontPage,
   getPageVersions,
   getStorefrontPages,
-} from "../../api/storefrontpage-api";
-import type { ComponentRegistry } from "../editor/registry/componentRegistry";
+} from "../../../api/storefrontpage-api";
+import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
 import { createDefaultProductDetailTemplate } from "./productDetailTemplate";
 
 export async function createOrGetProductDetailPage(

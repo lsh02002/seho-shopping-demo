@@ -1,4 +1,4 @@
-import type { ProductCardTemplateItem } from "../../types/types";
+import type { ProductCardTemplateItem } from "../../../types/types";
 
 export const defaultProductCardTemplate: ProductCardTemplateItem[] = [
   {

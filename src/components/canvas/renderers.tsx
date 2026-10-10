@@ -16,7 +16,7 @@ import { getStorefrontProducts } from "../../api/product-api";
 import { useNavigate } from "react-router-dom";
 import { useProductRuntime } from "../storefront/context/useProductRuntime.ts";
 import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
-import { defaultProductCardTemplate } from "../storefront/productCardTemplate";
+import { defaultProductCardTemplate } from "../storefront/template/productCardTemplate.ts";
 import {
   getGuestCartToken,
   saveGuestCartToken,

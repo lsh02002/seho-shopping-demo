@@ -1,8 +1,8 @@
-import type { FlexComponent, LayoutComponent } from "../../types/types";
+import type { FlexComponent, LayoutComponent } from "../../../types/types";
 import {
   createComponentFromProps,
   type ComponentRegistry,
-} from "../editor/registry/componentRegistry";
+} from "../../editor/registry/componentRegistry";
 
 export function createDefaultHomeTemplate(
   componentRegistry: ComponentRegistry,

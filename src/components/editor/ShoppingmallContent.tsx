@@ -43,7 +43,7 @@ import {
 } from "../../api/storefrontpage-api";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
-import { builderPreviewProduct } from "../storefront/builderPreviewProduct";
+import { builderPreviewProduct } from "../storefront/template/builderPreviewProduct.ts";
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useNavigate } from "react-router-dom";

@@ -6,7 +6,7 @@ import {
 } from "../../api/storefrontpage-api";
 import type { ComponentRegistry } from "../editor/registry/componentRegistry";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
-import { createDefaultHomeTemplate } from "./homeTemplate";
+import { createDefaultHomeTemplate } from "./template/homeTemplate";
 
 export async function createOrGetHomePage(
   storeId: number,

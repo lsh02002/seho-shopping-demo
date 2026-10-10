@@ -1,9 +1,9 @@
-import type { GridComponent, LayoutComponent } from "../../types/types";
+import type { GridComponent, LayoutComponent } from "../../../types/types";
 import {
   createComponentFromProps,
   type ComponentRegistry,
-} from "../editor/registry/componentRegistry";
-import type { FlexComponent } from "../../types/types";
+} from "../../editor/registry/componentRegistry";
+import type { FlexComponent } from "../../../types/types";
 
 export function createDefaultProductDetailTemplate(
   componentRegistry: ComponentRegistry,

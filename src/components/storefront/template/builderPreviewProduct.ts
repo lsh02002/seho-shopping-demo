@@ -1,4 +1,4 @@
-import type { StorefrontProduct } from "../../types/types";
+import type { StorefrontProduct } from "../../../types/types";
 
 export const builderPreviewProduct: StorefrontProduct = {
   productId: 0,
