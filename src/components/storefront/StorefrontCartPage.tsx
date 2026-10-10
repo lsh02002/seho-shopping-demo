@@ -1,79 +1,28 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import {
-  changeGuestCartItemQuantity,
-  deleteGuestCartItem,
-  getGuestCart,
+  deleteCartItem,  
+  changeCartItemQuantity,
 } from "../../api/cart-api";
-import { getGuestCartToken } from "../editor/utils/guestCart";
 import { useCartRuntime } from "./context/useCartRuntime.ts";
 
 function StorefrontCartPage() {
-  const { storeId } = useParams();
-  const { cart, setCart, loading, setLoading, refreshCart } = useCartRuntime();
-
   const navigate = useNavigate();
 
+  const { storeId } = useParams();
+  const { cart, loading, refreshCart } = useCartRuntime();
+  
   const parsedStoreId = Number(storeId);
-  const invalidParams = !Number.isInteger(parsedStoreId) || parsedStoreId <= 0;
-  const guestToken = invalidParams ? null : getGuestCartToken(parsedStoreId);
 
-  const [error, setError] = useState(false);
   const [updatingItemId, setUpdatingItemId] = useState<number | null>(null);
 
-  useEffect(() => {
-    if (invalidParams || !guestToken) {
-      return;
-    }
-
-    let cancelled = false;
-
-    getGuestCart(parsedStoreId, guestToken)
-      .then((data) => {
-        if (cancelled) return;
-
-        setCart(data);
-        setError(false);
-      })
-      .catch((error) => {
-        console.error("장바구니 조회 실패", error);
-
-        if (!cancelled) {
-          setError(true);
-        }
-      })
-      .finally(() => {
-        if (!cancelled) {
-          setLoading(false);
-        }
-      });
-
-    return () => {
-      cancelled = true;
-    };
-  }, [guestToken, invalidParams, parsedStoreId, setCart, setLoading]);
-
   const handleQuantityChange = async (itemId: number, quantity: number) => {
-    if (quantity < 1) {
-      return;
-    }
-
-    const currentGuestToken = getGuestCartToken(parsedStoreId);
-
-    if (!currentGuestToken) {
-      return;
-    }
+    if (quantity < 1) return;
 
     setUpdatingItemId(itemId);
 
     try {
-      await changeGuestCartItemQuantity(
-        parsedStoreId,
-        currentGuestToken,
-        itemId,
-        quantity,
-      );
-
+      await changeCartItemQuantity(itemId, quantity);
       await refreshCart();
     } catch (error) {
       console.error("장바구니 수량 변경 실패", error);
@@ -83,16 +32,10 @@ function StorefrontCartPage() {
   };
 
   const handleDelete = async (itemId: number) => {
-    const currentGuestToken = getGuestCartToken(parsedStoreId);
-
-    if (!currentGuestToken) {
-      return;
-    }
-
     setUpdatingItemId(itemId);
 
     try {
-      await deleteGuestCartItem(parsedStoreId, currentGuestToken, itemId);
+      await deleteCartItem(itemId);
 
       await refreshCart();
     } catch (error) {
@@ -102,11 +45,7 @@ function StorefrontCartPage() {
     }
   };
 
-  if (invalidParams) {
-    return <div>잘못된 스토어 주소입니다.</div>;
-  }
-
-  if (!guestToken) {
+  if (!cart) {
     return (
       <main
         style={{
@@ -131,10 +70,6 @@ function StorefrontCartPage() {
 
   if (loading) {
     return <div>장바구니를 불러오는 중입니다.</div>;
-  }
-
-  if (error) {
-    return <div>장바구니를 불러올 수 없습니다.</div>;
   }
 
   if (!cart || cart.items.length === 0) {
@@ -225,6 +160,7 @@ function StorefrontCartPage() {
               >
                 <button
                   type="button"
+                  className="btn btn-outline-secondary btn-sm"
                   disabled={updating || item.quantity <= 1}
                   onClick={() =>
                     handleQuantityChange(item.itemId, item.quantity - 1)
@@ -237,6 +173,7 @@ function StorefrontCartPage() {
 
                 <button
                   type="button"
+                  className="btn btn-outline-secondary btn-sm"
                   disabled={updating || item.quantity >= item.availableQuantity}
                   onClick={() =>
                     handleQuantityChange(item.itemId, item.quantity + 1)
@@ -270,6 +207,7 @@ function StorefrontCartPage() {
 
               <button
                 type="button"
+                className="btn btn-outline-danger btn-sm"
                 disabled={updating}
                 onClick={() => handleDelete(item.itemId)}
               >
@@ -313,6 +251,7 @@ function StorefrontCartPage() {
         >
           <button
             type="button"
+            className="btn btn-outline-primary btn-sm"
             onClick={() => navigate(`/store/${parsedStoreId}/home`)}
           >
             쇼핑 계속하기
@@ -320,6 +259,7 @@ function StorefrontCartPage() {
 
           <button
             type="button"
+            className="btn btn-outline-success btn-sm"
             onClick={() => navigate(`/store/${parsedStoreId}/checkout`)}
           >
             주문하기

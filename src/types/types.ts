@@ -771,6 +771,15 @@ export interface CartResponse {
   totalQuantity: number;
   totalPrice: number;
 }
+export interface CartAddRequest {
+  variantId: number;
+  quantity: number;
+}
+
+export interface AddCartItemRequest {
+  variantId: number;
+  quantity: number;
+}
 
 export interface GuestCartResponse {
   id: number;
@@ -937,6 +946,12 @@ export type AdminPaymentResponse = {
 };
 
 export interface AdminLoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface CustomerLoginRequest {
+  storeId: number;
   email: string;
   password: string;
 }

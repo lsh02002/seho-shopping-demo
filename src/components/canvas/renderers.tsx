@@ -17,11 +17,7 @@ import { useNavigate } from "react-router-dom";
 import { useProductRuntime } from "../storefront/context/useProductRuntime.ts";
 import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
 import { defaultProductCardTemplate } from "../storefront/template/productCardTemplate.ts";
-import {
-  getGuestCartToken,
-  saveGuestCartToken,
-} from "../editor/utils/guestCart";
-import { addGuestCartItem, createGuestCart } from "../../api/cart-api";
+import { createCartItem } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/context/useCartRuntime.ts";
 import { getCachedProducts } from "../../api/storefront-query-cache";
 import { useMediaQuery } from "../editor/hooks/useMediaQuery";
@@ -950,7 +946,7 @@ export function ProductCardTemplateRenderer({
 export function AddToCartButtonRenderer({ label }: { label: string }) {
   const { selectedVariant, quantity, setQuantity } = useProductRuntime();
   const { refreshCart } = useCartRuntime();
-  const { storeId, mode } = useStorefrontRuntime();
+  const { mode } = useStorefrontRuntime();
 
   const [adding, setAdding] = useState(false);
   const [message, setMessage] = useState("");
@@ -990,16 +986,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
     setMessage("");
 
     try {
-      let guestToken = getGuestCartToken(storeId);
-
-      if (!guestToken) {
-        const cart = await createGuestCart(storeId);
-
-        guestToken = cart.guestToken;
-        saveGuestCartToken(storeId, guestToken);
-      }
-
-      await addGuestCartItem(storeId, guestToken, {
+      await createCartItem({
         variantId: selectedVariant.variantId,
         quantity,
       });
@@ -1026,17 +1013,16 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
     <div>
       <button
         type="button"
-        disabled={mode !== "builder" && (adding || soldOut || disabled)}
         onClick={handleClick}
-        className="btn btn-outline-primary btn-sm"
+        disabled={adding || disabled || soldOut}
+        className="add-cart-button btn btn-outline-primary btn-sm"
         style={{
           width: "100%",
           padding: "5px 14px",
           margin: "5px 0",
           borderRadius: 6,
-          cursor:
-            mode === "builder" || adding || disabled ? "default" : "pointer",
-          opacity: soldOut ? 0.5 : 1,
+          cursor: "pointer",
+          opacity: adding || disabled || soldOut ? 0.8 : 1,
         }}
       >
         {buttonLabel}

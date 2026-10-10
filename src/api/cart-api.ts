@@ -3,8 +3,44 @@ import type {
   CartItemResponse,
   GuestCartResponse,
   CartResponse,
+  CartAddRequest,
   AddGuestCartItemRequest,
 } from "../types/types";
+
+export async function createCartItem(
+  request: CartAddRequest,
+): Promise<CartResponse> {
+  const response = await api.post<CartResponse>(
+    `/customer/cart/create`,
+    request,
+  );
+
+  return response.data;
+}
+
+export async function getCart(): Promise<CartResponse> {
+  const response = await api.get<CartResponse>(`/customer/cart`);
+
+  return response.data;
+}
+
+export async function changeCartItemQuantity(
+  itemId: number,
+  quantity: number,
+): Promise<CartItemResponse> {  
+  const response = await api.patch<CartItemResponse>(
+    `/customer/cart/items/${itemId}`,
+    {
+      quantity,
+    },
+  );
+
+  return response.data;
+}
+
+export async function deleteCartItem(itemId: number): Promise<void> {
+  await api.delete(`/customer/cart/items/${itemId}`);
+}
 
 export async function createGuestCart(
   storeId: number,

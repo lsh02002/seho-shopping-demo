@@ -4,6 +4,11 @@ import {
   getAdminRefreshToken,
   saveAdminTokens,
 } from "../components/editor/utils/admin-token";
+import {
+  getCustomerAccessToken,
+  getCustomerRefreshToken,
+  saveCustomerTokens,
+} from "../components/editor/utils/customer-token";
 
 const API_BASE_URL =
   import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8090";
@@ -16,20 +21,30 @@ api.interceptors.request.use((config) => {
   const accessToken = getAdminAccessToken();
   const refreshToken = getAdminRefreshToken();
 
+  const customerAccessToken = getCustomerAccessToken();
+  const customerRefreshToken = getCustomerRefreshToken();
+
   if (accessToken) {
     config.headers.accessToken = accessToken;
+  }
+  if (customerAccessToken) {
+    config.headers.customerAccessToken = customerAccessToken;
   }
 
   if (refreshToken) {
     config.headers.refreshToken = refreshToken;
+  }
+  if (customerRefreshToken) {
+    config.headers.customerRefreshToken = customerRefreshToken;
   }
 
   return config;
 });
 
 api.interceptors.response.use(
-  (response) => {
+  (response) => {    
     const newAccessToken = response.headers["accesstoken"];
+    const newCustomerAccessToken = response.headers["customeraccesstoken"];
 
     if (newAccessToken) {
       const refreshToken = getAdminRefreshToken();
@@ -39,6 +54,13 @@ api.interceptors.response.use(
       }
     }
 
+    if (newCustomerAccessToken) {
+      const customerRefreshToken = getCustomerRefreshToken();
+
+      if (customerRefreshToken) {
+        saveCustomerTokens(newCustomerAccessToken, customerRefreshToken);
+      }
+    }
     return response;
   },
   (error) => Promise.reject(error),

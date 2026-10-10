@@ -100,6 +100,8 @@ import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 import StorefrontAdminProductCreatePage from "./components/storefront/admin/StorefrontAdminProductCreatePage";
 import StorefrontAdminProductUpdatePage from "./components/storefront/admin/StorefrontAdminProductUpdatePage";
 import StorefrontReviewPage from "./components/storefront/StorefrontReviewPage";
+import CustomerLoginPage from "./components/pages/CustomerLoginPage";
+import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
 
 const config = {
   components: {
@@ -3137,6 +3139,7 @@ function App() {
     <Routes>
       <Route path="/" element={<div>메인페이지</div>} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/customer/login/:storeId" element={<CustomerLoginPage />} />
       <Route element={<ProtectedAdminRoute />}>
         <Route
           path="/admin/store/:storeId/storefront"
@@ -3157,7 +3160,14 @@ function App() {
         path="/admin/store/:storeId/products/:productId/edit"
         element={<StorefrontAdminProductUpdatePage />}
       />
-      <Route path="/store/:storeId" element={<StorefrontLayout />}>
+      <Route
+        path="/store/:storeId"
+        element={
+          <CartRuntimeProvider>
+            <StorefrontLayout />
+          </CartRuntimeProvider>
+        }
+      >
         <Route index element={<StorefrontMainPage config={config} />} />
         <Route path=":slug" element={<StorefrontPage config={config} />} />
         <Route

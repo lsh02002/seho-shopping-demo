@@ -22,7 +22,7 @@ function ShoppingmallEditor({ config }: { config: EditorConfig }) {
 
   return (
     <StorefrontRuntimeProvider storeId={Number(storeId)} mode="builder">
-      <CartRuntimeProvider storeId={Number(storeId)}>
+      <CartRuntimeProvider>
         <EditorConfigProvider config={config}>
           <ShoppingmallContent
             storeId={Number(storeId)}

@@ -679,7 +679,7 @@ function ShoppingmallContent({
         />
 
         <StorefrontRuntimeProvider storeId={storeId} mode="builder">
-          <CartRuntimeProvider storeId={storeId}>
+          <CartRuntimeProvider>
             <ProductRuntimeProvider product={builderPreviewProduct}>
               {builderCanvas}
             </ProductRuntimeProvider>
