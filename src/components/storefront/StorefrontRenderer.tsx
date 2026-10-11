@@ -3,6 +3,7 @@ import { useMemo, useRef, useState, useEffect } from "react";
 import LayoutComponentNode from "../canvas/LayoutComponentNode";
 import { useMediaQuery } from "../editor/hooks/useMediaQuery";
 import type { LayoutComponent } from "../../types/types";
+import { useMypageTab } from "./context/useMypageTab";
 
 type Props = {
   components: LayoutComponent[];
@@ -12,11 +13,31 @@ const STOREFRONT_WIDTH = 1100;
 
 function StorefrontRenderer({ components }: Props) {
   const isMobile = useMediaQuery("(max-width: 767.98px)");
+  const { activeTab } = useMypageTab();
 
-  const sortedComponents = useMemo(
-    () => [...components].sort((a, b) => a.order - b.order),
-    [components],
-  );
+  const sortedComponents = useMemo(() => {
+    const filterPanels = (nodes: LayoutComponent[]): LayoutComponent[] =>
+      nodes
+        .filter((node) => {
+          if (node.type === "flex" && "mypageTabId" in node.props) {
+            return node.props.mypageTabId === activeTab;
+          }
+
+          return true;
+        })
+        .map((node) => {
+          if ("children" in node && Array.isArray(node.children)) {
+            return {
+              ...node,
+              children: filterPanels(node.children),
+            };
+          }
+
+          return node;
+        });
+
+    return filterPanels(components).sort((a, b) => a.order - b.order);
+  }, [components, activeTab]);
 
   const containerRef = useRef<HTMLDivElement>(null);
   const [containerWidth, setContainerWidth] = useState(STOREFRONT_WIDTH);

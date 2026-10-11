@@ -1,0 +1,73 @@
+import { useEffect, useState } from "react";
+import { useParams } from "react-router-dom";
+import type { LayoutComponent } from "../../types/types";
+import StorefrontRenderer from "./StorefrontRenderer";
+import { getPublicStorefrontPage } from "../../api/storefrontpage-api.ts";
+import { parseStorefrontContent } from "../../api/storefrontcontent-api.ts";
+
+export default function StorefrontMypagePage() {
+  const { storeId } = useParams<{ storeId: string }>();
+
+  const [components, setComponents] = useState<LayoutComponent[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const parsedStoreId = Number(storeId);
+
+    if (
+      !storeId ||
+      !Number.isSafeInteger(parsedStoreId) ||
+      parsedStoreId <= 0
+    ) {
+      return;
+    }
+
+    let cancelled = false;
+
+    getPublicStorefrontPage(parsedStoreId, "mypage")
+      .then((result) => {
+        if (cancelled) return;
+
+        const content = parseStorefrontContent(result?.contentJson);
+
+        setComponents(content.components);
+        setError("");
+      })
+      .catch((err) => {
+        if (cancelled) return;
+
+        console.error("마이페이지 조회 실패:", err);
+        setError("마이페이지를 불러오지 못했습니다.");
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId]);
+
+  if (
+    !storeId ||
+    !Number.isSafeInteger(Number(storeId)) ||
+    Number(storeId) <= 0
+  ) {
+    return <div>올바르지 않은 스토어입니다.</div>;
+  }
+
+  if (loading) {
+    return <div>마이페이지를 불러오는 중...</div>;
+  }
+
+  if (error) {
+    return <div role="alert">{error}</div>;
+  }
+
+  if (components.length === 0) {
+    return <div>게시된 마이페이지가 없습니다.</div>;
+  }
+
+  return <StorefrontRenderer components={components} />;
+}

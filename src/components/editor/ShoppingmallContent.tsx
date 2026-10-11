@@ -47,6 +47,7 @@ import { builderPreviewProduct } from "../storefront/template/builderPreviewProd
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useNavigate } from "react-router-dom";
+import { MypageTabProvider } from "../storefront/context/MypageTabProvider.tsx";
 
 function ShoppingmallContent({
   storeId,
@@ -678,11 +679,13 @@ function ShoppingmallContent({
         />
 
         <StorefrontRuntimeProvider storeId={storeId} mode="builder">
-          <CartRuntimeProvider>
-            <ProductRuntimeProvider product={builderPreviewProduct}>
-              {builderCanvas}
-            </ProductRuntimeProvider>
-          </CartRuntimeProvider>
+          <MypageTabProvider>
+            <CartRuntimeProvider>
+              <ProductRuntimeProvider product={builderPreviewProduct}>
+                {builderCanvas}
+              </ProductRuntimeProvider>
+            </CartRuntimeProvider>
+          </MypageTabProvider>
         </StorefrontRuntimeProvider>
 
         {previewMode && <BuilderConsolePanel />}

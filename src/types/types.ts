@@ -257,6 +257,8 @@ export interface FlexComponent extends BaseComponent {
       | "space-evenly";
 
     alignItems?: "flex-start" | "center" | "flex-end" | "stretch";
+
+    mypageTabId?: string;
   };
 
   children: LayoutComponent[];
@@ -551,6 +553,25 @@ export interface ProductReviewListComponent extends BaseComponent {
   };
 }
 
+export interface MypageTabButtonComponent {
+  id: string;
+  name: string;
+  type: "mypageTabButton";
+  order: number;
+
+  props: {
+    tabId: string;
+    label: string;
+  };
+
+  layout: {
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+  };
+}
+
 export type LayoutComponent =
   | ButtonComponent
   | HeadingComponent
@@ -585,7 +606,8 @@ export type LayoutComponent =
   | ProductVariantSelectorComponent
   | ProductQuantityComponent
   | ProductAddToCartComponent
-  | ProductReviewListComponent;
+  | ProductReviewListComponent
+  | MypageTabButtonComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
@@ -845,7 +867,7 @@ export type StorefrontProductSort =
 export interface CreateStorefrontPageRequest {
   name: string;
   slug: string;
-  pageType: "PRODUCT_DETAIL" | "LANDING" | "HOME" | "CATEGORY" | "CUSTOM";
+  pageType: "PRODUCT_DETAIL" | "LANDING" | "HOME" | "MYPAGE" | "CATEGORY" | "CUSTOM";
 }
 
 export type AdminProductRequest = {

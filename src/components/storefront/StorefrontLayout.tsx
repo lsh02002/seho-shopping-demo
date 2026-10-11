@@ -4,6 +4,7 @@ import { useCartRuntime } from "./context/useCartRuntime.ts";
 
 import StorefrontRuntimeProvider from "./context/StorefrontRuntimeProvider.tsx";
 import { getCart } from "../../api/cart-api.ts";
+import { MypageTabProvider } from "./context/MypageTabProvider.tsx";
 
 function StorefrontLayout() {
   const { storeId } = useParams();
@@ -49,7 +50,9 @@ function StorefrontLayout() {
 
   return (
     <StorefrontRuntimeProvider storeId={parsedStoreId} mode="storefront">
-      <Outlet />
+      <MypageTabProvider>
+        <Outlet />
+      </MypageTabProvider>
     </StorefrontRuntimeProvider>
   );
 }

@@ -56,6 +56,7 @@ import ProductReviewListRenderer, {
   ProductQuantityRenderer,
   ProductVariantSelectorComponentRenderer,
   ProductImageRenderer,
+  MypageTabButtonRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -104,7 +105,6 @@ import CustomerLoginPage from "./components/pages/CustomerLoginPage";
 import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
 import { LoginProvider } from "./context/LoginContext";
 import { ModalProvider } from "./context/ModalContext";
-import StorefrontMypagePage from "./components/storefront/storefrontmypage/StorefrontMypagePage";
 
 const config = {
   components: {
@@ -3134,6 +3134,49 @@ const config = {
 
       exportHtml: () => "",
     },
+    mypageTabButton: {
+      label: "마이페이지 탭 버튼",
+      description: "마이페이지 오른쪽 패널을 선택합니다.",
+      icon: MousePointerClick,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        tabId: z.string().min(1),
+        label: z.string(),
+      }),
+
+      fields: {
+        tabId: { type: "text", label: "탭 ID" },
+        label: { type: "text", label: "버튼 텍스트" },
+      },
+
+      defaultProps: {
+        tabId: "orders",
+        label: "주문 내역",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "마이페이지 탭",
+        type: "mypageTabButton",
+        order: 0,
+        props,
+        layout: { x: 0, y: 0, w: 180, h: 48 },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) =>
+        component.type === "mypageTabButton"
+          ? createElement(MypageTabButtonRenderer, { component })
+          : null,
+
+      exportHtml: () => "",
+    },
   } satisfies EditorConfig["components"],
 } satisfies EditorConfig;
 
@@ -3193,7 +3236,6 @@ function App() {
                 element={<StorefrontOrderCompletePage />}
               />
               <Route path="reviews" element={<StorefrontReviewPage />} />
-              <Route path="mypage" element={<StorefrontMypagePage />} />
             </Route>
           </Routes>
         </BrowserRouter>

@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import ImageGallery from "../editor/utils/ImageGallery";
 import ImageSlider from "../editor/utils/ImageSlider";
 import CodeEditor from "../editor/utils/codeEditor";
@@ -23,6 +23,7 @@ import { getCachedProducts } from "../../api/storefront-query-cache";
 import { useMediaQuery } from "../editor/hooks/useMediaQuery";
 import ProductReviewSection from "../storefront/ProductReviewSection.tsx";
 import { useLogin } from "../../context/usehooks.ts";
+import { useMypageTab } from "../storefront/context/useMypageTab.ts";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -1393,5 +1394,44 @@ export default function ProductReviewListRenderer({
       showSummary={showSummary}
       showDate={showDate}
     />
+  );
+}
+
+export function MypageTabButtonRenderer({
+  component,
+}: {
+  component: ComponentOf<"mypageTabButton">;
+}) {
+  const { activeTab, setActiveTab } = useMypageTab();
+
+  const { tabId, label } = component.props;
+
+  const isActive = activeTab === tabId;
+
+  const buttonStyle: CSSProperties = {
+    display: "flex",
+    alignItems: "center",
+    width: "100%",
+    padding: "14px 16px",
+    border: "none",
+    borderRadius: 10,
+    background: isActive ? "#eff6ff" : "transparent",
+    color: isActive ? "#2563eb" : "#475569",
+    fontSize: 14,
+    fontWeight: isActive ? 700 : 500,
+    textAlign: "left",
+    cursor: "pointer",
+    transition: "background 0.2s, color 0.2s",
+  };
+
+  return (
+    <button
+      type="button"
+      style={buttonStyle}
+      onClick={() => setActiveTab(tabId)}
+      aria-pressed={isActive}
+    >
+      {label}
+    </button>
   );
 }

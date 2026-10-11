@@ -1,0 +1,66 @@
+import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
+import {
+  createPageVersion,
+  createStorefrontPage,
+  getPageVersions,
+  getStorefrontPages,
+} from "../../../api/storefrontpage-api";
+import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
+import { createDefaultMypageTemplate } from "./mypageTemplate";
+
+export async function createOrGetMypagePage(
+  storeId: number,
+  componentRegistry: ComponentRegistry,
+) {
+  const pages = await getStorefrontPages(storeId);
+
+  let page = pages.find((page) => page.pageType === "MYPAGE");
+
+  if (!page) {
+    page = await createStorefrontPage(storeId, {
+      name: "마이페이지",
+      slug: "mypage",
+      pageType: "MYPAGE",
+    });
+  }
+
+  const versions = await getPageVersions(storeId, page.id);
+
+  const draftVersion = versions
+    .filter((version) => version.publishStatus === "DRAFT")
+    .sort((a, b) => b.version - a.version)[0];
+
+  if (draftVersion) {
+    return {
+      page,
+      version: draftVersion,
+    };
+  }
+
+  const publishedVersion = versions
+    .filter((version) => version.publishStatus === "PUBLISHED")
+    .sort((a, b) => b.version - a.version)[0];
+
+  if (publishedVersion) {
+    const content = parseStorefrontContent(publishedVersion.contentJson);
+
+    const version = await createPageVersion(
+      storeId,
+      page.id,
+      content.components,
+    );
+
+    return {
+      page,
+      version,
+    };
+  }
+
+  const components = createDefaultMypageTemplate(componentRegistry, storeId);
+  const version = await createPageVersion(storeId, page.id, components);
+
+  return {
+    page,
+    version,
+  };
+}
