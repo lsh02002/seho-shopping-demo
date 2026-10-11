@@ -27,6 +27,17 @@ export async function getProductReviews(
   return response.data;
 }
 
+export async function getReviews(
+  page = 0,
+): Promise<SpringPage<ReviewResponse>> {
+  const response = await api.get<SpringPage<ReviewResponse>>(
+    `/customer/reviews`,
+    { params: { page, size: 10 } },
+  );
+
+  return response.data;
+}
+
 export async function createReview(request: {
   orderItemId: number;
   rating: number;

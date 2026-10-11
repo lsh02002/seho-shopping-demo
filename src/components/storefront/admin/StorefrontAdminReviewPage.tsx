@@ -3,10 +3,7 @@ import type { CSSProperties } from "react";
 
 import { getAdminStoreReviews } from "../../../api/admin-review-api";
 
-import type {
-  ReviewResponse,
-  AdminReviewPageResponse,
-} from "../../../types/types";
+import type { ReviewResponse, ReviewPageResponse } from "../../../types/types";
 import { useParams } from "react-router-dom";
 
 const PAGE_SIZE = 20;
@@ -35,7 +32,7 @@ export default function StorefrontAdminReviewPage() {
       setError("");
 
       try {
-        const response: AdminReviewPageResponse = await getAdminStoreReviews(
+        const response: ReviewPageResponse = await getAdminStoreReviews(
           Number(storeIdParam),
           page,
           PAGE_SIZE,

@@ -104,6 +104,7 @@ import CustomerLoginPage from "./components/pages/CustomerLoginPage";
 import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
 import { LoginProvider } from "./context/LoginContext";
 import { ModalProvider } from "./context/ModalContext";
+import StorefrontMypagePage from "./components/storefront/storefrontmypage/StorefrontMypagePage";
 
 const config = {
   components: {
@@ -3192,6 +3193,7 @@ function App() {
                 element={<StorefrontOrderCompletePage />}
               />
               <Route path="reviews" element={<StorefrontReviewPage />} />
+              <Route path="mypage" element={<StorefrontMypagePage />} />
             </Route>
           </Routes>
         </BrowserRouter>

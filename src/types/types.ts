@@ -791,7 +791,7 @@ export interface AddGuestCartItemRequest {
   quantity: number;
 }
 
-export interface GuestOrderRequest {
+export interface OrderRequest {
   couponCode: string | null;
   buyerName: string;
   buyerEmail: string;
@@ -985,7 +985,7 @@ export type ReviewSummaryResponse = {
   averageRating: number;
 };
 
-export type AdminReviewPageResponse = {
+export type ReviewPageResponse = {
   content: ReviewResponse[];
   totalElements: number;
   totalPages: number;

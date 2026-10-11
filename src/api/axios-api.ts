@@ -9,9 +9,7 @@ import {
   getCustomerRefreshToken,
   saveCustomerTokens,
 } from "../components/editor/utils/customer-token";
-import { BASE_URL } from "./base_url";
-
-export const API_BASE_URL = BASE_URL ?? "http://localhost:8090";
+import { API_BASE_URL } from "./base_url";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
