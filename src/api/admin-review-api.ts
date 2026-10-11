@@ -1,12 +1,12 @@
-import type { AdminReviewPageResponse } from "../types/types";
+import type { ReviewPageResponse } from "../types/types";
 import api from "./axios-api";
 
 export async function getAdminStoreReviews(
   storeId: number,
   page = 0,
   size = 20,
-): Promise<AdminReviewPageResponse> {
-  const response = await api.get<AdminReviewPageResponse>(
+): Promise<ReviewPageResponse> {
+  const response = await api.get<ReviewPageResponse>(
     `/admin/stores/${storeId}/reviews`,
     {
       params: {
