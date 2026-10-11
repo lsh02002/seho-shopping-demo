@@ -410,7 +410,10 @@ function LayoutComponentNode({
 
   if (component.type === "grid") {
     const children = sortedChildren;
-    const columns = Math.max(1, component.props.columns ?? 2);
+    const columns =
+      isMobile || canvasWidth <= 420
+        ? 1
+        : Math.max(1, component.props.columns ?? 2);
     const gap = component.props.gap ?? 8;
 
     return renderWithPositionParent(
