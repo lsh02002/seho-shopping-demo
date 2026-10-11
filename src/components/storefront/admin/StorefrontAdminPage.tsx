@@ -38,7 +38,6 @@ export default function StorefrontAdminPage({
         }}
       >
         <h4 className="mb-3">스토어프론트 관리</h4>
-
         <button
           className={`w-100 btn btn-secondary btn-sm mb-3`}
           type="button"
@@ -46,18 +45,17 @@ export default function StorefrontAdminPage({
         >
           홈 페이지로 이동
         </button>
-
+        <strong style={{ marginLeft: "0.25rem" }}>디자인</strong>
         <MainPageSetupButton
           storeId={parsedStoreId}
           componentRegistry={componentRegistry}
         />
-
         <ProductDetailPageSetupButton
           storeId={parsedStoreId}
           componentRegistry={componentRegistry}
         />
-
         <div className="my-3">
+          <strong style={{ marginLeft: "0.25rem" }}>상품</strong>
           <button
             className={`w-100 btn ${managementTab === "product-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
@@ -73,12 +71,13 @@ export default function StorefrontAdminPage({
             주문 관리
           </button>
           <button
-            className={`w-100 btn ${managementTab === "payment-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
+            className={`mb-3 w-100 btn ${managementTab === "payment-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
             onClick={() => setManagementTab("payment-management")}
           >
             결제 관리
           </button>
+          <strong style={{ marginLeft: "0.25rem" }}>회원</strong>
           <button
             className={`w-100 btn ${managementTab === "review-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
