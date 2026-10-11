@@ -1,3 +1,4 @@
+import { API_BASE_URL } from "../../../api/axios-api";
 import type { LayoutComponent } from "../../../types/types";
 
 export const getLinkHref = (
@@ -18,6 +19,10 @@ export const getLinkHref = (
 
     case "url":
     default:
+      if (value.startsWith("/")) {
+        return `${API_BASE_URL}${value}`;
+      }
+
       return /^https?:\/\//i.test(value) ? value : `https://${value}`;
   }
 };
