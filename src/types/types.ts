@@ -553,22 +553,12 @@ export interface ProductReviewListComponent extends BaseComponent {
   };
 }
 
-export interface MypageTabButtonComponent {
-  id: string;
-  name: string;
-  type: "mypageTabButton";
-  order: number;
+export interface MypageTabButtonComponent extends BaseComponent {  
+  type: "mypageTabButton"; 
 
   props: {
     tabId: string;
     label: string;
-  };
-
-  layout: {
-    x: number;
-    y: number;
-    w: number;
-    h: number;
   };
 }
 
