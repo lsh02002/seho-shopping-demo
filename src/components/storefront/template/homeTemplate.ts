@@ -1,5 +1,4 @@
 import type { FlexComponent, LayoutComponent } from "../../../types/types";
-import { API_BASE_URL } from "../../../api/axios-api";
 import {
   createComponentFromProps,
   type ComponentRegistry,
@@ -27,7 +26,7 @@ export function createDefaultHomeTemplate(
     {
       title: "MY STORE",
       linkType: "url",
-      value: `${API_BASE_URL}/store/${storeId}`,
+      value: `/store/${storeId}`,
       newWindow: false,
       disabled: false,
     },
@@ -37,7 +36,7 @@ export function createDefaultHomeTemplate(
   const reviewButton = createComponentFromProps(componentRegistry, "link", {
     title: "리뷰",
     linkType: "url",
-    value: `${API_BASE_URL}/store/${storeId}/reviews`,
+    value: `/store/${storeId}/reviews`,
     newWindow: false,
     disabled: false,
   }) as LayoutComponent;
