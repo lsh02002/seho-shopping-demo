@@ -27,7 +27,7 @@ function MypageSetupButton({ storeId, componentRegistry }: Props) {
 
       navigate(`/builder/store/${storeId}/${page.id}/${version.id}`);
     } catch (error) {
-      console.error("상품 상세 페이지 생성 실패", error);
+      console.error("마이 페이지 생성 실패", error);
     } finally {
       setCreating(false);
     }

@@ -120,11 +120,7 @@ export function createDefaultMypageTemplate(
     ]);
   });
 
-  const tabContent = create(
-    "mypageTabContent",
-    { defaultTab: "orders" },
-    "마이페이지 탭 콘텐츠",
-  ) as ContainerComponent;
+  const tabContent = createFlex("마이페이지 탭 콘텐츠", "column", 20);
 
   // Body
   const body = createFlex("Body", "row", 32);
