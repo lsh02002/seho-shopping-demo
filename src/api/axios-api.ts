@@ -9,9 +9,9 @@ import {
   getCustomerRefreshToken,
   saveCustomerTokens,
 } from "../components/editor/utils/customer-token";
+import { BASE_URL } from "./base_url";
 
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ?? "http://localhost:8090";
+const API_BASE_URL = BASE_URL ?? "http://localhost:8090";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -42,7 +42,7 @@ api.interceptors.request.use((config) => {
 });
 
 api.interceptors.response.use(
-  (response) => {    
+  (response) => {
     const newAccessToken = response.headers["accesstoken"];
     const newCustomerAccessToken = response.headers["customeraccesstoken"];
 
