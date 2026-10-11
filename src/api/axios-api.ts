@@ -11,7 +11,7 @@ import {
 } from "../components/editor/utils/customer-token";
 import { BASE_URL } from "./base_url";
 
-const API_BASE_URL = BASE_URL ?? "http://localhost:8090";
+export const API_BASE_URL = BASE_URL ?? "http://localhost:8090";
 
 const api = axios.create({
   baseURL: API_BASE_URL,
