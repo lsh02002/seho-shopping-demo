@@ -104,7 +104,13 @@ export default function StorefrontAdminPage({
           </button>
         </div>
       </aside>
-      <main style={{ marginLeft: "280px" }}>
+      <main
+        style={{
+          width: "calc(100% - 280px)",
+          maxWidth: "calc(1440px - 280px)",
+          marginLeft: "280px",
+        }}
+      >
         <div className="vh-100">
           {managementTab === "member-management" && (
             <StorefrontAdminMembershipPage />
