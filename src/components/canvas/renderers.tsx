@@ -1464,8 +1464,6 @@ export function LoginFormRenderer({
   const [error, setError] = useState("");
   const { title, emailLabel, passwordLabel, submitLabel } = component.props;
 
-  const isLiveLogin = /^\/customer\/login\/\d+\/?$/.test(location.pathname);
-
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -1559,15 +1557,7 @@ export function LoginFormRenderer({
         )}
         <button
           type="submit"
-          style={{
-            width: "100%",
-            padding: 14,
-            border: 0,
-            borderRadius: 8,
-            background: "#2563eb",
-            color: "white",
-            cursor: isLiveLogin ? "pointer" : "default",
-          }}
+          className="btn btn-primary"
         >
           {loading ? "로그인 중..." : submitLabel}
         </button>
