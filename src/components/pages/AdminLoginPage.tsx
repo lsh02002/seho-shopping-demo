@@ -1,9 +1,11 @@
 import { useState, type FormEvent } from "react";
 import { useNavigate } from "react-router-dom";
 import { adminLogin } from "../../api/admin-auth-api";
+import { useLogin } from "../../context/usehooks";
 
 function AdminLoginPage() {
   const navigate = useNavigate();
+  const { setIsAdminLogin } = useLogin();
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -26,6 +28,8 @@ function AdminLoginPage() {
         email,
         password,
       });
+
+      setIsAdminLogin(true);
 
       navigate("/");
     } catch (error) {

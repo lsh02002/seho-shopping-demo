@@ -107,6 +107,7 @@ import { useLogin } from "./context/usehooks";
 import StorefrontMypagePage from "./components/storefront/StorefrontMypagePage";
 import { EditorConfigProvider } from "./context/EditorConfigContext";
 import StorefrontLoginPage from "./components/storefront/StorefrontLoginPage";
+import ShoppingmallHomePage from "./components/pages/ShoppingmallHomePage";
 
 const config = {
   components: {
@@ -3258,7 +3259,7 @@ function App() {
 
   return (
     <Routes>
-      <Route path="/" element={<div>메인페이지</div>} />
+      <Route path="/" element={<ShoppingmallHomePage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route element={<ProtectedAdminRoute />}>
         <Route

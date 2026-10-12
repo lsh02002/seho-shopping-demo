@@ -1024,3 +1024,14 @@ export type ReviewPageResponse = {
   first: boolean;
   last: boolean;
 };
+
+export type StoreStatus = "ACTIVE" | "INACTIVE" | "CLOSED";
+
+export type StoreResponse = {
+  id: number;
+  tenantId: number;
+  name: string;
+  slug: string;
+  currency: string;
+  status: StoreStatus;
+};
