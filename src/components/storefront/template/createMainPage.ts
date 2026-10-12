@@ -3,10 +3,10 @@ import {
   getStorefrontPages,
   getPageVersions,
   createPageVersion,
-} from "../../api/storefrontpage-api";
-import type { ComponentRegistry } from "../editor/registry/componentRegistry";
-import { parseStorefrontContent } from "../../api/storefrontcontent-api";
-import { createDefaultHomeTemplate } from "./template/homeTemplate";
+} from "../../../api/storefrontpage-api";
+import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
+import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
+import { createDefaultHomeTemplate } from "./homeTemplate";
 
 export async function createOrGetHomePage(
   storeId: number,

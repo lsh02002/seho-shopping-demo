@@ -71,7 +71,7 @@ export function createDefaultLoginTemplate(
     {
       title: "아직 회원이 아니신가요? 회원가입",
       linkType: "url",
-      value: `/customer/signup/${storeId}`,
+      value: `/store/${storeId}/signup`,
       newWindow: false,
       disabled: false,
     },

@@ -42,7 +42,7 @@ export default function LoginPageSetupButton({
       onClick={() => void handleCreate()}
       disabled={loading}
     >
-      {loading ? "생성 중..." : "로그인 페이지 디자인"}
+      {loading ? "생성 중..." : "로그인 페이지 만들기"}
     </button>
   );
 }

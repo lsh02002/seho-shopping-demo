@@ -1,7 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
 import type { ComponentRegistry } from "../editor/registry/componentRegistry";
-import { createOrGetHomePage } from "./createMainPage";
+import { createOrGetHomePage } from "./template/createMainPage";
 
 interface Props {
   storeId: number;
