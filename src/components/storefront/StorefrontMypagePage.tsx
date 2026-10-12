@@ -4,8 +4,10 @@ import type { LayoutComponent } from "../../types/types";
 import StorefrontRenderer from "./StorefrontRenderer";
 import { getPublicStorefrontPage } from "../../api/storefrontpage-api.ts";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api.ts";
+import { useLogin } from "../../context/usehooks.ts";
 
 export default function StorefrontMypagePage() {
+  const { isCustomerLogin } = useLogin();
   const { storeId } = useParams<{ storeId: string }>();
 
   const [components, setComponents] = useState<LayoutComponent[]>([]);
@@ -48,6 +50,10 @@ export default function StorefrontMypagePage() {
       cancelled = true;
     };
   }, [storeId]);
+
+  if (!isCustomerLogin) {
+    return <div>로그인이 필요합니다.</div>;
+  }
 
   if (
     !storeId ||

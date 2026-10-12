@@ -104,6 +104,8 @@ import StorefrontReviewPage from "./components/storefront/StorefrontReviewPage";
 import CustomerLoginPage from "./components/pages/CustomerLoginPage";
 import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
 import { useLogin } from "./context/usehooks";
+import StorefrontMypagePage from "./components/storefront/StorefrontMypagePage";
+import { EditorConfigProvider } from "./context/EditorConfigContext";
 
 const config = {
   components: {
@@ -3227,9 +3229,11 @@ function App() {
       <Route
         path="/store/:storeId"
         element={
-          <CartRuntimeProvider>
-            <StorefrontLayout />
-          </CartRuntimeProvider>
+          <EditorConfigProvider config={config}>
+            <CartRuntimeProvider>
+              <StorefrontLayout />
+            </CartRuntimeProvider>
+          </EditorConfigProvider>
         }
       >
         <Route index element={<StorefrontMainPage config={config} />} />
@@ -3245,6 +3249,7 @@ function App() {
           element={<StorefrontOrderCompletePage />}
         />
         <Route path="reviews" element={<StorefrontReviewPage />} />
+        <Route path="mypage" element={<StorefrontMypagePage />} />
       </Route>
     </Routes>
   );
