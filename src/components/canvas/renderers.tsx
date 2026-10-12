@@ -1557,7 +1557,7 @@ export function LoginFormRenderer({
         )}
         <button
           type="submit"
-          className="btn btn-primary"
+          className="w-100 btn btn-primary"
         >
           {loading ? "로그인 중..." : submitLabel}
         </button>
