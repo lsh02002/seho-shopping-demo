@@ -170,7 +170,7 @@ function TemplatePreviewListPanel({
           })}
       </div>
 
-      <div className="d-flex flex-column gap-3">
+      <div className="d-flex flex-column justify-content-center align-items-center gap-3">
         <div className="d-flex flex-wrap gap-2">
           {templateFiles.length > 0 ? (
             templateFiles.map(({ name, data }) => (
