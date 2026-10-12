@@ -172,26 +172,30 @@ function TemplatePreviewListPanel({
 
       <div className="d-flex flex-column gap-3">
         <div className="d-flex flex-wrap gap-2">
-          {templateFiles.map(({ name, data }) => (
-            <div
-              key={name}
-              style={{
-                width: 180,
-                flex: "0 0 180px",
-              }}
-            >
-              <TemplatePreviewCard
-                template={data}
-                snapshot={templateSnapshots[data.id]}
-                selected={selectedTemplateId === data.id}
-                onSelect={() =>
-                  setSelectedTemplateId(
-                    selectedTemplateId === data.id ? null : data.id,
-                  )
-                }
-              />
-            </div>
-          ))}
+          {templateFiles.length > 0 ? (
+            templateFiles.map(({ name, data }) => (
+              <div
+                key={name}
+                style={{
+                  width: 180,
+                  flex: "0 0 180px",
+                }}
+              >
+                <TemplatePreviewCard
+                  template={data}
+                  snapshot={templateSnapshots[data.id]}
+                  selected={selectedTemplateId === data.id}
+                  onSelect={() =>
+                    setSelectedTemplateId(
+                      selectedTemplateId === data.id ? null : data.id,
+                    )
+                  }
+                />
+              </div>
+            ))
+          ) : (
+            <div>템플릿이 없습니다.</div>
+          )}
         </div>
       </div>
     </>
