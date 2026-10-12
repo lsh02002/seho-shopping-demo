@@ -194,7 +194,15 @@ function TemplatePreviewListPanel({
               </div>
             ))
           ) : (
-            <div>템플릿이 없습니다.</div>
+            <div
+              className="text-secondary text-center"
+              style={{
+                padding: "24px 12px",
+                fontSize: 13,
+              }}
+            >
+              템플릿이 없습니다.
+            </div>
           )}
         </div>
       </div>
