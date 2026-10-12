@@ -9,6 +9,7 @@ import { useLogin } from "../../../context/usehooks";
 import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import MypageSetupButton from "../MypageSetupButton";
+import LoginPageSetupButton from "../LoginPageSetupButton";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -56,6 +57,10 @@ export default function StorefrontAdminPage({
           componentRegistry={componentRegistry}
         />
         <MypageSetupButton
+          storeId={parsedStoreId}
+          componentRegistry={componentRegistry}
+        />
+        <LoginPageSetupButton
           storeId={parsedStoreId}
           componentRegistry={componentRegistry}
         />

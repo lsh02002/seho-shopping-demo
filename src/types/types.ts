@@ -553,12 +553,22 @@ export interface ProductReviewListComponent extends BaseComponent {
   };
 }
 
-export interface MypageTabButtonComponent extends BaseComponent {  
-  type: "mypageTabButton"; 
+export interface MypageTabButtonComponent extends BaseComponent {
+  type: "mypageTabButton";
 
   props: {
     tabId: string;
     label: string;
+  };
+}
+
+export interface LoginFormComponent extends BaseComponent {
+  type: "loginForm";
+  props: {
+    title: string;
+    emailLabel: string;
+    passwordLabel: string;
+    submitLabel: string;
   };
 }
 
@@ -597,7 +607,8 @@ export type LayoutComponent =
   | ProductQuantityComponent
   | ProductAddToCartComponent
   | ProductReviewListComponent
-  | MypageTabButtonComponent;
+  | MypageTabButtonComponent
+  | LoginFormComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
@@ -857,7 +868,14 @@ export type StorefrontProductSort =
 export interface CreateStorefrontPageRequest {
   name: string;
   slug: string;
-  pageType: "PRODUCT_DETAIL" | "LANDING" | "HOME" | "MYPAGE" | "CATEGORY" | "CUSTOM";
+  pageType:
+    | "PRODUCT_DETAIL"
+    | "LANDING"
+    | "HOME"
+    | "MYPAGE"
+    | "CATEGORY"
+    | "LOGIN"
+    | "CUSTOM";
 }
 
 export type AdminProductRequest = {

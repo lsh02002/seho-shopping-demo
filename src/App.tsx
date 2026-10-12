@@ -57,6 +57,7 @@ import ProductReviewListRenderer, {
   ProductVariantSelectorComponentRenderer,
   ProductImageRenderer,
   MypageTabButtonRenderer,
+  LoginFormRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -101,11 +102,11 @@ import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 import StorefrontAdminProductCreatePage from "./components/storefront/admin/StorefrontAdminProductCreatePage";
 import StorefrontAdminProductUpdatePage from "./components/storefront/admin/StorefrontAdminProductUpdatePage";
 import StorefrontReviewPage from "./components/storefront/StorefrontReviewPage";
-import CustomerLoginPage from "./components/pages/CustomerLoginPage";
 import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
 import { useLogin } from "./context/usehooks";
 import StorefrontMypagePage from "./components/storefront/StorefrontMypagePage";
 import { EditorConfigProvider } from "./context/EditorConfigContext";
+import StorefrontLoginPage from "./components/storefront/StorefrontLoginPage";
 
 const config = {
   components: {
@@ -3178,6 +3179,60 @@ const config = {
 
       exportHtml: () => "",
     },
+    loginForm: {
+      label: "고객 로그인 폼",
+      description: "스토어 고객 로그인 기능",
+      icon: IdCard,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+        emailLabel: z.string(),
+        passwordLabel: z.string(),
+        submitLabel: z.string(),
+      }),
+
+      fields: {
+        title: { type: "text", label: "로그인 제목" },
+        emailLabel: { type: "text", label: "이메일 라벨" },
+        passwordLabel: { type: "text", label: "비밀번호 라벨" },
+        submitLabel: { type: "text", label: "로그인 버튼 문구" },
+      },
+
+      defaultProps: {
+        title: "로그인",
+        emailLabel: "이메일",
+        passwordLabel: "비밀번호",
+        submitLabel: "로그인",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "고객 로그인 폼",
+        type: "loginForm",
+        order: 0,
+        props,
+        layout: {
+          x: 0,
+          y: 0,
+          w: 420,
+          h: 340,
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) =>
+        component.type === "loginForm"
+          ? createElement(LoginFormRenderer, { component })
+          : null,
+
+      exportHtml: () => "",
+    },
   } satisfies EditorConfig["components"],
 } satisfies EditorConfig;
 
@@ -3205,7 +3260,6 @@ function App() {
     <Routes>
       <Route path="/" element={<div>메인페이지</div>} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/customer/login/:storeId" element={<CustomerLoginPage />} />
       <Route element={<ProtectedAdminRoute />}>
         <Route
           path="/admin/store/:storeId/storefront"
@@ -3250,6 +3304,7 @@ function App() {
         />
         <Route path="reviews" element={<StorefrontReviewPage />} />
         <Route path="mypage" element={<StorefrontMypagePage />} />
+        <Route path="login" element={<StorefrontLoginPage config={config} />} />
       </Route>
     </Routes>
   );

@@ -1,4 +1,10 @@
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import {
+  useEffect,
+  useState,
+  type CSSProperties,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import ImageGallery from "../editor/utils/ImageGallery";
 import ImageSlider from "../editor/utils/ImageSlider";
 import CodeEditor from "../editor/utils/codeEditor";
@@ -6,14 +12,14 @@ import { getLinkHref } from "../editor/utils/linkUtils";
 import { FAKE_IMAGE_URL } from "../../data/data";
 import type {
   CanvasComponent,
+  LoginFormComponent,
   ProductCardTemplateItem,
   ShapeType,
   StorefrontProduct,
 } from "../../types/types";
 import { getShapePoints } from "../editor/utils/shape";
 import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime.ts";
-import { getStorefrontProducts } from "../../api/product-api";
-import { useNavigate } from "react-router-dom";
+import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useProductRuntime } from "../storefront/context/useProductRuntime.ts";
 import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
 import { defaultProductCardTemplate } from "../storefront/template/productCardTemplate.ts";
@@ -24,6 +30,8 @@ import { useMediaQuery } from "../editor/hooks/useMediaQuery";
 import ProductReviewSection from "../storefront/ProductReviewSection.tsx";
 import { useLogin } from "../../context/usehooks.ts";
 import { useMypageTab } from "../storefront/context/useMypageTab.ts";
+import { getStorefrontProducts } from "../../api/product-api.ts";
+import { customerLogin } from "../../api/customer-auth-api.ts";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -1439,5 +1447,131 @@ export function MypageTabButtonRenderer({
     >
       {label}
     </button>
+  );
+}
+
+export function LoginFormRenderer({
+  component,
+}: {
+  component: LoginFormComponent;
+}) {
+  const { storeId } = useParams<{ storeId: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const { title, emailLabel, passwordLabel, submitLabel } = component.props;
+
+  const isLiveLogin = /^\/customer\/login\/\d+\/?$/.test(location.pathname);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const id = Number(storeId);
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      setError("잘못된 스토어 주소입니다.");
+      return;
+    }
+    if (!email.trim() || !password) {
+      setError("이메일과 비밀번호를 입력해주세요.");
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      await customerLogin({ storeId: id, email: email.trim(), password });
+
+      const from = new URLSearchParams(location.search).get("from");
+      const safeFrom =
+        from?.startsWith("/") &&
+        !from.startsWith("//") &&
+        !from.startsWith("/\\")
+          ? from
+          : null;
+      navigate(safeFrom ?? `/store/${id}`, { replace: true });
+    } catch (err) {
+      console.error("고객 로그인 실패", err);
+      setError("이메일 또는 비밀번호를 확인해주세요.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section
+      style={{
+        width: "100%",
+        maxWidth: 420,
+        margin: "0 auto",
+        padding: 24,
+        background: "#fff",
+        borderRadius: 16,
+        boxShadow: "0 8px 32px #00000012",
+        ...component.contentStyle,
+      }}
+    >
+      <h2 style={{ textAlign: "center", marginBottom: 24 }}>{title}</h2>
+      <form
+        onSubmit={(event) => {
+          void submit(event);
+        }}
+      >
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {emailLabel}
+          <input
+            type="email"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {passwordLabel}
+          <input
+            type="password"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        {error && (
+          <p role="alert" style={{ color: "#b91c1c" }}>
+            {error}
+          </p>
+        )}
+        <button
+          type="submit"
+          style={{
+            width: "100%",
+            padding: 14,
+            border: 0,
+            borderRadius: 8,
+            background: "#2563eb",
+            color: "white",
+            cursor: isLiveLogin ? "pointer" : "default",
+          }}
+        >
+          {loading ? "로그인 중..." : submitLabel}
+        </button>
+      </form>
+    </section>
   );
 }
