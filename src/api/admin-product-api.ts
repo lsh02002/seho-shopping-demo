@@ -1,7 +1,7 @@
 import api from "./axios-api";
 
 export async function getAdminProducts<T>(storeId: number): Promise<T[]> {
-  const response = await api.get<T[]>(`/products/store/${storeId}`);
+  const response = await api.get<T[]>(`/admin/stores/${storeId}/products`);
 
   return response.data;
 }
@@ -10,7 +10,7 @@ export async function getAdminProduct<T>(
   storeId: number,
   productId: number,
 ): Promise<T> {
-  const response = await api.get<T>(`/products/${storeId}/${productId}`);
+  const response = await api.get<T>(`/admin/stores/${storeId}/products/${productId}`);
 
   return response.data;
 }

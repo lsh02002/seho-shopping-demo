@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
+import { useLogin } from "../../../context/usehooks";
 
 import { getCart } from "../../../api/cart-api.ts";
 import type { CartResponse } from "../../../types/types.ts";
 import { CartRuntimeContext } from "./CartRuntimeContext.ts";
 
 function CartRuntimeProvider({ children }: { children: ReactNode }) {
+  const { isCustomerLogin } = useLogin();
   const [cart, setCart] = useState<CartResponse | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -29,6 +31,10 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     let cancelled = false;
 
+    if (!isCustomerLogin) {
+      return;
+    }
+
     getCart()
       .then((nextCart) => {
         if (!cancelled) {
@@ -42,7 +48,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [isCustomerLogin]);
 
   return (
     <CartRuntimeContext.Provider

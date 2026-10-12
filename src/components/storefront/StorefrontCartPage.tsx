@@ -1,17 +1,16 @@
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
-import {
-  deleteCartItem,  
-  changeCartItemQuantity,
-} from "../../api/cart-api";
+import { useLogin } from "../../context/usehooks";
+import { deleteCartItem, changeCartItemQuantity } from "../../api/cart-api";
 import { useCartRuntime } from "./context/useCartRuntime.ts";
 
 function StorefrontCartPage() {
   const navigate = useNavigate();
+  const { isCustomerLogin } = useLogin();
 
   const { storeId } = useParams();
   const { cart, loading, refreshCart } = useCartRuntime();
-  
+
   const parsedStoreId = Number(storeId);
 
   const [updatingItemId, setUpdatingItemId] = useState<number | null>(null);
@@ -44,6 +43,29 @@ function StorefrontCartPage() {
       setUpdatingItemId(null);
     }
   };
+
+  if (!isCustomerLogin) {
+    return (
+      <main
+        style={{
+          maxWidth: 960,
+          margin: "0 auto",
+          padding: 24,
+        }}
+      >
+        <h1>장바구니</h1>
+
+        <p>로그인이 필요합니다.</p>
+
+        <button
+          type="button"
+          onClick={() => navigate(`/store/${parsedStoreId}/home`)}
+        >
+          쇼핑 계속하기
+        </button>
+      </main>
+    );
+  }
 
   if (!cart) {
     return (

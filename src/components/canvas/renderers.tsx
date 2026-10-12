@@ -941,6 +941,7 @@ export function ProductCardTemplateRenderer({
 }
 
 export function AddToCartButtonRenderer({ label }: { label: string }) {
+  const { isCustomerLogin } = useLogin();
   const { selectedVariant, quantity, setQuantity } = useProductRuntime();
   const { refreshCart } = useCartRuntime();
   const { mode } = useStorefrontRuntime();
@@ -959,6 +960,11 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
 
   const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
+
+    if (!isCustomerLogin) {
+      setMessage("로그인이 필요합니다.");
+      return;
+    }
 
     if (mode === "builder" || adding) {
       return;

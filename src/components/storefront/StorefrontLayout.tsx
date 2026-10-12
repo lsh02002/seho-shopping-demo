@@ -1,5 +1,6 @@
 import { Outlet, useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
+import { useLogin } from "../../context/usehooks";
 import { useCartRuntime } from "./context/useCartRuntime.ts";
 
 import StorefrontRuntimeProvider from "./context/StorefrontRuntimeProvider.tsx";
@@ -8,6 +9,7 @@ import { MypageTabProvider } from "./context/MypageTabProvider.tsx";
 
 function StorefrontLayout() {
   const { storeId } = useParams();
+  const { isCustomerLogin } = useLogin();
   const { setCart } = useCartRuntime();
   const [error, setError] = useState(false);
 
@@ -17,6 +19,10 @@ function StorefrontLayout() {
     let cancelled = false;
 
     const loadCart = async () => {
+      if (!isCustomerLogin) {
+        return;
+      }
+
       try {
         await getCart().then((res) => {
           setCart(res);
@@ -38,7 +44,7 @@ function StorefrontLayout() {
     return () => {
       cancelled = true;
     };
-  }, [setCart]);
+  }, [isCustomerLogin, setCart]);
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
     return <div>잘못된 스토어 주소입니다.</div>;

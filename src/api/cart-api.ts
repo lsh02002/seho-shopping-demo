@@ -27,7 +27,7 @@ export async function getCart(): Promise<CartResponse> {
 export async function changeCartItemQuantity(
   itemId: number,
   quantity: number,
-): Promise<CartItemResponse> {  
+): Promise<CartItemResponse> {
   const response = await api.patch<CartItemResponse>(
     `/customer/cart/items/${itemId}`,
     {

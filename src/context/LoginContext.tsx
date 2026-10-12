@@ -10,8 +10,10 @@ import type { EditTab } from "../components/editor/hooks/useEditComponentForm";
 import type { MENU_TAB } from "../types/types";
 
 export type LoginContextValue = {
-  isLogin: boolean;
-  setIsLogin: Dispatch<SetStateAction<boolean>>;
+  isAdminLogin: boolean;
+  setIsAdminLogin: Dispatch<SetStateAction<boolean>>;
+  isCustomerLogin: boolean;
+  setIsCustomerLogin: Dispatch<SetStateAction<boolean>>;
   editTab: EditTab;
   setEditTab: React.Dispatch<React.SetStateAction<EditTab>>;
   managementTab: MENU_TAB;
@@ -22,7 +24,8 @@ export type LoginContextValue = {
 };
 
 export const LoginProvider = ({ children }: { children: ReactNode }) => {
-  const [isLogin, setIsLogin] = useState(false);
+  const [isAdminLogin, setIsAdminLogin] = useState(false);
+  const [isCustomerLogin, setIsCustomerLogin] = useState(false);
   const [editTab, setEditTab] = useState<EditTab>("basic");
   const [canvasViewport, setCanvasViewport] =
     useState<CanvasViewport>("desktop");
@@ -30,15 +33,18 @@ export const LoginProvider = ({ children }: { children: ReactNode }) => {
     useState<MENU_TAB>("product-management");
 
   const resetLoginContext = () => {
-    setIsLogin(false);
+    setIsAdminLogin(false);
+    setIsCustomerLogin(false);
     setEditTab("basic");
     setManagementTab("product-management");
     setCanvasViewport("desktop");
   };
 
   const value: LoginContextValue = {
-    isLogin,
-    setIsLogin,
+    isAdminLogin,
+    setIsAdminLogin,
+    isCustomerLogin,
+    setIsCustomerLogin,
     editTab,
     setEditTab,
     managementTab,
