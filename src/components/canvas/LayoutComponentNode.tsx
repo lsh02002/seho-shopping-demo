@@ -284,6 +284,8 @@ function LayoutComponentNode({
     component.type === "container" ? component.props.maxWidth : undefined;
 
   const nodeStyle = {
+    ...component.contentStyle,
+
     display: previewMode && !isStateVisible ? "none" : undefined,
 
     position: isAbsolute ? ("absolute" as const) : ("relative" as const),
