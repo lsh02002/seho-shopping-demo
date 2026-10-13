@@ -52,6 +52,7 @@ const createProps = (
   publishing: false,
   onServerSave: vi.fn(),
   onPublish: vi.fn(),
+  handleResetToDefault: vi.fn(),
   ...overrides,
 });
 
