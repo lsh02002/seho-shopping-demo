@@ -70,20 +70,8 @@ export async function createOrGetHomePage(
     }
   }
 
-  const components = createDefaultHomeTemplate(
-    componentRegistry,
-    storeId,
-  );
-
-  const version = {
-    id: -1,
-    pageId: page.id,
-    version: 0,
-    contentJson: JSON.stringify(components),
-    publishStatus: "DRAFT",
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
+  const components = createDefaultHomeTemplate(componentRegistry, storeId);
+  const version = await createPageVersion(storeId, page.id, components);
   return {
     page,
     version,

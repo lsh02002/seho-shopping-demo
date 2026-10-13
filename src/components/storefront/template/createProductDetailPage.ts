@@ -59,15 +59,7 @@ export async function createOrGetProductDetailPage(
   }
 
   const components = createDefaultProductDetailTemplate(componentRegistry);
-  const version = {
-    id: -1,
-    pageId: page.id,
-    version: 0,
-    contentJson: JSON.stringify(components),
-    publishStatus: "DRAFT",
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
+  const version = await createPageVersion(storeId, page.id, components);
 
   return {
     page,

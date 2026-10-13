@@ -52,16 +52,7 @@ export async function createOrGetLoginPage(
   }
 
   const components = createDefaultLoginTemplate(componentRegistry, storeId);
+  const version = await createPageVersion(storeId, page.id, components);
 
-  const version = {
-    id: -1,
-    pageId: page.id,
-    version: 0,
-    contentJson: JSON.stringify(components),
-    publishStatus: "DRAFT",
-    createdAt: new Date().toISOString(),
-    updatedAt: new Date().toISOString(),
-  };
-
-  return { page, version };
+  return { page, version };  
 }
