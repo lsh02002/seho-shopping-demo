@@ -102,7 +102,6 @@ import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 import StorefrontAdminProductCreatePage from "./components/storefront/admin/StorefrontAdminProductCreatePage";
 import StorefrontAdminProductUpdatePage from "./components/storefront/admin/StorefrontAdminProductUpdatePage";
 import StorefrontReviewPage from "./components/storefront/StorefrontReviewPage";
-import CartRuntimeProvider from "./components/storefront/context/CartRuntimeProvider";
 import { useLogin } from "./context/usehooks";
 import StorefrontMypagePage from "./components/storefront/StorefrontMypagePage";
 import { EditorConfigProvider } from "./context/EditorConfigContext";
@@ -3261,7 +3260,10 @@ function App() {
     <Routes>
       <Route path="/" element={<ShoppingmallHomePage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route path="/store/:storeId/login" element={<StorefrontLoginPage config={config} />} />
+      <Route
+        path="/store/:storeId/login"
+        element={<StorefrontLoginPage config={config} />}
+      />
       <Route element={<ProtectedAdminRoute />}>
         <Route
           path="/admin/store/:storeId/storefront"
@@ -3286,9 +3288,7 @@ function App() {
         path="/store/:storeId"
         element={
           <EditorConfigProvider config={config}>
-            <CartRuntimeProvider>
-              <StorefrontLayout />
-            </CartRuntimeProvider>
+            <StorefrontLayout />
           </EditorConfigProvider>
         }
       >
@@ -3305,7 +3305,7 @@ function App() {
           element={<StorefrontOrderCompletePage />}
         />
         <Route path="reviews" element={<StorefrontReviewPage />} />
-        <Route path="mypage" element={<StorefrontMypagePage />} />        
+        <Route path="mypage" element={<StorefrontMypagePage />} />
       </Route>
     </Routes>
   );

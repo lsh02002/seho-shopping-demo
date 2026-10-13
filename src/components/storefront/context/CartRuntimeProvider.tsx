@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { useLogin } from "../../../context/usehooks";
+import { useStorefrontRuntime } from "../context/useStorefrontRuntime.ts";
 
 import { getCart } from "../../../api/cart-api.ts";
 import type { CartResponse } from "../../../types/types.ts";
@@ -7,6 +8,7 @@ import { CartRuntimeContext } from "./CartRuntimeContext.ts";
 
 function CartRuntimeProvider({ children }: { children: ReactNode }) {
   const { isCustomerLogin } = useLogin();
+  const { storeId } = useStorefrontRuntime();
   const [cart, setCart] = useState<CartResponse | null>(null);
   const [loading, setLoading] = useState(false);
 
@@ -14,7 +16,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     try {
       setLoading(true);
 
-      const nextCart = await getCart();
+      const nextCart = await getCart(storeId);
       setCart(nextCart);
     } catch (error) {
       console.error("장바구니 조회 실패", error);
@@ -22,7 +24,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [storeId]);
 
   const clearCart = useCallback(() => {
     setCart(null);
@@ -35,7 +37,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
       return;
     }
 
-    getCart()
+    getCart(storeId)
       .then((nextCart) => {
         if (!cancelled) {
           setCart(nextCart);
@@ -48,7 +50,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [isCustomerLogin]);
+  }, [isCustomerLogin, storeId]);
 
   return (
     <CartRuntimeContext.Provider

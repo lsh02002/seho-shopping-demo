@@ -21,7 +21,7 @@ function StorefrontCartPage() {
     setUpdatingItemId(itemId);
 
     try {
-      await changeCartItemQuantity(itemId, quantity);
+      await changeCartItemQuantity(parsedStoreId, itemId, quantity);
       await refreshCart();
     } catch (error) {
       console.error("장바구니 수량 변경 실패", error);
@@ -34,7 +34,7 @@ function StorefrontCartPage() {
     setUpdatingItemId(itemId);
 
     try {
-      await deleteCartItem(itemId);
+      await deleteCartItem(parsedStoreId, itemId);
 
       await refreshCart();
     } catch (error) {

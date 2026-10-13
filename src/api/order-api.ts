@@ -6,38 +6,53 @@ import type {
 import api from "./axios-api";
 
 export async function createOrder(
+  storeId: number,
   request: OrderRequest,
 ): Promise<OrderResponse> {
-  const response = await api.post<OrderResponse>(`/customer/orders`, request);
+  const response = await api.post<OrderResponse>(
+    `/customer/store/${storeId}/orders`,
+    request,
+  );
 
   return response.data;
 }
 
-export async function getOrders(): Promise<OrderResponse[]> {
-  const response = await api.get<OrderResponse[]>(`/customer/orders`);
+export async function getOrders(storeId: number): Promise<OrderResponse[]> {
+  const response = await api.get<OrderResponse[]>(
+    `/customer/store/${storeId}/orders`,
+  );
 
   return response.data;
 }
 
-export async function getOrder(orderId: number): Promise<OrderResponse> {
-  const response = await api.get<OrderResponse>(`/customer/orders/${orderId}`);
+export async function getOrder(
+  storeId: number,
+  orderId: number,
+): Promise<OrderResponse> {
+  const response = await api.get<OrderResponse>(
+    `/customer/store/${storeId}/orders/${orderId}`,
+  );
 
   return response.data;
 }
 
-export async function cancelOrder(orderId: number): Promise<OrderResponse> {
+export async function cancelOrder(
+  storeId: number,
+  orderId: number,
+): Promise<OrderResponse> {
   const response = await api.patch<OrderResponse>(
-    `/customer/orders/${orderId}/cancel`,
+    `/customer/store/${storeId}/orders/${orderId}/cancel`,
   );
 
   return response.data;
 }
 
 export async function getOrderShipment(
+  storeId: number,
   orderId: number,
 ): Promise<ShipmentResponse> {
   const response = await api.get<ShipmentResponse>(
-    `/customer/orders/${orderId}/shipment`,
+    `/customer/store/${storeId}/orders/${orderId}/shipment`,
   );
 
   return response.data;

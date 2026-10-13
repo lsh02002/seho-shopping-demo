@@ -950,7 +950,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
   const { isCustomerLogin } = useLogin();
   const { selectedVariant, quantity, setQuantity } = useProductRuntime();
   const { refreshCart } = useCartRuntime();
-  const { mode } = useStorefrontRuntime();
+  const { storeId, mode } = useStorefrontRuntime();
 
   const [adding, setAdding] = useState(false);
   const [message, setMessage] = useState("");
@@ -995,7 +995,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
     setMessage("");
 
     try {
-      await createCartItem({
+      await createCartItem(storeId, {
         variantId: selectedVariant.variantId,
         quantity,
       });
