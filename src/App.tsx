@@ -3261,6 +3261,7 @@ function App() {
     <Routes>
       <Route path="/" element={<ShoppingmallHomePage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/store/:storeId/login" element={<StorefrontLoginPage config={config} />} />
       <Route element={<ProtectedAdminRoute />}>
         <Route
           path="/admin/store/:storeId/storefront"
@@ -3304,8 +3305,7 @@ function App() {
           element={<StorefrontOrderCompletePage />}
         />
         <Route path="reviews" element={<StorefrontReviewPage />} />
-        <Route path="mypage" element={<StorefrontMypagePage />} />
-        <Route path="login" element={<StorefrontLoginPage config={config} />} />
+        <Route path="mypage" element={<StorefrontMypagePage />} />        
       </Route>
     </Routes>
   );
