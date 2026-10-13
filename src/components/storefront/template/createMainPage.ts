@@ -5,7 +5,6 @@ import {
   createPageVersion,
 } from "../../../api/storefrontpage-api";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
 import { createDefaultHomeTemplate } from "./homeTemplate";
 
 export async function createOrGetHomePage(
@@ -24,50 +23,28 @@ export async function createOrGetHomePage(
     });
   }
 
-  if (confirm("기존 버전을 사용하시겠습니까?")) {
-    const versions = await getPageVersions(storeId, page.id);
+  const versions = await getPageVersions(storeId, page.id);
 
-    const draftVersion = versions
-      .filter((version) => version.publishStatus === "DRAFT")
-      .sort((a, b) => b.version - a.version)[0];
+  const draft = versions
+    .filter((version) => version.publishStatus === "DRAFT")
+    .sort((a, b) => b.version - a.version)[0];
 
-    if (draftVersion) {
-      const content = parseStorefrontContent(draftVersion.contentJson);
+  if (draft) {
+    return {
+      page,
+      version: draft,
+    };
+  }
 
-      if (content.components.length > 0) {
-        return {
-          page,
-          version: draftVersion,
-        };
-      }
+  const published = versions
+    .filter((version) => version.publishStatus === "PUBLISHED")
+    .sort((a, b) => b.version - a.version)[0];
 
-      const components = createDefaultHomeTemplate(componentRegistry, storeId);
-      const version = await createPageVersion(storeId, page.id, components);
-
-      return {
-        page,
-        version,
-      };
-    }
-
-    const publishedVersion = versions
-      .filter((version) => version.publishStatus === "PUBLISHED")
-      .sort((a, b) => b.version - a.version)[0];
-
-    if (publishedVersion) {
-      const content = parseStorefrontContent(publishedVersion.contentJson);
-
-      const version = await createPageVersion(
-        storeId,
-        page.id,
-        content.components,
-      );
-
-      return {
-        page,
-        version,
-      };
-    }
+  if (published) {
+    return {
+      page,
+      version: published,
+    };
   }
 
   const components = createDefaultHomeTemplate(componentRegistry, storeId);

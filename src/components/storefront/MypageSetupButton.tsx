@@ -25,7 +25,9 @@ function MypageSetupButton({ storeId, componentRegistry }: Props) {
         componentRegistry,
       );
 
-      navigate(`/builder/store/${storeId}/${page.id}/${version.id}`);
+      navigate(
+        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/MYPAGE`,
+      );
     } catch (error) {
       console.error("마이 페이지 생성 실패", error);
     } finally {

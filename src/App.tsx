@@ -3269,7 +3269,7 @@ function App() {
           }
         />
         <Route
-          path="/builder/store/:storeId/:pageId/:versionId"
+          path="/builder/store/:storeId/:pageId/:versionId/pageType/:pageType"
           element={<ShoppingmallEditor config={config} />}
         />
       </Route>

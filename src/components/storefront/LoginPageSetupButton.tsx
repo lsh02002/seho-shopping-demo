@@ -27,7 +27,9 @@ export default function LoginPageSetupButton({
         componentRegistry,
       );
 
-      navigate(`/builder/store/${storeId}/${page.id}/${version.id}`);
+      navigate(
+        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/LOGIN`,
+      );
     } catch (error) {
       console.error("로그인 페이지 생성 실패", error);
     } finally {

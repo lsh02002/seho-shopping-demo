@@ -41,6 +41,7 @@ type ProjectToolbarProps = {
   publishing: boolean;
   onServerSave: () => Promise<void>;
   onPublish: () => Promise<void>;
+  handleResetToDefault: () => void;
 };
 
 function ProjectToolbar({
@@ -74,6 +75,7 @@ function ProjectToolbar({
   publishing,
   onServerSave,
   onPublish,
+  handleResetToDefault,
 }: ProjectToolbarProps) {
   const { components: componentRegistry } = useEditorConfig();
 
@@ -309,6 +311,15 @@ function ProjectToolbar({
           onClick={() => void onServerSave()}
         >
           {serverSaveStatus === "saving" ? "저장 중..." : "서버 저장"}
+        </button>
+
+        <button
+          type="button"
+          className="btn btn-outline-danger btn-sm"
+          onClick={handleResetToDefault}
+        >
+          <i className="bi bi-arrow-counterclockwise me-1" />
+          초기화
         </button>
 
         <button

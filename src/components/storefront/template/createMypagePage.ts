@@ -1,4 +1,3 @@
-import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
 import {
   createPageVersion,
   createStorefrontPage,
@@ -24,38 +23,28 @@ export async function createOrGetMypagePage(
     });
   }
 
-  if (confirm("기존 버전을 사용하시겠습니까?")) {
-    const versions = await getPageVersions(storeId, page.id);
+  const versions = await getPageVersions(storeId, page.id);
 
-    const draftVersion = versions
-      .filter((version) => version.publishStatus === "DRAFT")
-      .sort((a, b) => b.version - a.version)[0];
+  const draft = versions
+    .filter((version) => version.publishStatus === "DRAFT")
+    .sort((a, b) => b.version - a.version)[0];
 
-    if (draftVersion) {
-      return {
-        page,
-        version: draftVersion,
-      };
-    }
+  if (draft) {
+    return {
+      page,
+      version: draft,
+    };
+  }
 
-    const publishedVersion = versions
-      .filter((version) => version.publishStatus === "PUBLISHED")
-      .sort((a, b) => b.version - a.version)[0];
+  const published = versions
+    .filter((version) => version.publishStatus === "PUBLISHED")
+    .sort((a, b) => b.version - a.version)[0];
 
-    if (publishedVersion) {
-      const content = parseStorefrontContent(publishedVersion.contentJson);
-
-      const version = await createPageVersion(
-        storeId,
-        page.id,
-        content.components,
-      );
-
-      return {
-        page,
-        version,
-      };
-    }
+  if (published) {
+    return {
+      page,
+      version: published,
+    };
   }
 
   const components = createDefaultMypageTemplate(componentRegistry, storeId);

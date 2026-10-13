@@ -25,7 +25,9 @@ function ProductDetailPageSetupButton({ storeId, componentRegistry }: Props) {
         componentRegistry,
       );
 
-      navigate(`/builder/store/${storeId}/${page.id}/${version.id}`);
+      navigate(
+        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/PRODUCT_DETAIL`,
+      );
     } catch (error) {
       console.error("상품 상세 페이지 생성 실패", error);
     } finally {

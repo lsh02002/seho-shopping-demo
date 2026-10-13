@@ -6,7 +6,7 @@ import ShoppingmallContent from "./ShoppingmallContent";
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
 
 function ShoppingmallEditor({ config }: { config: EditorConfig }) {
-  const { storeId, pageId, versionId } = useParams();
+  const { storeId, pageId, versionId, pageType } = useParams();
 
   const isValidParams =
     (Number.isInteger(Number(storeId)) &&
@@ -29,6 +29,16 @@ function ShoppingmallEditor({ config }: { config: EditorConfig }) {
             storeId={Number(storeId)}
             pageId={Number(pageId)}
             versionId={Number(versionId)}
+            pageType={
+              pageType as
+                | "PRODUCT_DETAIL"
+                | "LANDING"
+                | "HOME"
+                | "MYPAGE"
+                | "CATEGORY"
+                | "LOGIN"
+                | "CUSTOM"
+            }
           />
         </EditorConfigProvider>
       </CartRuntimeProvider>

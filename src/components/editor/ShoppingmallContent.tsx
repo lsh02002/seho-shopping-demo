@@ -10,7 +10,7 @@ import { useComponentHistory } from "./hooks/useComponentHistory";
 import { useComponentDragDrop } from "./hooks/useComponentDragDrop";
 import { useMediaQuery } from "./hooks/useMediaQuery";
 import { useAutoSave } from "./hooks/useAutoSave";
-import type { ServerSaveStatus } from "../../types/types";
+import type { LayoutComponent, ServerSaveStatus } from "../../types/types";
 import { useCreateComponentForm } from "./hooks/useCreateComponentForm";
 import CreateComponentModal from "./create/CreateComponentModal";
 import { useEditComponentForm } from "./hooks/useEditComponentForm";
@@ -49,14 +49,28 @@ import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimePr
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useNavigate } from "react-router-dom";
 import { MypageTabProvider } from "../storefront/context/MypageTabProvider.tsx";
+import type { ComponentRegistry } from "./registry/componentRegistry.ts";
+import { createDefaultHomeTemplate } from "../storefront/template/homeTemplate.ts";
+import { createDefaultProductDetailTemplate } from "../storefront/template/productDetailTemplate.ts";
+import { createDefaultMypageTemplate } from "../storefront/template/mypageTemplate.ts";
+import { createDefaultLoginTemplate } from "../storefront/template/loginTemplate.ts";
 
 function ShoppingmallContent({
   storeId,
   pageId,
+  pageType,
   versionId,
 }: {
   storeId: number;
   pageId: number;
+  pageType:
+    | "PRODUCT_DETAIL"
+    | "LANDING"
+    | "HOME"
+    | "MYPAGE"
+    | "CATEGORY"
+    | "LOGIN"
+    | "CUSTOM";
   versionId: number;
 }) {
   const navigate = useNavigate();
@@ -144,6 +158,52 @@ function ShoppingmallContent({
     updateDraftComponent,
     resetEditForm,
   } = useEditComponentForm({ setComponents });
+
+  function createDefaultPageTemplate(
+    componentRegistry: ComponentRegistry,
+    storeId: number,
+    pageType:
+      | "PRODUCT_DETAIL"
+      | "LANDING"
+      | "HOME"
+      | "MYPAGE"
+      | "CATEGORY"
+      | "LOGIN"
+      | "CUSTOM",
+  ): LayoutComponent[] {
+    switch (pageType) {
+      case "HOME":
+        return createDefaultHomeTemplate(componentRegistry, storeId);
+
+      case "PRODUCT_DETAIL":
+        return createDefaultProductDetailTemplate(componentRegistry);
+
+      case "MYPAGE":
+        return createDefaultMypageTemplate(componentRegistry, storeId);
+
+      case "LOGIN":
+        return createDefaultLoginTemplate(componentRegistry, storeId);
+    }
+    return [];
+  }
+
+  const handleResetToDefault = () => {
+    const confirmed = window.confirm(
+      "현재 편집 중인 내용을 기본 템플릿으로 초기화하시겠습니까?\n게시 전 변경 사항은 사라집니다.",
+    );
+
+    if (!confirmed) return;
+
+    const components = createDefaultPageTemplate(
+      componentRegistry,
+      storeId,
+      pageType,
+    );
+
+    resetHistory(components);
+    setSelectedComponentIds([]);
+    setServerSaveStatus("idle" as ServerSaveStatus);
+  };
 
   useEffect(() => {
     const loadPage = async () => {
@@ -680,6 +740,7 @@ function ShoppingmallContent({
           publishing={publishing}
           onServerSave={handleServerSave}
           onPublish={handlePublish}
+          handleResetToDefault={handleResetToDefault}
         />
 
         <StorefrontRuntimeProvider storeId={storeId} mode="builder">
