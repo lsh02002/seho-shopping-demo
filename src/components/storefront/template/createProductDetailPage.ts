@@ -24,36 +24,38 @@ export async function createOrGetProductDetailPage(
     });
   }
 
-  const versions = await getPageVersions(storeId, page.id);
+  if (confirm("기존 버전을 사용하시겠습니까?")) {
+    const versions = await getPageVersions(storeId, page.id);
+    
+    const draftVersion = versions
+      .filter((version) => version.publishStatus === "DRAFT")
+      .sort((a, b) => b.version - a.version)[0];
 
-  const draftVersion = versions
-    .filter((version) => version.publishStatus === "DRAFT")
-    .sort((a, b) => b.version - a.version)[0];
+    if (draftVersion) {
+      return {
+        page,
+        version: draftVersion,
+      };
+    }
 
-  if (draftVersion) {
-    return {
-      page,
-      version: draftVersion,
-    };
-  }
+    const publishedVersion = versions
+      .filter((version) => version.publishStatus === "PUBLISHED")
+      .sort((a, b) => b.version - a.version)[0];
 
-  const publishedVersion = versions
-    .filter((version) => version.publishStatus === "PUBLISHED")
-    .sort((a, b) => b.version - a.version)[0];
+    if (publishedVersion) {
+      const content = parseStorefrontContent(publishedVersion.contentJson);
 
-  if (publishedVersion) {
-    const content = parseStorefrontContent(publishedVersion.contentJson);
+      const version = await createPageVersion(
+        storeId,
+        page.id,
+        content.components,
+      );
 
-    const version = await createPageVersion(
-      storeId,
-      page.id,
-      content.components,
-    );
-
-    return {
-      page,
-      version,
-    };
+      return {
+        page,
+        version,
+      };
+    }
   }
 
   const components = createDefaultProductDetailTemplate(componentRegistry);

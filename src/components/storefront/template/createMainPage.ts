@@ -24,48 +24,50 @@ export async function createOrGetHomePage(
     });
   }
 
-  const versions = await getPageVersions(storeId, page.id);
+  if (confirm("기존 버전을 사용하시겠습니까?")) {
+    const versions = await getPageVersions(storeId, page.id);
 
-  const draftVersion = versions
-    .filter((version) => version.publishStatus === "DRAFT")
-    .sort((a, b) => b.version - a.version)[0];
+    const draftVersion = versions
+      .filter((version) => version.publishStatus === "DRAFT")
+      .sort((a, b) => b.version - a.version)[0];
 
-  if (draftVersion) {
-    const content = parseStorefrontContent(draftVersion.contentJson);
+    if (draftVersion) {
+      const content = parseStorefrontContent(draftVersion.contentJson);
 
-    if (content.components.length > 0) {
+      if (content.components.length > 0) {
+        return {
+          page,
+          version: draftVersion,
+        };
+      }
+
+      const components = createDefaultHomeTemplate(componentRegistry, storeId);
+      const version = await createPageVersion(storeId, page.id, components);
+
       return {
         page,
-        version: draftVersion,
+        version,
       };
     }
 
-    const components = createDefaultHomeTemplate(componentRegistry, storeId);
-    const version = await createPageVersion(storeId, page.id, components);
+    const publishedVersion = versions
+      .filter((version) => version.publishStatus === "PUBLISHED")
+      .sort((a, b) => b.version - a.version)[0];
 
-    return {
-      page,
-      version,
-    };
-  }
+    if (publishedVersion) {
+      const content = parseStorefrontContent(publishedVersion.contentJson);
 
-  const publishedVersion = versions
-    .filter((version) => version.publishStatus === "PUBLISHED")
-    .sort((a, b) => b.version - a.version)[0];
+      const version = await createPageVersion(
+        storeId,
+        page.id,
+        content.components,
+      );
 
-  if (publishedVersion) {
-    const content = parseStorefrontContent(publishedVersion.contentJson);
-
-    const version = await createPageVersion(
-      storeId,
-      page.id,
-      content.components,
-    );
-
-    return {
-      page,
-      version,
-    };
+      return {
+        page,
+        version,
+      };
+    }
   }
 
   const defaultComponents = createDefaultHomeTemplate(
