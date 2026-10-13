@@ -5,6 +5,7 @@ import StorefrontRenderer from "./StorefrontRenderer";
 import { getPublicStorefrontPage } from "../../api/storefrontpage-api.ts";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api.ts";
 import { useLogin } from "../../context/usehooks.ts";
+import { getCustomerMe } from "../../api/customer-auth-api";
 
 export default function StorefrontMypagePage() {
   const { isCustomerLogin } = useLogin();
@@ -26,6 +27,10 @@ export default function StorefrontMypagePage() {
     }
 
     let cancelled = false;
+
+    getCustomerMe(parsedStoreId).catch(() => {
+      console.error("마이페이지 불러오기 실패");
+    });
 
     getPublicStorefrontPage(parsedStoreId, "mypage")
       .then((result) => {

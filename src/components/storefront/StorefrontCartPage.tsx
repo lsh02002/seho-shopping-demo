@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLogin } from "../../context/usehooks";
+import { getCustomerMe } from "../../api/customer-auth-api";
 import { deleteCartItem, changeCartItemQuantity } from "../../api/cart-api";
 import { useCartRuntime } from "./context/useCartRuntime.ts";
 
@@ -14,6 +15,14 @@ function StorefrontCartPage() {
   const parsedStoreId = Number(storeId);
 
   const [updatingItemId, setUpdatingItemId] = useState<number | null>(null);
+
+  useEffect(() => {
+    if (isCustomerLogin) {
+      getCustomerMe(parsedStoreId).catch(() => {
+        console.error("장바구니 불러오기 실패");
+      });
+    }
+  }, [isCustomerLogin, navigate, parsedStoreId]);
 
   const handleQuantityChange = async (itemId: number, quantity: number) => {
     if (quantity < 1) return;

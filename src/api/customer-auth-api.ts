@@ -1,6 +1,7 @@
 import api from "./axios-api";
 import type { CustomerLoginRequest } from "../types/types";
 import { saveCustomerTokens } from "../components/editor/utils/customer-token";
+
 export async function customerLogin(request: CustomerLoginRequest) {
   const response = await api.post(`/customer/store/${request.storeId}/customer-login`, request);
 
@@ -13,5 +14,11 @@ export async function customerLogin(request: CustomerLoginRequest) {
 
   saveCustomerTokens(accessToken, refreshToken);
 
+  return response.data;
+}
+
+export async function getCustomerMe(storeId: number) {
+  const response = await api.get(`/customer/store/${storeId}/me`);
+  
   return response.data;
 }
