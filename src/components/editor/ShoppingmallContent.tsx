@@ -40,6 +40,7 @@ import {
   getPageVersion,
   savePageVersion,
   publishPageVersion,
+  createPageVersion,
 } from "../../api/storefrontpage-api";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
@@ -372,7 +373,10 @@ function ShoppingmallContent({
 
     try {
       await handleServerSave();
-      await publishPageVersion(storeId, pageId, versionId);
+
+      const newVersion = await createPageVersion(storeId, pageId, components);
+
+      await publishPageVersion(storeId, pageId, newVersion.id);
 
       navigate(`/admin/store/${storeId}/storefront`, { replace: true });
       alert("페이지가 게시되었습니다.");
@@ -382,7 +386,7 @@ function ShoppingmallContent({
     } finally {
       setPublishing(false);
     }
-  }, [publishing, handleServerSave, storeId, pageId, versionId, navigate]);
+  }, [publishing, handleServerSave, storeId, pageId, components, navigate]);
 
   const handleUndo = useCallback(() => {
     undo();
