@@ -134,6 +134,31 @@ export function createComponentFromProps(
   };
 }
 
+export function createComponentFromPropAndLayoutAndStyle(
+  componentRegistry: ComponentRegistry,
+  type: RegistryComponentType,
+  props: Record<string, unknown>,
+  layout: Record<string, unknown>,
+  contentStyle: Record<string, unknown>,
+  name?: string,
+): RegisteredLayoutComponent {
+  const definition = componentRegistry[type];
+  const mergedProps = {
+    ...structuredClone(definition.defaultProps),
+    ...props,
+  };
+  const component = definition.createComponent(
+    crypto.randomUUID(),
+    mergedProps,
+  );
+  return {
+    ...component,
+    layout: structuredClone(layout),
+    contentStyle: structuredClone(contentStyle),
+    name: name?.trim() || component.name,
+  };
+}
+
 export function getComponentDefinition(
   componentRegistry: ComponentRegistry,
   type: RegistryComponentType,

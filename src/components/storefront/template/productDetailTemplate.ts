@@ -1,133 +1,550 @@
-import type { GridComponent, LayoutComponent } from "../../../types/types";
+import type {
+  FlexComponent,
+  GridComponent,
+  LayoutComponent,
+} from "../../../types/types";
+
 import {
-  createComponentFromProps,
+  createComponentFromPropAndLayoutAndStyle,
   type ComponentRegistry,
 } from "../../editor/registry/componentRegistry";
-import type { FlexComponent } from "../../../types/types";
 
 export function createDefaultProductDetailTemplate(
   componentRegistry: ComponentRegistry,
 ): LayoutComponent[] {
-  const grid = createComponentFromProps(
-    componentRegistry,
-    "grid",
-    {
-      columns: 2,
-      gap: 24,
-    },
-    "상품 상세",
-  ) as GridComponent;
+  type ComponentType = Parameters<
+    typeof createComponentFromPropAndLayoutAndStyle
+  >[1];
 
-  const productImage = createComponentFromProps(
-    componentRegistry,
-    "productImage",
-    {
-      height: 480,
-      objectFit: "cover",
-      borderRadius: 8,
-    },
-  ) as LayoutComponent;
+  type StyleRecord = Record<string, unknown>;
 
-  const productInfo = createComponentFromProps(
-    componentRegistry,
-    "flex",
+  // 공통 생성 함수
+  const create = (
+    type: ComponentType,
+    props: StyleRecord = {},
+    layout: StyleRecord = {},
+    contentStyle: StyleRecord = {},
+    name?: string,
+  ): LayoutComponent => {
+    return createComponentFromPropAndLayoutAndStyle(
+      componentRegistry,
+      type,
+      props,
+      layout,
+      contentStyle,
+      name,
+    ) as LayoutComponent;
+  };
+
+  const createFlex = (
+    name: string,
+    props: StyleRecord,
+    layout: StyleRecord = {},
+    contentStyle: StyleRecord = {},
+  ): FlexComponent => {
+    return create("flex", props, layout, contentStyle, name) as FlexComponent;
+  };
+
+  const setChildren = <T extends FlexComponent | GridComponent>(
+    parent: T,
+    children: LayoutComponent[],
+  ): T => {
+    parent.children = children.map((component, index) => ({
+      ...component,
+      order: index,
+    }));
+
+    return parent;
+  };
+
+  const detailSection = createFlex(
+    "상품 상세 메인",
     {
       direction: "column",
-      gap: 16,
+      gap: 32,
       justifyContent: "flex-start",
       alignItems: "stretch",
     },
-    "상품 정보",
-  ) as FlexComponent;
+    {
+      width: "100%",
+    },
+    {
+      maxWidth: "1200px",
+      width: "100%",
+      margin: "0 auto",
+      padding: "48px 24px",
+      backgroundColor: "#ffffff",
+    },
+  );
 
-  const productName = createComponentFromProps(
-    componentRegistry,
+  const breadcrumb = create(
+    "heading",
+    {
+      text: "HOME  /  SHOP  /  PRODUCT",
+      fontSize: 13,
+      fontWeight: 500,
+    },
+    {},
+    {
+      color: "#94a3b8",
+      letterSpacing: "1px",
+    },
+    "상품 경로",
+  );
+
+  const productGrid = create(
+    "grid",
+    {
+      columns: 2,
+      gap: 48,
+    },
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      alignItems: "start",
+    },
+    "상품 이미지 및 구매 정보",
+  ) as GridComponent;
+
+  const productImage = create(
+    "productImage",
+    {
+      height: 520,
+      objectFit: "cover",
+      borderRadius: 16,
+    },
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      borderRadius: "16px",
+      overflow: "hidden",
+      backgroundColor: "#f8fafc",
+    },
+    "상품 대표 이미지",
+  );
+
+  const productInfo = createFlex(
+    "상품 구매 정보",
+    {
+      direction: "column",
+      gap: 20,
+      justifyContent: "flex-start",
+      alignItems: "stretch",
+    },
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      padding: "12px 0",
+    },
+  );
+
+  const productBadge = create(
+    "heading",
+    {
+      text: "SEHO STORE COLLECTION",
+      fontSize: 13,
+      fontWeight: 700,
+    },
+    {},
+    {
+      color: "#4f46e5",
+      letterSpacing: "2px",
+    },
+    "상품 컬렉션 라벨",
+  );
+
+  const productName = create(
     "productName",
     {
-      fontSize: 28,
-      fontWeight: 700,
+      fontSize: 32,
+      fontWeight: 800,
     },
-  ) as LayoutComponent;
+    {},
+    {
+      color: "#0f172a",
+      lineHeight: "1.3",
+      letterSpacing: "-1px",
+    },
+    "상품명",
+  );
 
-  const productPrice = createComponentFromProps(
-    componentRegistry,
+  const productPrice = create(
     "productPrice",
     {
-      fontSize: 24,
-      fontWeight: 700,
+      fontSize: 30,
+      fontWeight: 800,
     },
-  ) as LayoutComponent;
+    {},
+    {
+      color: "#111827",
+      paddingBottom: "18px",
+      borderBottom: "1px solid #e5e7eb",
+    },
+    "상품 가격",
+  );
 
-  const productDescription = createComponentFromProps(
-    componentRegistry,
+  const productDescription = create(
     "productDescription",
     {
-      fontSize: 14,
+      fontSize: 15,
     },
-  ) as LayoutComponent;
+    {},
+    {
+      color: "#64748b",
+      lineHeight: "1.9",
+      padding: "4px 0 12px",
+    },
+    "상품 요약 설명",
+  );
 
-  const productVariantSelector = createComponentFromProps(
-    componentRegistry,
+  const optionLabel = create(
+    "heading",
+    {
+      text: "상품 옵션",
+      fontSize: 15,
+      fontWeight: 700,
+    },
+    {},
+    {
+      color: "#334155",
+    },
+    "옵션 제목",
+  );
+
+  const productVariantSelector = create(
     "productVariantSelector",
     {
-      placeholder: "옵션 선택",
+      placeholder: "옵션을 선택해 주세요",
     },
-  ) as LayoutComponent;
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      minHeight: "48px",
+      borderRadius: "10px",
+    },
+    "상품 옵션 선택",
+  );
 
-  const productQuantity = createComponentFromProps(
-    componentRegistry,
+  const productQuantity = create(
     "productQuantity",
     {
-      label: "수량",
+      label: "구매 수량",
     },
-  ) as LayoutComponent;
+    {},
+    {
+      padding: "8px 0",
+    },
+    "상품 수량",
+  );
 
-  const productAddToCart = createComponentFromProps(
-    componentRegistry,
+  const productAddToCart = create(
     "productAddToCart",
     {
-      label: "장바구니 담기",
+      label: "장바구니에 담기",
     },
-  ) as LayoutComponent;
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      minHeight: "54px",
+      backgroundColor: "#4f46e5",
+      color: "#ffffff",
+      borderRadius: "12px",
+      fontSize: "16px",
+      fontWeight: 700,
+    },
+    "장바구니 담기",
+  );
 
-  const cartButton = createComponentFromProps(componentRegistry, "cartButton", {
-    title: "장바구니",
-  }) as LayoutComponent;
+  const cartButton = create(
+    "cartButton",
+    {
+      title: "장바구니 보기",
+    },
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      minHeight: "50px",
+      backgroundColor: "#ffffff",
+      color: "#111827",
+      border: "1px solid #cbd5e1",
+      borderRadius: "12px",
+      fontWeight: 600,
+    },
+    "장바구니 이동",
+  );
 
-  const productReviewList = createComponentFromProps(
-    componentRegistry,
+  const purchaseNotice = create(
+    "heading",
+    {
+      text: "안전한 결제와 편리한 쇼핑을 경험해 보세요.",
+      fontSize: 13,
+      fontWeight: 400,
+    },
+    {},
+    {
+      color: "#94a3b8",
+      textAlign: "center",
+    },
+    "구매 안내 문구",
+  );
+
+  setChildren(productInfo, [
+    productBadge,
+    productName,
+    productPrice,
+    productDescription,
+    optionLabel,
+    productVariantSelector,
+    productQuantity,
+    productAddToCart,
+    cartButton,
+    purchaseNotice,
+  ]);
+
+  setChildren(productGrid, [productImage, productInfo]);
+
+  setChildren(detailSection, [breadcrumb, productGrid]);
+
+  const benefitSection = createFlex(
+    "쇼핑 안내",
+    {
+      direction: "row",
+      gap: 20,
+      justifyContent: "space-between",
+      alignItems: "stretch",
+    },
+    {
+      width: "100%",
+    },
+    {
+      maxWidth: "1200px",
+      width: "100%",
+      margin: "0 auto",
+      padding: "24px",
+      backgroundColor: "#f8fafc",
+      borderRadius: "16px",
+    },
+  );
+
+  const benefitData = [
+    {
+      title: "🚚 배송 안내",
+      description: "배송 정보는 주문 단계에서 확인해 주세요.",
+    },
+    {
+      title: "🔒 안전한 쇼핑",
+      description: "안전하고 편리한 쇼핑을 지원합니다.",
+    },
+    {
+      title: "💬 상품 리뷰",
+      description: "구매 고객의 리뷰를 확인해 보세요.",
+    },
+  ];
+
+  const benefitCards = benefitData.map((benefit) => {
+    const card = createFlex(
+      benefit.title,
+      {
+        direction: "column",
+        gap: 8,
+        justifyContent: "center",
+        alignItems: "flex-start",
+      },
+      {
+        width: "33%",
+      },
+      {
+        padding: "16px",
+      },
+    );
+
+    const title = create(
+      "heading",
+      {
+        text: benefit.title,
+        fontSize: 16,
+        fontWeight: 700,
+      },
+      {},
+      {
+        color: "#0f172a",
+      },
+    );
+
+    const description = create(
+      "heading",
+      {
+        text: benefit.description,
+        fontSize: 13,
+        fontWeight: 400,
+      },
+      {},
+      {
+        color: "#64748b",
+        lineHeight: "1.6",
+      },
+    );
+
+    return setChildren(card, [title, description]);
+  });
+
+  setChildren(benefitSection, benefitCards);
+
+  const descriptionSection = createFlex(
+    "상품 상세 설명 섹션",
+    {
+      direction: "column",
+      gap: 20,
+      justifyContent: "flex-start",
+      alignItems: "stretch",
+    },
+    {
+      width: "100%",
+    },
+    {
+      maxWidth: "1200px",
+      width: "100%",
+      margin: "0 auto",
+      padding: "64px 24px 32px",
+      borderTop: "1px solid #e5e7eb",
+    },
+  );
+
+  const descriptionTitle = create(
+    "heading",
+    {
+      text: "PRODUCT DETAILS",
+      fontSize: 14,
+      fontWeight: 700,
+    },
+    {},
+    {
+      color: "#4f46e5",
+      letterSpacing: "2px",
+    },
+    "상품 상세 라벨",
+  );
+
+  const descriptionHeading = create(
+    "heading",
+    {
+      text: "상품 상세 정보",
+      fontSize: 28,
+      fontWeight: 800,
+    },
+    {},
+    {
+      color: "#0f172a",
+    },
+    "상품 상세 제목",
+  );
+
+  const fullDescription = create(
+    "productDescription",
+    {
+      fontSize: 16,
+    },
+    {
+      width: "100%",
+    },
+    {
+      color: "#475569",
+      lineHeight: "1.9",
+      width: "100%",
+    },
+    "상품 상세 내용",
+  );
+
+  setChildren(descriptionSection, [
+    descriptionTitle,
+    descriptionHeading,
+    fullDescription,
+  ]);
+
+  const reviewSection = createFlex(
+    "고객 리뷰 섹션",
+    {
+      direction: "column",
+      gap: 24,
+      justifyContent: "flex-start",
+      alignItems: "stretch",
+    },
+    {
+      width: "100%",
+    },
+    {
+      maxWidth: "1200px",
+      width: "100%",
+      margin: "0 auto",
+      padding: "64px 24px 80px",
+      borderTop: "1px solid #e5e7eb",
+    },
+  );
+
+  const reviewLabel = create(
+    "heading",
+    {
+      text: "CUSTOMER REVIEWS",
+      fontSize: 14,
+      fontWeight: 700,
+    },
+    {},
+    {
+      color: "#4f46e5",
+      letterSpacing: "2px",
+    },
+    "리뷰 섹션 라벨",
+  );
+
+  const reviewHeading = create(
+    "heading",
+    {
+      text: "고객들의 생생한 후기",
+      fontSize: 28,
+      fontWeight: 800,
+    },
+    {},
+    {
+      color: "#0f172a",
+    },
+    "리뷰 제목",
+  );
+
+  const productReviewList = create(
     "productReviewList",
     {
       title: "상품 리뷰",
       showSummary: true,
       showDate: true,
     },
+    {
+      width: "100%",
+    },
+    {
+      width: "100%",
+      paddingTop: "12px",
+    },
     "상품 리뷰 목록",
-  ) as LayoutComponent;
+  );
 
-  productInfo.children = [
-    productName,
-    productPrice,
-    productDescription,
-    productVariantSelector,
-    productQuantity,
-    productAddToCart,
-    cartButton,
-  ].map((component, index) => ({
-    ...component,
-    order: index,
-  }));
+  setChildren(reviewSection, [reviewLabel, reviewHeading, productReviewList]);
 
-  grid.children = [
-    {
-      ...productImage,
-      order: 0,
-    },
-    {
-      ...productInfo,
-      order: 1,
-    },
+  return [
+    { ...detailSection, order: 0 },
+    { ...benefitSection, order: 1 },
+    { ...descriptionSection, order: 2 },
+    { ...reviewSection, order: 3 },
   ];
-
-  return [grid, productReviewList];
 }
