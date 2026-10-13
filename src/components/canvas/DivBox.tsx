@@ -676,6 +676,7 @@ function DivBox({
             background: "#fff",
             boxShadow: "0 2px 8px rgba(15,23,42,.10)",
             zIndex: 110,
+            fontSize: 14,
           }}
           onDragStart={(event) => {
             event.preventDefault();

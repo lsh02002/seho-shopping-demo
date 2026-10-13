@@ -310,14 +310,12 @@ export function LinkRenderer({
       href={href}
       target={openNewWindow ? "_blank" : undefined}
       rel={openNewWindow ? "noopener noreferrer" : undefined}
-      className="text-black text-decoration-none link-underline link-underline-opacity-0"
+      className="text-decoration-none link-underline link-underline-opacity-0"
       style={{
-        ...component.contentStyle,
         display: "inline-block",
-
         pointerEvents: component.props.disabled ? "none" : "auto",
-
         opacity: component.props.disabled ? 0.5 : 1,
+        ...component.contentStyle,
       }}
     >
       {component.props.title || component.props.value || "링크"}
@@ -1297,9 +1295,7 @@ export function ProductQuantityRenderer({
   component: ComponentOf<"productQuantity">;
 }) {
   const { selectedVariant, quantity, setQuantity } = useProductRuntime();
-
   const { mode } = useStorefrontRuntime();
-
   const maxQuantity = selectedVariant?.availableQuantity ?? 1;
 
   return (
@@ -1436,6 +1432,7 @@ export function MypageTabButtonRenderer({
     textAlign: "left",
     cursor: "pointer",
     transition: "background 0.2s, color 0.2s",
+    ...component.contentStyle,
   };
 
   return (
@@ -1555,10 +1552,7 @@ export function LoginFormRenderer({
             {error}
           </p>
         )}
-        <button
-          type="submit"
-          className="w-100 btn btn-primary"
-        >
+        <button type="submit" className="w-100 btn btn-primary">
           {loading ? "로그인 중..." : submitLabel}
         </button>
       </form>

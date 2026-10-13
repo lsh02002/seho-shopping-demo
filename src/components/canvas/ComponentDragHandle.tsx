@@ -135,6 +135,7 @@ function ComponentDragHandle({
           color 120ms ease,
           box-shadow 120ms ease
         `,
+        fontSize: 14,
       }}
       title="드래그하여 이동"
     >

@@ -34,7 +34,7 @@ function CanvasDropZone({
   onDrop,
   onCreate,
 }: Props) {
-  const [hovered, setHovered] = useState(false);  
+  const [hovered, setHovered] = useState(false);
 
   const isRow = direction === "row";
   const isActive =
@@ -63,7 +63,7 @@ function CanvasDropZone({
     );
   };
 
-  const expanded = draggingIds.length > 0 || isActive;
+  const expanded = !previewMode && (hovered || isActive);
 
   return (
     <div
@@ -116,27 +116,18 @@ function CanvasDropZone({
         flexDirection: isRow ? "column" : "row",
         alignItems: "center",
         justifyContent: "center",
-        minHeight: isRow
-          ? undefined
-          : draggingIds.length > 0 || isActive
-            ? 32
-            : 2,
-        minWidth: isRow
-          ? draggingIds.length > 0 || isActive
-            ? 32
-            : 2
-          : undefined,
-        height: isRow ? undefined : draggingIds.length > 0 || isActive ? 32 : 2,
-        width: isRow
-          ? draggingIds.length > 0 || isActive
-            ? 32
-            : 2
-          : undefined,
+
+        minHeight: isRow ? undefined : expanded ? 32 : 2,
+        minWidth: isRow ? (expanded ? 32 : 2) : undefined,
+        height: isRow ? undefined : expanded ? 32 : 2,
+        width: isRow ? (expanded ? 32 : 2) : undefined,
+
         marginTop: !isRow && expanded ? -14 : 0,
         marginBottom: !isRow && expanded ? 14 : 0,
         marginLeft: isRow && expanded ? -14 : 0,
         marginRight: isRow && expanded ? -14 : 0,
-        flexShrink: 0,        
+
+        flexShrink: 0,
         borderRadius: 6,
         position: "relative",
         background: isActive ? "rgba(13, 110, 253, 0.16)" : "transparent",
@@ -183,7 +174,7 @@ function CanvasDropZone({
           background: "white",
         }}
         onClick={(event) => {
-          event.stopPropagation();          
+          event.stopPropagation();
           onCreate(parentId, index);
         }}
         onPointerDown={(event) => event.stopPropagation()}

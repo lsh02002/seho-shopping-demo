@@ -284,8 +284,6 @@ function LayoutComponentNode({
     component.type === "container" ? component.props.maxWidth : undefined;
 
   const nodeStyle = {
-    ...component.contentStyle,
-
     display: previewMode && !isStateVisible ? "none" : undefined,
 
     position: isAbsolute ? ("absolute" as const) : ("relative" as const),
@@ -331,8 +329,7 @@ function LayoutComponentNode({
       <div
         style={{
           position: "absolute",
-          left: 0,
-          // top: isLayoutContainer(component) ? "-14px" : 0,
+          left: 0,          
           top: 0,
           transform: "translate(-50%, -50%)",
           zIndex: 120,
