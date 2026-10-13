@@ -187,23 +187,36 @@ function ShoppingmallContent({
     return [];
   }
 
-  const handleResetToDefault = () => {
-    const confirmed = window.confirm(
-      "현재 편집 중인 내용을 기본 템플릿으로 초기화하시겠습니까?\n게시 전 변경 사항은 사라집니다.",
-    );
-
-    if (!confirmed) return;
-
+  const handleResetToDefault = useCallback(() => {
     const components = createDefaultPageTemplate(
       componentRegistry,
       storeId,
       pageType,
     );
 
+    if (components === null) {
+      window.alert("현재 페이지 유형은 기본 템플릿을 지원하지 않습니다.");
+      return;
+    }
+
+    const confirmed = window.confirm(
+      "현재 편집 중인 내용을 기본 템플릿으로 초기화하시겠습니까?\n게시 전 변경 사항은 사라집니다.",
+    );
+
+    if (!confirmed) return;
+
     resetHistory(components);
     setSelectedComponentIds([]);
-    setServerSaveStatus("idle" as ServerSaveStatus);
-  };
+    setServerSaveStatus("idle");
+    
+  }, [
+    componentRegistry,
+    storeId,
+    pageType,
+    resetHistory,
+    setSelectedComponentIds,
+    setServerSaveStatus,
+  ]);
 
   useEffect(() => {
     const loadPage = async () => {
