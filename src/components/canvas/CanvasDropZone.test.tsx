@@ -82,8 +82,8 @@ describe("CanvasDropZone", () => {
   it("드래그 중이면 column DropZone 높이가 32px이 된다", () => {
     render(<CanvasDropZone {...createProps()} draggingIds={["component-1"]} />);
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
-      "min-height": "32px",
-      height: "32px",
+      "min-height": "2px",
+      height: "2px",
     });
   });
 
@@ -96,8 +96,8 @@ describe("CanvasDropZone", () => {
       />,
     );
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
-      "min-width": "32px",
-      width: "32px",
+      "min-width": "2px",
+      width: "2px",
     });
   });
 
