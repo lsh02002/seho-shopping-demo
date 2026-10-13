@@ -9,6 +9,7 @@ import type { LayoutComponent } from "../../types/types";
 
 import StorefrontRenderer from "./StorefrontRenderer";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
+import { MypageTabProvider } from "./context/MypageTabProvider";
 
 function StorefrontLoginPage({ config }: { config: EditorConfig }) {
   const { storeId } = useParams<{ storeId: string }>();
@@ -77,7 +78,9 @@ function StorefrontLoginPage({ config }: { config: EditorConfig }) {
 
   return (
     <EditorConfigProvider config={config}>
-      <StorefrontRenderer components={components} />
+      <MypageTabProvider>
+        <StorefrontRenderer components={components} />
+      </MypageTabProvider>
     </EditorConfigProvider>
   );
 }
