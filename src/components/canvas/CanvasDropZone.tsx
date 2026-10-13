@@ -63,7 +63,8 @@ function CanvasDropZone({
     );
   };
 
-  const expanded = !previewMode && (hovered || isActive);
+  const expanded = !previewMode && isActive;
+  const buttonExpanded = !previewMode && (hovered || isActive);
 
   return (
     <div
@@ -157,18 +158,20 @@ function CanvasDropZone({
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          width: isRow ? (hovered || isActive ? 32 : 14) : 32,
-          height: isRow ? 32 : hovered || isActive ? 32 : 14,
-          minWidth: isRow ? (hovered || isActive ? 32 : 14) : 32,
-          minHeight: isRow ? 32 : hovered || isActive ? 32 : 14,
+          width: isRow ? (buttonExpanded ? 32 : 14) : 32,
+          height: isRow ? 32 : buttonExpanded ? 32 : 14,
+          minWidth: isRow ? (buttonExpanded ? 32 : 14) : 32,
+          minHeight: isRow ? 32 : buttonExpanded ? 32 : 14,
           padding: 0,
           border: !previewMode
-            ? `1px solid ${hovered || isActive ? "#3b82f6" : "#cbd5e1"}`
+            ? `1px solid ${buttonExpanded ? "#3b82f6" : "#cbd5e1"}`
             : "1px solid transparent",
           borderRadius: 3,
-          color: hovered || isActive ? "#2563eb" : "#64748b",
+          color: buttonExpanded ? "#2563eb" : "#64748b",
           pointerEvents: draggingIds.length > 0 ? "none" : "auto",
-          transform: hovered || isActive ? "scale(1.08)" : "scale(1)",
+          transform: buttonExpanded ? "scale(1.08)" : "scale(1)",
+          transition:
+            "width 120ms ease, height 120ms ease, transform 120ms ease",
           touchAction: "manipulation",
           zIndex: 10,
           background: "white",
