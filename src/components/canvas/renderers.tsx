@@ -1476,15 +1476,7 @@ export function LoginFormRenderer({
     setLoading(true);
     setError("");
     try {
-      await customerLogin({ storeId: id, email: email.trim(), password }).catch(
-        (error) => {
-          alert(
-            `상태 코드: ${error.response?.status ?? "응답 없음"}\n` +
-              `서버 응답: ${JSON.stringify(error.response?.data ?? null)}\n` +
-              `오류: ${error.message}`,
-          );
-        },
-      );
+      await customerLogin({ storeId: id, email: email.trim(), password });
 
       const from = new URLSearchParams(location.search).get("from");
       const safeFrom =
