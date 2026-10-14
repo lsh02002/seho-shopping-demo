@@ -15,8 +15,7 @@ import { getStorefrontCategories } from "../../../api/category-api";
 
 const styles: Record<string, CSSProperties> = {
   page: {
-    width: "100%",
-    maxWidth: 1440,
+    width: "100%",    
     padding: 24,
     boxSizing: "border-box",
     color: "#172033",

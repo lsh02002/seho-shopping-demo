@@ -12,7 +12,6 @@ import type {
 const styles: Record<string, CSSProperties> = {
   page: {
     width: "100%",
-    maxWidth: 1400,
     margin: "0 auto",
     padding: 28,
     boxSizing: "border-box",

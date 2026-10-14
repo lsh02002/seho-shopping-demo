@@ -75,8 +75,7 @@ const formatDate = (value?: string | null) => {
 
 const styles: Record<string, CSSProperties> = {
   page: {
-    width: "100%",
-    maxWidth: 1400,
+    width: "100%",    
     margin: "0 auto",
     padding: 28,
     boxSizing: "border-box",

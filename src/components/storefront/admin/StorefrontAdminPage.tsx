@@ -27,12 +27,9 @@ export default function StorefrontAdminPage({
   }
 
   return (
-    <div className="d-flex justify-content-center">
+    <div className="w-100 d-flex justify-content-between flex-wrap">
       <aside
         style={{
-          position: "fixed",
-          top: 0,
-          left: 0,
           width: "280px",
           height: "100vh",
           padding: "1rem",
@@ -104,13 +101,7 @@ export default function StorefrontAdminPage({
           </button>
         </div>
       </aside>
-      <main
-        style={{
-          width: "calc(100% - 280px)",
-          maxWidth: "calc(1440px - 280px)",
-          marginLeft: "280px",
-        }}
-      >
+      <main style={{ flex: 1 }}>
         <div className="vh-100">
           {managementTab === "member-management" && (
             <StorefrontAdminMembershipPage />
