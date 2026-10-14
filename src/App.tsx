@@ -107,6 +107,7 @@ import StorefrontMypagePage from "./components/storefront/StorefrontMypagePage";
 import { EditorConfigProvider } from "./context/EditorConfigContext";
 import StorefrontLoginPage from "./components/storefront/StorefrontLoginPage";
 import ShoppingmallHomePage from "./components/pages/ShoppingmallHomePage";
+import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 
 const config = {
   components: {
@@ -3257,57 +3258,60 @@ function App() {
   }, [setIsAdminLogin, setIsCustomerLogin]);
 
   return (
-    <Routes>
-      <Route path="/" element={<ShoppingmallHomePage />} />
-      <Route path="/admin/login" element={<AdminLoginPage />} />
-      <Route
-        path="/store/:storeId/login"
-        element={<StorefrontLoginPage config={config} />}
-      />
-      <Route element={<ProtectedAdminRoute />}>
+    <>
+      <Routes>
+        <Route path="/" element={<ShoppingmallHomePage />} />
+        <Route path="/admin/login" element={<AdminLoginPage />} />
         <Route
-          path="/admin/store/:storeId/storefront"
+          path="/store/:storeId/login"
+          element={<StorefrontLoginPage config={config} />}
+        />
+        <Route element={<ProtectedAdminRoute />}>
+          <Route
+            path="/admin/store/:storeId/storefront"
+            element={
+              <StorefrontAdminPage componentRegistry={config.components} />
+            }
+          />
+          <Route
+            path="/builder/store/:storeId/:pageId/:versionId/pageType/:pageType"
+            element={<ShoppingmallEditor config={config} />}
+          />
+        </Route>
+        <Route
+          path="/admin/store/:storeId/products/new"
+          element={<StorefrontAdminProductCreatePage />}
+        />
+        <Route
+          path="/admin/store/:storeId/products/:productId/edit"
+          element={<StorefrontAdminProductUpdatePage />}
+        />
+        <Route
+          path="/store/:storeId"
           element={
-            <StorefrontAdminPage componentRegistry={config.components} />
+            <EditorConfigProvider config={config}>
+              <StorefrontLayout />
+            </EditorConfigProvider>
           }
-        />
-        <Route
-          path="/builder/store/:storeId/:pageId/:versionId/pageType/:pageType"
-          element={<ShoppingmallEditor config={config} />}
-        />
-      </Route>
-      <Route
-        path="/admin/store/:storeId/products/new"
-        element={<StorefrontAdminProductCreatePage />}
-      />
-      <Route
-        path="/admin/store/:storeId/products/:productId/edit"
-        element={<StorefrontAdminProductUpdatePage />}
-      />
-      <Route
-        path="/store/:storeId"
-        element={
-          <EditorConfigProvider config={config}>
-            <StorefrontLayout />
-          </EditorConfigProvider>
-        }
-      >
-        <Route index element={<StorefrontMainPage config={config} />} />
-        <Route path=":slug" element={<StorefrontPage config={config} />} />
-        <Route
-          path="products/:slug"
-          element={<StorefrontProductDetailPage config={config} />}
-        />
-        <Route path="cart" element={<StorefrontCartPage />} />
-        <Route path="checkout" element={<StorefrontCheckoutPage />} />
-        <Route
-          path="orders/:orderId/complete"
-          element={<StorefrontOrderCompletePage />}
-        />
-        <Route path="reviews" element={<StorefrontReviewPage />} />
-        <Route path="mypage" element={<StorefrontMypagePage />} />
-      </Route>
-    </Routes>
+        >
+          <Route index element={<StorefrontMainPage config={config} />} />
+          <Route path=":slug" element={<StorefrontPage config={config} />} />
+          <Route
+            path="products/:slug"
+            element={<StorefrontProductDetailPage config={config} />}
+          />
+          <Route path="cart" element={<StorefrontCartPage />} />
+          <Route path="checkout" element={<StorefrontCheckoutPage />} />
+          <Route
+            path="orders/:orderId/complete"
+            element={<StorefrontOrderCompletePage />}
+          />
+          <Route path="reviews" element={<StorefrontReviewPage />} />
+          <Route path="mypage" element={<StorefrontMypagePage />} />
+        </Route>
+      </Routes>
+      <BootstrapToastContainer />
+    </>
   );
 }
 

@@ -658,12 +658,6 @@ export function ProductListRenderer({
         if (!cancelled) {
           setProducts(data);
         }
-      } catch (error) {
-        console.error("상품 목록 조회 실패", error);
-
-        if (!cancelled) {
-          setError(true);
-        }
       } finally {
         if (!cancelled) {
           setLoading(false);
@@ -1003,11 +997,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
       setQuantity(1);
       setMessage("장바구니에 담았습니다.");
 
-      try {
-        await refreshCart();
-      } catch (refreshError) {
-        console.error("장바구니 새로고침 실패", refreshError);
-      }
+      await refreshCart();
     } catch (error) {
       console.error("장바구니 추가 실패", error);
       setMessage("장바구니 추가에 실패했습니다.");

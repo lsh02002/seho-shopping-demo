@@ -10,6 +10,21 @@ import {
   saveCustomerTokens,
 } from "../components/editor/utils/customer-token";
 import { API_BASE_URL } from "./base_url";
+import { toast } from "react-toastify";
+
+const DEBUG = false;
+
+type ToastType = "success" | "error" | "info" | "warning";
+
+export const showToast = (
+  message: string,
+  type: ToastType,
+  toastId: string,
+) => {
+  if (!toast.isActive(toastId)) {
+    toast[type](message, { toastId });
+  }
+};
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -61,7 +76,38 @@ api.interceptors.response.use(
     }
     return response;
   },
-  (error) => Promise.reject(error),
+  (error) => {
+    if (error.response?.data?.detailMessage) {
+      const toastId = `api-error-${error.response?.status}`;
+      let type: ToastType = "warning";
+
+      if (error.response?.status === 500) {
+        type = "error";
+      }
+
+      const request = error.response.data.request;
+
+      const requestMessage =
+        request !== null &&
+        request !== undefined &&
+        String(request).trim() !== "" &&
+        !isNaN(Number(request))
+          ? " id: " + request
+          : "";
+
+      showToast(
+        error.response.data.detailMessage + requestMessage,
+        type,
+        toastId,
+      );
+    }
+
+    if (DEBUG) {
+      console.error("⚠️ Axios Error:", error);
+    }
+
+    return Promise.reject(error);
+  },
 );
 
 export async function request<T>(
