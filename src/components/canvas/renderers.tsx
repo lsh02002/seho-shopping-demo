@@ -1445,7 +1445,6 @@ export function LoginFormRenderer({
 }) {
   const { storeId } = useParams<{ storeId: string }>();
   const location = useLocation();
-  const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [loading, setLoading] = useState(false);
@@ -1476,7 +1475,7 @@ export function LoginFormRenderer({
         !from.startsWith("/\\")
           ? from
           : null;
-      navigate(safeFrom ?? `/store/${id}`, { replace: true });
+      window.location.replace(safeFrom ?? "/store/" + id);
     } catch (err) {
       console.error("고객 로그인 실패", err);
       setError("이메일 또는 비밀번호를 확인해주세요.");
