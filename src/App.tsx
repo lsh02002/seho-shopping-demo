@@ -58,6 +58,7 @@ import ProductReviewListRenderer, {
   ProductImageRenderer,
   MypageTabButtonRenderer,
   LoginFormRenderer,
+  CustomerLogoutButtonRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -3231,6 +3232,75 @@ const config = {
         component.type === "loginForm"
           ? createElement(LoginFormRenderer, { component })
           : null,
+
+      exportHtml: () => "",
+    },
+    customerLogoutButton: {
+      label: "로그아웃 버튼",
+      description: "스토어에서 로그아웃하는 버튼입니다.",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+      }),
+
+      fields: {
+        title: {
+          label: "버튼 텍스트",
+          type: "text",
+        },
+      },
+
+      defaultProps: {
+        title: "로그아웃",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "로그아웃 버튼",
+        type: "customerLogoutButton",
+        order: 0,
+        props,
+        layout: {
+          x: 0,
+          y: 0,
+          w: 160,
+          h: 48,
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "customerLogoutButton") {
+          return null;
+        }
+
+        return createElement(CustomerLogoutButtonRenderer, {
+          component,
+        });
+      },
+
+      getSearchText: (component) => {
+        if (component.type !== "customerLogoutButton") {
+          return "";
+        }
+
+        return [component.props.title].filter(Boolean).join(" ");
+      },
+
+      getDisplayName: (component) => {
+        if (component.type !== "customerLogoutButton") {
+          return "";
+        }
+
+        return component.props.title?.trim() || component.name?.trim();
+      },
 
       exportHtml: () => "",
     },

@@ -32,6 +32,7 @@ import { useLogin } from "../../context/usehooks.ts";
 import { useMypageTab } from "../storefront/context/useMypageTab.ts";
 import { getStorefrontProducts } from "../../api/product-api.ts";
 import { customerLogin } from "../../api/customer-auth-api.ts";
+import { clearCustomerTokens } from "../editor/utils/customer-token.ts";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -1547,5 +1548,45 @@ export function LoginFormRenderer({
         </button>
       </form>
     </section>
+  );
+}
+
+export function CustomerLogoutButtonRenderer({
+  component,
+}: {
+  component: ComponentOf<"customerLogoutButton">;
+}) {
+  const navigate = useNavigate();
+
+  const { storeId, mode } = useStorefrontRuntime();
+
+  const handleClick = () => {
+    if (mode === "builder") {
+      return;
+    }
+
+    if (!window.confirm("로그아웃 하시겠습니까?")) {
+      return;
+    }
+
+    clearCustomerTokens();
+
+    navigate(`/store/${storeId}`);
+  };
+
+  return (
+    <button
+      type="button"
+      onClick={handleClick}
+      className="btn btn-outline-primary btn-sm"
+      style={{
+        width: "100%",
+        height: "100%",
+        cursor: mode === "builder" ? "default" : "pointer",
+        ...component.contentStyle,
+      }}
+    >
+      {component.props.title}
+    </button>
   );
 }
