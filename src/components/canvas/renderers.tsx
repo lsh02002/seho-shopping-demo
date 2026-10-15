@@ -657,7 +657,7 @@ export function ProductListRenderer({
         );
 
         if (!cancelled) {
-          setProducts(data.slice(0, 4));
+          setProducts(data);
         }
       } finally {
         if (!cancelled) {
@@ -671,7 +671,7 @@ export function ProductListRenderer({
     return () => {
       cancelled = true;
     };
-  }, [storeId, limit, showSoldOut, sort, categoryId, products]);
+  }, [storeId, limit, showSoldOut, sort, categoryId]);
 
   if (loading) {
     return <div>상품을 불러오는 중입니다.</div>;
@@ -708,7 +708,7 @@ export function ProductListRenderer({
             gap: responsiveGap,
           }}
         >
-          {products.map((product) => (
+          {products.slice(0, 4).map((product) => (
             <ProductRuntimeProvider key={product.productId} product={product}>
               <article
                 style={{
