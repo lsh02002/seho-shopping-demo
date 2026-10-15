@@ -1556,8 +1556,6 @@ export function CustomerLoginLogoutButtonRenderer({
 }: {
   component: ComponentOf<"customerLoginLogoutButton">;
 }) {
-  const navigate = useNavigate();
-
   const { storeId, mode } = useStorefrontRuntime();
   const { isCustomerLogin, setIsCustomerLogin } = useLogin();
 
@@ -1570,13 +1568,13 @@ export function CustomerLoginLogoutButtonRenderer({
       if (!window.confirm("로그아웃 하시겠습니까?")) {
         clearCustomerTokens();
         setIsCustomerLogin(false);
-        navigate(`/store/${storeId}`);
 
+        window.location.replace("/store/" + storeId);
         return;
       }
     }
     if (!isCustomerLogin) {
-      navigate(`/store/${storeId}/login`);
+      window.location.replace("/store/" + storeId + "/login");
       return;
     }
   };
