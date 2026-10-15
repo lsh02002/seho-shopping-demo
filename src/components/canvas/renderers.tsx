@@ -1568,7 +1568,7 @@ export function CustomerLoginLogoutButtonRenderer({
         clearCustomerTokens();
         setIsCustomerLogin(false);
 
-        window.location.replace("/store/" + storeId);
+        window.location.reload();
         return;
       }
     }
