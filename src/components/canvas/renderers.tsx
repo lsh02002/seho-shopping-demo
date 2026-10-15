@@ -657,7 +657,7 @@ export function ProductListRenderer({
         );
 
         if (!cancelled) {
-          setProducts(data);
+          setProducts(data.slice(0, 4));
         }
       } finally {
         if (!cancelled) {
