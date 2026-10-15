@@ -1557,6 +1557,7 @@ export function CustomerLoginLogoutButtonRenderer({
 }) {
   const { storeId, mode } = useStorefrontRuntime();
   const { isCustomerLogin, setIsCustomerLogin } = useLogin();
+  const { setCart } = useCartRuntime();
 
   const handleClick = () => {
     if (mode === "builder") {
@@ -1567,6 +1568,7 @@ export function CustomerLoginLogoutButtonRenderer({
       if (window.confirm("로그아웃 하시겠습니까?")) {
         clearCustomerTokens();
         setIsCustomerLogin(false);
+        setCart(null);
         return;
       }
     }
