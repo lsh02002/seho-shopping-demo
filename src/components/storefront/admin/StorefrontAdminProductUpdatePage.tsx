@@ -413,6 +413,7 @@ const StorefrontAdminProductUpdatePage = () => {
       };
 
       await updateAdminProduct<StorefrontProduct>(
+        parsedStoreId,
         parsedProductId,
         request,
         images.map((image) => image.file),

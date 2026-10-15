@@ -16,6 +16,7 @@ export async function getAdminProduct<T>(
 }
 
 export async function createAdminProduct<T>(
+  storeId: number,
   request: unknown,
   files: File[] = [],
 ): Promise<T> {
@@ -30,12 +31,13 @@ export async function createAdminProduct<T>(
     formData.append("files", file);
   });
 
-  const response = await api.post<T>("/products", formData);
+  const response = await api.post<T>(`/admin/stores/${storeId}/products`, formData);
 
   return response.data;
 }
 
 export async function updateAdminProduct<T>(
+  storeId: number,
   productId: number,
   request: unknown,
   files: File[] = [],
@@ -51,7 +53,7 @@ export async function updateAdminProduct<T>(
     formData.append("files", file);
   });
 
-  const response = await api.put<T>(`/products/${productId}`, formData);
+  const response = await api.put<T>(`/admin/stores/${storeId}/products/${productId}`, formData);
 
   return response.data;
 }
@@ -60,7 +62,5 @@ export async function deleteAdminProduct(
   storeId: number,
   productId: number,
 ): Promise<void> {
-  await api.delete(`/products/${productId}`, {
-    params: { storeId },
-  });
+  await api.delete(`/admin/stores/${storeId}/products/${productId}`);
 }
