@@ -1551,27 +1551,34 @@ export function LoginFormRenderer({
   );
 }
 
-export function CustomerLogoutButtonRenderer({
+export function CustomerLoginLogoutButtonRenderer({
   component,
 }: {
-  component: ComponentOf<"customerLogoutButton">;
+  component: ComponentOf<"customerLoginLogoutButton">;
 }) {
   const navigate = useNavigate();
 
   const { storeId, mode } = useStorefrontRuntime();
+  const { isCustomerLogin, setIsCustomerLogin } = useLogin();
 
   const handleClick = () => {
     if (mode === "builder") {
       return;
     }
 
-    if (!window.confirm("로그아웃 하시겠습니까?")) {
+    if (isCustomerLogin) {
+      if (!window.confirm("로그아웃 하시겠습니까?")) {
+        clearCustomerTokens();
+        setIsCustomerLogin(false);
+        navigate(`/store/${storeId}`);
+
+        return;
+      }
+    }
+    if (!isCustomerLogin) {
+      navigate(`/store/${storeId}/login`);
       return;
     }
-
-    clearCustomerTokens();
-
-    navigate(`/store/${storeId}`);
   };
 
   return (
@@ -1586,7 +1593,7 @@ export function CustomerLogoutButtonRenderer({
         ...component.contentStyle,
       }}
     >
-      {component.props.title}
+      {isCustomerLogin ? "로그아웃" : "로그인"}
     </button>
   );
 }

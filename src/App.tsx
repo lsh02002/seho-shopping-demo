@@ -58,7 +58,7 @@ import ProductReviewListRenderer, {
   ProductImageRenderer,
   MypageTabButtonRenderer,
   LoginFormRenderer,
-  CustomerLogoutButtonRenderer,
+  CustomerLoginLogoutButtonRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -3235,9 +3235,9 @@ const config = {
 
       exportHtml: () => "",
     },
-    customerLogoutButton: {
-      label: "로그아웃 버튼",
-      description: "스토어에서 로그아웃하는 버튼입니다.",
+    customerLoginLogoutButton: {
+      label: "로그인/로그아웃 버튼",
+      description: "스토어에서 로그인 및 로그아웃하는 버튼입니다.",
       icon: Box,
       supportsDisabled: false,
 
@@ -3253,13 +3253,13 @@ const config = {
       },
 
       defaultProps: {
-        title: "로그아웃",
+        title: "로그인/로그아웃",
       },
 
       createComponent: (id, props) => ({
         id,
-        name: "로그아웃 버튼",
-        type: "customerLogoutButton",
+        name: "로그인/로그아웃 버튼",
+        type: "customerLoginLogoutButton",
         order: 0,
         props,
         layout: {
@@ -3277,17 +3277,17 @@ const config = {
         }),
 
       canvas: (component) => {
-        if (component.type !== "customerLogoutButton") {
+        if (component.type !== "customerLoginLogoutButton") {
           return null;
         }
 
-        return createElement(CustomerLogoutButtonRenderer, {
+        return createElement(CustomerLoginLogoutButtonRenderer, {
           component,
         });
       },
 
       getSearchText: (component) => {
-        if (component.type !== "customerLogoutButton") {
+        if (component.type !== "customerLoginLogoutButton") {
           return "";
         }
 
@@ -3295,11 +3295,11 @@ const config = {
       },
 
       getDisplayName: (component) => {
-        if (component.type !== "customerLogoutButton") {
+        if (component.type !== "customerLoginLogoutButton") {
           return "";
         }
 
-        return component.props.title?.trim() || component.name?.trim();
+        return component.props.title?.trim() || component.name?.trim() || "로그인/로그아웃 버튼";
       },
 
       exportHtml: () => "",

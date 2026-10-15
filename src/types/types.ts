@@ -572,8 +572,8 @@ export interface LoginFormComponent extends BaseComponent {
   };
 }
 
-export interface CustomerLogoutButtonComponent extends BaseComponent {
-  type: "customerLogoutButton";
+export interface CustomerLoginLogoutButtonComponent extends BaseComponent {
+  type: "customerLoginLogoutButton";
   props: {
     title: string;
   };
@@ -616,7 +616,7 @@ export type LayoutComponent =
   | ProductReviewListComponent
   | MypageTabButtonComponent
   | LoginFormComponent
-  | CustomerLogoutButtonComponent;
+  | CustomerLoginLogoutButtonComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
