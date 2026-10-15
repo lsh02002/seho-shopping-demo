@@ -15,7 +15,6 @@ export function createDefaultLoginTemplate(
   componentRegistry: ComponentRegistry,
   storeId: number,
 ): LayoutComponent[] {
-
   const create = (
     type: ComponentType,
     props: StyleRecord = {},
@@ -68,13 +67,13 @@ export function createDefaultLoginTemplate(
   const header = createFlex(
     "로그인 헤더",
     "row",
-    24,
+    20,
     { width: "100%" },
     {
       width: "100%",
-      padding: "22px 40px",
+      padding: "20px 32px",
       backgroundColor: "#ffffff",
-      borderBottom: "1px solid #e5e7eb",
+      borderBottom: "1px solid #eeeeee",
     },
     {
       justifyContent: "space-between",
@@ -93,11 +92,11 @@ export function createDefaultLoginTemplate(
     },
     {},
     {
-      fontSize: "24px",
+      fontSize: "21px",
       fontWeight: 800,
-      color: "#111827",
+      color: "#111111",
       textDecoration: "none",
-      letterSpacing: "-0.8px",
+      letterSpacing: "-0.7px",
     },
     "스토어 로고",
   );
@@ -105,7 +104,7 @@ export function createDefaultLoginTemplate(
   const homeLink = create(
     "link",
     {
-      title: "쇼핑몰로 돌아가기 →",
+      title: "쇼핑 계속하기 →",
       linkType: "url",
       value: `/store/${storeId}`,
       newWindow: false,
@@ -113,9 +112,9 @@ export function createDefaultLoginTemplate(
     },
     {},
     {
-      color: "#64748b",
-      fontSize: "14px",
-      fontWeight: 600,
+      color: "#666666",
+      fontSize: "13px",
+      fontWeight: 500,
       textDecoration: "none",
     },
     "쇼핑몰 이동",
@@ -124,15 +123,13 @@ export function createDefaultLoginTemplate(
   const loginSection = createFlex(
     "로그인 메인 영역",
     "column",
-    24,
+    20,
+    { width: "100%" },
     {
       width: "100%",
-    },
-    {
-      width: "100%",
-      minHeight: "680px",
-      padding: "80px 24px",
-      backgroundColor: "#f5f7ff",
+      minHeight: "600px",
+      padding: "64px 20px",
+      backgroundColor: "#fafafa",
     },
     {
       justifyContent: "center",
@@ -143,18 +140,15 @@ export function createDefaultLoginTemplate(
   const loginCard = createFlex(
     "로그인 카드",
     "column",
-    20,
-    {
-      width: "460px",
-    },
+    16,
+    { width: "420px" },
     {
       width: "100%",
-      maxWidth: "460px",
-      padding: "44px 40px",
+      maxWidth: "420px",
+      padding: "36px 32px",
       backgroundColor: "#ffffff",
-      borderRadius: "20px",
-      border: "1px solid #e5e7eb",
-      boxShadow: "0 20px 50px rgba(79,70,229,0.08)",
+      borderRadius: "12px",
+      border: "1px solid #eaeaea",
     },
     {
       justifyContent: "flex-start",
@@ -165,14 +159,15 @@ export function createDefaultLoginTemplate(
   const loginBadge = create(
     "heading",
     {
-      text: "WELCOME BACK",
-      fontSize: 13,
-      fontWeight: 700,
+      text: "MEMBER LOGIN",
+      level: 6,
     },
     {},
     {
-      color: "#4f46e5",
-      letterSpacing: "2px",
+      fontSize: "11px",
+      fontWeight: 700,
+      color: "#777777",
+      letterSpacing: "1.8px",
       textAlign: "center",
     },
     "로그인 상단 라벨",
@@ -181,16 +176,17 @@ export function createDefaultLoginTemplate(
   const loginTitle = create(
     "heading",
     {
-      text: "다시 만나서 반가워요!",
-      fontSize: 30,
-      fontWeight: 800,
+      text: "로그인",
+      level: 2,
     },
     {},
     {
-      color: "#0f172a",
+      fontSize: "28px",
+      fontWeight: 700,
+      color: "#111111",
       textAlign: "center",
       letterSpacing: "-1px",
-      lineHeight: "1.4",
+      lineHeight: "1.35",
     },
     "로그인 제목",
   );
@@ -199,15 +195,16 @@ export function createDefaultLoginTemplate(
     "heading",
     {
       text: "로그인하고 다양한 상품과 혜택을 만나보세요.",
-      fontSize: 14,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
-      color: "#64748b",
+      fontSize: "13px",
+      fontWeight: 400,
+      color: "#777777",
       textAlign: "center",
-      lineHeight: "1.8",
-      marginBottom: "12px",
+      lineHeight: "1.7",
+      marginBottom: "8px",
     },
     "로그인 안내",
   );
@@ -220,11 +217,14 @@ export function createDefaultLoginTemplate(
       passwordLabel: "비밀번호",
       submitLabel: "로그인",
     },
+    { width: "100%" },
     {
       width: "100%",
-    },
-    {
-      width: "100%",
+      maxWidth: "100%",
+      padding: "0",
+      backgroundColor: "transparent",
+      borderRadius: "0",
+      boxShadow: "none",
     },
     "고객 로그인 폼",
   );
@@ -233,14 +233,15 @@ export function createDefaultLoginTemplate(
     "heading",
     {
       text: "아직 회원이 아니신가요?",
-      fontSize: 14,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
-      color: "#64748b",
+      fontSize: "13px",
+      fontWeight: 400,
+      color: "#777777",
       textAlign: "center",
-      marginTop: "12px",
+      marginTop: "10px",
     },
     "회원가입 안내",
   );
@@ -248,7 +249,7 @@ export function createDefaultLoginTemplate(
   const signupLink = create(
     "link",
     {
-      title: "회원가입하고 쇼핑 시작하기 →",
+      title: "회원가입",
       linkType: "url",
       value: `/store/${storeId}/signup`,
       newWindow: false,
@@ -259,12 +260,12 @@ export function createDefaultLoginTemplate(
       display: "block",
       width: "100%",
       padding: "13px 18px",
-      color: "#4f46e5",
-      backgroundColor: "#eef2ff",
-      border: "1px solid #c7d2fe",
-      borderRadius: "10px",
+      color: "#111111",
+      backgroundColor: "#ffffff",
+      border: "1px solid #cccccc",
+      borderRadius: "6px",
       fontSize: "14px",
-      fontWeight: 700,
+      fontWeight: 600,
       textAlign: "center",
       textDecoration: "none",
     },
@@ -275,12 +276,13 @@ export function createDefaultLoginTemplate(
     "heading",
     {
       text: "안전한 쇼핑을 위해 계정 정보를 보호해 주세요.",
-      fontSize: 12,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
-      color: "#94a3b8",
+      fontSize: "11px",
+      fontWeight: 400,
+      color: "#999999",
       textAlign: "center",
       marginTop: "8px",
       lineHeight: "1.6",
@@ -291,13 +293,13 @@ export function createDefaultLoginTemplate(
   const footer = createFlex(
     "로그인 푸터",
     "column",
-    12,
+    10,
     { width: "100%" },
     {
       width: "100%",
-      padding: "32px 24px",
+      padding: "28px 20px",
       backgroundColor: "#ffffff",
-      borderTop: "1px solid #e5e7eb",
+      borderTop: "1px solid #eeeeee",
     },
     {
       justifyContent: "center",
@@ -309,12 +311,13 @@ export function createDefaultLoginTemplate(
     "heading",
     {
       text: "© SEHO STORE. All rights reserved.",
-      fontSize: 13,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
-      color: "#94a3b8",
+      fontSize: "12px",
+      fontWeight: 400,
+      color: "#999999",
       textAlign: "center",
     },
     "푸터 문구",

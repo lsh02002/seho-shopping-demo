@@ -81,11 +81,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "HOME  /  SHOP  /  PRODUCT",
-      fontSize: 13,
-      fontWeight: 500,
+      level: 6,
     },
     {},
     {
+      fontSize: "13px",
+      fontWeight: 500,
       color: "#94a3b8",
       letterSpacing: "1px",
     },
@@ -148,11 +149,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "SEHO STORE COLLECTION",
-      fontSize: 13,
-      fontWeight: 700,
+      level: 6,
     },
     {},
     {
+      fontSize: "13px",
+      fontWeight: 700,
       color: "#4f46e5",
       letterSpacing: "2px",
     },
@@ -207,11 +209,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "상품 옵션",
-      fontSize: 15,
-      fontWeight: 700,
+      level: 5,
     },
     {},
     {
+      fontSize: "15px",
+      fontWeight: 700,
       color: "#334155",
     },
     "옵션 제목",
@@ -289,11 +292,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "안전한 결제와 편리한 쇼핑을 경험해 보세요.",
-      fontSize: 13,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
+      fontSize: "13px",
+      fontWeight: 400,
       color: "#94a3b8",
       textAlign: "center",
     },
@@ -374,11 +378,12 @@ export function createDefaultProductDetailTemplate(
       "heading",
       {
         text: benefit.title,
-        fontSize: 16,
-        fontWeight: 700,
+        level: 5,
       },
       {},
       {
+        fontSize: "16px",
+        fontWeight: 700,
         color: "#0f172a",
       },
     );
@@ -387,11 +392,12 @@ export function createDefaultProductDetailTemplate(
       "heading",
       {
         text: benefit.description,
-        fontSize: 13,
-        fontWeight: 400,
+        level: 6,
       },
       {},
       {
+        fontSize: "13px",
+        fontWeight: 400,
         color: "#64748b",
         lineHeight: "1.6",
       },
@@ -426,11 +432,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "PRODUCT DETAILS",
-      fontSize: 14,
-      fontWeight: 700,
+      level: 6,
     },
     {},
     {
+      fontSize: "14px",
+      fontWeight: 700,
       color: "#4f46e5",
       letterSpacing: "2px",
     },
@@ -441,11 +448,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "상품 상세 정보",
-      fontSize: 28,
-      fontWeight: 800,
+      level: 2,
     },
     {},
     {
+      fontSize: "28px",
+      fontWeight: 800,
       color: "#0f172a",
     },
     "상품 상세 제목",
@@ -497,11 +505,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "CUSTOMER REVIEWS",
-      fontSize: 14,
-      fontWeight: 700,
+      level: 6,
     },
     {},
     {
+      fontSize: "14px",
+      fontWeight: 700,
       color: "#4f46e5",
       letterSpacing: "2px",
     },
@@ -512,11 +521,12 @@ export function createDefaultProductDetailTemplate(
     "heading",
     {
       text: "고객들의 생생한 후기",
-      fontSize: 28,
-      fontWeight: 800,
+      level: 2,
     },
     {},
     {
+      fontSize: "28px",
+      fontWeight: 800,
       color: "#0f172a",
     },
     "리뷰 제목",

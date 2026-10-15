@@ -59,16 +59,16 @@ export function createDefaultHomeTemplate(
   const header = createFlex(
     "Header",
     "row",
-    24,
+    20,
     {
       x: 0,
       y: 0,
       w: 1200,
-      h: 88,
+      h: 72,
     },
     {
       backgroundColor: "#ffffff",
-      padding: "20px 40px",
+      padding: "16px 32px",
       borderBottom: "1px solid #e5e7eb",
       width: "100%",
     },
@@ -95,7 +95,7 @@ export function createDefaultHomeTemplate(
     },
     {
       color: "#111827",
-      fontSize: "24px",
+      fontSize: "22px",
       fontWeight: 800,
       textDecoration: "none",
       letterSpacing: "-0.8px",
@@ -137,7 +137,7 @@ export function createDefaultHomeTemplate(
     },
     {
       color: "#374151",
-      fontSize: "15px",
+      fontSize: "14px",
       fontWeight: 600,
       textDecoration: "none",
     },
@@ -158,8 +158,8 @@ export function createDefaultHomeTemplate(
     {
       backgroundColor: "#111827",
       color: "#ffffff",
-      borderRadius: "10px",
-      padding: "10px 18px",
+      borderRadius: "6px",
+      padding: "10px 16px",
       fontWeight: 600,
     },
     "장바구니 버튼",
@@ -177,14 +177,14 @@ export function createDefaultHomeTemplate(
       x: 0,
       y: 0,
       w: 1200,
-      h: 500,
+      h: 420,
     },
     {
-      backgroundColor: "#f1f5f9",
-      padding: "100px 40px",
+      backgroundColor: "#f5f5f4",
+      padding: "80px 32px",
       borderRadius: "0px",
       width: "100%",
-      minHeight: "500px",
+      minHeight: "420px",
     },
     {
       justifyContent: "center",
@@ -196,8 +196,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "NEW SEASON COLLECTION",
-      fontSize: 14,
-      fontWeight: 700,
+      level: 6,
     },
     {
       x: 0,
@@ -206,9 +205,11 @@ export function createDefaultHomeTemplate(
       h: 28,
     },
     {
-      color: "#6366f1",
+      color: "#555555",
       textAlign: "center",
-      letterSpacing: "3px",
+      letterSpacing: "1.5px",
+      fontSize: "12px",
+      fontWeight: 700,
     },
     "히어로 배지",
   );
@@ -217,8 +218,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "일상을 더 특별하게",
-      fontSize: 52,
-      fontWeight: 800,
+      level: 1,
     },
     {
       x: 0,
@@ -230,7 +230,9 @@ export function createDefaultHomeTemplate(
       color: "#0f172a",
       textAlign: "center",
       lineHeight: "1.2",
-      letterSpacing: "-2px",
+      letterSpacing: "-1.5px",
+      fontSize: "42px",
+      fontWeight: 800,
     },
     "히어로 타이틀",
   );
@@ -239,8 +241,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "당신의 취향을 완성하는 특별한 상품을 만나보세요.",
-      fontSize: 19,
-      fontWeight: 400,
+      level: 5,
     },
     {
       x: 0,
@@ -249,9 +250,11 @@ export function createDefaultHomeTemplate(
       h: 40,
     },
     {
-      color: "#64748b",
+      color: "#777777",
       textAlign: "center",
       lineHeight: "1.8",
+      fontSize: "14px",
+      fontWeight: 400,
     },
     "히어로 설명",
   );
@@ -272,12 +275,12 @@ export function createDefaultHomeTemplate(
       h: 54,
     },
     {
-      backgroundColor: "#4f46e5",
+      backgroundColor: "#111111",
       color: "#ffffff",
-      borderRadius: "12px",
-      padding: "16px 28px",
+      borderRadius: "4px",
+      padding: "13px 24px",
       fontWeight: 700,
-      fontSize: "16px",
+      fontSize: "14px",
       textDecoration: "none",
       textAlign: "center",
     },
@@ -294,11 +297,11 @@ export function createDefaultHomeTemplate(
       x: 0,
       y: 0,
       w: 1200,
-      h: 180,
+      h: 144,
     },
     {
       backgroundColor: "#ffffff",
-      padding: "48px 40px",
+      padding: "28px 32px",
       width: "100%",
     },
     {
@@ -331,13 +334,13 @@ export function createDefaultHomeTemplate(
         x: 0,
         y: 0,
         w: 350,
-        h: 130,
+        h: 108,
       },
       {
-        backgroundColor: "#f8fafc",
-        padding: "24px",
-        borderRadius: "16px",
-        border: "1px solid #e2e8f0",
+        backgroundColor: "#fafafa",
+        padding: "20px",
+        borderRadius: "6px",
+        border: "1px solid #eeeeee",
       },
     );
 
@@ -345,8 +348,7 @@ export function createDefaultHomeTemplate(
       "heading",
       {
         text: benefit.title,
-        fontSize: 19,
-        fontWeight: 700,
+        level: 4,
       },
       {
         x: 0,
@@ -356,6 +358,8 @@ export function createDefaultHomeTemplate(
       },
       {
         color: "#0f172a",
+        fontSize: "16px",
+        fontWeight: 600,
       },
     );
 
@@ -363,8 +367,7 @@ export function createDefaultHomeTemplate(
       "heading",
       {
         text: benefit.description,
-        fontSize: 14,
-        fontWeight: 400,
+        level: 6,
       },
       {
         x: 0,
@@ -373,7 +376,9 @@ export function createDefaultHomeTemplate(
         h: 25,
       },
       {
-        color: "#64748b",
+        color: "#777777",
+        fontSize: "13px",
+        fontWeight: 400,
       },
     );
 
@@ -385,16 +390,16 @@ export function createDefaultHomeTemplate(
   const productSection = createFlex(
     "추천 상품 섹션",
     "column",
-    28,
+    20,
     {
       x: 0,
       y: 0,
       w: 1200,
-      h: 700,
+      h: 650,
     },
     {
       backgroundColor: "#ffffff",
-      padding: "80px 40px",
+      padding: "64px 32px",
       width: "100%",
     },
   );
@@ -403,8 +408,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "CURATED FOR YOU",
-      fontSize: 14,
-      fontWeight: 700,
+      level: 6,
     },
     {
       x: 0,
@@ -413,8 +417,10 @@ export function createDefaultHomeTemplate(
       h: 24,
     },
     {
-      color: "#6366f1",
+      color: "#555555",
       letterSpacing: "2px",
+      fontSize: "12px",
+      fontWeight: 700,
     },
     "상품 섹션 라벨",
   );
@@ -423,8 +429,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "지금 주목해야 할 상품",
-      fontSize: 34,
-      fontWeight: 800,
+      level: 2,
     },
     {
       x: 0,
@@ -435,6 +440,8 @@ export function createDefaultHomeTemplate(
     {
       color: "#0f172a",
       letterSpacing: "-1px",
+      fontSize: "28px",
+      fontWeight: 800,
     },
     "추천 상품 제목",
   );
@@ -443,8 +450,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "엄선된 상품들을 지금 바로 확인해 보세요.",
-      fontSize: 16,
-      fontWeight: 400,
+      level: 5,
     },
     {
       x: 0,
@@ -453,7 +459,9 @@ export function createDefaultHomeTemplate(
       h: 30,
     },
     {
-      color: "#64748b",
+      color: "#777777",
+      fontSize: "14px",
+      fontWeight: 400,
     },
     "추천 상품 설명",
   );
@@ -469,7 +477,7 @@ export function createDefaultHomeTemplate(
     },
     {
       width: "100%",
-      marginTop: "12px",
+      marginTop: "16px",
     },
     "추천 상품 목록",
   );
@@ -489,11 +497,11 @@ export function createDefaultHomeTemplate(
       x: 0,
       y: 0,
       w: 1200,
-      h: 340,
+      h: 280,
     },
     {
       backgroundColor: "#111827",
-      padding: "72px 40px",
+      padding: "56px 32px",
       width: "100%",
     },
     {
@@ -506,8 +514,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "OUR STORY",
-      fontSize: 14,
-      fontWeight: 700,
+      level: 6,
     },
     {
       x: 0,
@@ -518,7 +525,9 @@ export function createDefaultHomeTemplate(
     {
       color: "#a5b4fc",
       textAlign: "center",
-      letterSpacing: "3px",
+      letterSpacing: "1.5px",
+      fontSize: "12px",
+      fontWeight: 700,
     },
   );
 
@@ -526,8 +535,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "좋은 상품이 만드는 좋은 일상",
-      fontSize: 32,
-      fontWeight: 800,
+      level: 2,
     },
     {
       x: 0,
@@ -538,6 +546,8 @@ export function createDefaultHomeTemplate(
     {
       color: "#ffffff",
       textAlign: "center",
+      fontSize: "27px",
+      fontWeight: 800,
     },
   );
 
@@ -545,8 +555,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "우리의 쇼핑몰은 고객의 일상에 작은 즐거움을 더하고자 합니다.",
-      fontSize: 16,
-      fontWeight: 400,
+      level: 5,
     },
     {
       x: 0,
@@ -557,6 +566,8 @@ export function createDefaultHomeTemplate(
     {
       color: "#cbd5e1",
       textAlign: "center",
+      fontSize: "14px",
+      fontWeight: 400,
     },
   );
 
@@ -570,11 +581,11 @@ export function createDefaultHomeTemplate(
       x: 0,
       y: 0,
       w: 1200,
-      h: 130,
+      h: 120,
     },
     {
       backgroundColor: "#ffffff",
-      padding: "40px",
+      padding: "32px",
       borderTop: "1px solid #e5e7eb",
       width: "100%",
     },
@@ -588,8 +599,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "SEHO STORE",
-      fontSize: 20,
-      fontWeight: 800,
+      level: 4,
     },
     {
       x: 0,
@@ -600,6 +610,8 @@ export function createDefaultHomeTemplate(
     {
       color: "#111827",
       textAlign: "center",
+      fontSize: "18px",
+      fontWeight: 800,
     },
   );
 
@@ -607,8 +619,7 @@ export function createDefaultHomeTemplate(
     "heading",
     {
       text: "© MY STORE. All rights reserved.",
-      fontSize: 13,
-      fontWeight: 400,
+      level: 6,
     },
     {
       x: 0,
@@ -619,6 +630,8 @@ export function createDefaultHomeTemplate(
     {
       color: "#94a3b8",
       textAlign: "center",
+      fontSize: "13px",
+      fontWeight: 400,
     },
   );
 

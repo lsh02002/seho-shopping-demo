@@ -170,11 +170,12 @@ export function createDefaultMypageTemplate(
     "heading",
     {
       text: "MY ACCOUNT",
-      fontSize: 13,
-      fontWeight: 700,
+      level: 6,
     },
     {},
     {
+      fontSize: "13px",
+      fontWeight: 700,
       color: "#4f46e5",
       letterSpacing: "2px",
     },
@@ -185,11 +186,12 @@ export function createDefaultMypageTemplate(
     "heading",
     {
       text: "마이페이지",
-      fontSize: 36,
-      fontWeight: 800,
+      level: 1,
     },
     {},
     {
+      fontSize: "36px",
+      fontWeight: 800,
       color: "#0f172a",
       letterSpacing: "-1px",
     },
@@ -200,11 +202,12 @@ export function createDefaultMypageTemplate(
     "heading",
     {
       text: "주문 내역부터 회원정보까지 한곳에서 관리하세요.",
-      fontSize: 16,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
+      fontSize: "16px",
+      fontWeight: 400,
       color: "#64748b",
       lineHeight: "1.7",
     },
@@ -233,11 +236,12 @@ export function createDefaultMypageTemplate(
     "heading",
     {
       text: "MY MENU",
-      fontSize: 12,
-      fontWeight: 700,
+      level: 6,
     },
     {},
     {
+      fontSize: "12px",
+      fontWeight: 700,
       color: "#94a3b8",
       letterSpacing: "2px",
       padding: "0 12px 12px",
@@ -283,11 +287,12 @@ export function createDefaultMypageTemplate(
     "heading",
     {
       text: "SEHO SHOPPING",
-      fontSize: 12,
-      fontWeight: 600,
+      level: 6,
     },
     {},
     {
+      fontSize: "12px",
+      fontWeight: 600,
       color: "#cbd5e1",
       padding: "24px 12px 0",
       borderTop: "1px solid #f1f5f9",
@@ -356,11 +361,12 @@ export function createDefaultMypageTemplate(
         "heading",
         {
           text: title,
-          fontSize: 26,
-          fontWeight: 800,
+          level: 3,
         },
         {},
         {
+          fontSize: "24px",
+          fontWeight: 700,
           color: "#0f172a",
           letterSpacing: "-0.5px",
         },
@@ -371,11 +377,12 @@ export function createDefaultMypageTemplate(
         "heading",
         {
           text: subtitle,
-          fontSize: 14,
-          fontWeight: 400,
+          level: 6,
         },
         {},
         {
+          fontSize: "14px",
+          fontWeight: 400,
           color: "#64748b",
           paddingBottom: "24px",
           borderBottom: "1px solid #e5e7eb",
@@ -406,11 +413,12 @@ export function createDefaultMypageTemplate(
         "heading",
         {
           text: "콘텐츠 영역",
-          fontSize: 18,
-          fontWeight: 700,
+          level: 4,
         },
         {},
         {
+          fontSize: "18px",
+          fontWeight: 700,
           color: "#334155",
           textAlign: "center",
         },
@@ -421,11 +429,12 @@ export function createDefaultMypageTemplate(
         "heading",
         {
           text: `${placeholder} 컴포넌트를 이 영역에 배치하세요.`,
-          fontSize: 13,
-          fontWeight: 400,
+          level: 6,
         },
         {},
         {
+          fontSize: "13px",
+          fontWeight: 400,
           color: "#94a3b8",
           textAlign: "center",
           lineHeight: "1.8",
@@ -494,11 +503,12 @@ export function createDefaultMypageTemplate(
     "heading",
     {
       text: "© SEHO STORE. All rights reserved.",
-      fontSize: 13,
-      fontWeight: 400,
+      level: 6,
     },
     {},
     {
+      fontSize: "13px",
+      fontWeight: 400,
       color: "#94a3b8",
       textAlign: "center",
     },
