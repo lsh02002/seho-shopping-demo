@@ -1567,8 +1567,6 @@ export function CustomerLoginLogoutButtonRenderer({
       if (window.confirm("로그아웃 하시겠습니까?")) {
         clearCustomerTokens();
         setIsCustomerLogin(false);
-
-        window.location.reload();
         return;
       }
     }
