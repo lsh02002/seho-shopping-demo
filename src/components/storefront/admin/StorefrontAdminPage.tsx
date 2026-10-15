@@ -10,6 +10,7 @@ import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import MypageSetupButton from "../MypageSetupButton";
 import LoginPageSetupButton from "../LoginPageSetupButton";
+import { clearAdminTokens } from "../../editor/utils/admin-token";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -98,6 +99,21 @@ export default function StorefrontAdminPage({
             onClick={() => setManagementTab("member-management")}
           >
             회원 관리
+          </button>
+        </div>
+        <div>
+          <button
+            className={`w-100 btn btn-out-secondary btn-sm my-1`}
+            type="button"
+            onClick={() => {
+              if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
+                clearAdminTokens();
+                window.location.replace("/");
+                return;
+              }
+            }}
+          >
+            관리자 로그아웃
           </button>
         </div>
       </aside>
