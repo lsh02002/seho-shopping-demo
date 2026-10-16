@@ -89,7 +89,6 @@ import {
 import type { EditorConfig } from "./components/editor/registry/componentRegistry";
 import type { AlertVariant, BadgeVariant } from "./types/types";
 import { Routes, Route } from "react-router-dom";
-import StorefrontPage from "./components/storefront/StorefrontPage";
 import StorefrontProductDetailPage from "./components/storefront/StorefrontProductDetailPage";
 import StorefrontCartPage from "./components/storefront/StorefrontCartPage";
 import StorefrontOrderCompletePage from "./components/storefront/StorefrontOrderCompletePage";
@@ -3377,8 +3376,7 @@ function App() {
             </EditorConfigProvider>
           }
         >
-          <Route index element={<StorefrontMainPage config={config} />} />
-          <Route path=":slug" element={<StorefrontPage config={config} />} />
+          <Route index element={<StorefrontMainPage config={config} />} />          
           <Route
             path="products/:slug"
             element={<StorefrontProductDetailPage config={config} />}
