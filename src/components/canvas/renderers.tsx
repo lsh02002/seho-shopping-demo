@@ -1466,7 +1466,7 @@ export function LoginFormRenderer({
     setLoading(true);
     setError("");
     try {
-      await customerLogin({ storeId: id, email: email.trim(), password });
+      await customerLogin(id, { email: email.trim(), password });
 
       const from = new URLSearchParams(location.search).get("from");
       const safeFrom =

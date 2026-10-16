@@ -988,8 +988,7 @@ export interface AdminLoginRequest {
   password: string;
 }
 
-export interface CustomerLoginRequest {
-  storeId: number;
+export interface CustomerLoginRequest {  
   email: string;
   password: string;
 }
