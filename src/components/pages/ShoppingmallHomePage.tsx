@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import type { StoreResponse } from "../../types/types";
 import { getAdminStores } from "../../api/admin-store-api";
 import { useLogin } from "../../context/usehooks";
+import { clearAdminTokens } from "../editor/utils/admin-token";
 
 type StatusFilter = "ALL" | "ACTIVE";
 
@@ -29,7 +30,7 @@ export default function ShoppingmallHomePage() {
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("ALL");
   const [refreshKey, setRefreshKey] = useState(0);
 
-  useEffect(() => {    
+  useEffect(() => {
     if (!isAdminLogin) return;
 
     let cancelled = false;
@@ -186,9 +187,24 @@ export default function ShoppingmallHomePage() {
             SEHO<span className="text-primary">SHOPPING</span>
           </Link>
 
-          <span className="small text-secondary d-none d-sm-block">
-            나에게 맞는 쇼핑몰을 만나보세요
-          </span>
+          <div className="d-flex align-items-center gap-2">
+            <span className="small text-secondary" style={{ width: "400px" }}>
+              나에게 맞는 쇼핑몰을 만나보세요
+            </span>
+            <button
+              className={`w-100 btn btn-out-secondary btn-sm my-1`}
+              type="button"
+              onClick={() => {
+                if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
+                  clearAdminTokens();
+                  window.location.replace("/");
+                  return;
+                }
+              }}
+            >
+              관리자 로그아웃
+            </button>
+          </div>
         </div>
       </header>
 
