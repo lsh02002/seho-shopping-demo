@@ -191,19 +191,21 @@ export default function ShoppingmallHomePage() {
             <span className="small text-secondary" style={{ width: "400px" }}>
               나에게 맞는 쇼핑몰을 만나보세요
             </span>
-            <button
-              className={`w-100 btn btn-out-secondary btn-sm my-1`}
-              type="button"
-              onClick={() => {
-                if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
-                  clearAdminTokens();
-                  window.location.replace("/");
-                  return;
-                }
-              }}
-            >
-              관리자 로그아웃
-            </button>
+            {isAdminLogin && (
+              <button
+                className={`w-100 btn btn-out-secondary btn-sm my-1`}
+                type="button"
+                onClick={() => {
+                  if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
+                    clearAdminTokens();
+                    window.location.replace("/");
+                    return;
+                  }
+                }}
+              >
+                관리자 로그아웃
+              </button>
+            )}
           </div>
         </div>
       </header>
