@@ -3,7 +3,7 @@ import { saveAdminTokens } from "../components/editor/utils/admin-token";
 import type { AdminLoginRequest } from "../types/types";
 
 export async function adminLogin(request: AdminLoginRequest) {
-  const response = await api.post("/user/admin-login", request);
+  const response = await api.post("/admin/user/admin-login", request);
 
   const accessToken = response.headers["accesstoken"];
   const refreshToken = response.headers["refreshtoken"];
