@@ -12,7 +12,7 @@ export async function createCartItem(
   request: CartAddRequest,
 ): Promise<CartResponse> {
   const response = await api.post<CartResponse>(
-    `/customer/store/${storeId}/cart/create`,
+    `/customer/stores/${storeId}/cart/create`,
     request,
   );
 
@@ -21,7 +21,7 @@ export async function createCartItem(
 
 export async function getCart(storeId: number): Promise<CartResponse> {
   const response = await api.get<CartResponse>(
-    `/customer/store/${storeId}/cart`,
+    `/customer/stores/${storeId}/cart`,
   );
 
   return response.data;
@@ -33,7 +33,7 @@ export async function changeCartItemQuantity(
   quantity: number,
 ): Promise<CartItemResponse> {
   const response = await api.patch<CartItemResponse>(
-    `/customer/store/${storeId}/cart/items/${itemId}`,
+    `/customer/stores/${storeId}/cart/items/${itemId}`,
     {
       quantity,
     },
@@ -46,7 +46,7 @@ export async function deleteCartItem(
   storeId: number,
   itemId: number,
 ): Promise<void> {
-  await api.delete(`/customer/store/${storeId}/cart/items/${itemId}`);
+  await api.delete(`/customer/stores/${storeId}/cart/items/${itemId}`);
 }
 
 export async function createGuestCart(

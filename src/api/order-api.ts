@@ -10,7 +10,7 @@ export async function createOrder(
   request: OrderRequest,
 ): Promise<OrderResponse> {
   const response = await api.post<OrderResponse>(
-    `/customer/store/${storeId}/orders`,
+    `/customer/stores/${storeId}/orders`,
     request,
   );
 
@@ -19,7 +19,7 @@ export async function createOrder(
 
 export async function getOrders(storeId: number): Promise<OrderResponse[]> {
   const response = await api.get<OrderResponse[]>(
-    `/customer/store/${storeId}/orders`,
+    `/customer/stores/${storeId}/orders`,
   );
 
   return response.data;
@@ -30,7 +30,7 @@ export async function getOrder(
   orderId: number,
 ): Promise<OrderResponse> {
   const response = await api.get<OrderResponse>(
-    `/customer/store/${storeId}/orders/${orderId}`,
+    `/customer/stores/${storeId}/orders/${orderId}`,
   );
 
   return response.data;
@@ -41,7 +41,7 @@ export async function cancelOrder(
   orderId: number,
 ): Promise<OrderResponse> {
   const response = await api.patch<OrderResponse>(
-    `/customer/store/${storeId}/orders/${orderId}/cancel`,
+    `/customer/stores/${storeId}/orders/${orderId}/cancel`,
   );
 
   return response.data;
@@ -52,7 +52,7 @@ export async function getOrderShipment(
   orderId: number,
 ): Promise<ShipmentResponse> {
   const response = await api.get<ShipmentResponse>(
-    `/customer/store/${storeId}/orders/${orderId}/shipment`,
+    `/customer/stores/${storeId}/orders/${orderId}/shipment`,
   );
 
   return response.data;
