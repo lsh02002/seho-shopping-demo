@@ -107,26 +107,6 @@ export async function createStorefrontPage(
   return response.data;
 }
 
-export async function createStorefrontPageVersion(
-  storeId: number,
-  pageId: number,
-  components: LayoutComponent[],
-) {
-  const response = await api.post<StorefrontPageVersionResponse>(
-    `/admin/storefront/pages/${pageId}/versions`,
-    {
-      contentJson: serializeStorefrontContent(components),
-    },
-    {
-      params: {
-        storeId,
-      },
-    },
-  );
-
-  return response.data;
-}
-
 export async function getStorefrontPages(
   storeId: number,
 ): Promise<StorefrontPage[]> {
