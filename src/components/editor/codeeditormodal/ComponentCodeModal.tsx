@@ -32,6 +32,28 @@ export default function ComponentCodeModal({
     null,
   );
 
+  const layeredComponentOptionNames = (
+    layerComponents: LayoutComponent[],
+    depth: number = 0,
+  ): { label: string; hasJSActions: boolean }[] => {
+    return layerComponents.flatMap((component) => {
+      const name = getComponentDisplayName(componentRegistry, component);
+      const current = {
+        label: `${"　".repeat(depth)}${name} - ${component.type}`,
+        hasJSActions: (component.jsActions?.length ?? 0) > 0,
+      };
+
+      if ("children" in component && Array.isArray(component.children)) {
+        return [
+          current,
+          ...layeredComponentOptionNames(component.children, depth + 1),
+        ];
+      }
+
+      return [current];
+    });
+  };
+
   const allComponents = useMemo(
     () => flattenComponents(components),
     [components],
@@ -148,27 +170,25 @@ export default function ComponentCodeModal({
               >
                 <option value="">컴포넌트를 선택하세요</option>
 
-                {allComponents.map((component) => {
-                  const displayName = getComponentDisplayName(
-                    componentRegistry,
-                    component,
-                  );
-                  const hasJsAction = (component.jsActions?.length ?? 0) > 0;
-                  const label =
-                    displayName.length > 18
-                      ? `${displayName.slice(0, 18)}...`
-                      : displayName;
-                  return (
-                    <option
-                      key={component.id}
-                      value={component.id}
-                      disabled={hasJsAction}
-                    >
-                      {label} - {component.type}
-                      {hasJsAction ? " (✓)" : ""}
-                    </option>
-                  );
-                })}
+                {layeredComponentOptionNames(components, 0).map(
+                  (optionData) => {
+                    const hasJsAction = optionData.hasJSActions;
+                    const label =
+                      optionData.label.length > 50
+                        ? `${optionData.label.slice(0, 50)}...`
+                        : optionData.label;
+                    return (
+                      <option
+                        key={optionData.label}
+                        value={optionData.label}
+                        disabled={hasJsAction}
+                      >
+                        {label}
+                        {hasJsAction ? " (✓)" : ""}
+                      </option>
+                    );
+                  },
+                )}
               </select>
 
               <small className="text-muted">
