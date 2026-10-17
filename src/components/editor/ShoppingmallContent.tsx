@@ -54,6 +54,7 @@ import { createDefaultHomeTemplate } from "../storefront/template/homeTemplate.t
 import { createDefaultProductDetailTemplate } from "../storefront/template/productDetailTemplate.ts";
 import { createDefaultMypageTemplate } from "../storefront/template/mypageTemplate.ts";
 import { createDefaultLoginTemplate } from "../storefront/template/loginTemplate.ts";
+import { createDefaultSignupTemplate } from "../storefront/template/signupTemplate.ts";
 
 function ShoppingmallContent({
   storeId,
@@ -169,6 +170,7 @@ function ShoppingmallContent({
       | "MYPAGE"
       | "CATEGORY"
       | "LOGIN"
+      | "SIGNUP"
       | "CUSTOM",
   ): LayoutComponent[] {
     switch (pageType) {
@@ -183,6 +185,9 @@ function ShoppingmallContent({
 
       case "LOGIN":
         return createDefaultLoginTemplate(componentRegistry, storeId);
+
+      case "SIGNUP":
+        return createDefaultSignupTemplate(componentRegistry, storeId);
     }
     return [];
   }
@@ -208,7 +213,6 @@ function ShoppingmallContent({
     resetHistory(components);
     setSelectedComponentIds([]);
     setServerSaveStatus("idle");
-    
   }, [
     componentRegistry,
     storeId,
