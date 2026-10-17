@@ -41,6 +41,7 @@ export const useCreateComponentForm = (
     setNewComponentName("");
     setNewProps(structuredClone(componentRegistry.container.defaultProps));
   }, [componentRegistry]);
+  
   const changeNewType = useCallback(
     (type: RegistryComponentType) => {
       setNewType(type);

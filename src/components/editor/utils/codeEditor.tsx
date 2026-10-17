@@ -1,16 +1,10 @@
-// codeEditor.tsx
-
 import CodeMirror from "@uiw/react-codemirror";
-
 import { css } from "@codemirror/lang-css";
 import { html } from "@codemirror/lang-html";
 import { javascript } from "@codemirror/lang-javascript";
 import { json } from "@codemirror/lang-json";
-
 import { syntaxHighlighting, type LanguageSupport } from "@codemirror/language";
-
 import { EditorView } from "@codemirror/view";
-
 import { codeHighlight, type CodeLanguage } from "./codeHighlight";
 
 type Props = {
