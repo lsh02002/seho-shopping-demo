@@ -154,6 +154,13 @@ export default function ShoppingmallHomePage() {
                   스토어 디자인 편집 · 운영 설정
                 </div>
               </div>
+              <div className="alert alert-light border text-start text-danger small mb-4">
+                예시 계정: testmanager1@test.com
+                <br />
+                예시 비밀번호: 11112222a
+                <br />
+                참고: 권한이 VIEWER라서 보기만 가능합니다.
+              </div>
 
               <div className="d-grid gap-2">
                 <Link
