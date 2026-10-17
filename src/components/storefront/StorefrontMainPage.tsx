@@ -35,13 +35,11 @@ function StorefrontMainPage({ config }: { config: EditorConfig }) {
       setLoading(true);
       setError(false);
 
-      try {
-        if (isCustomerLogin) {
-          getCustomerMe(parsedStoreId).catch(() => {
-            setError(true);
-          });
-        }
+      if (isCustomerLogin) {
+        getCustomerMe(parsedStoreId).catch(() => {});
+      }
 
+      try {
         const pageData = await getPublicStorefrontPage(parsedStoreId, "home");
 
         if (cancelled) {
