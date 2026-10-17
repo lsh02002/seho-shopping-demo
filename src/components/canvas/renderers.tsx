@@ -1625,7 +1625,7 @@ export function SignupFormRenderer({
           : null;
       window.location.replace(safeFrom ?? "/store/" + id);
     } catch (err) {
-      console.error("고객 로그인 실패", err);
+      console.error("고객 회원가입 실패", err);
       setError(
         "회원가입에 실패했습니다. 이메일, 비밀번호, 비밀번호 확인, 이름, 전화번호를 확인해주세요.",
       );

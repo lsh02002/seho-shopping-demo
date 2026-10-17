@@ -2638,8 +2638,8 @@ const config = {
         layout: {
           x: 0,
           y: 0,
-          w: 160,
-          h: 48,
+          width: 160,
+          height: 48,
         },
       }),
 
@@ -3227,8 +3227,8 @@ const config = {
         layout: {
           x: 0,
           y: 0,
-          w: 420,
-          h: 340,
+          width: 420,
+          height: 340,
         },
       }),
 
@@ -3290,8 +3290,8 @@ const config = {
         layout: {
           x: 0,
           y: 0,
-          w: 420,
-          h: 340,
+          width: 420,
+          height: 340,
         },
       }),
 
@@ -3338,8 +3338,8 @@ const config = {
         layout: {
           x: 0,
           y: 0,
-          w: 160,
-          h: 48,
+          width: 160,
+          height: 48,
         },
       }),
 

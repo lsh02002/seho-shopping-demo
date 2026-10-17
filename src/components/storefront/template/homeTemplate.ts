@@ -63,8 +63,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1200,
-      h: 72,
+      width: 1200,
+      height: 72,
     },
     {
       backgroundColor: "#ffffff",
@@ -90,8 +90,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 200,
-      h: 40,
+      width: 200,
+      height: 40,
     },
     {
       color: "#111827",
@@ -110,8 +110,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 360,
-      h: 48,
+      width: 360,
+      height: 48,
     },
     {},
     {
@@ -132,8 +132,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 100,
-      h: 40,
+      width: 100,
+      height: 40,
     },
     {
       color: "#374151",
@@ -152,8 +152,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 120,
-      h: 44,
+      width: 120,
+      height: 44,
     },
     {
       backgroundColor: "#111827",
@@ -176,8 +176,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1200,
-      h: 420,
+      width: 1200,
+      height: 420,
     },
     {
       backgroundColor: "#f5f5f4",
@@ -201,8 +201,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 400,
-      h: 28,
+      width: 400,
+      height: 28,
     },
     {
       color: "#555555",
@@ -223,8 +223,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 900,
-      h: 80,
+      width: 900,
+      height: 80,
     },
     {
       color: "#0f172a",
@@ -246,8 +246,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 800,
-      h: 40,
+      width: 800,
+      height: 40,
     },
     {
       color: "#777777",
@@ -271,8 +271,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 190,
-      h: 54,
+      width: 190,
+      height: 54,
     },
     {
       backgroundColor: "#111111",
@@ -296,8 +296,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1200,
-      h: 144,
+      width: 1200,
+      height: 144,
     },
     {
       backgroundColor: "#ffffff",
@@ -333,8 +333,8 @@ export function createDefaultHomeTemplate(
       {
         x: 0,
         y: 0,
-        w: 350,
-        h: 108,
+        width: 350,
+        height: 108,
       },
       {
         backgroundColor: "#fafafa",
@@ -353,8 +353,8 @@ export function createDefaultHomeTemplate(
       {
         x: 0,
         y: 0,
-        w: 300,
-        h: 30,
+        width: 300,
+        height: 30,
       },
       {
         color: "#0f172a",
@@ -372,8 +372,8 @@ export function createDefaultHomeTemplate(
       {
         x: 0,
         y: 0,
-        w: 300,
-        h: 25,
+        width: 300,
+        height: 25,
       },
       {
         color: "#777777",
@@ -394,8 +394,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1200,
-      h: 650,
+      width: 1200,
+      height: 650,
     },
     {
       backgroundColor: "#ffffff",
@@ -413,8 +413,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 300,
-      h: 24,
+      width: 300,
+      height: 24,
     },
     {
       color: "#555555",
@@ -434,8 +434,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 700,
-      h: 54,
+      width: 700,
+      height: 54,
     },
     {
       color: "#0f172a",
@@ -455,8 +455,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 700,
-      h: 30,
+      width: 700,
+      height: 30,
     },
     {
       color: "#777777",
@@ -472,8 +472,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1120,
-      h: 500,
+      width: 1120,
+      height: 500,
     },
     {
       width: "100%",
@@ -496,8 +496,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1200,
-      h: 280,
+      width: 1200,
+      height: 280,
     },
     {
       backgroundColor: "#111827",
@@ -519,8 +519,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 300,
-      h: 24,
+      width: 300,
+      height: 24,
     },
     {
       color: "#a5b4fc",
@@ -540,8 +540,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 900,
-      h: 54,
+      width: 900,
+      height: 54,
     },
     {
       color: "#ffffff",
@@ -560,8 +560,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 900,
-      h: 32,
+      width: 900,
+      height: 32,
     },
     {
       color: "#cbd5e1",
@@ -580,8 +580,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 1200,
-      h: 120,
+      width: 1200,
+      height: 120,
     },
     {
       backgroundColor: "#ffffff",
@@ -604,8 +604,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 240,
-      h: 32,
+      width: 240,
+      height: 32,
     },
     {
       color: "#111827",
@@ -624,8 +624,8 @@ export function createDefaultHomeTemplate(
     {
       x: 0,
       y: 0,
-      w: 400,
-      h: 24,
+      width: 400,
+      height: 24,
     },
     {
       color: "#94a3b8",
