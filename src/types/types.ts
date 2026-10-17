@@ -572,6 +572,20 @@ export interface LoginFormComponent extends BaseComponent {
   };
 }
 
+export interface SignupFormComponent extends BaseComponent {
+  type: "signupForm";
+  props: {
+    title: string;
+    emailLabel: string;
+    passwordLabel: string;
+    passwordConfirmLabel: string;
+    nameLabel: string;
+    phoneLabel: string;
+    submitLabel: string;
+  };
+}
+
+
 export interface CustomerLoginLogoutButtonComponent extends BaseComponent {
   type: "customerLoginLogoutButton";
   props: {
@@ -616,6 +630,7 @@ export type LayoutComponent =
   | ProductReviewListComponent
   | MypageTabButtonComponent
   | LoginFormComponent
+  | SignupFormComponent
   | CustomerLoginLogoutButtonComponent;
 
 export type ChildrenComponent = Extract<
@@ -883,6 +898,7 @@ export interface CreateStorefrontPageRequest {
     | "MYPAGE"
     | "CATEGORY"
     | "LOGIN"
+    | "SIGNUP"
     | "CUSTOM";
 }
 
@@ -991,6 +1007,14 @@ export interface AdminLoginRequest {
 export interface CustomerLoginRequest {  
   email: string;
   password: string;
+}
+
+export interface CustomerSignupRequest {
+  email: string;
+  password: string;
+  passwordConfirm: string;
+  name: string;
+  phone?: string | null;
 }
 
 export interface AddGuestCartItemRequest {

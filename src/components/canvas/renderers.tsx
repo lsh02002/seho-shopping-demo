@@ -15,6 +15,7 @@ import type {
   LoginFormComponent,
   ProductCardTemplateItem,
   ShapeType,
+  SignupFormComponent,
   StorefrontProduct,
 } from "../../types/types";
 import { getShapePoints } from "../editor/utils/shape";
@@ -31,7 +32,7 @@ import ProductReviewSection from "../storefront/ProductReviewSection.tsx";
 import { useLogin } from "../../context/usehooks.ts";
 import { useMypageTab } from "../storefront/context/useMypageTab.ts";
 import { getStorefrontProducts } from "../../api/product-api.ts";
-import { customerLogin } from "../../api/customer-auth-api.ts";
+import { customerLogin, customerSignup } from "../../api/customer-auth-api.ts";
 import { clearCustomerTokens } from "../editor/utils/customer-token.ts";
 
 export type CanvasComponentType = CanvasComponent["type"];
@@ -1507,6 +1508,7 @@ export function LoginFormRenderer({
           {emailLabel}
           <input
             type="email"
+            className="form-control"
             autoComplete="email"
             required
             value={email}
@@ -1524,6 +1526,7 @@ export function LoginFormRenderer({
           {passwordLabel}
           <input
             type="password"
+            className="form-control"
             autoComplete="current-password"
             required
             value={password}
@@ -1544,6 +1547,201 @@ export function LoginFormRenderer({
         )}
         <button type="submit" className="w-100 btn btn-primary">
           {loading ? "로그인 중..." : submitLabel}
+        </button>
+      </form>
+    </section>
+  );
+}
+
+export function SignupFormRenderer({
+  component,
+}: {
+  component: SignupFormComponent;
+}) {
+  const { storeId } = useParams<{ storeId: string }>();
+  const location = useLocation();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [passwordConfirm, setPasswordConfirm] = useState("");
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const {
+    title,
+    emailLabel,
+    passwordLabel,
+    passwordConfirmLabel,
+    nameLabel,
+    phoneLabel,
+    submitLabel,
+  } = component.props;
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const id = Number(storeId);
+    if (!Number.isSafeInteger(id) || id <= 0) {
+      setError("잘못된 스토어 주소입니다.");
+      return;
+    }
+    if (
+      !email.trim() ||
+      !password ||
+      !passwordConfirm ||
+      !name.trim() ||
+      !phone.trim()
+    ) {
+      setError(
+        "이메일, 비밀번호, 비밀번호 확인, 이름, 전화번호를 입력해주세요.",
+      );
+      return;
+    }
+    setLoading(true);
+    setError("");
+    try {
+      await customerSignup(id, {
+        email: email.trim(),
+        password,
+        passwordConfirm,
+        name: name.trim(),
+        phone: phone.trim(),
+      });
+
+      const from = new URLSearchParams(location.search).get("from");
+      const safeFrom =
+        from?.startsWith("/") &&
+        !from.startsWith("//") &&
+        !from.startsWith("/\\")
+          ? from
+          : null;
+      window.location.replace(safeFrom ?? "/store/" + id);
+    } catch (err) {
+      console.error("고객 로그인 실패", err);
+      setError(
+        "회원가입에 실패했습니다. 이메일, 비밀번호, 비밀번호 확인, 이름, 전화번호를 확인해주세요.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  return (
+    <section
+      style={{
+        width: "100%",
+        maxWidth: 420,
+        margin: "0 auto",
+        padding: 24,
+        background: "#fff",
+        borderRadius: 16,
+        boxShadow: "0 8px 32px #00000012",
+        ...component.contentStyle,
+      }}
+    >
+      <h2 style={{ textAlign: "center", marginBottom: 24 }}>{title}</h2>
+      <form
+        onSubmit={(event) => {
+          void submit(event);
+        }}
+      >
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {emailLabel}
+          <input
+            type="email"
+            className="form-control"
+            autoComplete="email"
+            required
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {passwordLabel}
+          <input
+            type="password"
+            className="form-control"
+            autoComplete="current-password"
+            required
+            value={password}
+            onChange={(event) => setPassword(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {passwordConfirmLabel}
+          <input
+            type="password"
+            className="form-control"
+            autoComplete="new-password"
+            required
+            value={passwordConfirm}
+            onChange={(event) => setPasswordConfirm(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {nameLabel}
+          <input
+            type="text"
+            className="form-control"
+            autoComplete="name"
+            required
+            value={name}
+            onChange={(event) => setName(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        <label style={{ display: "block", marginBottom: 16 }}>
+          {phoneLabel}
+          <input
+            type="tel"
+            className="form-control"
+            autoComplete="tel"
+            required
+            value={phone}
+            onChange={(event) => setPhone(event.target.value)}
+            style={{
+              display: "block",
+              width: "100%",
+              padding: 12,
+              marginTop: 8,
+              boxSizing: "border-box",
+            }}
+          />
+        </label>
+        {error && (
+          <p role="alert" style={{ color: "#b91c1c" }}>
+            {error}
+          </p>
+        )}
+        <button type="submit" className="w-100 btn btn-primary">
+          {loading ? "회원가입 등록 중..." : submitLabel}
         </button>
       </form>
     </section>

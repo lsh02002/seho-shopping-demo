@@ -11,6 +11,7 @@ import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import MypageSetupButton from "../MypageSetupButton";
 import LoginPageSetupButton from "../LoginPageSetupButton";
 import { clearAdminTokens } from "../../editor/utils/admin-token";
+import SignupPageSetupButton from "../SignupPageSetupButton";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -59,6 +60,10 @@ export default function StorefrontAdminPage({
           componentRegistry={componentRegistry}
         />
         <LoginPageSetupButton
+          storeId={parsedStoreId}
+          componentRegistry={componentRegistry}
+        />
+        <SignupPageSetupButton
           storeId={parsedStoreId}
           componentRegistry={componentRegistry}
         />

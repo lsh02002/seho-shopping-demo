@@ -59,6 +59,7 @@ import ProductReviewListRenderer, {
   MypageTabButtonRenderer,
   LoginFormRenderer,
   CustomerLoginLogoutButtonRenderer,
+  SignupFormRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -108,6 +109,7 @@ import { EditorConfigProvider } from "./context/EditorConfigContext";
 import StorefrontLoginPage from "./components/storefront/StorefrontLoginPage";
 import ShoppingmallHomePage from "./components/pages/ShoppingmallHomePage";
 import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
+import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
 
 const config = {
   components: {
@@ -3243,6 +3245,69 @@ const config = {
 
       exportHtml: () => "",
     },
+    signupForm: {
+      label: "고객 회원가입 폼",
+      description: "스토어 고객 회원가입 기능",
+      icon: IdCard,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+        emailLabel: z.string(),
+        passwordLabel: z.string(),
+        passwordConfirmLabel: z.string(),
+        nameLabel: z.string(),
+        phoneLabel: z.string(),
+        submitLabel: z.string(),
+      }),
+
+      fields: {
+        title: { type: "text", label: "회원가입 제목" },
+        emailLabel: { type: "text", label: "이메일 라벨" },
+        passwordLabel: { type: "text", label: "비밀번호 라벨" },
+        passwordConfirmLabel: { type: "text", label: "비밀번호 확인 라벨" },
+        nameLabel: { type: "text", label: "이름 라벨" },
+        phoneLabel: { type: "text", label: "전화번호 라벨" },
+        submitLabel: { type: "text", label: "회원가입 버튼 문구" },
+      },
+
+      defaultProps: {
+        title: "회원가입",
+        emailLabel: "이메일",
+        passwordLabel: "비밀번호",
+        passwordConfirmLabel: "비밀번호 확인",
+        nameLabel: "이름",
+        phoneLabel: "전화번호",
+        submitLabel: "회원가입",
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "고객 회원가입 폼",
+        type: "signupForm",
+        order: 0,
+        props,
+        layout: {
+          x: 0,
+          y: 0,
+          w: 420,
+          h: 340,
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) =>
+        component.type === "signupForm"
+          ? createElement(SignupFormRenderer, { component })
+          : null,
+
+      exportHtml: () => "",
+    },
     customerLoginLogoutButton: {
       label: "로그인/로그아웃 버튼",
       description: "스토어에서 로그인 및 로그아웃하는 버튼입니다.",
@@ -3348,6 +3413,10 @@ function App() {
           path="/store/:storeId/login"
           element={<StorefrontLoginPage config={config} />}
         />
+        <Route
+          path="/store/:storeId/signup"
+          element={<StorefrontSignupPage config={config} />}
+        />
         <Route element={<ProtectedAdminRoute />}>
           <Route
             path="/admin/store/:storeId/storefront"
@@ -3376,7 +3445,7 @@ function App() {
             </EditorConfigProvider>
           }
         >
-          <Route index element={<StorefrontMainPage config={config} />} />          
+          <Route index element={<StorefrontMainPage config={config} />} />
           <Route
             path="products/:slug"
             element={<StorefrontProductDetailPage config={config} />}
