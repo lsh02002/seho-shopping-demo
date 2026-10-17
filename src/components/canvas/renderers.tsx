@@ -1170,10 +1170,10 @@ export function ProductNameRenderer({
 
   return (
     <div
-      style={{
-        ...component.contentStyle,
+      style={{        
         fontSize: component.props.fontSize,
         fontWeight: component.props.fontWeight,
+        ...component.contentStyle,
       }}
     >
       {product.name}
@@ -1194,10 +1194,10 @@ export function ProductDescriptionRenderer({
 
   return (
     <div
-      style={{
-        ...component.contentStyle,
+      style={{        
         fontSize: component.props.fontSize,
         whiteSpace: "pre-wrap",
+        ...component.contentStyle,
       }}
     >
       {product.description}
@@ -1216,10 +1216,10 @@ export function ProductPriceRenderer({
 
   return (
     <div
-      style={{
-        ...component.contentStyle,
+      style={{        
         fontSize: component.props.fontSize,
         fontWeight: component.props.fontWeight,
+        ...component.contentStyle,
       }}
     >
       {price.toLocaleString()} {product.currency}
@@ -1238,10 +1238,10 @@ export function ProductImageRenderer({
     <div
       style={{
         width: "100%",
-        overflow: "hidden",
-        ...component.contentStyle,
+        overflow: "hidden",        
         height: component.props.height,
         borderRadius: component.props.borderRadius,
+        ...component.contentStyle,
       }}
     >
       {product.imageUrls?.[0] ? (
