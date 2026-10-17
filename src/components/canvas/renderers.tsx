@@ -942,7 +942,13 @@ export function ProductCardTemplateRenderer({
   );
 }
 
-export function AddToCartButtonRenderer({ label }: { label: string }) {
+export function AddToCartButtonRenderer({
+  style,
+  label,
+}: {
+  style?: React.CSSProperties;
+  label: string;
+}) {
   const { isCustomerLogin } = useLogin();
   const { selectedVariant, quantity, setQuantity } = useProductRuntime();
   const { refreshCart } = useCartRuntime();
@@ -1016,7 +1022,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
         type="button"
         onClick={handleClick}
         disabled={adding || disabled || soldOut}
-        className="add-cart-button btn btn-outline-primary btn-sm"
+        className="btn btn-outline-primary btn-sm"
         style={{
           width: "100%",
           padding: "5px 14px",
@@ -1024,6 +1030,7 @@ export function AddToCartButtonRenderer({ label }: { label: string }) {
           borderRadius: 6,
           cursor: "pointer",
           opacity: adding || disabled || soldOut ? 0.8 : 1,
+          ...style,
         }}
       >
         {buttonLabel}
@@ -1330,9 +1337,10 @@ export function ProductAddToCartRenderer({
   component: ComponentOf<"productAddToCart">;
 }) {
   return (
-    <div style={{ ...component.contentStyle }}>
-      <AddToCartButtonRenderer label={component.props.label} />
-    </div>
+    <AddToCartButtonRenderer
+      style={{ ...component.contentStyle }}
+      label={component.props.label}
+    />
   );
 }
 
