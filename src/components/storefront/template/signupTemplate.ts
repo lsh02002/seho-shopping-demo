@@ -232,10 +232,10 @@ export function createDefaultSignupTemplate(
     "고객 회원가입 폼",
   );
 
-  const signupGuide = create(
+  const loginGuide = create(
     "heading",
     {
-      text: "아직 회원이 아니신가요?",
+      text: "이미 회원이신가요?",
       level: 6,
     },
     {},
@@ -246,15 +246,15 @@ export function createDefaultSignupTemplate(
       textAlign: "center",
       marginTop: "10px",
     },
-    "회원가입 안내",
+    "로그인 안내",
   );
 
-  const signupLink = create(
+  const loginLink = create(
     "link",
     {
-      title: "회원가입",
+      title: "로그인",
       linkType: "url",
-      value: `/store/${storeId}/signup`,
+      value: `/store/${storeId}/login`,
       newWindow: false,
       disabled: false,
     },
@@ -272,7 +272,7 @@ export function createDefaultSignupTemplate(
       textAlign: "center",
       textDecoration: "none",
     },
-    "회원가입 링크",
+    "로그인 링크",
   );
 
   const securityNotice = create(
@@ -333,8 +333,8 @@ export function createDefaultSignupTemplate(
     signupTitle,
     signupDescription,
     signupForm,
-    signupGuide,
-    signupLink,
+    loginGuide,
+    loginLink,
     securityNotice,
   ]);
 
