@@ -30,6 +30,7 @@ export default function StorefrontMypagePage() {
 
     getCustomerMe(parsedStoreId).catch(() => {
       console.error("마이페이지 불러오기 실패");
+      setError("마이페이지를 불러오지 못했습니다.");
     });
 
     getPublicStorefrontPage(parsedStoreId, "mypage")
