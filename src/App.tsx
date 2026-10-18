@@ -3425,18 +3425,18 @@ function App() {
             }
           />
           <Route
+            path="/admin/store/:storeId/products/new"
+            element={<StorefrontAdminProductCreatePage />}
+          />
+          <Route
+            path="/admin/store/:storeId/products/:productId/edit"
+            element={<StorefrontAdminProductUpdatePage />}
+          />
+          <Route
             path="/builder/store/:storeId/:pageId/:versionId/pageType/:pageType"
             element={<ShoppingmallEditor config={config} />}
           />
         </Route>
-        <Route
-          path="/admin/store/:storeId/products/new"
-          element={<StorefrontAdminProductCreatePage />}
-        />
-        <Route
-          path="/admin/store/:storeId/products/:productId/edit"
-          element={<StorefrontAdminProductUpdatePage />}
-        />
         <Route
           path="/store/:storeId"
           element={
