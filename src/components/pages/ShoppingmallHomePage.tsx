@@ -159,15 +159,22 @@ export default function ShoppingmallHomePage() {
                 <br />
                 예시 비밀번호: 11112222a
                 <br />
-                참고: 권한이 VIEWER이고 기능은 전부 제한이 없습니다. DB에 저장만 안됩니다.
+                참고: 권한이 VIEWER이고 기능은 전부 제한이 없습니다. DB에 저장만
+                안됩니다.
               </div>
 
               <div className="d-grid gap-2">
                 <Link
                   to="/admin/login"
-                  className="btn btn-primary btn-lg rounded-3 fw-semibold"
+                  className="mb-3 btn btn-primary btn-lg rounded-3 fw-semibold"
                 >
                   관리자 로그인 →
+                </Link>
+                <Link
+                  to={`/stores`}
+                  className="btn btn-primary btn-lg rounded-3 fw-semibold"
+                >
+                  고객 쇼핑몰 메인으로 가기 →
                 </Link>
               </div>
 
@@ -185,6 +192,7 @@ export default function ShoppingmallHomePage() {
       </div>
     );
   }
+
   return (
     <div className="d-flex justify-content-center align-items-center">
       <div
@@ -198,7 +206,7 @@ export default function ShoppingmallHomePage() {
               to="/"
               className="text-decoration-none fw-bold fs-4 text-dark"
             >
-              SEHO<span className="text-primary">SHOPPING</span>
+              SEHO<span className="text-primary">SHOPPING 관리자</span>
             </Link>
 
             <div
@@ -206,7 +214,7 @@ export default function ShoppingmallHomePage() {
               style={{ width: "350px" }}
             >
               <span className="small text-secondary">
-                나에게 맞는 쇼핑몰을 만나보세요
+                쇼핑몰을 잘 운영해보세요.
               </span>
               {isAdminLogin && (
                 <button
@@ -264,11 +272,11 @@ export default function ShoppingmallHomePage() {
             <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
               <div>
                 <span className="text-primary small fw-bold">
-                  EXPLORE STORES
+                  MANAGE STORES
                 </span>
-                <h2 className="fw-bold mt-2 mb-2">쇼핑몰 둘러보기</h2>
+                <h2 className="fw-bold mt-2 mb-2">쇼핑몰 운영하기</h2>
                 <p className="text-secondary mb-0">
-                  다양한 쇼핑몰을 검색하고 방문해 보세요.
+                  다양한 쇼핑몰을 운영해봐요.
                 </p>
               </div>
 

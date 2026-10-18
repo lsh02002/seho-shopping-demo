@@ -110,6 +110,7 @@ import StorefrontLoginPage from "./components/storefront/StorefrontLoginPage";
 import ShoppingmallHomePage from "./components/pages/ShoppingmallHomePage";
 import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
+import ShoppingmallCustomerHomePage from "./components/pages/ShoppingmallCustomerHomePage";
 
 const config = {
   components: {
@@ -3409,6 +3410,7 @@ function App() {
       <Routes>
         <Route path="/" element={<ShoppingmallHomePage />} />
         <Route path="/admin/login" element={<AdminLoginPage />} />
+        <Route path="/stores" element={<ShoppingmallCustomerHomePage />} />
         <Route
           path="/store/:storeId/login"
           element={<StorefrontLoginPage config={config} />}
