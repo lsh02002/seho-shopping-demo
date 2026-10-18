@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import ProductDetailPageSetupButton from "../ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
@@ -24,121 +25,234 @@ export default function StorefrontAdminPage({
   const { managementTab, setManagementTab } = useLogin();
   const navigate = useNavigate();
 
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
     return <div>잘못된 스토어입니다.</div>;
   }
 
-  return (
-    <div className="w-100 d-flex justify-content-between flex-wrap">
-      <aside
-        style={{
-          width: "280px",
-          height: "100vh",
-          padding: "1rem",
-          border: "1px solid #ccc",
+  const handleTabChange = (tab: typeof managementTab) => {
+    setManagementTab(tab);
+    setMobileMenuOpen(false);
+  };
+
+  const handleLogout = () => {
+    if (!window.confirm("관리자 로그아웃 하시겠습니까?")) {
+      return;
+    }
+
+    clearAdminTokens();
+    window.location.replace("/");
+  };
+
+  const managementMenus = [
+    {
+      label: "상품 관리",
+      tab: "product-management",
+    },
+    {
+      label: "주문 관리",
+      tab: "order-management",
+    },
+    {
+      label: "결제 관리",
+      tab: "payment-management",
+    },
+    {
+      label: "리뷰 관리",
+      tab: "review-management",
+    },
+    {
+      label: "회원 관리",
+      tab: "member-management",
+    },
+  ] as const;
+
+  const renderSidebarContent = () => (
+    <div className="d-flex flex-column h-100">
+      <div className="mb-4">
+        <h5 className="fw-bold mb-1">스토어프론트 관리</h5>
+        <span className="text-secondary small">Store #{parsedStoreId}</span>
+      </div>
+
+      <button
+        className="btn btn-outline-primary w-100 mb-4"
+        type="button"
+        onClick={() => {
+          setMobileMenuOpen(false);
+          navigate(`/store/${parsedStoreId}`);
         }}
       >
-        <h4 className="mb-3">스토어프론트 관리</h4>
+        ↗ 쇼핑몰 방문하기
+      </button>
+
+      <div className="mb-4">
+        <div className="text-secondary small fw-bold mb-2 px-2">
+          디자인 관리
+        </div>
+
+        <div className="d-grid gap-2">
+          <MainPageSetupButton
+            storeId={parsedStoreId}
+            componentRegistry={componentRegistry}
+          />
+
+          <ProductDetailPageSetupButton
+            storeId={parsedStoreId}
+            componentRegistry={componentRegistry}
+          />
+
+          <MypageSetupButton
+            storeId={parsedStoreId}
+            componentRegistry={componentRegistry}
+          />
+
+          <LoginPageSetupButton
+            storeId={parsedStoreId}
+            componentRegistry={componentRegistry}
+          />
+
+          <SignupPageSetupButton
+            storeId={parsedStoreId}
+            componentRegistry={componentRegistry}
+          />
+        </div>
+      </div>
+
+      <div className="mb-4">
+        <div className="text-secondary small fw-bold mb-2 px-2">
+          쇼핑몰 운영
+        </div>
+
+        <div className="d-grid gap-2">
+          {managementMenus.map((menu) => (
+            <button
+              key={menu.tab}
+              type="button"
+              className={`btn text-start ${
+                managementTab === menu.tab ? "btn-primary" : "btn-light"
+              }`}
+              onClick={() => handleTabChange(menu.tab)}
+            >
+              {menu.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="mt-auto pt-3 border-top">
         <button
-          className={`w-100 btn btn-secondary btn-sm mb-3`}
+          className="btn btn-outline-danger w-100"
           type="button"
-          onClick={() => navigate(`/store/${parsedStoreId}`)}
+          onClick={handleLogout}
         >
-          홈 페이지로 이동
+          관리자 로그아웃
         </button>
-        <strong style={{ marginLeft: "0.25rem" }}>디자인</strong>
-        <MainPageSetupButton
-          storeId={parsedStoreId}
-          componentRegistry={componentRegistry}
-        />
-        <ProductDetailPageSetupButton
-          storeId={parsedStoreId}
-          componentRegistry={componentRegistry}
-        />
-        <MypageSetupButton
-          storeId={parsedStoreId}
-          componentRegistry={componentRegistry}
-        />
-        <LoginPageSetupButton
-          storeId={parsedStoreId}
-          componentRegistry={componentRegistry}
-        />
-        <SignupPageSetupButton
-          storeId={parsedStoreId}
-          componentRegistry={componentRegistry}
-        />
-        <div className="my-3">
-          <strong style={{ marginLeft: "0.25rem" }}>상품</strong>
+      </div>
+    </div>
+  );
+
+  return (
+    <div className="min-vh-100 bg-body-tertiary">
+      {/* 모바일 상단 Navbar */}
+      <nav className="navbar navbar-light bg-white border-bottom sticky-top d-lg-none">
+        <div className="container-fluid px-3">
+          <span className="navbar-brand fw-bold mb-0">
+            SEHO <span className="text-primary">ADMIN</span>
+          </span>
+
           <button
-            className={`w-100 btn ${managementTab === "product-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
             type="button"
-            onClick={() => setManagementTab("product-management")}
+            className="navbar-toggler"
+            aria-label="관리 메뉴 열기"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-admin-menu"
+            onClick={() => setMobileMenuOpen(true)}
           >
-            상품 관리
-          </button>
-          <button
-            className={`w-100 btn ${managementTab === "order-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
-            type="button"
-            onClick={() => setManagementTab("order-management")}
-          >
-            주문 관리
-          </button>
-          <button
-            className={`mb-3 w-100 btn ${managementTab === "payment-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
-            type="button"
-            onClick={() => setManagementTab("payment-management")}
-          >
-            결제 관리
-          </button>
-          <strong style={{ marginLeft: "0.25rem" }}>회원</strong>
-          <button
-            className={`w-100 btn ${managementTab === "review-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
-            type="button"
-            onClick={() => setManagementTab("review-management")}
-          >
-            리뷰 관리
-          </button>
-          <button
-            className={`w-100 btn ${managementTab === "member-management" ? "btn-primary" : "btn-secondary"} btn-sm my-1`}
-            type="button"
-            onClick={() => setManagementTab("member-management")}
-          >
-            회원 관리
+            <span className="navbar-toggler-icon" />
           </button>
         </div>
-        <div>
-          <button
-            className={`w-100 btn btn-out-secondary btn-sm my-1`}
-            type="button"
-            onClick={() => {
-              if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
-                clearAdminTokens();
-                window.location.replace("/");
-                return;
-              }
-            }}
-          >
-            관리자 로그아웃
-          </button>
-        </div>
-      </aside>
-      <main style={{ flex: 1 }}>
-        <div className="vh-100">
+      </nav>
+
+      <div className="d-flex">
+        {/* PC 사이드바 */}
+        <aside
+          className="d-none d-lg-block bg-white border-end p-4 flex-shrink-0"
+          style={{
+            width: 280,
+            height: "100vh",
+            position: "sticky",
+            top: 0,
+            overflowY: "auto",
+          }}
+        >
+          {renderSidebarContent()}
+        </aside>
+
+        {/* 메인 콘텐츠 */}
+        <main
+          className="flex-grow-1 min-w-0"
+          style={{
+            minWidth: 0,
+          }}
+        >
           {managementTab === "member-management" && (
             <StorefrontAdminMembershipPage />
           )}
+
           {managementTab === "product-management" && (
             <StorefrontAdminProductPage />
           )}
+
           {managementTab === "order-management" && <StorefrontAdminOrderPage />}
+
           {managementTab === "payment-management" && (
             <StorefrontAdminPaymentPage />
           )}
+
           {managementTab === "review-management" && (
             <StorefrontAdminReviewPage />
           )}
-        </div>
-      </main>
+        </main>
+      </div>
+
+      {/* 모바일 메뉴 */}
+      {mobileMenuOpen && (
+        <>
+          {/* 배경 */}
+          <div
+            className="offcanvas-backdrop fade show d-lg-none"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-hidden="true"
+          />
+
+          {/* Offcanvas */}
+          <div
+            id="mobile-admin-menu"
+            className="offcanvas offcanvas-start show d-lg-none"
+            style={{
+              visibility: "visible",
+              width: "min(320px, 85vw)",
+            }}
+            role="dialog"
+            aria-modal="true"
+            aria-label="스토어프론트 관리 메뉴"
+          >
+            <div className="offcanvas-header border-bottom">
+              <h5 className="offcanvas-title fw-bold">관리 메뉴</h5>
+
+              <button
+                type="button"
+                className="btn-close"
+                aria-label="닫기"
+                onClick={() => setMobileMenuOpen(false)}
+              />
+            </div>
+
+            <div className="offcanvas-body">{renderSidebarContent()}</div>
+          </div>
+        </>
+      )}
     </div>
   );
 }
