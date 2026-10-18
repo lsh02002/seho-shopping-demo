@@ -253,7 +253,7 @@ const StorefrontAdminProductUpdatePage = () => {
     Number.isInteger(parsedProductId) &&
     parsedProductId > 0;
 
-  const listPath = `/admin/store/${parsedStoreId}/products`;
+  const listPath = `/admin/store/${parsedStoreId}/storefront`;
 
   const [form, setForm] = useState<FormState>(emptyForm);
   const [product, setProduct] = useState<StorefrontProduct | null>(null);
