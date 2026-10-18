@@ -159,7 +159,7 @@ export default function ShoppingmallHomePage() {
                 <br />
                 예시 비밀번호: 11112222a
                 <br />
-                참고: 권한이 VIEWER라서 보기만 가능합니다. 보기 기능에서는 제한 사항이 없습니다.
+                참고: 권한이 VIEWER이고 기능은 전부 제한이 없습니다. DB에 저장만 안됩니다.
               </div>
 
               <div className="d-grid gap-2">
