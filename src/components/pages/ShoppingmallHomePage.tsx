@@ -186,284 +186,297 @@ export default function ShoppingmallHomePage() {
     );
   }
   return (
-    <div className="min-vh-100 bg-body-tertiary">
-      {/* 상단 네비게이션 */}
-      <header className="bg-white border-bottom sticky-top">
-        <div className="container py-3 d-flex align-items-center justify-content-between">
-          <Link to="/" className="text-decoration-none fw-bold fs-4 text-dark">
-            SEHO<span className="text-primary">SHOPPING</span>
-          </Link>
-
-          <div className="d-flex align-items-center gap-2">
-            <span className="small text-secondary" style={{ width: "400px" }}>
-              나에게 맞는 쇼핑몰을 만나보세요
-            </span>
-            {isAdminLogin && (
-              <button
-                className={`w-100 btn btn-out-secondary btn-sm my-1`}
-                type="button"
-                onClick={() => {
-                  if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
-                    clearAdminTokens();
-                    window.location.replace("/");
-                    return;
-                  }
-                }}
-              >
-                관리자 로그아웃
-              </button>
-            )}
-          </div>
-        </div>
-      </header>
-
-      <main className="container pb-5">
-        {/* 통계 카드 */}
-        <section className="row g-3 mt-2">
-          <div className="col-6">
-            <div className="card border-0 shadow-sm rounded-4 h-100">
-              <div className="card-body p-4">
-                <p className="text-secondary small mb-2">전체 쇼핑몰</p>
-                <div className="d-flex align-items-baseline gap-1">
-                  <strong className="fs-2">
-                    {loading ? "-" : stores.length}
-                  </strong>
-                  <span className="text-secondary small">개</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div className="col-6">
-            <div className="card border-0 shadow-sm rounded-4 h-100">
-              <div className="card-body p-4">
-                <p className="text-secondary small mb-2">운영 중인 쇼핑몰</p>
-                <div className="d-flex align-items-baseline gap-1">
-                  <strong className="fs-2 text-primary">
-                    {loading ? "-" : activeCount}
-                  </strong>
-                  <span className="text-secondary small">개</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* 쇼핑몰 목록 */}
-        <section id="store-list" className="mt-5">
-          <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-            <div>
-              <span className="text-primary small fw-bold">EXPLORE STORES</span>
-              <h2 className="fw-bold mt-2 mb-2">쇼핑몰 둘러보기</h2>
-              <p className="text-secondary mb-0">
-                다양한 쇼핑몰을 검색하고 방문해 보세요.
-              </p>
-            </div>
-
-            <button
-              type="button"
-              className="btn btn-outline-secondary rounded-3"
-              onClick={handleRefresh}
-              disabled={loading}
+    <div className="d-flex justify-content-center align-items-center">
+      <div
+        className="w-100 min-vh-100 bg-body-tertiary"
+        style={{ maxWidth: "1200px" }}
+      >
+        {/* 상단 네비게이션 */}
+        <header className="bg-white border-bottom sticky-top">
+          <div className="py-3 d-flex align-items-center justify-content-between">
+            <Link
+              to="/"
+              className="text-decoration-none fw-bold fs-4 text-dark"
             >
-              ↻ 새로고침
-            </button>
-          </div>
+              SEHO<span className="text-primary">SHOPPING</span>
+            </Link>
 
-          {/* 검색 및 필터 */}
-          <div className="row g-3 mb-4">
-            <div className="col-12 col-md">
-              <input
-                type="search"
-                className="form-control form-control-lg rounded-3"
-                placeholder="쇼핑몰 이름 또는 주소 검색"
-                aria-label="쇼핑몰 검색"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </div>
-
-            <div className="col-12 col-md-auto">
-              <div
-                className="btn-group w-100"
-                role="group"
-                aria-label="쇼핑몰 상태 필터"
-              >
+            <div
+              className="d-flex justify-content-end align-items-center flex-wrap gap-2"
+              style={{ width: "350px" }}
+            >
+              <span className="small text-secondary">
+                나에게 맞는 쇼핑몰을 만나보세요
+              </span>
+              {isAdminLogin && (
                 <button
+                  className={`btn btn-out-secondary btn-sm my-1`}
                   type="button"
-                  className={`btn ${
-                    statusFilter === "ALL"
-                      ? "btn-dark"
-                      : "btn-outline-secondary"
-                  }`}
-                  aria-pressed={statusFilter === "ALL"}
-                  onClick={() => setStatusFilter("ALL")}
+                  onClick={() => {
+                    if (window.confirm("관리자 로그아웃 하시겠습니까?")) {
+                      clearAdminTokens();
+                      window.location.replace("/");
+                      return;
+                    }
+                  }}
                 >
-                  전체
+                  관리자 로그아웃
                 </button>
-
-                <button
-                  type="button"
-                  className={`btn ${
-                    statusFilter === "ACTIVE"
-                      ? "btn-dark"
-                      : "btn-outline-secondary"
-                  }`}
-                  aria-pressed={statusFilter === "ACTIVE"}
-                  onClick={() => setStatusFilter("ACTIVE")}
-                >
-                  운영 중
-                </button>
-              </div>
+              )}
             </div>
           </div>
+        </header>
 
-          {/* 로딩 */}
-          {loading ? (
-            <div className="row g-4">
-              {Array.from({ length: 6 }).map((_, index) => (
-                <div className="col-12 col-md-6 col-lg-4" key={index}>
-                  <div className="card border-0 shadow-sm rounded-4 overflow-hidden">
-                    <div
-                      className="placeholder-glow bg-body-secondary"
-                      style={{ height: 160 }}
-                    >
-                      <span className="placeholder col-12 h-100" />
-                    </div>
-
-                    <div className="card-body p-4 placeholder-glow">
-                      <span className="placeholder col-8 mb-3" />
-                      <span className="placeholder col-5" />
-                    </div>
+        <main className="container pb-5">
+          {/* 통계 카드 */}
+          <section className="row g-3 mt-2">
+            <div className="col-6">
+              <div className="card border-0 shadow-sm rounded-4 h-100">
+                <div className="card-body p-4">
+                  <p className="text-secondary small mb-2">전체 쇼핑몰</p>
+                  <div className="d-flex align-items-baseline gap-1">
+                    <strong className="fs-2">
+                      {loading ? "-" : stores.length}
+                    </strong>
+                    <span className="text-secondary small">개</span>
                   </div>
                 </div>
-              ))}
+              </div>
             </div>
-          ) : error ? (
-            <div
-              className="alert alert-danger text-center py-5 rounded-4"
-              role="alert"
-            >
-              <p className="fw-semibold mb-3">{error}</p>
-              <button
-                type="button"
-                className="btn btn-danger"
-                onClick={handleRefresh}
-              >
-                다시 시도
-              </button>
+
+            <div className="col-6">
+              <div className="card border-0 shadow-sm rounded-4 h-100">
+                <div className="card-body p-4">
+                  <p className="text-secondary small mb-2">운영 중인 쇼핑몰</p>
+                  <div className="d-flex align-items-baseline gap-1">
+                    <strong className="fs-2 text-primary">
+                      {loading ? "-" : activeCount}
+                    </strong>
+                    <span className="text-secondary small">개</span>
+                  </div>
+                </div>
+              </div>
             </div>
-          ) : filteredStores.length === 0 ? (
-            <div className="card border-0 shadow-sm rounded-4">
-              <div className="card-body text-center py-5">
-                <div className="display-5 mb-3">🏬</div>
-                <h5 className="fw-bold">
-                  {stores.length === 0
-                    ? "등록된 쇼핑몰이 없습니다."
-                    : "검색 결과가 없습니다."}
-                </h5>
+          </section>
+
+          {/* 쇼핑몰 목록 */}
+          <section id="store-list" className="mt-5">
+            <div className="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+              <div>
+                <span className="text-primary small fw-bold">
+                  EXPLORE STORES
+                </span>
+                <h2 className="fw-bold mt-2 mb-2">쇼핑몰 둘러보기</h2>
                 <p className="text-secondary mb-0">
-                  {stores.length === 0
-                    ? "새로운 쇼핑몰이 등록되면 이곳에서 만나볼 수 있습니다."
-                    : "다른 검색어나 필터를 사용해 보세요."}
+                  다양한 쇼핑몰을 검색하고 방문해 보세요.
                 </p>
               </div>
+
+              <button
+                type="button"
+                className="btn btn-outline-secondary rounded-3"
+                onClick={handleRefresh}
+                disabled={loading}
+              >
+                ↻ 새로고침
+              </button>
             </div>
-          ) : (
-            <>
-              <p className="small text-secondary mb-3">
-                총{" "}
-                <strong className="text-dark">{filteredStores.length}</strong>
-                개의 쇼핑몰
-              </p>
 
+            {/* 검색 및 필터 */}
+            <div className="row g-3 mb-4">
+              <div className="col-12 col-md">
+                <input
+                  type="search"
+                  className="form-control form-control-lg rounded-3"
+                  placeholder="쇼핑몰 이름 또는 주소 검색"
+                  aria-label="쇼핑몰 검색"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                />
+              </div>
+
+              <div className="col-12 col-md-auto">
+                <div
+                  className="btn-group w-100"
+                  role="group"
+                  aria-label="쇼핑몰 상태 필터"
+                >
+                  <button
+                    type="button"
+                    className={`btn ${
+                      statusFilter === "ALL"
+                        ? "btn-dark"
+                        : "btn-outline-secondary"
+                    }`}
+                    aria-pressed={statusFilter === "ALL"}
+                    onClick={() => setStatusFilter("ALL")}
+                  >
+                    전체
+                  </button>
+
+                  <button
+                    type="button"
+                    className={`btn ${
+                      statusFilter === "ACTIVE"
+                        ? "btn-dark"
+                        : "btn-outline-secondary"
+                    }`}
+                    aria-pressed={statusFilter === "ACTIVE"}
+                    onClick={() => setStatusFilter("ACTIVE")}
+                  >
+                    운영 중
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            {/* 로딩 */}
+            {loading ? (
               <div className="row g-4">
-                {filteredStores.map((store) => {
-                  const isActive = store.status === "ACTIVE";
+                {Array.from({ length: 6 }).map((_, index) => (
+                  <div className="col-12 col-md-6 col-lg-4" key={index}>
+                    <div className="card border-0 shadow-sm rounded-4 overflow-hidden">
+                      <div
+                        className="placeholder-glow bg-body-secondary"
+                        style={{ height: 160 }}
+                      >
+                        <span className="placeholder col-12 h-100" />
+                      </div>
 
-                  return (
-                    <div className="col-12 col-md-6 col-lg-4" key={store.id}>
-                      <article className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
-                        {/* 쇼핑몰 이미지 영역 */}
-                        <div
-                          className="position-relative d-flex align-items-center justify-content-center"
-                          style={{
-                            height: 170,
-                            background:
-                              "linear-gradient(135deg, #eef2ff, #e0e7ff)",
-                          }}
-                        >
+                      <div className="card-body p-4 placeholder-glow">
+                        <span className="placeholder col-8 mb-3" />
+                        <span className="placeholder col-5" />
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : error ? (
+              <div
+                className="alert alert-danger text-center py-5 rounded-4"
+                role="alert"
+              >
+                <p className="fw-semibold mb-3">{error}</p>
+                <button
+                  type="button"
+                  className="btn btn-danger"
+                  onClick={handleRefresh}
+                >
+                  다시 시도
+                </button>
+              </div>
+            ) : filteredStores.length === 0 ? (
+              <div className="card border-0 shadow-sm rounded-4">
+                <div className="card-body text-center py-5">
+                  <div className="display-5 mb-3">🏬</div>
+                  <h5 className="fw-bold">
+                    {stores.length === 0
+                      ? "등록된 쇼핑몰이 없습니다."
+                      : "검색 결과가 없습니다."}
+                  </h5>
+                  <p className="text-secondary mb-0">
+                    {stores.length === 0
+                      ? "새로운 쇼핑몰이 등록되면 이곳에서 만나볼 수 있습니다."
+                      : "다른 검색어나 필터를 사용해 보세요."}
+                  </p>
+                </div>
+              </div>
+            ) : (
+              <>
+                <p className="small text-secondary mb-3">
+                  총{" "}
+                  <strong className="text-dark">{filteredStores.length}</strong>
+                  개의 쇼핑몰
+                </p>
+
+                <div className="row g-4">
+                  {filteredStores.map((store) => {
+                    const isActive = store.status === "ACTIVE";
+
+                    return (
+                      <div className="col-12 col-md-6 col-lg-4" key={store.id}>
+                        <article className="card h-100 border-0 shadow-sm rounded-4 overflow-hidden">
+                          {/* 쇼핑몰 이미지 영역 */}
                           <div
-                            className="d-flex align-items-center justify-content-center bg-white rounded-4 shadow-sm text-primary fw-bold"
+                            className="position-relative d-flex align-items-center justify-content-center"
                             style={{
-                              width: 80,
-                              height: 80,
-                              fontSize: 32,
+                              height: 170,
+                              background:
+                                "linear-gradient(135deg, #eef2ff, #e0e7ff)",
                             }}
                           >
-                            {store.name.charAt(0).toUpperCase()}
-                          </div>
+                            <div
+                              className="d-flex align-items-center justify-content-center bg-white rounded-4 shadow-sm text-primary fw-bold"
+                              style={{
+                                width: 80,
+                                height: 80,
+                                fontSize: 32,
+                              }}
+                            >
+                              {store.name.charAt(0).toUpperCase()}
+                            </div>
 
-                          <span
-                            className={`badge position-absolute top-0 end-0 m-3 rounded-pill px-3 py-2 ${
-                              STATUS_BADGE[store.status]
-                            }`}
-                          >
-                            {STATUS_LABEL[store.status]}
-                          </span>
-                        </div>
-
-                        {/* 카드 내용 */}
-                        <div className="card-body p-4 d-flex flex-column">
-                          <h5
-                            className="card-title fw-bold text-truncate mb-1"
-                            title={store.name}
-                          >
-                            {store.name}
-                          </h5>
-
-                          <p className="text-secondary small text-truncate mb-4">
-                            /{store.slug}
-                          </p>
-
-                          <div className="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2">
-                            <span className="small text-secondary">
-                              {store.currency}
+                            <span
+                              className={`badge position-absolute top-0 end-0 m-3 rounded-pill px-3 py-2 ${
+                                STATUS_BADGE[store.status]
+                              }`}
+                            >
+                              {STATUS_LABEL[store.status]}
                             </span>
-
-                            {isActive ? (
-                              <Link
-                                to={`/admin/store/${store.id}/storefront`}
-                                className="btn btn-primary rounded-3 fw-semibold"
-                              >
-                                운영페이지로 가기 →
-                              </Link>
-                            ) : (
-                              <span className="btn btn-light disabled rounded-3">
-                                이용 불가
-                              </span>
-                            )}
                           </div>
-                        </div>
-                      </article>
-                    </div>
-                  );
-                })}
-              </div>
-            </>
-          )}
-        </section>
-      </main>
 
-      {/* 푸터 */}
-      <footer className="bg-white border-top mt-5">
-        <div className="container py-4 d-flex flex-column flex-sm-row justify-content-between gap-2">
-          <span className="fw-bold">SEHO SHOPPING</span>
-          <span className="small text-secondary">
-            © {new Date().getFullYear()} SEHO SHOPPING.
-          </span>
-        </div>
-      </footer>
+                          {/* 카드 내용 */}
+                          <div className="card-body p-4 d-flex flex-column">
+                            <h5
+                              className="card-title fw-bold text-truncate mb-1"
+                              title={store.name}
+                            >
+                              {store.name}
+                            </h5>
+
+                            <p className="text-secondary small text-truncate mb-4">
+                              /{store.slug}
+                            </p>
+
+                            <div className="mt-auto pt-3 border-top d-flex align-items-center justify-content-between gap-2">
+                              <span className="small text-secondary">
+                                {store.currency}
+                              </span>
+
+                              {isActive ? (
+                                <Link
+                                  to={`/admin/store/${store.id}/storefront`}
+                                  className="btn btn-primary rounded-3 fw-semibold"
+                                >
+                                  운영페이지로 가기 →
+                                </Link>
+                              ) : (
+                                <span className="btn btn-light disabled rounded-3">
+                                  이용 불가
+                                </span>
+                              )}
+                            </div>
+                          </div>
+                        </article>
+                      </div>
+                    );
+                  })}
+                </div>
+              </>
+            )}
+          </section>
+        </main>
+
+        {/* 푸터 */}
+        <footer className="bg-white border-top mt-5">
+          <div className="container py-4 d-flex flex-column flex-sm-row justify-content-between gap-2">
+            <span className="fw-bold">SEHO SHOPPING</span>
+            <span className="small text-secondary">
+              © {new Date().getFullYear()} SEHO SHOPPING.
+            </span>
+          </div>
+        </footer>
+      </div>
     </div>
   );
 }
