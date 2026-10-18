@@ -968,13 +968,13 @@ export function AddToCartButtonRenderer({
 
   const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-
-    if (!isCustomerLogin) {
-      setMessage("로그인이 필요합니다.");
+    
+    if (mode === "builder" || adding) {
       return;
     }
 
-    if (mode === "builder" || adding) {
+    if (!isCustomerLogin) {
+      setMessage("로그인이 필요합니다.");
       return;
     }
 

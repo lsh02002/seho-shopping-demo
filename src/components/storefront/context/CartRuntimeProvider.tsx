@@ -7,6 +7,7 @@ import type { CartResponse } from "../../../types/types.ts";
 import { CartRuntimeContext } from "./CartRuntimeContext.ts";
 
 function CartRuntimeProvider({ children }: { children: ReactNode }) {
+  const { mode } = useStorefrontRuntime();
   const { isCustomerLogin } = useLogin();
   const { storeId } = useStorefrontRuntime();
   const [cart, setCart] = useState<CartResponse | null>(null);
@@ -16,6 +17,10 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     try {
       setLoading(true);
 
+      if (mode === "builder") {
+        return;
+      }
+
       const nextCart = await getCart(storeId);
       setCart(nextCart);
     } catch (error) {
@@ -24,7 +29,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     } finally {
       setLoading(false);
     }
-  }, [storeId]);
+  }, [mode, storeId]);
 
   const clearCart = useCallback(() => {
     setCart(null);
@@ -32,6 +37,10 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
+
+    if (mode === "builder") {
+      return;
+    }
 
     if (!isCustomerLogin) {
       return;
@@ -50,7 +59,7 @@ function CartRuntimeProvider({ children }: { children: ReactNode }) {
     return () => {
       cancelled = true;
     };
-  }, [isCustomerLogin, storeId]);
+  }, [isCustomerLogin, mode, storeId]);
 
   return (
     <CartRuntimeContext.Provider

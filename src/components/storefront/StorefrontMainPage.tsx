@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime";
 import type { EditorConfig } from "../../components/editor/registry/componentRegistry";
 import { getCustomerMe } from "../../api/customer-auth-api";
 
@@ -14,6 +15,7 @@ import { useLogin } from "../../context/usehooks";
 
 function StorefrontMainPage({ config }: { config: EditorConfig }) {
   const { storeId } = useParams<{ storeId: string }>();
+  const { mode } = useStorefrontRuntime();
   const { isCustomerLogin } = useLogin();
 
   const parsedStoreId = Number(storeId);
@@ -32,6 +34,10 @@ function StorefrontMainPage({ config }: { config: EditorConfig }) {
     let cancelled = false;
 
     const load = async () => {
+      if (mode === "builder") {
+        return;
+      }
+
       setLoading(true);
       setError(false);
 

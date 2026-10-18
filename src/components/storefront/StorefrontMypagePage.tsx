@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
+import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime";
 import type { LayoutComponent } from "../../types/types";
 import StorefrontRenderer from "./StorefrontRenderer";
 import { getPublicStorefrontPage } from "../../api/storefrontpage-api.ts";
@@ -8,6 +9,7 @@ import { useLogin } from "../../context/usehooks.ts";
 import { getCustomerMe } from "../../api/customer-auth-api";
 
 export default function StorefrontMypagePage() {
+  const { mode } = useStorefrontRuntime();
   const { isCustomerLogin } = useLogin();
   const { storeId } = useParams<{ storeId: string }>();
 
@@ -16,6 +18,10 @@ export default function StorefrontMypagePage() {
   const [error, setError] = useState("");
 
   useEffect(() => {
+    if (mode === "builder") {
+      return;
+    }
+
     const parsedStoreId = Number(storeId);
 
     if (

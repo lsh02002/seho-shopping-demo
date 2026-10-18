@@ -1,12 +1,14 @@
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useLogin } from "../../context/usehooks";
+import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime";
 import { getCustomerMe } from "../../api/customer-auth-api";
 import { deleteCartItem, changeCartItemQuantity } from "../../api/cart-api";
 import { useCartRuntime } from "./context/useCartRuntime.ts";
 
 function StorefrontCartPage() {
   const navigate = useNavigate();
+  const { mode } = useStorefrontRuntime();
   const { isCustomerLogin } = useLogin();
 
   const { storeId } = useParams();
@@ -17,12 +19,16 @@ function StorefrontCartPage() {
   const [updatingItemId, setUpdatingItemId] = useState<number | null>(null);
 
   useEffect(() => {
+    if (mode === "builder") {
+      return;
+    }
+
     if (isCustomerLogin) {
       getCustomerMe(parsedStoreId).catch(() => {
         console.error("장바구니 불러오기 실패");
       });
     }
-  }, [isCustomerLogin, navigate, parsedStoreId]);
+  }, [isCustomerLogin, mode, navigate, parsedStoreId]);
 
   const handleQuantityChange = async (itemId: number, quantity: number) => {
     if (quantity < 1) return;
