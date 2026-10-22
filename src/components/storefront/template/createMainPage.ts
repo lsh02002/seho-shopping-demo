@@ -3,7 +3,7 @@ import {
   getStorefrontPages,
   getPageVersions,
   createPageVersion,
-} from "../../../api/storefrontpage-api";
+} from "../../../api/admin-storefrontpage-api";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
 import { createDefaultHomeTemplate } from "./homeTemplate";
 

@@ -41,7 +41,7 @@ import {
   savePageVersion,
   publishPageVersion,
   createPageVersion,
-} from "../../api/storefrontpage-api";
+} from "../../api/admin-storefrontpage-api.ts";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
 import { builderPreviewProduct } from "../storefront/template/builderPreviewProduct.ts";
