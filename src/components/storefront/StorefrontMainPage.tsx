@@ -74,7 +74,7 @@ function StorefrontMainPage({ config }: { config: EditorConfig }) {
     return () => {
       cancelled = true;
     };
-  }, [invalidParams, isCustomerLogin, parsedStoreId]);
+  }, [invalidParams, isCustomerLogin, mode, parsedStoreId]);
 
   if (invalidParams) {
     return <div>잘못된 스토어 주소입니다.</div>;

@@ -61,7 +61,7 @@ export default function StorefrontMypagePage() {
     return () => {
       cancelled = true;
     };
-  }, [storeId]);
+  }, [mode, storeId]);
 
   if (!isCustomerLogin) {
     return <div>로그인이 필요합니다.</div>;
