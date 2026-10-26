@@ -166,7 +166,6 @@ export default function ComponentCodeModal({
                 id="component-code-add-action"
                 aria-label="JS Action을 추가할 컴포넌트"
                 className="form-select"
-                value=""
                 onChange={(event) => addJsAction(event.target.value)}
               >
                 <option value="">컴포넌트를 선택하세요</option>
@@ -180,8 +179,8 @@ export default function ComponentCodeModal({
                         : optionData.label;
                     return (
                       <option
-                        key={optionData.label}
-                        value={optionData.label}
+                        key={optionData.label + optionData.componentId}
+                        value={optionData.componentId}
                         disabled={hasJsAction}
                         onClick={(event) => {
                           if (hasJsAction) {
