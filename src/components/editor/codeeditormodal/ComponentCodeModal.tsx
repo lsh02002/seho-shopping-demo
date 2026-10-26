@@ -35,12 +35,13 @@ export default function ComponentCodeModal({
   const layeredComponentOptionNames = (
     layerComponents: LayoutComponent[],
     depth: number = 0,
-  ): { label: string; hasJSActions: boolean }[] => {
+  ): { label: string; hasJSActions: boolean; componentId: string }[] => {
     return layerComponents.flatMap((component) => {
       const name = getComponentDisplayName(componentRegistry, component);
       const current = {
         label: `${"　".repeat(depth)}${name} - ${component.type}`,
         hasJSActions: (component.jsActions?.length ?? 0) > 0,
+        componentId: component.id,
       };
 
       if ("children" in component && Array.isArray(component.children)) {
@@ -182,6 +183,12 @@ export default function ComponentCodeModal({
                         key={optionData.label}
                         value={optionData.label}
                         disabled={hasJsAction}
+                        onClick={(event) => {
+                          if (hasJsAction) {
+                            event.preventDefault();
+                            addJsAction(optionData.componentId);
+                          }
+                        }}
                       >
                         {label}
                         {hasJsAction ? " (✓)" : ""}
