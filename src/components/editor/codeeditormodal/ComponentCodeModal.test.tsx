@@ -475,10 +475,10 @@ describe("ComponentCodeModal", () => {
     expect(options).toHaveLength(4);
     expect(options[0]).toHaveValue("");
     expect(options[0]).toHaveTextContent("컴포넌트를 선택하세요");
-    expect(options[1]).toHaveValue("Display heading-1 - heading");
+    expect(options[1]).toHaveValue("heading-1");
     expect(options[1]).toBeDisabled();
     expect(options[1]).toHaveTextContent("(✓)");
-    expect(options[2]).toHaveValue("Display container-1 - container");
+    expect(options[2]).toHaveValue("container-1");
     expect(options[2]).not.toBeDisabled();
     expect(options[2]).not.toHaveTextContent("(✓)");
     // expect(options[3]).toHaveValue("Display nested-heading - heading");
