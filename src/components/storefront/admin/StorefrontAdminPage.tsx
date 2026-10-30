@@ -1,18 +1,18 @@
 import { useState } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import ProductDetailPageSetupButton from "../ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
 import MainPageSetupButton from "../MainPageSetupButton";
 import StorefrontAdminProductPage from "./StorefrontAdminProductPage";
 import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
-import { useLogin } from "../../../context/usehooks";
 import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import MypageSetupButton from "../MypageSetupButton";
 import LoginPageSetupButton from "../LoginPageSetupButton";
 import { clearAdminTokens } from "../../editor/utils/admin-token";
 import SignupPageSetupButton from "../SignupPageSetupButton";
+import type { ManagementTab } from "../../../types/types";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -21,8 +21,18 @@ export default function StorefrontAdminPage({
 }) {
   const { storeId } = useParams();
   const parsedStoreId = Number(storeId);
+  const [searchParams, setSearchParams] = useSearchParams();
+  const tabParam = searchParams.get("tab");
 
-  const { managementTab, setManagementTab } = useLogin();
+  const managementTab: ManagementTab =
+    tabParam === "product-management" ||
+    tabParam === "order-management" ||
+    tabParam === "payment-management" ||
+    tabParam === "review-management" ||
+    tabParam === "member-management"
+      ? tabParam
+      : "product-management";
+
   const navigate = useNavigate();
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -31,8 +41,13 @@ export default function StorefrontAdminPage({
     return <div>잘못된 스토어입니다.</div>;
   }
 
-  const handleTabChange = (tab: typeof managementTab) => {
-    setManagementTab(tab);
+  const handleTabChange = (tab: ManagementTab) => {
+    setSearchParams((prev) => {
+      const next = new URLSearchParams(prev);
+      next.set("tab", tab);
+      return next;
+    });
+
     setMobileMenuOpen(false);
   };
 

@@ -931,12 +931,14 @@ export type AdminTenantResponse = {
   role?: string;
 };
 
-export type MENU_TAB =
-  | "member-management"
-  | "product-management"
-  | "order-management"
-  | "payment-management"
-  | "review-management";
+
+export type ManagementTab =
+    | "product-management"
+    | "order-management"
+    | "payment-management"
+    | "review-management"
+    | "member-management";
+
 export type OrderStatus =
   | "PENDING"
   | "PAID"
