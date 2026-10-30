@@ -265,8 +265,6 @@ const StorefrontAdminProductCreatePage = () => {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
 
-  const listPath = `/admin/store/${parsedStoreId}/storefront`;
-
   useEffect(() => {
     if (!validStoreId) return;
 
@@ -378,7 +376,7 @@ const StorefrontAdminProductCreatePage = () => {
         files,
       );
 
-      navigate(listPath, { replace: true });
+      navigate(-1);
     } catch (err) {
       console.error("상품 등록 실패", err);
       setError("상품 등록에 실패했습니다. 입력값을 확인해주세요.");
@@ -575,7 +573,7 @@ const StorefrontAdminProductCreatePage = () => {
           <button
             type="button"
             style={styles.cancelButton}
-            onClick={() => navigate(listPath)}
+            onClick={() => navigate(-1)}
             disabled={submitting}
           >
             취소

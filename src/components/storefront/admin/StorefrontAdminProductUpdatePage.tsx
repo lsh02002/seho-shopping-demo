@@ -15,7 +15,7 @@ import { getStorefrontCategories } from "../../../api/category-api";
 
 const styles: Record<string, CSSProperties> = {
   page: {
-    width: "100%",    
+    width: "100%",
     margin: "0 auto",
     padding: 32,
     boxSizing: "border-box",
@@ -253,8 +253,6 @@ const StorefrontAdminProductUpdatePage = () => {
     Number.isInteger(parsedProductId) &&
     parsedProductId > 0;
 
-  const listPath = `/admin/store/${parsedStoreId}/storefront`;
-
   const [form, setForm] = useState<FormState>(emptyForm);
   const [product, setProduct] = useState<StorefrontProduct | null>(null);
   const [categoryOptions, setCategoryOptions] = useState<StorefrontCategory[]>(
@@ -419,7 +417,7 @@ const StorefrontAdminProductUpdatePage = () => {
         images.map((image) => image.file),
       );
 
-      navigate(listPath, { replace: true });
+      navigate(-1);
     } catch (err) {
       console.error("상품 수정 실패", err);
       setError("상품 수정에 실패했습니다. 입력값을 확인해주세요.");
@@ -443,7 +441,7 @@ const StorefrontAdminProductUpdatePage = () => {
         <button
           type="button"
           style={styles.cancelButton}
-          onClick={() => navigate(listPath)}
+          onClick={() => navigate(-1)}
         >
           목록으로
         </button>
@@ -643,7 +641,7 @@ const StorefrontAdminProductUpdatePage = () => {
           <button
             type="button"
             style={styles.cancelButton}
-            onClick={() => navigate(listPath)}
+            onClick={() => navigate(-1)}
             disabled={submitting}
           >
             취소
