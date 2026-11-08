@@ -27,7 +27,7 @@ export async function getProductReviews(
   return response.data;
 }
 
-export async function getReviews(
+export async function getCustomerReviews(
   page = 0,
 ): Promise<SpringPage<ReviewResponse>> {
   const response = await api.get<SpringPage<ReviewResponse>>(
