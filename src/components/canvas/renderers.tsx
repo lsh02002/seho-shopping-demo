@@ -415,6 +415,7 @@ export function InputRenderer({
           })}
       placeholder={component.props.placeholder}
       name={component.props.name}
+      style={{ ...component.contentStyle }}
       disabled={component.props.disabled}
     />
   );
@@ -1091,7 +1092,7 @@ export function ProductVariantSelectorRenderer({
       onChange={(event) => {
         event.stopPropagation();
 
-        if (mode === "builder") {          
+        if (mode === "builder") {
           return;
         }
 
