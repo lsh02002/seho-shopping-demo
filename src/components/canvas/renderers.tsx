@@ -34,6 +34,7 @@ import { useMypageTab } from "../storefront/context/useMypageTab.ts";
 import { getStorefrontProducts } from "../../api/product-api.ts";
 import { customerLogin, customerSignup } from "../../api/customer-auth-api.ts";
 import { clearCustomerTokens } from "../editor/utils/customer-token.ts";
+import { showToast } from "../../api/axios-api.ts";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -743,6 +744,7 @@ export function CartButtonRenderer({
 
   const handleClick = () => {
     if (mode === "builder") {
+      showToast("빌더 모드입니다.", "info", "builder");
       return;
     }
 
@@ -778,6 +780,7 @@ export function ProductCardRenderer({ children }: { children: ReactNode }) {
 
   const handleClick = () => {
     if (mode === "builder") {
+      showToast("빌더 모드입니다.", "info", "builder");
       return;
     }
 
@@ -968,8 +971,13 @@ export function AddToCartButtonRenderer({
 
   const handleClick = async (event: React.MouseEvent<HTMLButtonElement>) => {
     event.stopPropagation();
-    
-    if (mode === "builder" || adding) {
+
+    if (mode === "builder") {
+      showToast("빌더 모드입니다.", "info", "builder");
+      return;
+    }
+
+    if (adding) {
       return;
     }
 
@@ -1083,7 +1091,9 @@ export function ProductVariantSelectorRenderer({
       onChange={(event) => {
         event.stopPropagation();
 
-        if (mode === "builder") return;
+        if (mode === "builder") {          
+          return;
+        }
 
         if (event.target.value === "") {
           setSelectedVariant(null);
@@ -1138,6 +1148,7 @@ export function ProductDetailButtonRenderer({ label }: { label: string }) {
     event.stopPropagation();
 
     if (mode === "builder") {
+      showToast("빌더 모드입니다.", "info", "builder");
       return;
     }
 
@@ -1170,7 +1181,7 @@ export function ProductNameRenderer({
 
   return (
     <div
-      style={{        
+      style={{
         fontSize: component.props.fontSize,
         fontWeight: component.props.fontWeight,
         ...component.contentStyle,
@@ -1194,7 +1205,7 @@ export function ProductDescriptionRenderer({
 
   return (
     <div
-      style={{        
+      style={{
         fontSize: component.props.fontSize,
         whiteSpace: "pre-wrap",
         ...component.contentStyle,
@@ -1216,7 +1227,7 @@ export function ProductPriceRenderer({
 
   return (
     <div
-      style={{        
+      style={{
         fontSize: component.props.fontSize,
         fontWeight: component.props.fontWeight,
         ...component.contentStyle,
@@ -1238,7 +1249,7 @@ export function ProductImageRenderer({
     <div
       style={{
         width: "100%",
-        overflow: "hidden",        
+        overflow: "hidden",
         height: component.props.height,
         borderRadius: component.props.borderRadius,
         ...component.contentStyle,
@@ -1767,6 +1778,7 @@ export function CustomerLoginLogoutButtonRenderer({
 
   const handleClick = () => {
     if (mode === "builder") {
+      showToast("빌더 모드입니다.", "info", "builder");
       return;
     }
 
