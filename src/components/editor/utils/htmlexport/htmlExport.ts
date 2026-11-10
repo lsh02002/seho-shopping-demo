@@ -114,23 +114,13 @@ export const buildHtmlDocument = async (
     .replace(/\u2028/g, "\\u2028")
     .replace(/\u2029/g, "\\u2029");
 
-  const slides = [...components]
-    .filter((component) => isLayoutContainer(component))
-    .sort((a, b) => a.order - b.order);
-
   const body = (
     await Promise.all(
-      slides.map(
-        async (component, index) => `
-        <section
-          class="builder-slide"
-          data-builder-slide="${index}"
-          style="display:${index === 0 ? "block" : "none"};"
-        >
-          ${await renderComponentToHtml(componentRegistry, component)}
-        </section>
-      `,
-      ),
+      [...components]
+        .sort((a, b) => a.order - b.order)
+        .map((component) =>
+          renderComponentToHtml(componentRegistry, component)
+        )
     )
   ).join("");
 
@@ -156,32 +146,28 @@ export const buildHtmlDocument = async (
     html,
     body {
       width: 100%;
-      height: 100%;
+      min-height: 100%;
       margin: 0;
       padding: 0;
     }
 
     body {
-      overflow: hidden;
+      overflow-x: hidden;
+      overflow-y: auto;
     }
 
     #page-root {
       position: relative;
       width: 100%;
-      height: 100%;
+      min-height: 100vh;
+      height: auto;
       min-width: 0;
-      overflow: hidden;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-    }
+      overflow: visible;
 
-    .builder-slide {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-      max-width: 1100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
     }
 
     .builder-component img,
@@ -515,47 +501,6 @@ export const buildHtmlDocument = async (
         },
       };
 
-      let activeSlide = 0;
-
-      const getSlides = () =>
-        Array.from(
-          document.querySelectorAll(
-            "[data-builder-slide]",
-          ),
-        );
-
-      const showSlide = (index) => {
-        const slides = getSlides();
-
-        if (slides.length === 0) {
-          activeSlide = 0;
-
-          return;
-        }
-
-        const nextIndex = Math.max(
-          0,
-          Math.min(
-            index,
-            slides.length - 1,
-          ),
-        );
-
-        slides.forEach(
-          (slide, slideIndex) => {
-            slide.style.display =
-              slideIndex === nextIndex
-                ? "block"
-                : "none";
-          },
-        );
-
-        activeSlide = nextIndex;
-
-        attachAbsoluteComponents();
-        applyStateBindings();
-      };
-
       const createBuilderApi = () => {
         const getElement = (id) =>
           document.querySelector(
@@ -607,38 +552,7 @@ export const buildHtmlDocument = async (
         return {
           state: builderState,
 
-          getElement,
-
-          nextSlide() {
-            showSlide(
-              activeSlide + 1,
-            );
-          },
-
-          prevSlide() {
-            showSlide(
-              activeSlide - 1,
-            );
-          },
-
-          goToSlide(slideNumber) {
-            const index =
-              Number(slideNumber);
-
-            if (!Number.isFinite(index)) {
-              return;
-            }
-
-            showSlide(index);
-          },
-
-          getCurrentSlide() {
-            return activeSlide;
-          },
-
-          getSlideCount() {
-            return getSlides().length;
-          },
+          getElement,          
 
           show(id) {
             const element = getElement(id);
@@ -1100,7 +1014,7 @@ export const buildHtmlDocument = async (
         }
       );
 
-      showSlide(0);
+      applyStateBindings();
     })();
   </script>
 </body>
