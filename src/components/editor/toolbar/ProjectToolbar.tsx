@@ -28,8 +28,7 @@ type ProjectToolbarProps = {
   onUndo: () => void;
   onRedo: () => void;
   onSaveProject: () => void;
-  onLoadProject: (event: React.ChangeEvent<HTMLInputElement>) => void;
-  onDownloadHtml: () => void | Promise<void>;
+  onLoadProject: (event: React.ChangeEvent<HTMLInputElement>) => void;  
   onOpenProjectTemplate: () => void;
   onOpenSelectedTemplate: () => void;
   onLoadTemplate: (
@@ -66,8 +65,7 @@ function ProjectToolbar({
   onUndo,
   onRedo,
   onSaveProject,
-  onLoadProject,
-  onDownloadHtml,
+  onLoadProject,  
   onOpenProjectTemplate,
   onOpenSelectedTemplate,
   onLoadTemplate,
@@ -221,14 +219,6 @@ function ProjectToolbar({
             style={{ display: "none" }}
           />
         </label>
-
-        <button
-          type="button"
-          className="btn btn-primary btn-sm"
-          onClick={() => void onDownloadHtml()}
-        >
-          HTML 다운로드
-        </button>
       </div>
 
       <div className="d-flex align-items-center gap-1 pe-2 border-end">

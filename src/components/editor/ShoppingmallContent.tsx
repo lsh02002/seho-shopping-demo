@@ -20,7 +20,6 @@ import { useEditorShortcuts } from "./hooks/useEditorShortcuts";
 import { useProjectFiles } from "./hooks/useProjectFiles";
 import { useTemplates } from "./hooks/useTemplates";
 import { collectComponentCustomCss } from "./utils/customCssUtils";
-import { downloadHtmlFile } from "./utils/htmlexport/htmlExport";
 import { filterLayerComponents } from "./utils/componentSearch";
 import { type TemplateItem } from "../../types/types";
 
@@ -512,11 +511,6 @@ function ShoppingmallContent({
     setShowProjectCssModal(false);
   }, [projectCssDraft]);
 
-  const downloadHtml = useCallback(
-    () => downloadHtmlFile(componentRegistry, components, projectCustomCss),
-    [componentRegistry, components, projectCustomCss],
-  );
-
   const openLayerPanel = useCallback(() => {
     setShowLayerPanel(true);
   }, []);
@@ -748,8 +742,7 @@ function ShoppingmallContent({
           onUndo={handleUndo}
           onRedo={handleRedo}
           onSaveProject={saveProjectFile}
-          onLoadProject={loadProjectFile}
-          onDownloadHtml={downloadHtml}
+          onLoadProject={loadProjectFile}          
           onOpenProjectTemplate={saveProjectTemplate}
           onOpenSelectedTemplate={saveSelectedTemplate}
           onLoadTemplate={loadTemplateFile}
