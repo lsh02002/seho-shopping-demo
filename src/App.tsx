@@ -111,6 +111,7 @@ import ShoppingmallHomePage from "./components/pages/ShoppingmallHomePage";
 import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
 import ShoppingmallCustomerHomePage from "./components/pages/ShoppingmallCustomerHomePage";
+import { Analytics } from "@vercel/analytics/react"
 
 const config = {
   components: {
@@ -3463,6 +3464,7 @@ function App() {
         </Route>
       </Routes>
       <BootstrapToastContainer />
+      <Analytics />
     </>
   );
 }
