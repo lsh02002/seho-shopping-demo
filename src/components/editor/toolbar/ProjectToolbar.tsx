@@ -225,7 +225,7 @@ function ProjectToolbar({
         <button
           type="button"
           className="btn btn-primary btn-sm"
-          onClick={() => void onDownloadHtml()}          
+          onClick={() => void onDownloadHtml()}
         >
           HTML 다운로드
         </button>
