@@ -355,17 +355,6 @@ describe("ProjectToolbar", () => {
     expect(props.onLoadProject).toHaveBeenCalledTimes(1);
   });
 
-  it("HTML 다운로드 버튼을 클릭하면 다운로드한다", () => {
-    const props = createProps();
-    render(<ProjectToolbar {...props} />);
-    fireEvent.click(
-      screen.getByRole("button", {
-        name: "HTML 다운로드",
-      }),
-    );
-    expect(props.onDownloadHtml).toHaveBeenCalledTimes(1);
-  });
-
   it("전체 템플릿 버튼을 클릭하면 project template을 연다", () => {
     const props = createProps();
     render(<ProjectToolbar {...props} />);

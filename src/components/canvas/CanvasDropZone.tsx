@@ -118,10 +118,10 @@ function CanvasDropZone({
         alignItems: "center",
         justifyContent: "center",
 
-        minHeight: isRow ? undefined : expanded ? 32 : 2,
-        minWidth: isRow ? (expanded ? 32 : 2) : undefined,
-        height: isRow ? undefined : expanded ? 32 : 2,
-        width: isRow ? (expanded ? 32 : 2) : undefined,
+        width: isRow ? (buttonExpanded ? 24 : 1) : 72,
+        height: isRow ? 72 : buttonExpanded ? 24 : 1,
+        minWidth: isRow ? (buttonExpanded ? 24 : 1) : 72,
+        minHeight: isRow ? 72 : buttonExpanded ? 24 : 1,
 
         marginTop: !isRow && expanded ? -14 : 0,
         marginBottom: !isRow && expanded ? 14 : 0,
@@ -158,10 +158,10 @@ function CanvasDropZone({
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
-          width: isRow ? (buttonExpanded ? 32 : 14) : 32,
-          height: isRow ? 32 : buttonExpanded ? 32 : 14,
-          minWidth: isRow ? (buttonExpanded ? 32 : 14) : 32,
-          minHeight: isRow ? 32 : buttonExpanded ? 32 : 14,
+          width: isRow ? (buttonExpanded ? 24 : 1) : 72,
+          height: isRow ? 72 : buttonExpanded ? 24 : 1,
+          minWidth: isRow ? (buttonExpanded ? 24 : 1) : 72,
+          minHeight: isRow ? 72 : buttonExpanded ? 24 : 1,
           padding: 0,
           border: !previewMode
             ? `1px solid ${buttonExpanded ? "#3b82f6" : "#cbd5e1"}`

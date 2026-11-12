@@ -65,8 +65,8 @@ describe("CanvasDropZone", () => {
     render(<CanvasDropZone {...createProps()} direction="column" />);
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
       "flex-direction": "row",
-      "min-height": "2px",
-      height: "2px",
+      "min-height": "1px",
+      height: "1px",
     });
   });
 
@@ -74,16 +74,16 @@ describe("CanvasDropZone", () => {
     render(<CanvasDropZone {...createProps()} direction="row" />);
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
       "flex-direction": "column",
-      "min-width": "2px",
-      width: "2px",
+      "min-width": "1px",
+      width: "1px",
     });
   });
 
   it("드래그 중이면 column DropZone 높이가 32px이 된다", () => {
     render(<CanvasDropZone {...createProps()} draggingIds={["component-1"]} />);
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
-      "min-height": "2px",
-      height: "2px",
+      "min-height": "1px",
+      height: "1px",
     });
   });
 
@@ -96,8 +96,8 @@ describe("CanvasDropZone", () => {
       />,
     );
     expect(document.querySelector('[data-drop-zone="true"]')).toHaveStyle({
-      "min-width": "2px",
-      width: "2px",
+      "min-width": "1px",
+      width: "1px",
     });
   });
 
