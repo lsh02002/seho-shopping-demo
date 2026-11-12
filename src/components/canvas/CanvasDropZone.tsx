@@ -118,10 +118,10 @@ function CanvasDropZone({
         alignItems: "center",
         justifyContent: "center",
 
-        width: isRow ? (buttonExpanded ? 24 : 1) : 72,
-        height: isRow ? 72 : buttonExpanded ? 24 : 1,
-        minWidth: isRow ? (buttonExpanded ? 24 : 1) : 72,
-        minHeight: isRow ? 72 : buttonExpanded ? 24 : 1,
+        minHeight: isRow ? undefined : expanded ? 32 : 1,
+        minWidth: isRow ? (expanded ? 32 : 1) : undefined,
+        height: isRow ? undefined : expanded ? 32 : 1,
+        width: isRow ? (expanded ? 32 : 1) : undefined,
 
         marginTop: !isRow && expanded ? -14 : 0,
         marginBottom: !isRow && expanded ? 14 : 0,
