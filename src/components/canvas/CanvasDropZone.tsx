@@ -159,9 +159,9 @@ function CanvasDropZone({
           justifyContent: "center",
           alignItems: "center",
           width: isRow ? (buttonExpanded ? 24 : 1) : 72,
-          height: isRow ? 72 : buttonExpanded ? 24 : 1,
+          height: isRow ? 36 : buttonExpanded ? 24 : 1,
           minWidth: isRow ? (buttonExpanded ? 24 : 1) : 72,
-          minHeight: isRow ? 72 : buttonExpanded ? 24 : 1,
+          minHeight: isRow ? 36 : buttonExpanded ? 24 : 1,
           padding: 0,
           border: !previewMode
             ? `1px solid ${buttonExpanded ? "#3b82f6" : "#cbd5e1"}`
