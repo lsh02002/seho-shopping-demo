@@ -937,6 +937,7 @@ function ShoppingmallContent({
                       <div
                         onClick={(event) => {
                           event.stopPropagation();
+                          setSelectedComponentIds([]);
                           setSelectedGlobalArea("HEADER");
                         }}
                         onDoubleClick={() => {
@@ -1008,6 +1009,7 @@ function ShoppingmallContent({
                       <div
                         onClick={(event) => {
                           event.stopPropagation();
+                          setSelectedComponentIds([]);
                           setSelectedGlobalArea("FOOTER");
                         }}
                         onDoubleClick={() => {
