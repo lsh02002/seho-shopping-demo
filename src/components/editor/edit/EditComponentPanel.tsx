@@ -22,6 +22,7 @@ import EditCssTab from "./tabs/EditCssTab";
 import ComponentLibraryPanel from "../librarypanel/ComponentLibraryPanel";
 import { useLogin } from "../../../context/usehooks";
 import { EditJsActionTab } from "./tabs/EditJsActionTab";
+import type { StoreTemplateSettings } from "../../../types/globalTemplateType";
 
 type Props = {
   components: LayoutComponent[];
@@ -99,6 +100,9 @@ type Props = {
     disabled?: boolean;
   }[];
   onPositionParentChange: (parentId: string | null) => void;
+  selectedGlobalArea: "HEADER" | "FOOTER" | null;
+  templateSettings: StoreTemplateSettings | null;
+  storeId: number;
 };
 
 function EditComponentPanel({
@@ -146,6 +150,9 @@ function EditComponentPanel({
 
   positionParentOptions,
   onPositionParentChange,
+  selectedGlobalArea,
+  templateSettings,
+  storeId,
 }: Props) {
   const { editTab, setEditTab } = useLogin();
   const isMultiSelected = selectedComponentIds?.length > 1;
@@ -270,7 +277,84 @@ function EditComponentPanel({
 
         {/* BODY */}
         <div className="editor-edit-panel-body">
-          {isMultiSelected ? (
+          {selectedGlobalArea ? (
+            <div style={{ padding: 20 }}>
+              <h3
+                style={{
+                  margin: "0 0 12px",
+                  fontSize: 16,
+                  fontWeight: 800,
+                  color: "#8B5CF6",
+                }}
+              >
+                {selectedGlobalArea === "HEADER" ? "공통 헤더" : "공통 푸터"}
+              </h3>
+
+              <p
+                style={{
+                  fontSize: 13,
+                  color: "#64748b",
+                  lineHeight: 1.7,
+                }}
+              >
+                이 영역은 쇼핑몰 전체 페이지에 적용되는 공통 템플릿입니다.
+              </p>
+
+              <div
+                style={{
+                  marginTop: 20,
+                  padding: 16,
+                  borderRadius: 10,
+                  background: "#f8fafc",
+                  fontSize: 13,
+                  color: "#334155",
+                }}
+              >
+                {selectedGlobalArea === "HEADER"
+                  ? "헤더를 편집하려면 아래 버튼을 누르세요."
+                  : "푸터를 편집하려면 아래 버튼을 누르세요."}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const templateId =
+                    selectedGlobalArea === "HEADER"
+                      ? templateSettings?.headerTemplateId
+                      : templateSettings?.footerTemplateId;
+
+                  if (templateId == null) return;
+
+                  window.open(
+                    `/builder/store/${storeId}/template/${templateId}`,
+                    "_blank",
+                    "noopener,noreferrer",
+                  );
+                }}
+                disabled={
+                  (selectedGlobalArea === "HEADER"
+                    ? templateSettings?.headerTemplateId
+                    : templateSettings?.footerTemplateId) == null
+                }
+                style={{
+                  width: "100%",
+                  marginTop: 16,
+                  padding: "12px 16px",
+                  border: "none",
+                  borderRadius: 10,
+                  background: "#8B5CF6",
+                  color: "#fff",
+                  fontSize: 13,
+                  fontWeight: 700,
+                  cursor: "pointer",
+                }}
+              >
+                {selectedGlobalArea === "HEADER"
+                  ? "헤더 편집하기 ↗"
+                  : "푸터 편집하기 ↗"}
+              </button>
+            </div>
+          ) : isMultiSelected ? (
             <div
               style={{
                 padding: 16,

@@ -1137,6 +1137,9 @@ function ShoppingmallContent({
         saveEditedComponent={saveEditedComponent}
         positionParentOptions={positionParentOptions}
         onPositionParentChange={handlePositionParentChange}
+        selectedGlobalArea={selectedGlobalArea}
+        templateSettings={templateSettings}
+        storeId={storeId}
       />
     </>
   );
