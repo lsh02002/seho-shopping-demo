@@ -249,7 +249,7 @@ describe("CanvasDropZone", () => {
 
       expect(["transparent", "rgba(0, 0, 0, 0)"]).toContain(style.outlineColor);
 
-      expect(getZone().style.zIndex).toBe("1");
+      expect(getZone().style.zIndex).toBe("0");
     });
 
     it("드래그 중 z-index는 50이다", () => {
