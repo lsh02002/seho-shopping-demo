@@ -47,6 +47,15 @@ import { builderPreviewProductDetail } from "../storefront/template/builderPrevi
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useNavigate } from "react-router-dom";
+import type {
+  EditorTarget,
+  GlobalTemplate,
+} from "../../types/globalTemplateType.ts";
+import {
+  getGlobalTemplate,
+  saveGlobalTemplate,
+  publishGlobalTemplate,
+} from "../../api/admin-global-template-api";
 import { MypageTabProvider } from "../storefront/context/MypageTabProvider.tsx";
 import type { ComponentRegistry } from "./registry/componentRegistry.ts";
 import { createDefaultHomeTemplate } from "../storefront/template/homeTemplate.ts";
@@ -55,11 +64,19 @@ import { createDefaultMypageTemplate } from "../storefront/template/mypageTempla
 import { createDefaultLoginTemplate } from "../storefront/template/loginTemplate.ts";
 import { createDefaultSignupTemplate } from "../storefront/template/signupTemplate.ts";
 
+import StorefrontRenderer from "../storefront/StorefrontRenderer";
+
+import {
+  getPublishedStoreTemplates,
+  type PublishedStoreTemplates,
+} from "../../api/global-template-api";
+
 function ShoppingmallContent({
   storeId,
   pageId,
   pageType,
   versionId,
+  editorTarget = { mode: "PAGE", pageId, versionId },
 }: {
   storeId: number;
   pageId: number;
@@ -72,10 +89,22 @@ function ShoppingmallContent({
     | "LOGIN"
     | "CUSTOM";
   versionId: number;
+  editorTarget?: EditorTarget;
 }) {
   const navigate = useNavigate();
+  const isTemplateMode = editorTarget.mode === "TEMPLATE";
+  const templateId =
+    editorTarget.mode === "TEMPLATE" ? editorTarget.templateId : null;
+  const [editingTemplate, setEditingTemplate] = useState<GlobalTemplate | null>(
+    null,
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
   const { components: componentRegistry } = useEditorConfig();
   const [previewMode, setPreviewMode] = useState(false);
+
+  const [publishedTemplates, setPublishedTemplates] =
+    useState<PublishedStoreTemplates | null>(null);
 
   const [serverSaveStatus, setServerSaveStatus] =
     useState<ServerSaveStatus>("idle");
@@ -159,6 +188,30 @@ function ShoppingmallContent({
     resetEditForm,
   } = useEditComponentForm({ setComponents });
 
+  useEffect(() => {
+    if (isTemplateMode) {
+      return;
+    }
+
+    let cancelled = false;
+
+    getPublishedStoreTemplates(storeId)
+      .then((result) => {
+        if (cancelled) return;
+
+        setPublishedTemplates(result);
+      })
+      .catch((error) => {
+        if (cancelled) return;
+
+        console.error("공통 헤더·푸터 미리보기 조회 실패:", error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId, isTemplateMode]);
+
   function createDefaultPageTemplate(
     componentRegistry: ComponentRegistry,
     storeId: number,
@@ -192,6 +245,7 @@ function ShoppingmallContent({
   }
 
   const handleResetToDefault = useCallback(() => {
+    if (isTemplateMode) return;
     const components = createDefaultPageTemplate(
       componentRegistry,
       storeId,
@@ -216,28 +270,65 @@ function ShoppingmallContent({
     componentRegistry,
     storeId,
     pageType,
+    isTemplateMode,
     resetHistory,
     setSelectedComponentIds,
     setServerSaveStatus,
   ]);
 
   useEffect(() => {
-    const loadPage = async () => {
-      try {
-        const version = await getPageVersion(storeId, pageId, versionId);
-        const content = parseStorefrontContent(version.contentJson);
+    let cancelled = false;
 
-        resetHistory(content.components);
+    const load = async () => {
+      try {
+        if (templateId !== null) {
+          // 템플릿 편집 모드
+          const template = await getGlobalTemplate(storeId, templateId);
+          if (cancelled) return;
+          setEditingTemplate(template);
+
+          const content = parseStorefrontContent(template.contentJson);
+          resetHistory(content.components);
+        } else {
+          // 일반 페이지 편집 모드
+          const version = await getPageVersion(storeId, pageId, versionId);
+          if (cancelled) return;
+
+          const content = parseStorefrontContent(version.contentJson);
+          resetHistory(content.components);
+        }
+
+        if (cancelled) return;
+
         setSelectedComponentIds([]);
         setServerSaveStatus("saved");
         loadedRef.current = true;
       } catch (error) {
-        console.error("페이지 불러오기 실패", error);
+        if (cancelled) return;
+
+        console.error("편집 대상 불러오기 실패", error);
+
+        setLoadError("편집 대상을 불러오지 못했습니다.");
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     };
 
-    void loadPage();
-  }, [storeId, pageId, versionId, resetHistory, setSelectedComponentIds]);
+    void load();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [
+    storeId,
+    pageId,
+    versionId,
+    templateId,
+    resetHistory,
+    setSelectedComponentIds,
+  ]);
 
   useEffect(() => {
     if (!loadedRef.current) {
@@ -290,6 +381,10 @@ function ShoppingmallContent({
     discardAutoSave,
     restoreAutoSave,
   } = useAutoSave({
+    storageKey: isTemplateMode
+      ? `builder-template-${storeId}-${templateId}`
+      : `page-${storeId}-${pageId}-${versionId}`,
+    enabled: !loading && !loadError,
     components,
     projectCustomCss,
     resetHistory,
@@ -428,41 +523,59 @@ function ShoppingmallContent({
     });
 
   const handleServerSave = useCallback(async () => {
+    if (!loadedRef.current) throw new Error("편집 대상이 로딩되지 않았습니다.");
     setServerSaveStatus("saving");
-
     try {
-      await savePageVersion(storeId, pageId, versionId, components);
-
+      if (templateId !== null) {
+        if (!editingTemplate) throw new Error("템플릿 정보가 없습니다.");
+        const updated = await saveGlobalTemplate(
+          storeId,
+          templateId,
+          components,
+          editingTemplate.version,
+        );
+        setEditingTemplate(updated);
+      } else {
+        await savePageVersion(storeId, pageId, versionId, components);
+      }
       setServerSaveStatus("saved");
     } catch (error) {
       setServerSaveStatus("error");
-      console.error("페이지 저장 실패", error);
+      console.error("편집 대상 저장 실패", error);
       throw error;
     }
-  }, [storeId, pageId, versionId, components]);
+  }, [storeId, pageId, versionId, templateId, editingTemplate, components]);
 
   const handlePublish = useCallback(async () => {
-    if (publishing) {
-      return;
-    }
+    if (publishing) return;
     setPublishing(true);
-
     try {
       await handleServerSave();
-
-      const newVersion = await createPageVersion(storeId, pageId, components);
-
-      await publishPageVersion(storeId, pageId, newVersion.id);
-
-      navigate(`/admin/store/${storeId}/storefront`, { replace: true });
-      alert("페이지가 게시되었습니다.");
+      if (templateId !== null) {
+        const published = await publishGlobalTemplate(storeId, templateId);
+        setEditingTemplate(published);
+        alert("공통 템플릿이 게시되었습니다.");
+      } else {
+        const newVersion = await createPageVersion(storeId, pageId, components);
+        await publishPageVersion(storeId, pageId, newVersion.id);
+        navigate(`/admin/store/${storeId}/storefront`, { replace: true });
+        alert("페이지가 게시되었습니다.");
+      }
     } catch (error) {
-      console.error("페이지 게시 실패", error);
-      alert("페이지 게시에 실패했습니다.");
+      console.error("게시 실패", error);
+      alert("게시에 실패했습니다.");
     } finally {
       setPublishing(false);
     }
-  }, [publishing, handleServerSave, storeId, pageId, components, navigate]);
+  }, [
+    publishing,
+    handleServerSave,
+    templateId,
+    storeId,
+    pageId,
+    components,
+    navigate,
+  ]);
 
   const handleUndo = useCallback(() => {
     undo();
@@ -548,9 +661,31 @@ function ShoppingmallContent({
     />
   );
 
+  if (loading) return <div role="status">편집 대상을 불러오는 중...</div>;
+  if (loadError) return <div role="alert">{loadError}</div>;
+
   return (
     <>
       <LayoutEditorStyles />
+      {isTemplateMode && (
+        <div
+          style={{
+            position: "fixed",
+            top: 8,
+            left: "50%",
+            transform: "translateX(-50%)",
+            zIndex: 1500,
+            padding: "6px 14px",
+            background: "#172554",
+            color: "white",
+            borderRadius: 8,
+            pointerEvents: "none",
+          }}
+        >
+          공통 템플릿 편집 · {editingTemplate?.name ?? templateId} (
+          {editingTemplate?.type})
+        </div>
+      )}
       {/* 프로젝트 전체 CSS */}
       <style>{projectCustomCss}</style>
       {/* 컴포넌트별 CSS */}
@@ -713,9 +848,6 @@ function ShoppingmallContent({
       "
         style={{
           minHeight: "100vh",
-
-          padding: "20px 28px 48px",
-
           marginLeft: showLayerPanel ? 280 : 0,
           marginRight: showEditModal ? 400 : 0,
         }}
@@ -742,7 +874,7 @@ function ShoppingmallContent({
           onUndo={handleUndo}
           onRedo={handleRedo}
           onSaveProject={saveProjectFile}
-          onLoadProject={loadProjectFile}          
+          onLoadProject={loadProjectFile}
           onOpenProjectTemplate={saveProjectTemplate}
           onOpenSelectedTemplate={saveSelectedTemplate}
           onLoadTemplate={loadTemplateFile}
@@ -750,14 +882,68 @@ function ShoppingmallContent({
           publishing={publishing}
           onServerSave={handleServerSave}
           onPublish={handlePublish}
-          handleResetToDefault={handleResetToDefault}
+          handleResetToDefault={
+            isTemplateMode ? () => {} : handleResetToDefault
+          }
         />
 
         <StorefrontRuntimeProvider storeId={storeId} mode="builder">
           <MypageTabProvider>
             <CartRuntimeProvider>
               <ProductRuntimeProvider product={builderPreviewProductDetail}>
-                {builderCanvas}
+                <div
+                  style={{
+                    width: "100%",
+                    maxWidth: canvasWidth,
+                    margin: "0 auto",
+                    display: "flex",
+                    flexDirection: "column",
+                    gap: 0,
+                    padding: 0,
+                  }}
+                >
+                  {!isTemplateMode &&
+                    publishedTemplates &&
+                    publishedTemplates.header.length > 0 && (
+                      <div
+                        style={{
+                          margin: 0,
+                          padding: 0,
+                          pointerEvents: "none",
+                        }}
+                      >
+                        <StorefrontRenderer
+                          components={publishedTemplates.header}
+                        />
+                      </div>
+                    )}
+
+                  <div
+                    style={{
+                      margin: 0,
+                      padding: 0,
+                      minHeight: 0,
+                    }}
+                  >
+                    {builderCanvas}
+                  </div>
+
+                  {!isTemplateMode &&
+                    publishedTemplates &&
+                    publishedTemplates.footer.length > 0 && (
+                      <div
+                        style={{
+                          margin: 0,
+                          padding: 0,
+                          pointerEvents: "none",
+                        }}
+                      >
+                        <StorefrontRenderer
+                          components={publishedTemplates.footer}
+                        />
+                      </div>
+                    )}
+                </div>
               </ProductRuntimeProvider>
             </CartRuntimeProvider>
           </MypageTabProvider>

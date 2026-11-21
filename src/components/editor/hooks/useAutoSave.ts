@@ -12,6 +12,8 @@ type Options = {
   components: LayoutComponent[];
   projectCustomCss: string;
   delay?: number;
+  storageKey?: string;
+  enabled?: boolean;
   resetHistory: (components: LayoutComponent[]) => void;
   setProjectCustomCss: (css: string) => void;
   setSelectedComponentIds: React.Dispatch<React.SetStateAction<string[]>>;
@@ -21,6 +23,8 @@ export const useAutoSave = ({
   components,
   projectCustomCss,
   delay = 3000,
+  storageKey = AUTOSAVE_KEY,
+  enabled = true,
   resetHistory,
   setProjectCustomCss,
   setSelectedComponentIds,
@@ -28,7 +32,7 @@ export const useAutoSave = ({
   const [lastAutoSavedAt, setLastAutoSavedAt] = useState<string | null>(null);
 
   const [restoreData, setRestoreData] = useState<AutoSaveData | null>(() =>
-    readAutoSaveData(),
+    readAutoSaveData(storageKey),
   );
 
   const [autoSaveBaseline, setAutoSaveBaselineState] = useState(() =>
@@ -42,6 +46,8 @@ export const useAutoSave = ({
   const showRestoreModal = restoreData !== null;
 
   useEffect(() => {
+    if (!enabled) return;
+
     const currentSnapshot = getAutoSaveSnapshot(components, projectCustomCss);
 
     if (currentSnapshot === autoSaveBaseline) {
@@ -57,7 +63,7 @@ export const useAutoSave = ({
           projectCustomCss,
         };
 
-        localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(data));
+        localStorage.setItem(storageKey, JSON.stringify(data));
 
         setAutoSaveBaselineState(currentSnapshot);
         setLastAutoSavedAt(data.savedAt);
@@ -67,10 +73,15 @@ export const useAutoSave = ({
       }
     }, delay);
 
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [components, projectCustomCss, autoSaveBaseline, delay]);
+    return () => window.clearTimeout(timeoutId);
+  }, [
+    enabled,
+    components,
+    projectCustomCss,
+    autoSaveBaseline,
+    delay,
+    storageKey,
+  ]);
 
   useEffect(() => {
     if (!hasUnsavedAutoSave) {
@@ -94,15 +105,26 @@ export const useAutoSave = ({
     setHasUnsavedAutoSave(false);
   }, []);
 
+  const initializeAutoSaveBaseline = useCallback(
+    (initialComponents: LayoutComponent[], initialCss: string) => {
+      setAutoSaveBaselineState(
+        getAutoSaveSnapshot(initialComponents, initialCss),
+      );
+      setLastAutoSavedAt(null);
+      setHasUnsavedAutoSave(false);
+    },
+    [],
+  );
+
   const discardAutoSave = useCallback(() => {
-    localStorage.removeItem(AUTOSAVE_KEY);
+    localStorage.removeItem(storageKey);
 
     setRestoreData(null);
     setHasUnsavedAutoSave(false);
-  }, []);
+  }, [storageKey]);
 
   const consumeRestoreData = useCallback((data: AutoSaveData) => {
-    localStorage.removeItem(AUTOSAVE_KEY);
+    localStorage.removeItem(storageKey);
 
     setAutoSaveBaselineState(
       getAutoSaveSnapshot(data.components, data.projectCustomCss ?? ""),
@@ -110,7 +132,7 @@ export const useAutoSave = ({
 
     setRestoreData(null);
     setHasUnsavedAutoSave(false);
-  }, []);
+  }, [storageKey]);
 
   const restoreAutoSave = useCallback(() => {
     if (!restoreData) {
@@ -144,6 +166,7 @@ export const useAutoSave = ({
     autoSaveBaseline,
     hasUnsavedAutoSave,
     setAutoSaveBaseline,
+    initializeAutoSaveBaseline,
     discardAutoSave,
     consumeRestoreData,
     restoreAutoSave,

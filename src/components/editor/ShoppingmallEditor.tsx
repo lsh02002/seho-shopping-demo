@@ -6,16 +6,21 @@ import ShoppingmallContent from "./ShoppingmallContent";
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
 
 function ShoppingmallEditor({ config }: { config: EditorConfig }) {
-  const { storeId, pageId, versionId, pageType } = useParams();
+  const { storeId, pageId, versionId, pageType, templateId } = useParams();
+  const isTemplateMode = templateId !== undefined;
 
-  const isValidParams =
-    (Number.isInteger(Number(storeId)) &&
-      Number(storeId) > 0 &&
-      Number.isInteger(Number(pageId)) &&
-      Number(pageId) > 0 &&
-      Number.isInteger(Number(versionId)) &&
-      Number(versionId) > 0) ||
-    Number(versionId) === -1;
+  const validId = (value: string | undefined) => {
+    if (!value) return false;
+
+    const id = Number(value);
+    return Number.isInteger(id) && id > 0;
+  };
+
+  const isValidParams = isTemplateMode
+    ? validId(storeId) && validId(templateId)
+    : validId(storeId) &&
+      validId(pageId) &&
+      (validId(versionId) || versionId === "-1");
 
   if (!isValidParams) {
     return <div>잘못된 페이지 경로입니다.</div>;
@@ -26,18 +31,34 @@ function ShoppingmallEditor({ config }: { config: EditorConfig }) {
       <CartRuntimeProvider>
         <EditorConfigProvider config={config}>
           <ShoppingmallContent
+            key={
+              isTemplateMode
+                ? `template-${storeId}-${templateId}`
+                : `page-${storeId}-${pageId}-${versionId}`
+            }
+            editorTarget={
+              isTemplateMode
+                ? { mode: "TEMPLATE", templateId: Number(templateId) }
+                : {
+                    mode: "PAGE",
+                    pageId: Number(pageId),
+                    versionId: Number(versionId),
+                  }
+            }
             storeId={Number(storeId)}
-            pageId={Number(pageId)}
-            versionId={Number(versionId)}
+            pageId={isTemplateMode ? 0 : Number(pageId)}
+            versionId={isTemplateMode ? 0 : Number(versionId)}
             pageType={
-              pageType as
-                | "PRODUCT_DETAIL"
-                | "LANDING"
-                | "HOME"
-                | "MYPAGE"
-                | "CATEGORY"
-                | "LOGIN"
-                | "CUSTOM"
+              isTemplateMode
+                ? "HOME"
+                : (pageType as
+                    | "PRODUCT_DETAIL"
+                    | "LANDING"
+                    | "HOME"
+                    | "MYPAGE"
+                    | "CATEGORY"
+                    | "LOGIN"
+                    | "CUSTOM")
             }
           />
         </EditorConfigProvider>

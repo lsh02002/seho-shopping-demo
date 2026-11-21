@@ -111,7 +111,7 @@ import ShoppingmallHomePage from "./components/pages/ShoppingmallHomePage";
 import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
 import ShoppingmallCustomerHomePage from "./components/pages/ShoppingmallCustomerHomePage";
-import { Analytics } from "@vercel/analytics/react"
+import { Analytics } from "@vercel/analytics/react";
 
 const config = {
   components: {
@@ -3437,6 +3437,10 @@ function App() {
           />
           <Route
             path="/builder/store/:storeId/:pageId/:versionId/pageType/:pageType"
+            element={<ShoppingmallEditor config={config} />}
+          />
+          <Route
+            path="/builder/store/:storeId/template/:templateId"
             element={<ShoppingmallEditor config={config} />}
           />
         </Route>

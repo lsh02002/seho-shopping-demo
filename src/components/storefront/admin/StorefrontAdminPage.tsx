@@ -8,6 +8,7 @@ import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
 import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
+import StorefrontAdminGlobalTemplateManager from "./StorefrontAdminGlobalTemplateManager";
 import MypageSetupButton from "../MypageSetupButton";
 import LoginPageSetupButton from "../LoginPageSetupButton";
 import { clearAdminTokens } from "../../editor/utils/admin-token";
@@ -32,6 +33,8 @@ export default function StorefrontAdminPage({
     tabParam === "member-management"
       ? tabParam
       : "product-management";
+
+  const isTemplateTab = tabParam === "template-management";
 
   const navigate = useNavigate();
 
@@ -131,6 +134,24 @@ export default function StorefrontAdminPage({
             storeId={parsedStoreId}
             componentRegistry={componentRegistry}
           />
+
+          <button
+            type="button"
+            className={`btn text-start ${
+              isTemplateTab ? "btn-primary" : "btn-outline-primary"
+            }`}
+            onClick={() => {
+              setSearchParams((prev) => {
+                const next = new URLSearchParams(prev);
+                next.set("tab", "template-management");
+                return next;
+              });
+
+              setMobileMenuOpen(false);
+            }}
+          >
+            공통 템플릿 관리
+          </button>
         </div>
       </div>
 
@@ -211,6 +232,14 @@ export default function StorefrontAdminPage({
             minWidth: 0,
           }}
         >
+          {isTemplateTab && (
+            <StorefrontAdminGlobalTemplateManager
+              key={storeId}
+              storeId={Number(storeId)}
+              componentRegistry={componentRegistry}
+            />
+          )}
+
           {managementTab === "member-management" && (
             <StorefrontAdminMembershipPage />
           )}

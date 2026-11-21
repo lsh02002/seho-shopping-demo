@@ -203,8 +203,10 @@ function BuilderCanvas({
       style={{
         maxWidth: canvasWidth,
         background: "white",
-        minHeight: "200px",
-        marginTop: "40px",
+        minHeight: previewMode ? 0 : 200,
+        margin: 0,
+        padding: 0,
+        display: "flow-root",
       }}
       onDragStart={(event) => {
         const target = event.target as HTMLElement;

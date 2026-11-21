@@ -1,12 +1,70 @@
+import { useEffect, useState } from "react";
 import { Outlet, useParams } from "react-router-dom";
 
-import StorefrontRuntimeProvider from "./context/StorefrontRuntimeProvider.tsx";
-import CartRuntimeProvider from "./context/CartRuntimeProvider.tsx";
-import { MypageTabProvider } from "./context/MypageTabProvider.tsx";
+import StorefrontRenderer from "./StorefrontRenderer";
+import StorefrontRuntimeProvider from "./context/StorefrontRuntimeProvider";
+import CartRuntimeProvider from "./context/CartRuntimeProvider";
+import { MypageTabProvider } from "./context/MypageTabProvider";
 
-function StorefrontLayout() {
+import {
+  getPublishedStoreTemplates,
+  type PublishedStoreTemplates,
+} from "../../api/global-template-api";
+
+function PublishedLayout({ storeId }: { storeId: number }) {
+  const [templates, setTemplates] = useState<PublishedStoreTemplates | null>(
+    null,
+  );
+
+  const [error, setError] = useState(false);
+
+  useEffect(() => {
+    let active = true;
+
+    getPublishedStoreTemplates(storeId)
+      .then((data) => {
+        if (active) {
+          setTemplates(data);
+        }
+      })
+      .catch(() => {
+        if (active) {
+          setError(true);
+        }
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [storeId]);
+
+  if (error) {
+    return <div>레이아웃을 불러오지 못했습니다.</div>;
+  }
+
+  if (!templates) {
+    return <div>로딩 중...</div>;
+  }
+
+  return (
+    <>
+      <header>
+        <StorefrontRenderer components={templates.header} />
+      </header>
+
+      <main>
+        <Outlet />
+      </main>
+
+      <footer>
+        <StorefrontRenderer components={templates.footer} />
+      </footer>
+    </>
+  );
+}
+
+export default function StorefrontLayout() {
   const { storeId } = useParams();
-
   const parsedStoreId = Number(storeId);
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
@@ -17,11 +75,9 @@ function StorefrontLayout() {
     <StorefrontRuntimeProvider storeId={parsedStoreId} mode="storefront">
       <CartRuntimeProvider>
         <MypageTabProvider>
-          <Outlet />
+          <PublishedLayout key={parsedStoreId} storeId={parsedStoreId} />
         </MypageTabProvider>
       </CartRuntimeProvider>
     </StorefrontRuntimeProvider>
   );
 }
-
-export default StorefrontLayout;
