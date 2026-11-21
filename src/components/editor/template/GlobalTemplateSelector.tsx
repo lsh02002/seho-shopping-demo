@@ -201,14 +201,6 @@ export default function GlobalTemplateSelector({
           )}
         </div>
 
-        {selectedTemplate && (
-          <div style={styles.selectedBox}>
-            <div style={styles.selectedLabel}>현재 선택된 템플릿</div>
-
-            <div style={styles.selectedName}>{selectedTemplate.name}</div>
-          </div>
-        )}
-
         {filteredTemplates.length === 0 && (
           <p style={styles.empty}>
             등록된 {isHeader ? "헤더" : "푸터"} 템플릿이 없습니다. 새 템플릿을
