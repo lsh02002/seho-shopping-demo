@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 
 import type {
   GlobalTemplate,
-  GlobalTemplateType,
   StoreTemplateSettings,
 } from "../../../types/globalTemplateType";
 
@@ -11,8 +10,6 @@ interface Props {
   settings: StoreTemplateSettings;
   onChange: (next: StoreTemplateSettings) => void;
   onEdit: (templateId: number) => void;
-  onCreate: (type: GlobalTemplateType) => void;
-  creating?: boolean;
 }
 
 const styles: Record<string, CSSProperties> = {
@@ -135,8 +132,6 @@ export default function GlobalTemplateSelector({
   settings,
   onChange,
   onEdit,
-  onCreate,
-  creating = false,
 }: Props) {
   const renderSelect = (
     type: "HEADER" | "FOOTER",
@@ -195,23 +190,6 @@ export default function GlobalTemplateSelector({
         </label>
 
         <div style={styles.actions}>
-          <button
-            type="button"
-            style={{
-              ...styles.createButton,
-              ...(creating
-                ? {
-                    opacity: 0.6,
-                    cursor: "not-allowed",
-                  }
-                : {}),
-            }}
-            onClick={() => onCreate(type)}
-            disabled={creating}
-          >
-            {creating ? "생성 중..." : "+ 새 템플릿"}
-          </button>
-
           {selectedTemplate && (
             <button
               type="button"

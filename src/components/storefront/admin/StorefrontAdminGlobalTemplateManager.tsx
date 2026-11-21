@@ -418,10 +418,6 @@ export default function StorefrontAdminGlobalTemplateManager({
               settings={settings}
               onChange={setSettings}
               onEdit={handleEdit}
-              onCreate={(selectedType) => {
-                void handleCreate(selectedType);
-              }}
-              creating={saving}
             />
 
             <div style={styles.actions}>
