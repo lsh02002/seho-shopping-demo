@@ -957,7 +957,7 @@ function ShoppingmallContent({
                           cursor: "pointer",
                           outline:
                             selectedGlobalArea === "HEADER"
-                              ? "2px solid #2563eb"
+                              ? "2px solid #8B5CF6"
                               : "2px solid transparent",
                           outlineOffset: "2px",
                         }}
@@ -970,7 +970,7 @@ function ShoppingmallContent({
                               left: 0,
                               zIndex: 20,
                               padding: "4px 10px",
-                              background: "#2563eb",
+                              background: "#8B5CF6",
                               color: "#fff",
                               fontSize: 11,
                               fontWeight: 700,
@@ -1029,7 +1029,7 @@ function ShoppingmallContent({
                           cursor: "pointer",
                           outline:
                             selectedGlobalArea === "FOOTER"
-                              ? "2px solid #2563eb"
+                              ? "2px solid #8B5CF6"
                               : "2px solid transparent",
                           outlineOffset: "2px",
                         }}
@@ -1042,7 +1042,7 @@ function ShoppingmallContent({
                               left: 0,
                               zIndex: 20,
                               padding: "4px 10px",
-                              background: "#2563eb",
+                              background: "#8B5CF6",
                               color: "#fff",
                               fontSize: 11,
                               fontWeight: 700,
