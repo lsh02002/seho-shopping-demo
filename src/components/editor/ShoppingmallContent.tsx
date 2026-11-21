@@ -958,7 +958,7 @@ function ShoppingmallContent({
                             selectedGlobalArea === "HEADER"
                               ? "2px solid #2563eb"
                               : "2px solid transparent",
-                          outlineOffset: "-2px",
+                          outlineOffset: "2px",
                         }}
                       >
                         {selectedGlobalArea === "HEADER" && (
@@ -1026,7 +1026,7 @@ function ShoppingmallContent({
                             selectedGlobalArea === "FOOTER"
                               ? "2px solid #2563eb"
                               : "2px solid transparent",
-                          outlineOffset: "-2px",
+                          outlineOffset: "2px",
                         }}
                       >
                         {selectedGlobalArea === "FOOTER" && (
