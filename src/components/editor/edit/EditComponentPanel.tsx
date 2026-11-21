@@ -300,21 +300,6 @@ function EditComponentPanel({
                 이 영역은 쇼핑몰 전체 페이지에 적용되는 공통 템플릿입니다.
               </p>
 
-              <div
-                style={{
-                  marginTop: 20,
-                  padding: 16,
-                  borderRadius: 10,
-                  background: "#f8fafc",
-                  fontSize: 13,
-                  color: "#334155",
-                }}
-              >
-                {selectedGlobalArea === "HEADER"
-                  ? "헤더를 편집하려면 아래 버튼을 누르세요."
-                  : "푸터를 편집하려면 아래 버튼을 누르세요."}
-              </div>
-
               <button
                 type="button"
                 onClick={() => {
@@ -336,18 +321,8 @@ function EditComponentPanel({
                     ? templateSettings?.headerTemplateId
                     : templateSettings?.footerTemplateId) == null
                 }
-                style={{
-                  width: "100%",
-                  marginTop: 16,
-                  padding: "12px 16px",
-                  border: "none",
-                  borderRadius: 10,
-                  background: "#8B5CF6",
-                  color: "#fff",
-                  fontSize: 13,
-                  fontWeight: 700,
-                  cursor: "pointer",
-                }}
+                className="btn btn-sm"
+                style={{ backgroundColor: "#8B5CF6", color: "#fff" }}
               >
                 {selectedGlobalArea === "HEADER"
                   ? "헤더 편집하기 ↗"
