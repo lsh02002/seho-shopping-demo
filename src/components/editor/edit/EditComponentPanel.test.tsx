@@ -254,6 +254,12 @@ const createProps = (overrides: Record<string, unknown> = {}) => {
     ],
     onPositionParentChange: vi.fn(),
     ...overrides,
+    selectedGlobalArea: null,
+    templateSettings: {
+      headerTemplateId: null,
+      footerTemplateId: null,
+    },
+    storeId: 1,
   };
 };
 
