@@ -990,6 +990,9 @@ function ShoppingmallContent({
 
                   <div
                     onClick={() => setSelectedGlobalArea(null)}
+                    onPointerDown={() => {
+                      setSelectedGlobalArea(null);
+                    }}
                     style={{
                       width: "100%",
                       margin: 0,
