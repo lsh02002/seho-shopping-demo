@@ -933,6 +933,7 @@ export type AdminTenantResponse = {
 
 
 export type ManagementTab =
+    | "template-management"
     | "product-management"
     | "order-management"
     | "payment-management"

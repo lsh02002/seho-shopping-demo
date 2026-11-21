@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { useNavigate } from "react-router-dom";
 
 import {
@@ -30,6 +30,168 @@ interface Props {
 const EMPTY_SETTINGS: StoreTemplateSettings = {
   headerTemplateId: null,
   footerTemplateId: null,
+};
+
+const styles: Record<string, CSSProperties> = {
+  page: {
+    width: "100%",
+    margin: "0 auto",
+    padding: 32,
+    boxSizing: "border-box",
+    color: "#172033",
+  },
+  header: {
+    marginBottom: 28,
+  },
+  eyebrow: {
+    marginBottom: 8,
+    fontSize: 11,
+    fontWeight: 800,
+    letterSpacing: 1.5,
+    color: "#64748b",
+  },
+  title: {
+    margin: 0,
+    fontSize: 28,
+    fontWeight: 800,
+    letterSpacing: -0.8,
+  },
+  subtitle: {
+    margin: "10px 0 0",
+    fontSize: 13,
+    color: "#64748b",
+  },
+  card: {
+    padding: 28,
+    border: "1px solid #e9edf3",
+    borderRadius: 16,
+    background: "#fff",
+    marginBottom: 20,
+  },
+  sectionTitle: {
+    margin: "0 0 8px",
+    fontSize: 18,
+    fontWeight: 800,
+  },
+  sectionDescription: {
+    margin: "0 0 24px",
+    fontSize: 12,
+    color: "#94a3b8",
+  },
+  grid: {
+    display: "grid",
+    gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+    gap: 20,
+  },
+  field: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 8,
+    minWidth: 0,
+  },
+  label: {
+    fontSize: 13,
+    fontWeight: 700,
+    color: "#334155",
+  },
+  input: {
+    width: "100%",
+    padding: "12px 14px",
+    border: "1px solid #e2e8f0",
+    borderRadius: 10,
+    outlineColor: "#64748b",
+    background: "#fff",
+    color: "#172033",
+    fontSize: 13,
+    boxSizing: "border-box",
+  },
+  actions: {
+    display: "flex",
+    justifyContent: "flex-end",
+    flexWrap: "wrap",
+    gap: 10,
+    marginTop: 24,
+  },
+  submitButton: {
+    padding: "12px 24px",
+    border: "none",
+    borderRadius: 10,
+    background: "#111827",
+    color: "#fff",
+    fontSize: 13,
+    fontWeight: 700,
+    cursor: "pointer",
+  },
+  editButton: {
+    padding: "9px 16px",
+    border: "1px solid #cbd5e1",
+    borderRadius: 10,
+    background: "#fff",
+    color: "#475569",
+    fontSize: 12,
+    fontWeight: 700,
+    cursor: "pointer",
+  },
+  list: {
+    display: "flex",
+    flexDirection: "column",
+    gap: 10,
+  },
+  listItem: {
+    display: "flex",
+    justifyContent: "space-between",
+    alignItems: "center",
+    flexWrap: "wrap",
+    gap: 16,
+    padding: "18px 20px",
+    border: "1px solid #e9edf3",
+    borderRadius: 12,
+    background: "#fff",
+  },
+  templateName: {
+    fontSize: 14,
+    fontWeight: 800,
+    color: "#172033",
+  },
+  templateMeta: {
+    marginTop: 6,
+    fontSize: 12,
+    color: "#94a3b8",
+  },
+  badge: {
+    display: "inline-block",
+    marginRight: 8,
+    padding: "4px 9px",
+    borderRadius: 6,
+    background: "#f1f5f9",
+    color: "#475569",
+    fontSize: 11,
+    fontWeight: 700,
+  },
+  error: {
+    padding: "14px 16px",
+    marginBottom: 20,
+    border: "1px solid #fecaca",
+    borderRadius: 10,
+    background: "#fef2f2",
+    color: "#b91c1c",
+    fontSize: 13,
+  },
+  success: {
+    padding: "14px 16px",
+    marginBottom: 20,
+    border: "1px solid #bbf7d0",
+    borderRadius: 10,
+    background: "#f0fdf4",
+    color: "#166534",
+    fontSize: 13,
+  },
+  message: {
+    padding: "60px 20px",
+    textAlign: "center",
+    fontSize: 14,
+    color: "#64748b",
+  },
 };
 
 export default function StorefrontAdminGlobalTemplateManager({
@@ -168,49 +330,88 @@ export default function StorefrontAdminGlobalTemplateManager({
   };
 
   return (
-    <div className="container py-4">
-      <h3 className="mb-4">공통 템플릿 관리</h3>
+    <main style={styles.page}>
+      <header style={styles.header}>
+        <div style={styles.eyebrow}>TEMPLATE MANAGEMENT</div>
+        <h1 style={styles.title}>공통 템플릿 관리</h1>
+        <p style={styles.subtitle}>
+          쇼핑몰의 공통 헤더, 푸터 및 재사용 섹션을 관리합니다.
+        </p>
+      </header>
 
-      <div className="card p-3 mb-4">
-        <h5>새 템플릿</h5>
+      {/* 새 템플릿 생성 */}
+      <section style={styles.card}>
+        <h2 style={styles.sectionTitle}>새 템플릿</h2>
+        <p style={styles.sectionDescription}>
+          템플릿을 생성하면 에디터에서 디자인을 편집할 수 있습니다.
+        </p>
 
-        <input
-          className="form-control mb-2"
-          placeholder="템플릿 이름"
-          value={name}
-          onChange={(e) => setName(e.target.value)}
-        />
+        <div style={styles.grid}>
+          <label style={styles.field}>
+            <span style={styles.label}>템플릿 이름</span>
+            <input
+              style={styles.input}
+              placeholder="템플릿 이름을 입력하세요"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+              disabled={saving}
+            />
+          </label>
 
-        <select
-          className="form-select mb-2"
-          value={type}
-          onChange={(e) => setType(e.target.value as GlobalTemplateType)}
-        >
-          <option value="HEADER">헤더</option>
-          <option value="FOOTER">푸터</option>
-          <option value="SECTION">재사용 섹션</option>
-        </select>
+          <label style={styles.field}>
+            <span style={styles.label}>템플릿 유형</span>
+            <select
+              style={styles.input}
+              value={type}
+              onChange={(e) => setType(e.target.value as GlobalTemplateType)}
+              disabled={saving}
+            >
+              <option value="HEADER">헤더</option>
+              <option value="FOOTER">푸터</option>
+              <option value="SECTION">재사용 섹션</option>
+            </select>
+          </label>
+        </div>
 
-        <button
-          type="button"
-          className="btn btn-primary"
-          disabled={saving || !name.trim()}
-          onClick={() => void handleCreate()}
-        >
-          {saving ? "생성 중..." : "템플릿 생성"}
-        </button>
-      </div>
+        <div style={styles.actions}>
+          <button
+            type="button"
+            style={{
+              ...styles.submitButton,
+              ...(saving || !name.trim()
+                ? { opacity: 0.6, cursor: "not-allowed" }
+                : {}),
+            }}
+            disabled={saving || !name.trim()}
+            onClick={() => void handleCreate()}
+          >
+            {saving ? "생성 중..." : "템플릿 생성"}
+          </button>
+        </div>
+      </section>
 
-      {error && <div className="alert alert-danger">{error}</div>}
+      {error && (
+        <div style={styles.error} role="alert">
+          {error}
+        </div>
+      )}
 
-      {message && <div className="alert alert-success">{message}</div>}
+      {message && (
+        <div style={styles.success} role="status">
+          {message}
+        </div>
+      )}
 
       {loading ? (
-        <p>불러오는 중...</p>
+        <div style={styles.message}>템플릿 정보를 불러오는 중...</div>
       ) : (
         <>
-          <div className="card p-3 mb-4">
-            <h5 className="mb-3">쇼핑몰 공통 헤더·푸터</h5>
+          {/* 헤더·푸터 선택 */}
+          <section style={styles.card}>
+            <h2 style={styles.sectionTitle}>쇼핑몰 공통 헤더·푸터</h2>
+            <p style={styles.sectionDescription}>
+              쇼핑몰 전체 페이지에 적용할 헤더와 푸터를 선택하세요.
+            </p>
 
             <GlobalTemplateSelector
               templates={templates}
@@ -223,49 +424,65 @@ export default function StorefrontAdminGlobalTemplateManager({
               creating={saving}
             />
 
-            <button
-              type="button"
-              className="btn btn-success mt-3"
-              disabled={savingSettings}
-              onClick={() => void handleSaveSettings()}
-            >
-              {savingSettings ? "저장 중..." : "헤더·푸터 설정 저장"}
-            </button>
-          </div>
-
-          <div className="card p-3">
-            <h5 className="mb-3">등록된 템플릿</h5>
-
-            <div className="list-group">
-              {templates.map((template) => (
-                <div
-                  key={template.id}
-                  className="list-group-item d-flex justify-content-between align-items-center"
-                >
-                  <div>
-                    <strong>{template.name}</strong>
-                    <div className="text-muted small">
-                      {template.type} · v{template.version}
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    className="btn btn-outline-primary btn-sm"
-                    onClick={() => handleEdit(template.id)}
-                  >
-                    편집
-                  </button>
-                </div>
-              ))}
-
-              {templates.length === 0 && (
-                <p className="text-muted p-3">등록된 템플릿이 없습니다.</p>
-              )}
+            <div style={styles.actions}>
+              <button
+                type="button"
+                style={{
+                  ...styles.submitButton,
+                  ...(savingSettings
+                    ? { opacity: 0.6, cursor: "not-allowed" }
+                    : {}),
+                }}
+                disabled={savingSettings}
+                onClick={() => void handleSaveSettings()}
+              >
+                {savingSettings ? "저장 중..." : "헤더·푸터 설정 저장"}
+              </button>
             </div>
-          </div>
+          </section>
+
+          {/* 등록된 템플릿 */}
+          <section style={styles.card}>
+            <h2 style={styles.sectionTitle}>등록된 템플릿</h2>
+            <p style={styles.sectionDescription}>
+              생성한 템플릿을 확인하고 에디터에서 수정할 수 있습니다.
+            </p>
+
+            {templates.length === 0 ? (
+              <div style={styles.message}>등록된 템플릿이 없습니다.</div>
+            ) : (
+              <div style={styles.list}>
+                {templates.map((template) => (
+                  <div key={template.id} style={styles.listItem}>
+                    <div>
+                      <div style={styles.templateName}>{template.name}</div>
+
+                      <div style={styles.templateMeta}>
+                        <span style={styles.badge}>
+                          {template.type === "HEADER"
+                            ? "헤더"
+                            : template.type === "FOOTER"
+                              ? "푸터"
+                              : "재사용 섹션"}
+                        </span>
+                        버전 {template.version}
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      style={styles.editButton}
+                      onClick={() => handleEdit(template.id)}
+                    >
+                      템플릿 편집
+                    </button>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
         </>
       )}
-    </div>
+    </main>
   );
 }

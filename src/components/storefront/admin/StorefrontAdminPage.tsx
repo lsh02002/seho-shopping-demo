@@ -26,6 +26,7 @@ export default function StorefrontAdminPage({
   const tabParam = searchParams.get("tab");
 
   const managementTab: ManagementTab =
+    tabParam === "template-management" ||
     tabParam === "product-management" ||
     tabParam === "order-management" ||
     tabParam === "payment-management" ||
@@ -34,10 +35,7 @@ export default function StorefrontAdminPage({
       ? tabParam
       : "product-management";
 
-  const isTemplateTab = tabParam === "template-management";
-
   const navigate = useNavigate();
-
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
@@ -64,6 +62,10 @@ export default function StorefrontAdminPage({
   };
 
   const managementMenus = [
+    {
+      label: "공통 템플릿 관리",
+      tab: "template-management",
+    },
     {
       label: "상품 관리",
       tab: "product-management",
@@ -134,24 +136,6 @@ export default function StorefrontAdminPage({
             storeId={parsedStoreId}
             componentRegistry={componentRegistry}
           />
-
-          <button
-            type="button"
-            className={`btn text-start ${
-              isTemplateTab ? "btn-primary" : "btn-outline-primary"
-            }`}
-            onClick={() => {
-              setSearchParams((prev) => {
-                const next = new URLSearchParams(prev);
-                next.set("tab", "template-management");
-                return next;
-              });
-
-              setMobileMenuOpen(false);
-            }}
-          >
-            공통 템플릿 관리
-          </button>
         </div>
       </div>
 
@@ -232,7 +216,7 @@ export default function StorefrontAdminPage({
             minWidth: 0,
           }}
         >
-          {isTemplateTab && (
+          {managementTab === "template-management" && (
             <StorefrontAdminGlobalTemplateManager
               key={storeId}
               storeId={Number(storeId)}
