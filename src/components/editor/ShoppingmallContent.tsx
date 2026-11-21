@@ -70,6 +70,8 @@ import {
   getPublishedStoreTemplates,
   type PublishedStoreTemplates,
 } from "../../api/global-template-api";
+import { getStoreTemplateSettings } from "../../api/admin-global-template-api";
+import type { StoreTemplateSettings } from "../../types/globalTemplateType";
 
 function ShoppingmallContent({
   storeId,
@@ -98,6 +100,13 @@ function ShoppingmallContent({
   const [editingTemplate, setEditingTemplate] = useState<GlobalTemplate | null>(
     null,
   );
+
+  const [selectedGlobalArea, setSelectedGlobalArea] = useState<
+    "HEADER" | "FOOTER" | null
+  >(null);
+  const [templateSettings, setTemplateSettings] =
+    useState<StoreTemplateSettings | null>(null);
+
   const [loadError, setLoadError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const { components: componentRegistry } = useEditorConfig();
@@ -329,6 +338,26 @@ function ShoppingmallContent({
     resetHistory,
     setSelectedComponentIds,
   ]);
+
+  useEffect(() => {
+    if (isTemplateMode) return;
+
+    let cancelled = false;
+
+    getStoreTemplateSettings(storeId)
+      .then((data) => {
+        if (!cancelled) {
+          setTemplateSettings(data);
+        }
+      })
+      .catch((error) => {
+        console.error("헤더·푸터 설정 조회 실패:", error);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId, isTemplateMode]);
 
   useEffect(() => {
     if (!loadedRef.current) {
@@ -906,23 +935,65 @@ function ShoppingmallContent({
                     publishedTemplates &&
                     publishedTemplates.header.length > 0 && (
                       <div
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setSelectedGlobalArea("HEADER");
+                        }}
+                        onDoubleClick={() => {
+                          const templateId = templateSettings?.headerTemplateId;
+
+                          if (templateId != null) {
+                            window.open(
+                              `/builder/store/${storeId}/template/${templateId}`,
+                              "_blank",
+                              "noopener,noreferrer",
+                            );
+                          }
+                        }}
                         style={{
-                          margin: 0,
-                          padding: 0,
-                          pointerEvents: "none",
+                          position: "relative",
+                          width: "100%",
+                          cursor: "pointer",
+                          outline:
+                            selectedGlobalArea === "HEADER"
+                              ? "2px solid #2563eb"
+                              : "2px solid transparent",
+                          outlineOffset: "-2px",
                         }}
                       >
-                        <StorefrontRenderer
-                          components={publishedTemplates.header}
-                        />
+                        {selectedGlobalArea === "HEADER" && (
+                          <div
+                            style={{
+                              position: "absolute",
+                              top: 0,
+                              left: 0,
+                              zIndex: 20,
+                              padding: "4px 10px",
+                              background: "#2563eb",
+                              color: "#fff",
+                              fontSize: 11,
+                              fontWeight: 700,
+                              pointerEvents: "none",
+                            }}
+                          >
+                            HEADER
+                          </div>
+                        )}
+
+                        <div style={{ pointerEvents: "none" }}>
+                          <StorefrontRenderer
+                            components={publishedTemplates.header}
+                          />
+                        </div>
                       </div>
                     )}
 
                   <div
+                    onClick={() => setSelectedGlobalArea(null)}
                     style={{
+                      width: "100%",
                       margin: 0,
                       padding: 0,
-                      minHeight: 0,
                     }}
                   >
                     {builderCanvas}
@@ -932,15 +1003,56 @@ function ShoppingmallContent({
                     publishedTemplates &&
                     publishedTemplates.footer.length > 0 && (
                       <div
+                        onClick={(event) => {
+                          event.stopPropagation();
+                          setSelectedGlobalArea("FOOTER");
+                        }}
+                        onDoubleClick={() => {
+                          const templateId = templateSettings?.footerTemplateId;
+
+                          if (templateId != null) {
+                            window.open(
+                              `/builder/store/${storeId}/template/${templateId}`,
+                              "_blank",
+                              "noopener,noreferrer",
+                            );
+                          }
+                        }}
                         style={{
-                          margin: 0,
-                          padding: 0,
-                          pointerEvents: "none",
+                          position: "relative",
+                          width: "100%",
+                          cursor: "pointer",
+                          outline:
+                            selectedGlobalArea === "FOOTER"
+                              ? "2px solid #2563eb"
+                              : "2px solid transparent",
+                          outlineOffset: "-2px",
                         }}
                       >
-                        <StorefrontRenderer
-                          components={publishedTemplates.footer}
-                        />
+                        {selectedGlobalArea === "FOOTER" && (
+                          <div
+                            style={{
+                              position: "absolute",
+                              top: 0,
+                              left: 0,
+                              zIndex: 20,
+                              padding: "4px 10px",
+                              background: "#2563eb",
+                              color: "#fff",
+                              fontSize: 11,
+                              fontWeight: 700,
+                              pointerEvents: "none",
+                            }}
+                          >
+                            FOOTER
+                          </div>
+                        )}
+
+                        <div style={{ pointerEvents: "none" }}>
+                          <StorefrontRenderer
+                            components={publishedTemplates.footer}
+                          />
+                        </div>
                       </div>
                     )}
                 </div>
