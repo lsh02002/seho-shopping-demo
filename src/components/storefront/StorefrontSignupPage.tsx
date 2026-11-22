@@ -9,7 +9,7 @@ import type { LayoutComponent } from "../../types/types";
 
 import StorefrontRenderer from "./StorefrontRenderer";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
-import { MypageTabProvider } from "./context/MypageTabProvider";
+import MypageTabProvider from "./context/MypageTabProvider";
 
 function StorefrontSignupPage({ config }: { config: EditorConfig }) {
   const { storeId } = useParams<{ storeId: string }>();

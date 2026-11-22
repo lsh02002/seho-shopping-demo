@@ -22,7 +22,7 @@ import { getShapePoints } from "../editor/utils/shape";
 import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime.ts";
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useProductRuntime } from "../storefront/context/useProductRuntime.ts";
-import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
+import ProductRuntimeProvider from "../storefront/context/ProductRuntimeProvider.tsx";
 import { defaultProductCardTemplate } from "../storefront/template/productCardTemplate.ts";
 import { createCartItem } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/context/useCartRuntime.ts";

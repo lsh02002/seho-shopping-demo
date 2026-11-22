@@ -4,7 +4,7 @@ import { Outlet, useParams } from "react-router-dom";
 import StorefrontRenderer from "./StorefrontRenderer";
 import StorefrontRuntimeProvider from "./context/StorefrontRuntimeProvider";
 import CartRuntimeProvider from "./context/CartRuntimeProvider";
-import { MypageTabProvider } from "./context/MypageTabProvider";
+import MypageTabProvider from "./context/MypageTabProvider";
 
 import {
   getPublishedStoreTemplates,
