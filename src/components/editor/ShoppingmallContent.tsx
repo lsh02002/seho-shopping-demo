@@ -42,10 +42,7 @@ import {
   createPageVersion,
 } from "../../api/admin-storefrontpage-api.ts";
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
-import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider.tsx";
 import { builderPreviewProductDetail } from "../storefront/template/builderPreviewProductDetail.ts";
-import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
-import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useNavigate } from "react-router-dom";
 import type {
   EditorTarget,
@@ -56,7 +53,6 @@ import {
   saveGlobalTemplate,
   publishGlobalTemplate,
 } from "../../api/admin-global-template-api";
-import { MypageTabProvider } from "../storefront/context/MypageTabProvider.tsx";
 import type { ComponentRegistry } from "./registry/componentRegistry.ts";
 import { createDefaultHomeTemplate } from "../storefront/template/homeTemplate.ts";
 import { createDefaultProductDetailTemplate } from "../storefront/template/productDetailTemplate.ts";
@@ -64,14 +60,13 @@ import { createDefaultMypageTemplate } from "../storefront/template/mypageTempla
 import { createDefaultLoginTemplate } from "../storefront/template/loginTemplate.ts";
 import { createDefaultSignupTemplate } from "../storefront/template/signupTemplate.ts";
 
-import StorefrontRenderer from "../storefront/StorefrontRenderer";
-
 import {
   getPublishedStoreTemplates,
   type PublishedStoreTemplates,
 } from "../../api/global-template-api";
 import { getStoreTemplateSettings } from "../../api/admin-global-template-api";
 import type { StoreTemplateSettings } from "../../types/globalTemplateType";
+import BuilderPagePreview from "./BuilderPagePreview.tsx";
 
 function ShoppingmallContent({
   storeId,
@@ -916,155 +911,18 @@ function ShoppingmallContent({
           }
         />
 
-        <StorefrontRuntimeProvider storeId={storeId} mode="builder">
-          <MypageTabProvider>
-            <CartRuntimeProvider>
-              <ProductRuntimeProvider product={builderPreviewProductDetail}>
-                <div
-                  style={{
-                    width: "100%",
-                    maxWidth: canvasWidth,
-                    margin: "0 auto",
-                    display: "flex",
-                    flexDirection: "column",
-                    gap: 0,
-                    padding: 0,
-                  }}
-                >
-                  {!isTemplateMode &&
-                    publishedTemplates &&
-                    publishedTemplates.header.length > 0 && (
-                      <div
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setSelectedComponentIds([]);
-                          setSelectedGlobalArea("HEADER");
-                        }}
-                        onDoubleClick={() => {
-                          const templateId = templateSettings?.headerTemplateId;
-
-                          if (templateId != null) {
-                            window.open(
-                              `/builder/store/${storeId}/template/${templateId}`,
-                              "_blank",
-                              "noopener,noreferrer",
-                            );
-                          }
-                        }}
-                        style={{
-                          position: "relative",
-                          width: "100%",
-                          cursor: "pointer",
-                          outline:
-                            selectedGlobalArea === "HEADER"
-                              ? "2px solid #8B5CF6"
-                              : "2px solid transparent",
-                          outlineOffset: "2px",
-                        }}
-                      >
-                        {selectedGlobalArea === "HEADER" && (
-                          <div
-                            style={{
-                              position: "absolute",
-                              top: 0,
-                              left: 0,
-                              zIndex: 20,
-                              padding: "4px 10px",
-                              background: "#8B5CF6",
-                              color: "#fff",
-                              fontSize: 11,
-                              fontWeight: 700,
-                              pointerEvents: "none",
-                            }}
-                          >
-                            HEADER
-                          </div>
-                        )}
-
-                        <div style={{ pointerEvents: "none" }}>
-                          <StorefrontRenderer
-                            components={publishedTemplates.header}
-                          />
-                        </div>
-                      </div>
-                    )}
-
-                  <div
-                    onClick={() => setSelectedGlobalArea(null)}
-                    onPointerDown={() => {
-                      setSelectedGlobalArea(null);
-                    }}
-                    style={{
-                      width: "100%",
-                      margin: 0,
-                      padding: 0,
-                    }}
-                  >
-                    {builderCanvas}
-                  </div>
-
-                  {!isTemplateMode &&
-                    publishedTemplates &&
-                    publishedTemplates.footer.length > 0 && (
-                      <div
-                        onClick={(event) => {
-                          event.stopPropagation();
-                          setSelectedComponentIds([]);
-                          setSelectedGlobalArea("FOOTER");
-                        }}
-                        onDoubleClick={() => {
-                          const templateId = templateSettings?.footerTemplateId;
-
-                          if (templateId != null) {
-                            window.open(
-                              `/builder/store/${storeId}/template/${templateId}`,
-                              "_blank",
-                              "noopener,noreferrer",
-                            );
-                          }
-                        }}
-                        style={{
-                          position: "relative",
-                          width: "100%",
-                          cursor: "pointer",
-                          outline:
-                            selectedGlobalArea === "FOOTER"
-                              ? "2px solid #8B5CF6"
-                              : "2px solid transparent",
-                          outlineOffset: "2px",
-                        }}
-                      >
-                        {selectedGlobalArea === "FOOTER" && (
-                          <div
-                            style={{
-                              position: "absolute",
-                              top: 0,
-                              left: 0,
-                              zIndex: 20,
-                              padding: "4px 10px",
-                              background: "#8B5CF6",
-                              color: "#fff",
-                              fontSize: 11,
-                              fontWeight: 700,
-                              pointerEvents: "none",
-                            }}
-                          >
-                            FOOTER
-                          </div>
-                        )}
-
-                        <div style={{ pointerEvents: "none" }}>
-                          <StorefrontRenderer
-                            components={publishedTemplates.footer}
-                          />
-                        </div>
-                      </div>
-                    )}
-                </div>
-              </ProductRuntimeProvider>
-            </CartRuntimeProvider>
-          </MypageTabProvider>
-        </StorefrontRuntimeProvider>
+        <BuilderPagePreview
+          storeId={storeId}
+          canvasWidth={canvasWidth}
+          isTemplateMode={isTemplateMode}
+          publishedTemplates={publishedTemplates}
+          templateSettings={templateSettings}
+          selectedGlobalArea={selectedGlobalArea}
+          setSelectedGlobalArea={setSelectedGlobalArea}
+          clearSelectedComponents={() => setSelectedComponentIds([])}
+          builderCanvas={builderCanvas}
+          builderPreviewProductDetail={builderPreviewProductDetail}
+        />
 
         {previewMode && <BuilderConsolePanel />}
       </div>
