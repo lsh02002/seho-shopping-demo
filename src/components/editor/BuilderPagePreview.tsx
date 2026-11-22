@@ -5,9 +5,9 @@ import type { StoreTemplateSettings } from "../../types/globalTemplateType";
 // 아래 Provider 및 Renderer import는
 // 기존 ShoppingmallContent.tsx의 경로를 기준으로 옮겨주세요.
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider";
-import { MypageTabProvider } from "../storefront/context/MypageTabProvider";
+import MypageTabProvider from "../storefront/context/MypageTabProvider";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider";
-import { ProductRuntimeProvider } from "../storefront/context/ProductRuntimeProvider";
+import ProductRuntimeProvider from "../storefront/context/ProductRuntimeProvider";
 import StorefrontRenderer from "../storefront/StorefrontRenderer";
 
 type GlobalArea = "HEADER" | "FOOTER";

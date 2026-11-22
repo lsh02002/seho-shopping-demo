@@ -1,7 +1,7 @@
 import { type ReactNode, useState } from "react";
 import { MypageTabContext } from "./MypageTabContext";
 
-export function MypageTabProvider({ children }: { children: ReactNode }) {
+function MypageTabProvider({ children }: { children: ReactNode }) {
   const [activeTab, setActiveTab] = useState("orders");
 
   return (
@@ -10,3 +10,5 @@ export function MypageTabProvider({ children }: { children: ReactNode }) {
     </MypageTabContext.Provider>
   );
 }
+
+export default MypageTabProvider;

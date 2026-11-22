@@ -11,7 +11,7 @@ type Props = {
   children: ReactNode;
 };
 
-export function ProductRuntimeProvider({ product, children }: Props) {
+function ProductRuntimeProvider({ product, children }: Props) {
   const [selectedVariant, setSelectedVariant] =
     useState<StorefrontProductVariant | null>(() => {
       const variants = product.variants ?? [];
