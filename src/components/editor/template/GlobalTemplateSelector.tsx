@@ -214,7 +214,6 @@ export default function GlobalTemplateSelector({
   return (
     <div style={styles.grid}>
       {renderSelect("HEADER", settings.headerTemplateId, "headerTemplateId")}
-
       {renderSelect("FOOTER", settings.footerTemplateId, "footerTemplateId")}
     </div>
   );
