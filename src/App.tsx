@@ -62,6 +62,7 @@ import ProductReviewListRenderer, {
   LoginFormRenderer,
   CustomerLoginLogoutButtonRenderer,
   SignupFormRenderer,
+  ReusableSectionRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -114,7 +115,6 @@ import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
 import ShoppingmallCustomerHomePage from "./components/pages/ShoppingmallCustomerHomePage";
 import { Analytics } from "@vercel/analytics/react";
-import ReusableSectionRenderer from "./components/storefront/ReusableSectionRenderer";
 
 const config = {
   components: {
@@ -656,9 +656,7 @@ const config = {
           return null;
         }
 
-        return (
-          <ReusableSectionRenderer templateId={component.props.templateId} />
-        );
+        return <ReusableSectionRenderer component={component} />;
       },
 
       getSearchText: (component) => {

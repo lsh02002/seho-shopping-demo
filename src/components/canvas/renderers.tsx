@@ -1819,39 +1819,24 @@ export function CustomerLoginLogoutButtonRenderer({
   );
 }
 
-function SectionContent({
-  storeId,
-  templateId,
-}: { templateId: number } & { storeId: number }) {
-  const { mode } = useStorefrontRuntime();
+function SectionContent({ templateId }: { templateId: number }) {
+  const { storeId, mode } = useStorefrontRuntime();
 
-  const [state, setState] = useState<
-    | { status: "loading" }
-    | {
-        status: "success";
-        template: PublishedSectionTemplate;
-      }
-    | { status: "error" }
-  >({
-    status: "loading",
-  });
+  const [template, setTemplate] = useState<PublishedSectionTemplate | null>(
+    null,
+  );
+
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     let active = true;
 
     getPublishedSectionTemplate(storeId, templateId)
-      .then((template) => {
-        if (!active) return;
-
-        setState({
-          status: "success",
-          template,
-        });
+      .then((data) => {
+        if (active) setTemplate(data);
       })
       .catch(() => {
-        if (!active) return;
-
-        setState({ status: "error" });
+        if (active) setError(true);
       });
 
     return () => {
@@ -1859,17 +1844,17 @@ function SectionContent({
     };
   }, [storeId, templateId]);
 
-  if (state.status === "loading") {
-    return mode === "builder" ? <div>공통 섹션 로딩 중...</div> : null;
-  }
+  const components = template?.components ?? [];
 
-  if (state.status === "error") {
+  if (error) {
     return mode === "builder" ? (
       <div>공통 섹션을 불러오지 못했습니다.</div>
     ) : null;
   }
 
-  const { template } = state;
+  if (!template) {
+    return <div>섹션 로딩 중...</div>;
+  }
 
   if (mode === "builder") {
     return (
@@ -1877,22 +1862,21 @@ function SectionContent({
         style={{
           border: "1px dashed #8b5cf6",
           borderRadius: 6,
-          padding: 8,
+          padding: 12,
         }}
       >
         <div
           style={{
-            fontSize: 12,
-            fontWeight: 600,
             color: "#8b5cf6",
-            marginBottom: 8,
+            fontSize: 12,
+            fontWeight: 700,
           }}
         >
           공통 섹션 · {template.name}
         </div>
 
         <div style={{ pointerEvents: "none" }}>
-          <StorefrontRenderer components={template.components} />
+          <StorefrontRenderer components={components} />
         </div>
       </div>
     );
@@ -1900,23 +1884,44 @@ function SectionContent({
 
   return (
     <section data-template-id={templateId}>
-      <StorefrontRenderer components={template.components} />
+      <StorefrontRenderer components={components} />
     </section>
   );
 }
 
 export function ReusableSectionRenderer({
-  templateId,
+  component,
 }: {
-  templateId: number;
+  component: ComponentOf<"globalSection">;
 }) {
-  const { storeId } = useStorefrontRuntime();
+  const { storeId, mode } = useStorefrontRuntime();
+
+  if (
+    !Number.isInteger(component.props.templateId) ||
+    component.props.templateId <= 0
+  ) {
+    return mode === "builder" ? (
+      <div
+        style={{
+          padding: 24,
+          border: "1px dashed #94a3b8",
+          borderRadius: 8,
+          color: "#64748b",
+          textAlign: "center",
+          backgroundColor: "#f8fafc",
+        }}
+      >
+        연결된 공통 섹션이 없습니다.
+        <br />
+        오른쪽 에디터에서 공통 섹션을 선택해주세요.
+      </div>
+    ) : null;
+  }
 
   return (
     <SectionContent
-      key={`${storeId}:${templateId}`}
-      storeId={storeId}
-      templateId={templateId}
+      key={`${storeId}:${component.props.templateId}`}
+      templateId={component.props.templateId}
     />
   );
 }
