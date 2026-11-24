@@ -33,7 +33,7 @@ export default function StorefrontAdminPage({
     tabParam === "review-management" ||
     tabParam === "member-management"
       ? tabParam
-      : "product-management";
+      : "template-management";
 
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
