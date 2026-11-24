@@ -1,9 +1,4 @@
-import {
-  useState,
-  type CSSProperties,
-  type Dispatch,
-  type SetStateAction,
-} from "react";
+import { type CSSProperties, type Dispatch, type SetStateAction } from "react";
 
 import EditColorStyleFields from "../fields/EditColorStyleFields";
 import EditSelectStyleFields from "../fields/EditSelectStyleFields";
@@ -24,6 +19,8 @@ type Props = {
 
   savedStyle: CSSProperties;
   savedContentStyle: CSSProperties;
+
+  savedLayout: ComponentLayout;
 
   editLayout: ComponentLayout;
   setEditLayout: Dispatch<SetStateAction<ComponentLayout>>;
@@ -52,16 +49,9 @@ function EditStyleTab({
   setEditLayout,
   onLayoutChange,
   isParentComponent = false,
+  savedLayout,
   onApply,
 }: Props) {
-  const [widthApplied, setWidthApplied] = useState(false);
-  const [heightApplied, setHeightApplied] = useState(false);
-
-  const hideResizeMessage = () => {
-    setWidthApplied(false);
-    setHeightApplied(false);
-  };
-
   const updateStyle = (
     key: keyof CSSProperties,
     value: CSSProperties[keyof CSSProperties],
@@ -128,7 +118,6 @@ function EditStyleTab({
             : "#ffffff"
         }
         onChange={(value) => {
-          hideResizeMessage();
           updateBackgroundStyle("backgroundColor", value);
         }}
         onApply={() =>
@@ -147,7 +136,6 @@ function EditStyleTab({
             : "#000000"
         }
         onChange={(value) => {
-          hideResizeMessage();
           updateContentStyle("color", value);
         }}
         onApply={() => onApply("contentStyle", "color", editContentStyle.color)}
@@ -156,19 +144,15 @@ function EditStyleTab({
       <EditWidthFields
         editLayout={editLayout}
         setEditLayout={setEditLayout}
+        savedLayout={savedLayout}
         onLayoutChange={onLayoutChange}
-        hideResizeMessage={hideResizeMessage}
-        widthApplied={widthApplied}
-        setWidthApplied={setWidthApplied}
       />
 
       <EditHeightFields
         editLayout={editLayout}
         setEditLayout={setEditLayout}
+        savedLayout={savedLayout}
         onLayoutChange={onLayoutChange}
-        hideResizeMessage={hideResizeMessage}
-        heightApplied={heightApplied}
-        setHeightApplied={setHeightApplied}
       />
 
       <EditTextStyleFields
@@ -177,7 +161,6 @@ function EditStyleTab({
         value={String(editContentStyle.margin ?? "")}
         savedValue={String(savedContentStyle.margin ?? "")}
         onChange={(value) => {
-          hideResizeMessage();
           updateContentStyle("margin", value || undefined);
         }}
         onApply={() =>
@@ -191,7 +174,6 @@ function EditStyleTab({
         value={String(editContentStyle.padding ?? "")}
         savedValue={String(savedContentStyle.padding ?? "")}
         onChange={(value) => {
-          hideResizeMessage();
           updateContentStyle("padding", value || undefined);
         }}
         onApply={() =>
@@ -205,7 +187,6 @@ function EditStyleTab({
         value={String(editContentStyle.border ?? "")}
         savedValue={String(savedContentStyle.border ?? "")}
         onChange={(value) => {
-          hideResizeMessage();
           updateContentStyle("border", value || undefined);
         }}
         onApply={() =>
@@ -219,7 +200,6 @@ function EditStyleTab({
         value={String(editContentStyle.borderRadius ?? "")}
         savedValue={String(savedContentStyle.borderRadius ?? "")}
         onChange={(value) => {
-          hideResizeMessage();
           updateContentStyle("borderRadius", value || undefined);
         }}
         onApply={() =>
@@ -233,7 +213,6 @@ function EditStyleTab({
         value={String(editContentStyle.fontSize ?? "")}
         savedValue={String(savedContentStyle.fontSize ?? "")}
         onChange={(value) => {
-          hideResizeMessage();
           updateContentStyle("fontSize", value || undefined);
         }}
         onApply={() =>
@@ -251,7 +230,6 @@ function EditStyleTab({
           { value: "right", label: "Right" },
         ]}
         onApply={(value) => {
-          hideResizeMessage();
           const textAlign =
             value === "" ? undefined : (value as CSSProperties["textAlign"]);
           updateContentStyle("textAlign", textAlign);
@@ -268,7 +246,6 @@ function EditStyleTab({
           savedBackgroundStyle.backgroundImage ?? "",
         )}
         onChange={(value) => {
-          hideResizeMessage();
           const nextValue = value.trim();
           updateBackgroundStyle(
             "backgroundImage",
@@ -293,7 +270,6 @@ function EditStyleTab({
           { value: "100% 100%", label: "Stretch" },
         ]}
         onApply={(value) => {
-          hideResizeMessage();
           const backgroundSize =
             value === ""
               ? undefined
@@ -318,7 +294,6 @@ function EditStyleTab({
           { value: "bottom right", label: "Bottom Right" },
         ]}
         onApply={(value) => {
-          hideResizeMessage();
           const backgroundPosition =
             value === ""
               ? undefined
@@ -339,7 +314,6 @@ function EditStyleTab({
           { value: "repeat-y", label: "세로 반복" },
         ]}
         onApply={(value) => {
-          hideResizeMessage();
           const backgroundRepeat =
             value === ""
               ? undefined

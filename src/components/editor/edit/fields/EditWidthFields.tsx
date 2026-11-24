@@ -6,18 +6,14 @@ type Props = {
   editLayout: ComponentLayout;
   setEditLayout: Dispatch<SetStateAction<ComponentLayout>>;
   onLayoutChange: (layout: Partial<ComponentLayout>) => void;
-  hideResizeMessage: () => void;
-  widthApplied: boolean;
-  setWidthApplied: Dispatch<SetStateAction<boolean>>;
+  savedLayout: ComponentLayout;
 };
 
 function EditWidthFields({
   editLayout,
   setEditLayout,
   onLayoutChange,
-  hideResizeMessage,
-  widthApplied,
-  setWidthApplied,
+  savedLayout,
 }: Props) {
   return (
     <div className="col-md-12">
@@ -26,10 +22,13 @@ function EditWidthFields({
         mode={editLayout.widthMode ?? "auto"}
         value={Number(editLayout.width)}
         unit={editLayout.widthUnit ?? "px"}
+        savedValue={{
+          mode: savedLayout.widthMode ?? "auto",
+          value: Number(savedLayout.width),
+          unit: savedLayout.widthUnit ?? "px",
+        }}
         defaultValue={300}
         onChange={({ mode, value, unit }) => {
-          hideResizeMessage();
-
           const nextLayout: Partial<ComponentLayout> = {
             widthMode: mode,
             width: value,
@@ -42,18 +41,8 @@ function EditWidthFields({
           }));
 
           onLayoutChange(nextLayout);
-
-          setWidthApplied(mode === "fixed" && (unit ?? "px") === "px");
         }}
       />
-
-      {widthApplied &&
-        editLayout.widthMode === "fixed" &&
-        (editLayout.widthUnit ?? "px") === "px" && (
-          <div className="form-text">
-            지금 박스 왼쪽 오른쪽 드래그해서 너비 변경할 수 있음!
-          </div>
-        )}
     </div>
   );
 }
