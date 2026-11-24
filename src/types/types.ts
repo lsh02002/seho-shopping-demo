@@ -585,11 +585,17 @@ export interface SignupFormComponent extends BaseComponent {
   };
 }
 
-
 export interface CustomerLoginLogoutButtonComponent extends BaseComponent {
   type: "customerLoginLogoutButton";
   props: {
     title: string;
+  };
+}
+
+export interface GlobalSectionComponent extends BaseComponent {
+  type: "globalSection";
+  props: {
+    templateId: number;
   };
 }
 
@@ -631,7 +637,8 @@ export type LayoutComponent =
   | MypageTabButtonComponent
   | LoginFormComponent
   | SignupFormComponent
-  | CustomerLoginLogoutButtonComponent;
+  | CustomerLoginLogoutButtonComponent
+  | GlobalSectionComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
@@ -931,14 +938,13 @@ export type AdminTenantResponse = {
   role?: string;
 };
 
-
 export type ManagementTab =
-    | "template-management"
-    | "product-management"
-    | "order-management"
-    | "payment-management"
-    | "review-management"
-    | "member-management";
+  | "template-management"
+  | "product-management"
+  | "order-management"
+  | "payment-management"
+  | "review-management"
+  | "member-management";
 
 export type OrderStatus =
   | "PENDING"
@@ -1007,7 +1013,7 @@ export interface AdminLoginRequest {
   password: string;
 }
 
-export interface CustomerLoginRequest {  
+export interface CustomerLoginRequest {
   email: string;
   password: string;
 }

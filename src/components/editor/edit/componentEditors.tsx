@@ -29,6 +29,9 @@ import { defaultProductCardTemplate } from "../../storefront/template/productCar
 import { useStorefrontRuntime } from "../../storefront/context/useStorefrontRuntime.ts";
 import { getStorefrontCategories } from "../../../api/category-api";
 import { getCachedCategories } from "../../../api/storefront-query-cache";
+import type { GlobalTemplate } from "../../../types/globalTemplateType.ts";
+import { useParams } from "react-router-dom";
+import { getGlobalTemplates } from "../../../api/admin-global-template-api.ts";
 
 type ComponentOf<T extends ComponentType> = Extract<
   LayoutComponent,
@@ -1374,4 +1377,159 @@ function getProductCardItemLabel(type: ProductCardTemplateItem["type"]) {
     case "price":
       return "가격";
   }
+}
+
+type SectionState = {
+  storeId: number;
+  sections: GlobalTemplate[];
+  error: boolean;
+};
+
+export function GlobalSectionPropertyEditor({
+  component,
+  updateComponent,
+}: EditBasicContext) {
+  const { storeId: storeIdParam } = useParams();
+  const storeId = Number(storeIdParam);
+
+  const [state, setState] = useState<SectionState | null>(null);
+
+  const validStoreId = Number.isInteger(storeId) && storeId > 0;
+
+  useEffect(() => {
+    if (!validStoreId) return;
+
+    let active = true;
+
+    getGlobalTemplates(storeId)
+      .then((templates) => {
+        if (!active) return;
+
+        setState({
+          storeId,
+          sections: templates.filter(
+            (template) =>
+              template.type === "SECTION" && !!template.publishedContentJson,
+          ),
+          error: false,
+        });
+      })
+      .catch((error) => {
+        console.error("공통 섹션 목록 조회 실패", error);
+
+        if (!active) return;
+
+        setState({
+          storeId,
+          sections: [],
+          error: true,
+        });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [storeId, validStoreId]);
+
+  if (component.type !== "globalSection") {
+    return null;
+  }
+
+  const currentState = state?.storeId === storeId ? state : null;
+
+  const sections = currentState?.sections ?? [];
+  const loading = validStoreId && !currentState;
+  const templateId = component.props.templateId;
+
+  const selectedSection = sections.find((section) => section.id === templateId);
+
+  const handleChange = (nextTemplateId: number) => {
+    updateComponent((prev) => {
+      if (prev.type !== "globalSection") {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        props: {
+          ...prev.props,
+          templateId: nextTemplateId,
+        },
+      };
+    });
+  };
+
+  return (
+    <div className="mb-3">
+      <label className="form-label">공통 섹션</label>
+
+      <select
+        className="form-select"
+        value={templateId}
+        disabled={loading || !validStoreId || !!currentState?.error}
+        onChange={(event) => {
+          handleChange(Number(event.target.value));
+        }}
+      >
+        <option value={0}>공통 섹션을 선택해주세요.</option>
+
+        {templateId > 0 && !selectedSection && (
+          <option value={templateId} disabled>
+            공통 섹션 ID: {templateId}
+          </option>
+        )}
+
+        {sections.map((section) => (
+          <option key={section.id} value={section.id}>
+            {section.name}
+          </option>
+        ))}
+      </select>
+
+      {loading && (
+        <div className="form-text">공통 섹션 목록을 불러오는 중입니다.</div>
+      )}
+
+      {(!validStoreId || currentState?.error) && (
+        <div className="form-text text-danger">
+          공통 섹션 목록을 불러오지 못했습니다.
+        </div>
+      )}
+
+      {currentState && !currentState.error && sections.length === 0 && (
+        <div className="form-text text-warning">
+          게시된 공통 섹션이 없습니다.
+        </div>
+      )}
+
+      {selectedSection && (
+        <div className="border rounded p-3 mt-3">
+          <div className="fw-bold">{selectedSection.name}</div>
+
+          <div className="small text-muted">
+            Template ID: {selectedSection.id}
+          </div>
+
+          <span className="badge bg-success mt-2">게시 완료</span>
+        </div>
+      )}
+
+      <div className="form-text">게시된 공통 섹션을 연결합니다.</div>
+      <button
+        className="btn btn-sm btn-primary my-3"
+        type="button"
+        onClick={(event) => {
+          event.stopPropagation();
+
+          window.open(
+            `/builder/store/${storeId}/template/${templateId}`,
+            "_blank",
+            "noopener,noreferrer",
+          );
+        }}
+      >
+        원본 섹션 편집
+      </button>
+    </div>
+  );
 }

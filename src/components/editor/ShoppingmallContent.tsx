@@ -53,7 +53,7 @@ import {
   saveGlobalTemplate,
   publishGlobalTemplate,
 } from "../../api/admin-global-template-api";
-import type { ComponentRegistry } from "./registry/componentRegistry.ts";
+import { type ComponentRegistry } from "./registry/componentRegistry.ts";
 import { createDefaultHomeTemplate } from "../storefront/template/homeTemplate.ts";
 import { createDefaultProductDetailTemplate } from "../storefront/template/productDetailTemplate.ts";
 import { createDefaultMypageTemplate } from "../storefront/template/mypageTemplate.ts";
@@ -141,6 +141,12 @@ function ShoppingmallContent({
 
   const [showCreateModal, setShowCreateModal] = useState(false);
 
+  // const {
+  //   sections: reusableSections,
+  //   loading: sectionsLoading,
+  //   error: sectionsError,
+  // } = useReusableSections(storeId, !isTemplateMode);
+
   const {
     newType,
     setNewType,
@@ -174,6 +180,71 @@ function ShoppingmallContent({
     selectedComponentIds,
     setSelectedComponentIds,
   });
+
+  // const handleInsertGlobalSection = useCallback(
+  //   (sectionTemplateId: number) => {
+  //     if (isTemplateMode) return;
+
+  //     if (!Number.isInteger(sectionTemplateId) || sectionTemplateId <= 0) {
+  //       console.error("잘못된 SECTION ID", sectionTemplateId);
+  //       return;
+  //     }
+
+  //     const template = reusableSections.find(
+  //       (item) => item.id === sectionTemplateId,
+  //     );
+
+  //     if (!template?.publishedContentJson) return;
+
+  //     const component = createComponentFromPropAndLayoutAndStyle(
+  //       componentRegistry,
+  //       "globalSection",
+  //       {
+  //         templateId: template.id,
+  //       },
+  //       {
+  //         x: 0,
+  //         y: 0,
+  //         width: 1200,
+  //         height: 400,
+  //       },
+  //       {
+  //         width: "100%",
+  //       },
+  //       template.name,
+  //     ) as GlobalSectionComponent;
+
+  //     console.log("[GlobalSection] 삽입", component);
+
+  //     commitHistory((prev) => [
+  //       ...prev,
+  //       {
+  //         ...component,
+  //         order: Math.max(-1, ...prev.map((c) => c.order)) + 1,
+  //       },
+  //     ]);
+
+  //     setSelectedComponentIds([component.id]);
+  //   },
+  //   [
+  //     isTemplateMode,
+  //     reusableSections,
+  //     componentRegistry,
+  //     commitHistory,
+  //     setSelectedComponentIds,
+  //   ],
+  // );
+
+  // const handleEditGlobalSection = useCallback(
+  //   (sectionTemplateId: number) => {
+  //     window.open(
+  //       `/builder/store/${storeId}/template/${sectionTemplateId}`,
+  //       "_blank",
+  //       "noopener,noreferrer",
+  //     );
+  //   },
+  //   [storeId],
+  // );
 
   const {
     draftComponent,
@@ -803,7 +874,19 @@ function ShoppingmallContent({
             }}
           >
             {leftPanelTab === "components" ? (
-              <ComponentPanel />
+              <>
+                <ComponentPanel />
+
+                {/* {!isTemplateMode && (
+                  <ReusableSectionPicker
+                    templates={reusableSections}
+                    loading={sectionsLoading}
+                    error={sectionsError}
+                    onInsert={handleInsertGlobalSection}
+                    onEdit={handleEditGlobalSection}
+                  />
+                )} */}
+              </>
             ) : (
               <div
                 style={{

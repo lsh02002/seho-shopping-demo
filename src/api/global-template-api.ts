@@ -15,3 +15,20 @@ export async function getPublishedStoreTemplates(
 
   return data;
 }
+
+export interface PublishedSectionTemplate {
+  id: number;
+  name: string;
+  components: LayoutComponent[];
+}
+
+export async function getPublishedSectionTemplate(
+  storeId: number,
+  templateId: number,
+): Promise<PublishedSectionTemplate> {
+  const { data } = await api.get<PublishedSectionTemplate>(
+    `/stores/${storeId}/published-templates/sections/${templateId}`,
+  );
+
+  return data;
+}

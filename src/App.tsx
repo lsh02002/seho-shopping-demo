@@ -9,6 +9,7 @@ import {
   IdCard,
   ImageIcon,
   Images,
+  Layers,
   Link2,
   MessageSquareText,
   Minus,
@@ -23,6 +24,7 @@ import { z } from "zod";
 import ShoppingmallEditor from "./components/editor/ShoppingmallEditor";
 import { FAKE_IMAGE_SLIDER_URLS, FAKE_IMAGE_URL } from "./data/data";
 import RegistryFieldsEditor, {
+  GlobalSectionPropertyEditor,
   ImageEditor,
   ImageGalleryEditor,
   ImageSliderEditor,
@@ -112,6 +114,7 @@ import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
 import ShoppingmallCustomerHomePage from "./components/pages/ShoppingmallCustomerHomePage";
 import { Analytics } from "@vercel/analytics/react";
+import ReusableSectionRenderer from "./components/storefront/ReusableSectionRenderer";
 
 const config = {
   components: {
@@ -609,6 +612,66 @@ const config = {
       },
 
       exportHtml: exportFormHtml,
+    },
+
+    globalSection: {
+      label: "공통 섹션",
+      description: "여러 페이지에서 재사용하는 공통 섹션",
+      icon: Layers,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        templateId: z.number().int().positive(),
+      }),
+
+      fields: {
+        templateId: {
+          type: "number",
+          label: "템플릿 ID",
+          min: 1,
+        },
+      },
+
+      defaultProps: {
+        templateId: 0,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "공통 섹션",
+        type: "globalSection",
+        order: 0,
+        props: {
+          templateId: Number(props.templateId),
+        },
+      }),
+
+      editor: (context) =>
+        createElement(GlobalSectionPropertyEditor, {
+          ...context,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "globalSection") {
+          return null;
+        }
+
+        return (
+          <ReusableSectionRenderer templateId={component.props.templateId} />
+        );
+      },
+
+      getSearchText: (component) => {
+        if (component.type !== "globalSection") {
+          return "";
+        }
+
+        return `${component.name} ${component.props.templateId}`;
+      },
+
+      getDisplayName: (component) => component.name,
+
+      exportHtml: () => "",
     },
 
     heading: {

@@ -21,6 +21,7 @@ import type { ComponentRegistry } from "../../editor/registry/componentRegistry"
 import { createDefaultHeaderTemplate } from "../template/defaultHeaderTemplate";
 import { createDefaultFooterTemplate } from "../template/defaultFooterTemplate";
 import GlobalTemplateSelector from "../../editor/template/GlobalTemplateSelector";
+import { createDefaultSectionTemplate } from "../template/defaultSectionTemplate";
 
 interface Props {
   storeId: number;
@@ -254,7 +255,9 @@ export default function StorefrontAdminGlobalTemplateManager({
           ? "기본 헤더"
           : selectedType === "FOOTER"
             ? "기본 푸터"
-            : "재사용 섹션";
+            : selectedType === "SECTION"
+              ? "기본 섹션"
+              : "재사용 섹션";
 
     setSaving(true);
     setError("");
@@ -273,6 +276,8 @@ export default function StorefrontAdminGlobalTemplateManager({
         components = createDefaultHeaderTemplate(componentRegistry, storeId);
       } else if (selectedType === "FOOTER") {
         components = createDefaultFooterTemplate(componentRegistry, storeId);
+      } else if (selectedType === "SECTION") {
+        components = createDefaultSectionTemplate(componentRegistry);
       }
 
       let savedTemplate = created;

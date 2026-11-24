@@ -35,6 +35,11 @@ import { getStorefrontProducts } from "../../api/product-api.ts";
 import { customerLogin, customerSignup } from "../../api/customer-auth-api.ts";
 import { clearCustomerTokens } from "../editor/utils/customer-token.ts";
 import { showToast } from "../../api/axios-api.ts";
+import {
+  getPublishedSectionTemplate,
+  type PublishedSectionTemplate,
+} from "../../api/global-template-api.ts";
+import StorefrontRenderer from "../storefront/StorefrontRenderer.tsx";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -1811,5 +1816,107 @@ export function CustomerLoginLogoutButtonRenderer({
     >
       {isCustomerLogin ? "로그아웃" : "로그인"}
     </button>
+  );
+}
+
+function SectionContent({
+  storeId,
+  templateId,
+}: { templateId: number } & { storeId: number }) {
+  const { mode } = useStorefrontRuntime();
+
+  const [state, setState] = useState<
+    | { status: "loading" }
+    | {
+        status: "success";
+        template: PublishedSectionTemplate;
+      }
+    | { status: "error" }
+  >({
+    status: "loading",
+  });
+
+  useEffect(() => {
+    let active = true;
+
+    getPublishedSectionTemplate(storeId, templateId)
+      .then((template) => {
+        if (!active) return;
+
+        setState({
+          status: "success",
+          template,
+        });
+      })
+      .catch(() => {
+        if (!active) return;
+
+        setState({ status: "error" });
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [storeId, templateId]);
+
+  if (state.status === "loading") {
+    return mode === "builder" ? <div>공통 섹션 로딩 중...</div> : null;
+  }
+
+  if (state.status === "error") {
+    return mode === "builder" ? (
+      <div>공통 섹션을 불러오지 못했습니다.</div>
+    ) : null;
+  }
+
+  const { template } = state;
+
+  if (mode === "builder") {
+    return (
+      <div
+        style={{
+          border: "1px dashed #8b5cf6",
+          borderRadius: 6,
+          padding: 8,
+        }}
+      >
+        <div
+          style={{
+            fontSize: 12,
+            fontWeight: 600,
+            color: "#8b5cf6",
+            marginBottom: 8,
+          }}
+        >
+          공통 섹션 · {template.name}
+        </div>
+
+        <div style={{ pointerEvents: "none" }}>
+          <StorefrontRenderer components={template.components} />
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <section data-template-id={templateId}>
+      <StorefrontRenderer components={template.components} />
+    </section>
+  );
+}
+
+export function ReusableSectionRenderer({
+  templateId,
+}: {
+  templateId: number;
+}) {
+  const { storeId } = useStorefrontRuntime();
+
+  return (
+    <SectionContent
+      key={`${storeId}:${templateId}`}
+      storeId={storeId}
+      templateId={templateId}
+    />
   );
 }
