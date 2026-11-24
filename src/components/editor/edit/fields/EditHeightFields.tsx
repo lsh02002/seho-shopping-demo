@@ -2,6 +2,8 @@ import type { Dispatch, SetStateAction } from "react";
 
 import type { ComponentLayout } from "../../../../types/types";
 
+import CSSSizeInput from "./CSSSizeInput";
+
 type Props = {
   editLayout: ComponentLayout;
   setEditLayout: Dispatch<SetStateAction<ComponentLayout>>;
@@ -21,68 +23,39 @@ function EditHeightFields({
 }: Props) {
   return (
     <div className="col-md-6">
-      <label className="form-label">Height</label>
+      <CSSSizeInput
+        label="Height"
+        mode={editLayout.heightMode ?? "auto"}
+        value={Number(editLayout.height)}
+        unit={editLayout.heightUnit ?? "px"}
+        defaultValue={100}
+        onChange={({ mode, value, unit }) => {
+          hideResizeMessage();
 
-      <div className="input-group input-group-sm">
-        <select
-          className="form-select"
-          value={editLayout.heightMode ?? "auto"}
-          onChange={(event) => {
-            hideResizeMessage();
+          const nextLayout: Partial<ComponentLayout> = {
+            heightMode: mode,
+            height: value,
+            heightUnit: unit ?? "px",
+          };
 
-            const heightMode = event.target.value as "auto" | "fill" | "fixed";
+          setEditLayout((prev) => ({
+            ...prev,
+            ...nextLayout,
+          }));
 
-            const height =
-              heightMode === "fixed"
-                ? (editLayout.height ?? 100)
-                : editLayout.height;
+          onLayoutChange(nextLayout);
 
-            setEditLayout((prev) => ({
-              ...prev,
-              heightMode,
-              height,
-            }));
+          setHeightApplied(mode === "fixed" && (unit ?? "px") === "px");
+        }}
+      />
 
-            onLayoutChange({
-              heightMode,
-              height: heightMode === "fixed" ? height : undefined,
-            });
-
-            setHeightApplied(heightMode === "fixed");
-          }}
-        >
-          <option value="auto">Auto</option>
-          <option value="fill">Fill</option>
-          <option value="fixed">Fixed</option>
-        </select>
-
-        {editLayout.heightMode === "fixed" && (
-          <input
-            type="number"
-            className="form-control"
-            value={Number(editLayout.height ?? 100)}
-            onChange={(event) => {
-              const height = Number(event.target.value);
-
-              setEditLayout((prev) => ({
-                ...prev,
-                height,
-              }));
-
-              onLayoutChange({
-                heightMode: "fixed",
-                height,
-              });
-            }}
-          />
+      {heightApplied &&
+        editLayout.heightMode === "fixed" &&
+        (editLayout.heightUnit ?? "px") === "px" && (
+          <div className="form-text">
+            지금 박스 위아래 부분 드래그해서 높이 변경할 수 있음!
+          </div>
         )}
-      </div>
-
-      {heightApplied && (
-        <div className="form-text">
-          지금 박스 위아래 부분 드래그해서 높이 변경할 수 있음!
-        </div>
-      )}
     </div>
   );
 }

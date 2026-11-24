@@ -1,6 +1,6 @@
 import type { Dispatch, SetStateAction } from "react";
-
 import type { ComponentLayout } from "../../../../types/types";
+import CSSSizeInput from "./CSSSizeInput";
 
 type Props = {
   editLayout: ComponentLayout;
@@ -21,68 +21,39 @@ function EditWidthFields({
 }: Props) {
   return (
     <div className="col-md-6">
-      <label className="form-label">Width</label>
+      <CSSSizeInput
+        label="Width"
+        mode={editLayout.widthMode ?? "auto"}
+        value={Number(editLayout.width)}
+        unit={editLayout.widthUnit ?? "px"}
+        defaultValue={300}
+        onChange={({ mode, value, unit }) => {
+          hideResizeMessage();
 
-      <div className="input-group input-group-sm">
-        <select
-          className="form-select"
-          value={editLayout.widthMode ?? "auto"}
-          onChange={(event) => {
-            hideResizeMessage();
+          const nextLayout: Partial<ComponentLayout> = {
+            widthMode: mode,
+            width: value,
+            widthUnit: unit ?? "px",
+          };
 
-            const widthMode = event.target.value as "auto" | "fill" | "fixed";
+          setEditLayout((prev) => ({
+            ...prev,
+            ...nextLayout,
+          }));
 
-            const width =
-              widthMode === "fixed"
-                ? (editLayout.width ?? 300)
-                : editLayout.width;
+          onLayoutChange(nextLayout);
 
-            setEditLayout((prev) => ({
-              ...prev,
-              widthMode,
-              width,
-            }));
+          setWidthApplied(mode === "fixed" && (unit ?? "px") === "px");
+        }}
+      />
 
-            onLayoutChange({
-              widthMode,
-              width: widthMode === "fixed" ? width : undefined,
-            });
-
-            setWidthApplied(widthMode === "fixed");
-          }}
-        >
-          <option value="auto">Auto</option>
-          <option value="fill">Fill</option>
-          <option value="fixed">Fixed</option>
-        </select>
-
-        {editLayout.widthMode === "fixed" && (
-          <input
-            type="number"
-            className="form-control"
-            value={Number(editLayout.width ?? 300)}
-            onChange={(event) => {
-              const width = Number(event.target.value);
-
-              setEditLayout((prev) => ({
-                ...prev,
-                width,
-              }));
-
-              onLayoutChange({
-                widthMode: "fixed",
-                width,
-              });
-            }}
-          />
+      {widthApplied &&
+        editLayout.widthMode === "fixed" &&
+        (editLayout.widthUnit ?? "px") === "px" && (
+          <div className="form-text">
+            지금 박스 왼쪽 오른쪽 드래그해서 너비 변경할 수 있음!
+          </div>
         )}
-      </div>
-
-      {widthApplied && (
-        <div className="form-text">
-          지금 박스 왼쪽 오른쪽 드래그해서 너비 변경할 수 있음!
-        </div>
-      )}
     </div>
   );
 }
