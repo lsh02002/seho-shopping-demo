@@ -121,7 +121,7 @@ function CSSSizeInput({
         <input
           type="text"
           className="form-control"
-          style={{ minWidth: 0 }}
+          style={{ minWidth: 0, textAlign: "right" }}
           value={draft ?? displayValue}
           placeholder="Auto / 100px"
           onFocus={(event) => {
