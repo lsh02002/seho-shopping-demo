@@ -207,7 +207,9 @@ describe("useEditComponentForm", () => {
       expect(result.current.editLayout).toEqual({
         position: "absolute",
         widthMode: "fixed",
+        widthUnit: "px",
         heightMode: "fixed",
+        heightUnit: "px",
         width: 200,
         height: 80,
         x: 100,
