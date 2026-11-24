@@ -22,7 +22,7 @@ function EditHeightFields({
   setHeightApplied,
 }: Props) {
   return (
-    <div className="col-md-6">
+    <div className="col-md-12">
       <CSSSizeInput
         label="Height"
         mode={editLayout.heightMode ?? "auto"}

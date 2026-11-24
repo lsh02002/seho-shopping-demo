@@ -33,6 +33,11 @@ function CSSSizeInput({
 }: Props) {
   const [draft, setDraft] = useState<string | null>(null);
 
+  const resolvedValue =
+    typeof value === "number" && Number.isFinite(value) && value >= 0
+      ? value
+      : defaultValue;
+
   const displayValue = mode === "fixed" ? String(value ?? defaultValue) : mode;
 
   const commitValue = (input: string) => {
@@ -96,7 +101,7 @@ function CSSSizeInput({
 
             onChange({
               mode: nextMode,
-              value: value ?? defaultValue,
+              value: resolvedValue,
               unit,
             });
           }}
