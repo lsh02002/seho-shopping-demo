@@ -19,13 +19,24 @@ export const useSnapLayout = ({ snapEnabled, gridSize }: Options) => {
 
       const next = { ...layout };
 
-      Object.entries(next).forEach(([key, value]) => {
-        if (typeof value !== "number") {
-          return;
-        }
+      if (typeof next.x === "number") {
+        next.x = snapNumber(next.x, gridSize);
+      }
 
-        (next as Record<string, unknown>)[key] = snapNumber(value, gridSize);
-      });
+      if (typeof next.y === "number") {
+        next.y = snapNumber(next.y, gridSize);
+      }
+
+      if (typeof next.width === "number" && (next.widthUnit ?? "px") === "px") {
+        next.width = snapNumber(next.width, gridSize);
+      }
+
+      if (
+        typeof next.height === "number" &&
+        (next.heightUnit ?? "px") === "px"
+      ) {
+        next.height = snapNumber(next.height, gridSize);
+      }
 
       return next;
     },
