@@ -1879,6 +1879,15 @@ function SectionContent({
           borderRadius: 6,
           padding: 8,
         }}
+        onDoubleClick={(event) => {
+          event.stopPropagation();
+
+          window.open(
+            `/builder/store/${storeId}/template/${templateId}`,
+            "_blank",
+            "noopener,noreferrer",
+          );
+        }}
       >
         <div
           style={{
