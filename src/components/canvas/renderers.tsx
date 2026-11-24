@@ -1879,7 +1879,8 @@ function SectionContent({
           borderRadius: 6,
           padding: 8,
         }}
-        onDoubleClick={(event) => {
+        onDoubleClickCapture={(event) => {
+          event.preventDefault();
           event.stopPropagation();
 
           window.open(
@@ -1900,7 +1901,7 @@ function SectionContent({
           공통 섹션 · {template.name}
         </div>
 
-        <div>
+        <div style={{ pointerEvents: "none" }}>
           <StorefrontRenderer components={template.components} />
         </div>
       </div>
