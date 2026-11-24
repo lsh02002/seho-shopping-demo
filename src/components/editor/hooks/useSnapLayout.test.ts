@@ -22,21 +22,27 @@ describe("useSnapLayout", () => {
     expect(next).toEqual(layout);
   });
 
-  it("숫자 값을 gridSize 단위로 스냅한다", () => {
+  it("픽셀 좌표와 Fixed px 크기를 gridSize 단위로 스냅한다", () => {
     const { result } = renderHook(() =>
       useSnapLayout({
         snapEnabled: true,
         gridSize: 10,
       }),
     );
-    expect(
-      result.current.snapLayout({
-        x: 13,
-        y: 27,
-        width: 103,
-        height: 57,
-      }),
-    ).toEqual({
+
+    const layout = {
+      x: 13,
+      y: 27,
+      width: 103,
+      height: 57,
+      widthMode: "fixed",
+      heightMode: "fixed",
+      widthUnit: "px",
+      heightUnit: "px",
+    } as const;
+
+    expect(result.current.snapLayout(layout)).toEqual({
+      ...layout,
       x: 10,
       y: 30,
       width: 100,

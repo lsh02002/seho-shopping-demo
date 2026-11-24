@@ -14,6 +14,7 @@ import type {
   ContainerDirection,
   LayoutComponent,
 } from "../../../types/types";
+import { resolveSize } from "../../editor/utils/layoutSize";
 
 type RuntimeContainerComponent = Extract<
   LayoutComponent,
@@ -139,8 +140,17 @@ export default function ContentContainer({
             ? "fill"
             : undefined);
 
-        const childWidth = child.layout?.width;
-        const childHeight = child.layout?.height;
+        const childWidth = resolveSize(
+          widthMode,
+          child.layout?.width,
+          child.layout?.widthUnit ?? "px",
+        );
+
+        const childHeight = resolveSize(
+          heightMode,
+          child.layout?.height,
+          child.layout?.heightUnit ?? "px",
+        );
 
         const childWrapperStyle = childIsAbsolute
           ? {
@@ -155,45 +165,22 @@ export default function ContentContainer({
               }
             : isRow
               ? {
-                  width:
-                    widthMode === "fixed"
-                      ? childWidth
-                      : widthMode === "fill"
-                        ? 0
-                        : "auto",
-
-                  height:
-                    heightMode === "fixed"
-                      ? childHeight
-                      : heightMode === "fill"
-                        ? "100%"
-                        : "auto",
-
+                  width: childWidth,
+                  height: childHeight,
                   flex:
                     widthMode === "fixed"
                       ? "0 0 auto"
                       : widthMode === "fill"
                         ? "1 1 0"
                         : "0 1 auto",
-
                   minWidth: 0,
                   maxWidth: "100%",
                 }
               : {
-                  width:
-                    widthMode === "fixed"
-                      ? childWidth
-                      : widthMode === "auto"
-                        ? "auto"
-                        : "100%",
-                  height:
-                    heightMode === "fixed"
-                      ? childHeight
-                      : heightMode === "fill"
-                        ? "100%"
-                        : "auto",
+                  width: childWidth,
+                  height: childHeight,
                   minWidth: 0,
-                  maxWidth: "100%",
+                  maxWidth: widthMode === "fixed" ? "none" : "100%",
                 };
 
         return (

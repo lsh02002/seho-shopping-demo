@@ -9,6 +9,7 @@ import { compressImageUrl } from "../projectUtils";
 import { highlightCode, normalizeCodeLanguage } from "../codeHighlight";
 import { getLinkHref } from "../linkUtils";
 import { getShapePoints } from "../shape";
+import { resolveWidth, resolveHeight, resolveSize } from "../layoutSize";
 
 const escapeHtml = (value: string) =>
   value
@@ -88,21 +89,9 @@ const layoutToCss = (component: LayoutComponent) => {
 
   if (!layout) return "";
 
-  const width =
-    layout.widthMode === "fixed"
-      ? layout.width
-      : layout.widthMode === "auto"
-        ? "auto"
-        : "100%";
+  const width = resolveWidth(layout);
 
-  const height =
-    layout.heightMode === "fixed"
-      ? layout.height
-      : layout.heightMode === "auto"
-        ? "auto"
-        : layout.heightMode === "fill"
-          ? "100%"
-          : undefined;
+  const height = resolveHeight(layout);
 
   return styleToCss({
     width,
@@ -210,24 +199,22 @@ const renderContainerChildren = async (
           ? "fill"
           : undefined);
 
-      const childWidth = child.layout?.width;
-      const childHeight = child.layout?.height;
+      const childWidth = resolveSize(
+        widthMode,
+        child.layout?.width,
+        child.layout?.widthUnit ?? "px",
+      );
+
+      const childHeight = resolveSize(
+        heightMode,
+        child.layout?.height,
+        child.layout?.heightUnit ?? "px",
+      );
 
       const wrapperStyle = isRow
         ? {
-            width:
-              widthMode === "fixed"
-                ? childWidth
-                : widthMode === "fill"
-                  ? 0
-                  : "auto",
-
-            height:
-              heightMode === "fixed"
-                ? childHeight
-                : heightMode === "fill"
-                  ? "100%"
-                  : "auto",
+            width: childWidth,
+            height: childHeight,
             flex:
               widthMode === "fixed"
                 ? "0 0 auto"
@@ -238,18 +225,8 @@ const renderContainerChildren = async (
             maxWidth: "100%",
           }
         : {
-            width:
-              widthMode === "fixed"
-                ? childWidth
-                : widthMode === "auto"
-                  ? "auto"
-                  : "100%",
-            height:
-              heightMode === "fixed"
-                ? childHeight
-                : heightMode === "fill"
-                  ? "100%"
-                  : "auto",
+            width: childWidth,
+            height: childHeight,
             minWidth: 0,
             maxWidth: "100%",
           };
@@ -2031,7 +2008,7 @@ export const exportFormHtml: HtmlExporter = async (component, context) => {
 
 export const exportShapeHtml: HtmlExporter = (component) => {
   const {
-    wrapperStyle,    
+    wrapperStyle,
     componentId,
     componentName,
     wrapperClass,
