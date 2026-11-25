@@ -55,10 +55,6 @@ export function createDefaultSectionTemplate(
     return parent;
   };
 
-  // ==============================
-  // SECTION 최상위 컨테이너
-  // ==============================
-
   const section = createFlex(
     "쇼핑몰 구매 혜택 섹션",
     "column",
@@ -80,10 +76,6 @@ export function createDefaultSectionTemplate(
       alignItems: "center",
     },
   );
-
-  // ==============================
-  // 섹션 헤더
-  // ==============================
 
   const sectionHeader = createFlex(
     "섹션 헤더",
@@ -171,10 +163,6 @@ export function createDefaultSectionTemplate(
   );
 
   setChildren(sectionHeader, [sectionLabel, sectionTitle, sectionDescription]);
-
-  // ==============================
-  // 혜택 카드 목록
-  // ==============================
 
   const benefitList = createFlex(
     "혜택 카드 목록",
@@ -306,11 +294,6 @@ export function createDefaultSectionTemplate(
   });
 
   setChildren(benefitList, benefitCards);
-
-  // ==============================
-  // SECTION 조립
-  // ==============================
-
   setChildren(section, [sectionHeader, benefitList]);
 
   return [{ ...section, order: 0 }];
