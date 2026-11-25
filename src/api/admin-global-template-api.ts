@@ -7,12 +7,12 @@ import type {
 } from "../types/globalTemplateType";
 import { serializeStorefrontContent } from "./storefrontcontent-api";
 
-const base = (storeId: number) => `/admin/stores/${storeId}/global-templates`;
-
 export async function getGlobalTemplates(
   storeId: number,
 ): Promise<GlobalTemplate[]> {
-  const { data } = await api.get<GlobalTemplate[]>(base(storeId));
+  const { data } = await api.get<GlobalTemplate[]>(
+    `/admin/stores/${storeId}/global-templates`,
+  );
   return data;
 }
 
@@ -32,10 +32,13 @@ export async function createGlobalTemplate(
   name: string,
   type: GlobalTemplateType,
 ): Promise<GlobalTemplate> {
-  const { data } = await api.post<GlobalTemplate>(base(storeId), {
-    name,
-    type,
-  });
+  const { data } = await api.post<GlobalTemplate>(
+    `/admin/stores/${storeId}/global-templates`,
+    {
+      name,
+      type,
+    },
+  );
   return data;
 }
 
@@ -61,7 +64,7 @@ export async function publishGlobalTemplate(
   templateId: number,
 ): Promise<GlobalTemplate> {
   const { data } = await api.post<GlobalTemplate>(
-    `${base(storeId)}/${templateId}/publish`,
+    `/admin/stores/${storeId}/global-templates/${templateId}/publish`,
   );
   return data;
 }
