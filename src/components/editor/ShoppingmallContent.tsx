@@ -292,6 +292,25 @@ function ShoppingmallContent({
     };
   }, [storeId, isTemplateMode]);
 
+  function createDefaultCommonTemplate(
+    componentRegistry: ComponentRegistry,
+    storeId: number,
+    templateType: "HEADER" | "FOOTER" | "SECTION" | null,
+  ) {
+    switch (templateType) {
+      case "HEADER":
+        return createDefaultHeaderTemplate(componentRegistry, storeId);
+
+      case "FOOTER":
+        return createDefaultFooterTemplate(componentRegistry, storeId);
+
+      case "SECTION":
+        return createDefaultSectionTemplate(componentRegistry);
+    }
+
+    return [];
+  }
+
   function createDefaultPageTemplate(
     componentRegistry: ComponentRegistry,
     storeId: number,
@@ -325,29 +344,9 @@ function ShoppingmallContent({
   }
 
   const handleResetToDefault = useCallback(() => {
-    let components: LayoutComponent[] | null = null;
-
-    if (isTemplateMode) {
-      switch (templateType) {
-        case "HEADER":
-          components = createDefaultHeaderTemplate(componentRegistry, storeId);
-          break;
-
-        case "FOOTER":
-          components = createDefaultFooterTemplate(componentRegistry, storeId);
-          break;
-
-        case "SECTION":
-          components = createDefaultSectionTemplate(componentRegistry);
-          break;
-      }
-    } else {
-      components = createDefaultPageTemplate(
-        componentRegistry,
-        storeId,
-        pageType,
-      );
-    }
+    const components = isTemplateMode
+      ? createDefaultCommonTemplate(componentRegistry, storeId, templateType)
+      : createDefaultPageTemplate(componentRegistry, storeId, pageType);
 
     if (components === null) {
       window.alert("현재 유형은 기본 템플릿을 지원하지 않습니다.");
