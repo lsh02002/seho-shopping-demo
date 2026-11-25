@@ -360,13 +360,13 @@ function ShoppingmallContent({
 
     if (!confirmed) return;
 
-    resetHistory(components);
+    setComponents(components);
     setSelectedComponentIds([]);
     setSelectedGlobalArea(null);
     setServerSaveStatus("idle");
   }, [
     isTemplateMode,
-    resetHistory,
+    setComponents,
     templateType,
     componentRegistry,
     storeId,
