@@ -1011,9 +1011,7 @@ function ShoppingmallContent({
           publishing={publishing}
           onServerSave={handleServerSave}
           onPublish={handlePublish}
-          handleResetToDefault={
-            isTemplateMode ? () => {} : handleResetToDefault
-          }
+          handleResetToDefault={handleResetToDefault}
         />
 
         <BuilderPagePreview
