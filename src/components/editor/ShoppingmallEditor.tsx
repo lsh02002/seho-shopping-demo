@@ -1,4 +1,5 @@
 import type { EditorConfig } from "./registry/componentRegistry";
+import type { GlobalTemplateType } from "../../types/globalTemplateType.ts";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useParams } from "react-router-dom";
@@ -6,7 +7,8 @@ import ShoppingmallContent from "./ShoppingmallContent";
 import StorefrontRuntimeProvider from "../storefront/context/StorefrontRuntimeProvider.tsx";
 
 function ShoppingmallEditor({ config }: { config: EditorConfig }) {
-  const { storeId, pageId, versionId, pageType, templateId } = useParams();
+  const { storeId, pageId, versionId, pageType, templateId, templateType } =
+    useParams();
   const isTemplateMode = templateId !== undefined;
 
   const validId = (value: string | undefined) => {
@@ -38,7 +40,11 @@ function ShoppingmallEditor({ config }: { config: EditorConfig }) {
             }
             editorTarget={
               isTemplateMode
-                ? { mode: "TEMPLATE", templateId: Number(templateId) }
+                ? {
+                    mode: "TEMPLATE",
+                    templateId: Number(templateId),
+                    templateType: templateType as GlobalTemplateType,
+                  }
                 : {
                     mode: "PAGE",
                     pageId: Number(pageId),

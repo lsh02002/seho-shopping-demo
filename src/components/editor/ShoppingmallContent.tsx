@@ -67,6 +67,9 @@ import {
 import { getStoreTemplateSettings } from "../../api/admin-global-template-api";
 import type { StoreTemplateSettings } from "../../types/globalTemplateType";
 import BuilderPagePreview from "./BuilderPagePreview.tsx";
+import { createDefaultSectionTemplate } from "../storefront/template/defaultSectionTemplate.ts";
+import { createDefaultHeaderTemplate } from "../storefront/template/defaultHeaderTemplate.ts";
+import { createDefaultFooterTemplate } from "../storefront/template/defaultFooterTemplate.ts";
 
 function ShoppingmallContent({
   storeId,
@@ -92,6 +95,8 @@ function ShoppingmallContent({
   const isTemplateMode = editorTarget.mode === "TEMPLATE";
   const templateId =
     editorTarget.mode === "TEMPLATE" ? editorTarget.templateId : null;
+  const templateType =
+    editorTarget.mode === "TEMPLATE" ? editorTarget.templateType : null;
   const [editingTemplate, setEditingTemplate] = useState<GlobalTemplate | null>(
     null,
   );
@@ -238,7 +243,7 @@ function ShoppingmallContent({
   // const handleEditGlobalSection = useCallback(
   //   (sectionTemplateId: number) => {
   //     window.open(
-  //       `/builder/store/${storeId}/template/${sectionTemplateId}`,
+  //       `/builder/store/${storeId}/templateType/SECTION/template/${sectionTemplateId}`,
   //       "_blank",
   //       "noopener,noreferrer",
   //     );
@@ -320,15 +325,32 @@ function ShoppingmallContent({
   }
 
   const handleResetToDefault = useCallback(() => {
-    if (isTemplateMode) return;
-    const components = createDefaultPageTemplate(
-      componentRegistry,
-      storeId,
-      pageType,
-    );
+    let components: LayoutComponent[] | null = null;
+
+    if (isTemplateMode) {
+      switch (templateType) {
+        case "HEADER":
+          components = createDefaultHeaderTemplate(componentRegistry, storeId);
+          break;
+
+        case "FOOTER":
+          components = createDefaultFooterTemplate(componentRegistry, storeId);
+          break;
+
+        case "SECTION":
+          components = createDefaultSectionTemplate(componentRegistry);
+          break;
+      }
+    } else {
+      components = createDefaultPageTemplate(
+        componentRegistry,
+        storeId,
+        pageType,
+      );
+    }
 
     if (components === null) {
-      window.alert("현재 페이지 유형은 기본 템플릿을 지원하지 않습니다.");
+      window.alert("현재 유형은 기본 템플릿을 지원하지 않습니다.");
       return;
     }
 
@@ -340,15 +362,15 @@ function ShoppingmallContent({
 
     resetHistory(components);
     setSelectedComponentIds([]);
+    setSelectedGlobalArea(null);
     setServerSaveStatus("idle");
   }, [
+    isTemplateMode,
+    resetHistory,
+    templateType,
     componentRegistry,
     storeId,
     pageType,
-    isTemplateMode,
-    resetHistory,
-    setSelectedComponentIds,
-    setServerSaveStatus,
   ]);
 
   useEffect(() => {

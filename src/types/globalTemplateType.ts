@@ -52,4 +52,5 @@ export type EditorTarget =
   | {
       mode: "TEMPLATE";
       templateId: number;
+      templateType: GlobalTemplateType;
     };

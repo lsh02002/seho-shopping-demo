@@ -56,7 +56,7 @@ export default function BuilderPagePreview({
     if (templateId == null) return;
 
     window.open(
-      `/builder/store/${storeId}/template/${templateId}`,
+      `/builder/store/${storeId}/templateType/${area}/template/${templateId}`,
       "_blank",
       "noopener,noreferrer",
     );

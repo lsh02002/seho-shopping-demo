@@ -311,7 +311,7 @@ function EditComponentPanel({
                   if (templateId == null) return;
 
                   window.open(
-                    `/builder/store/${storeId}/template/${templateId}`,
+                    `/builder/store/${storeId}/templateType/${selectedGlobalArea}/template/${templateId}`,
                     "_blank",
                     "noopener,noreferrer",
                   );

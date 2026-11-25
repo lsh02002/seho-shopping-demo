@@ -9,7 +9,10 @@ interface Props {
   templates: GlobalTemplate[];
   settings: StoreTemplateSettings;
   onChange: (next: StoreTemplateSettings) => void;
-  onEdit: (templateId: number) => void;
+  onEdit: (
+    templateId: number,
+    templateType: "HEADER" | "FOOTER" | "SECTION",
+  ) => void;
 }
 
 const styles: Record<string, CSSProperties> = {
@@ -194,7 +197,7 @@ export default function GlobalTemplateSelector({
             <button
               type="button"
               style={styles.editButton}
-              onClick={() => onEdit(selectedTemplate.id)}
+              onClick={() => onEdit(selectedTemplate.id, selectedTemplate.type)}
             >
               템플릿 편집
             </button>

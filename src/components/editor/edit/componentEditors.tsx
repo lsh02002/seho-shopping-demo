@@ -1522,7 +1522,7 @@ export function GlobalSectionPropertyEditor({
           event.stopPropagation();
 
           window.open(
-            `/builder/store/${storeId}/template/${templateId}`,
+            `/builder/store/${storeId}/templateType/SECTION/template/${templateId}`,
             "_blank",
             "noopener,noreferrer",
           );

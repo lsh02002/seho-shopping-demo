@@ -3493,7 +3493,7 @@ function App() {
             element={<ShoppingmallEditor config={config} />}
           />
           <Route
-            path="/builder/store/:storeId/template/:templateId"
+            path="/builder/store/:storeId/templateType/:templateType/template/:templateId"
             element={<ShoppingmallEditor config={config} />}
           />
         </Route>

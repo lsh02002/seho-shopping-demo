@@ -295,7 +295,9 @@ export default function StorefrontAdminGlobalTemplateManager({
       setTemplates((prev) => [...prev, savedTemplate]);
       setName("");
 
-      navigate(`/builder/store/${storeId}/template/${created.id}`);
+      navigate(
+        `/builder/store/${storeId}/templateType/${type}/template/${created.id}`,
+      );
     } catch (err) {
       console.error("템플릿 생성 오류:", err);
       setError("템플릿 생성 또는 초기 디자인 저장에 실패했습니다.");
@@ -312,8 +314,10 @@ export default function StorefrontAdminGlobalTemplateManager({
     }
   };
 
-  const handleEdit = (templateId: number) => {
-    navigate(`/builder/store/${storeId}/template/${templateId}`);
+  const handleEdit = (templateId: number, templateType: GlobalTemplateType) => {
+    navigate(
+      `/builder/store/${storeId}/templateType/${templateType}/template/${templateId}`,
+    );
   };
 
   const handleSaveSettings = async () => {
@@ -473,7 +477,7 @@ export default function StorefrontAdminGlobalTemplateManager({
                     <button
                       type="button"
                       style={styles.editButton}
-                      onClick={() => handleEdit(template.id)}
+                      onClick={() => handleEdit(template.id, template.type)}
                     >
                       템플릿 편집
                     </button>
