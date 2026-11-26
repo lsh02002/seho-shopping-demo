@@ -1315,10 +1315,9 @@ export function ProductQuantityRenderer({
   const maxQuantity = selectedVariant?.availableQuantity ?? 1;
 
   return (
-    <label>
+    <label style={{ display: "d-flex", justifyContent: "space-between" }}>
       <div
-        style={{
-          marginBottom: 6,
+        style={{          
           fontWeight: 600,
           ...component.contentStyle,
         }}
