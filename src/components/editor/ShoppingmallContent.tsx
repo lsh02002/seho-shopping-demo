@@ -54,11 +54,11 @@ import {
   publishGlobalTemplate,
 } from "../../api/admin-global-template-api";
 import { type ComponentRegistry } from "./registry/componentRegistry.ts";
-import { createDefaultHomeTemplate } from "../storefront/template/homeTemplate.ts";
-import { createDefaultProductDetailTemplate } from "../storefront/template/productDetailTemplate.ts";
-import { createDefaultMypageTemplate } from "../storefront/template/mypageTemplate.ts";
-import { createDefaultLoginTemplate } from "../storefront/template/loginTemplate.ts";
-import { createDefaultSignupTemplate } from "../storefront/template/signupTemplate.ts";
+import { createDefaultHomeTemplate } from "../storefront/template/defaultHomeTemplate.ts";
+import { createDefaultProductDetailTemplate } from "../storefront/template/defaultProductDetailTemplate.ts";
+import { createDefaultMypageTemplate } from "../storefront/template/defaultMypageTemplate.ts";
+import { createDefaultLoginTemplate } from "../storefront/template/defaultLoginTemplate.ts";
+import { createDefaultSignupTemplate } from "../storefront/template/defaultSignupTemplate.ts";
 
 import {
   getPublishedStoreTemplates,

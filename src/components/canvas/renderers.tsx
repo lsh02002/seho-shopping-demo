@@ -23,7 +23,7 @@ import { useStorefrontRuntime } from "../storefront/context/useStorefrontRuntime
 import { useLocation, useNavigate, useParams } from "react-router-dom";
 import { useProductRuntime } from "../storefront/context/useProductRuntime.ts";
 import ProductRuntimeProvider from "../storefront/context/ProductRuntimeProvider.tsx";
-import { defaultProductCardTemplate } from "../storefront/template/productCardTemplate.ts";
+import { defaultProductCardTemplate } from "../storefront/template/defaultProductCardTemplate.ts";
 import { createCartItem } from "../../api/cart-api";
 import { useCartRuntime } from "../storefront/context/useCartRuntime.ts";
 import { getCachedProducts } from "../../api/storefront-query-cache";

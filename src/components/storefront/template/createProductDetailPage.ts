@@ -5,7 +5,7 @@ import {
   getStorefrontPages,
 } from "../../../api/admin-storefrontpage-api";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import { createDefaultProductDetailTemplate } from "./productDetailTemplate";
+import { createDefaultProductDetailTemplate } from "./defaultProductDetailTemplate";
 
 export async function createOrGetProductDetailPage(
   storeId: number,

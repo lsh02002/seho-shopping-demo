@@ -6,7 +6,7 @@ import {
 } from "../../../api/admin-storefrontpage-api";
 
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import { createDefaultSignupTemplate } from "./signupTemplate";
+import { createDefaultSignupTemplate } from "./defaultSignupTemplate";
 
 export async function createOrGetSignupPage(
   storeId: number,

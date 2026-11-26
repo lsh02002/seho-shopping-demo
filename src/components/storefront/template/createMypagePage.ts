@@ -5,7 +5,7 @@ import {
   getStorefrontPages,
 } from "../../../api/admin-storefrontpage-api";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import { createDefaultMypageTemplate } from "./mypageTemplate";
+import { createDefaultMypageTemplate } from "./defaultMypageTemplate";
 
 export async function createOrGetMypagePage(
   storeId: number,

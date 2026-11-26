@@ -5,7 +5,7 @@ import {
   createPageVersion,
 } from "../../../api/admin-storefrontpage-api";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import { createDefaultHomeTemplate } from "./homeTemplate";
+import { createDefaultHomeTemplate } from "./defaultHomeTemplate";
 
 export async function createOrGetHomePage(
   storeId: number,

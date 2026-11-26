@@ -6,7 +6,7 @@ import {
 } from "../../../api/admin-storefrontpage-api";
 
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import { createDefaultLoginTemplate } from "./loginTemplate";
+import { createDefaultLoginTemplate } from "./defaultLoginTemplate";
 
 export async function createOrGetLoginPage(
   storeId: number,
