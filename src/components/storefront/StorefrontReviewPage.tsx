@@ -213,7 +213,18 @@ function StorefrontReviewContent({ storeId }: { storeId: number }) {
       </div>
 
       {loading ? (
-        <div style={emptyStyle}>리뷰를 불러오는 중...</div>
+        <div
+          style={{
+            minHeight: "100dvh",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          <div className="spinner-border text-secondary" role="status">
+            <span className="visually-hidden">리뷰를 불러오는 중...</span>
+          </div>
+        </div>
       ) : error ? (
         <div
           role="alert"

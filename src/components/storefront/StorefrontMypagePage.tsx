@@ -76,7 +76,22 @@ export default function StorefrontMypagePage() {
   }
 
   if (loading) {
-    return <div>마이페이지를 불러오는 중...</div>;
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div className="spinner-border text-secondary" role="status">
+          <span className="visually-hidden">
+            마이페이지를 불러오는 중입니다.
+          </span>
+        </div>
+      </div>
+    );
   }
 
   if (error) {

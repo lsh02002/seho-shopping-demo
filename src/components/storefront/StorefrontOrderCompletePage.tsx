@@ -28,17 +28,20 @@ function StorefrontOrderCompletePage() {
   const [cancelling, setCancelling] = useState(false);
   const [cancelMessage, setCancelMessage] = useState("");
 
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     if (invalidParams || !guestOrderToken) {
       return;
     }
 
-    let cancelled = false;
+    let cancelled = false;    
 
     getGuestOrder(parsedStoreId, parsedOrderId, guestOrderToken)
       .then((data) => {
         if (!cancelled) {
           setOrder(data);
+          setLoading(false);
         }
       })
       .catch((error) => {
@@ -46,6 +49,7 @@ function StorefrontOrderCompletePage() {
 
         if (!cancelled) {
           setError(true);
+          setLoading(false);
         }
       });
 
@@ -91,14 +95,29 @@ function StorefrontOrderCompletePage() {
     return <div>주문 정보를 불러올 수 없습니다.</div>;
   }
 
-  if (!order) {
-    return <div>주문 정보를 불러오는 중입니다.</div>;
+  if (loading) {
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div className="spinner-border text-secondary" role="status">
+          <span className="visually-hidden">
+            주문 정보를 불러오는 중입니다.
+          </span>
+        </div>
+      </div>
+    );
   }
 
   const cancellable =
-    order.status === "PENDING" ||
-    order.status === "PAID" ||
-    order.status === "PREPARING";
+    order?.status === "PENDING" ||
+    order?.status === "PAID" ||
+    order?.status === "PREPARING";
 
   return (
     <main
@@ -111,14 +130,14 @@ function StorefrontOrderCompletePage() {
       <h1>주문이 완료되었습니다.</h1>
 
       <div>
-        주문번호: <strong>{order.orderNumber}</strong>
+        주문번호: <strong>{order?.orderNumber}</strong>
       </div>
 
-      <div>구매자: {order.buyerName}</div>
+      <div>구매자: {order?.buyerName}</div>
 
-      <div>이메일: {order.buyerEmail}</div>
+      <div>이메일: {order?.buyerEmail}</div>
 
-      <div>주문 상태: {order.status}</div>
+      <div>주문 상태: {order?.status}</div>
 
       <div style={{ marginTop: 24 }}>
         <h2>주문 상품</h2>
@@ -130,7 +149,7 @@ function StorefrontOrderCompletePage() {
             gap: 12,
           }}
         >
-          {order.items.map((item) => (
+          {order?.items.map((item) => (
             <div
               key={item.orderItemId}
               style={{
@@ -210,7 +229,7 @@ function StorefrontOrderCompletePage() {
           fontWeight: 700,
         }}
       >
-        결제금액: {order.totalAmount.toLocaleString()}원
+        결제금액: {order?.totalAmount.toLocaleString()}원
       </div>
 
       <button

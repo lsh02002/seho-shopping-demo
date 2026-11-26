@@ -81,7 +81,22 @@ function StorefrontMainPage({ config }: { config: EditorConfig }) {
   }
 
   if (loading) {
-    return <div>메인 페이지를 불러오는 중입니다.</div>;
+    return (
+      <div
+        style={{
+          minHeight: "100dvh",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+        }}
+      >
+        <div className="spinner-border text-secondary" role="status">
+          <span className="visually-hidden">
+            메인 페이지를 불러오는 중입니다.
+          </span>
+        </div>
+      </div>
+    );
   }
 
   if (error) {
