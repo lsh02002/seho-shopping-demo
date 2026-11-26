@@ -26,12 +26,15 @@ function PublishedLayout({ storeId }: { storeId: number }) {
       .then((data) => {
         if (active) {
           setTemplates(data);
-          setLoading(false);
         }
       })
       .catch(() => {
         if (active) {
           setError(true);
+        }
+      })
+      .finally(() => {
+        if (active) {
           setLoading(false);
         }
       });
