@@ -17,6 +17,7 @@ function PublishedLayout({ storeId }: { storeId: number }) {
   );
 
   const [error, setError] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     let active = true;
@@ -25,11 +26,13 @@ function PublishedLayout({ storeId }: { storeId: number }) {
       .then((data) => {
         if (active) {
           setTemplates(data);
+          setLoading(false);
         }
       })
       .catch(() => {
         if (active) {
           setError(true);
+          setLoading(false);
         }
       });
 
@@ -42,14 +45,14 @@ function PublishedLayout({ storeId }: { storeId: number }) {
     return <div>레이아웃을 불러오지 못했습니다.</div>;
   }
 
-  if (!templates) {
+  if (loading) {
     return <div>로딩 중...</div>;
   }
 
   return (
     <>
       <header>
-        <StorefrontRenderer components={templates.header} />
+        <StorefrontRenderer components={templates?.header ?? []} />
       </header>
 
       <main>
@@ -57,7 +60,7 @@ function PublishedLayout({ storeId }: { storeId: number }) {
       </main>
 
       <footer>
-        <StorefrontRenderer components={templates.footer} />
+        <StorefrontRenderer components={templates?.footer ?? []} />
       </footer>
     </>
   );
