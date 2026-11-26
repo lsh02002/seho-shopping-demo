@@ -214,7 +214,7 @@ describe("TemplatePreviewListPanel", () => {
     expect(screen.getByTestId("canvas-preview")).toBeInTheDocument();
   });
 
-  it("order가 가장 작은 layout container를 preview에 전달한다", () => {
+  it("order대로 layout container들을 preview에 전달한다", () => {
     const template = createTemplate("template-order", "Template Order", [
       createSlide("slide-3", 3),
       createSlide("slide-1", 1),
@@ -234,11 +234,11 @@ describe("TemplatePreviewListPanel", () => {
     );
     expect(screen.getByTestId("canvas-preview")).toHaveAttribute(
       "data-components",
-      "slide-1",
+      "slide-1,slide-2,slide-3",
     );
   });
 
-  it("layout container가 없으면 빈 components를 preview에 전달한다", () => {
+  it("layout container가 없어도 components를 preview에 전달한다", () => {
     const component = {
       id: "button-1",
       type: "button",
@@ -261,7 +261,7 @@ describe("TemplatePreviewListPanel", () => {
     );
     expect(screen.getByTestId("canvas-preview")).toHaveAttribute(
       "data-components",
-      "",
+      "button-1",
     );
   });
 

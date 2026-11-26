@@ -1,5 +1,5 @@
 import TemplatePreviewCard from "../card/TemplatePreviewCard";
-import { isLayoutContainer, type TemplateItem } from "../../../types/types";
+import { type TemplateItem } from "../../../types/types";
 import { useEffect, memo, useState } from "react";
 import { toPng } from "html-to-image";
 import TemplateCanvasPreviewCard from "../card/TemplateCanvasPreviewCard";
@@ -147,9 +147,9 @@ function TemplatePreviewListPanel({
         {templateFiles
           .filter(({ data }) => !templateSnapshots[data.id])
           .map(({ name, data }) => {
-            const firstSlide = [...data.components]
-              .filter(isLayoutContainer)
-              .sort((a, b) => a.order - b.order)[0];
+            const firstComponents = [...data.components].sort(
+              (a, b) => a.order - b.order,
+            );
 
             return (
               <div
@@ -162,9 +162,7 @@ function TemplatePreviewListPanel({
                   background: "#fff",
                 }}
               >
-                <TemplateCanvasPreviewCard
-                  components={firstSlide ? [firstSlide] : []}
-                />
+                <TemplateCanvasPreviewCard components={firstComponents} />
               </div>
             );
           })}
