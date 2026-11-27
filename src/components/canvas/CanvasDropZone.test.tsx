@@ -79,7 +79,7 @@ describe("CanvasDropZone", () => {
         position: "relative",
         width: "100%",
         height: "0px",
-        minWidth: "0px",
+        minWidth: "100%",
         minHeight: "0px",
       });
     });
@@ -91,7 +91,7 @@ describe("CanvasDropZone", () => {
         width: "0px",
         height: "100%",
         minWidth: "0px",
-        minHeight: "0px",
+        minHeight: "100%",
       });
     });
 
