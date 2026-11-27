@@ -2051,7 +2051,7 @@ export const exportShapeHtml: HtmlExporter = (component) => {
   <div
       class="${wrapperClass}"
       data-component-id="${componentId}"
-      data-component-type="button"
+      data-component-type="shape"
       data-component-name="${componentName}"${positionParentAttr}
       style="${escapeAttribute(wrapperStyle)}"
     >
