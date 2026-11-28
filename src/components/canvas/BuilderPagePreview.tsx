@@ -66,10 +66,10 @@ export default function BuilderPagePreview({
   };
 
   useEffect(() => {
-    if (selectedComponentIds.length > 0) {
+    if (selectedComponentIds.length > 0 && selectedGlobalArea !== null) {
       setSelectedGlobalArea(null);
     }
-  }, [selectedComponentIds, setSelectedGlobalArea]);
+  }, [selectedComponentIds, selectedGlobalArea, setSelectedGlobalArea]);
 
   const renderGlobalArea = (
     area: GlobalArea,
