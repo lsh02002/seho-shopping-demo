@@ -66,7 +66,7 @@ export default function BuilderPagePreview({
   };
 
   useEffect(() => {
-    if (selectedComponentIds.length > 0 && selectedGlobalArea !== null) {
+    if (selectedGlobalArea !== null && selectedComponentIds.length > 0) {
       setSelectedGlobalArea(null);
     }
   }, [selectedComponentIds, selectedGlobalArea, setSelectedGlobalArea]);
