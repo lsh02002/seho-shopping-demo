@@ -1022,7 +1022,7 @@ function ShoppingmallContent({
           selectedGlobalArea={selectedGlobalArea}
           setSelectedGlobalArea={setSelectedGlobalArea}
           selectedComponentIds={selectedComponentIds}          
-          clearSelectedComponents={() => setSelectedComponentIds([])}
+          setSelectedComponentIds={setSelectedComponentIds}
           builderCanvas={builderCanvas}
           builderPreviewProductDetail={builderPreviewProductDetail}
         />

@@ -25,7 +25,7 @@ type Props = {
   selectedGlobalArea: GlobalArea | null;
   setSelectedGlobalArea: (area: GlobalArea | null) => void;
   selectedComponentIds: string[];
-  clearSelectedComponents: () => void;
+  setSelectedComponentIds: (ids: string[]) => void;
   builderCanvas: ReactNode;
   builderPreviewProductDetail: React.ComponentProps<
     typeof ProductRuntimeProvider
@@ -41,12 +41,12 @@ export default function BuilderPagePreview({
   selectedGlobalArea,
   setSelectedGlobalArea,
   selectedComponentIds,
-  clearSelectedComponents,
+  setSelectedComponentIds,
   builderCanvas,
   builderPreviewProductDetail,
 }: Props) {
   const selectGlobalArea = (area: GlobalArea) => {
-    clearSelectedComponents();
+    setSelectedComponentIds([]);
     setSelectedGlobalArea(area);
   };
 
