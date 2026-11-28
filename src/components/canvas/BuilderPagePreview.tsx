@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { useEffect } from "react";
 import type { LayoutComponent } from "../../types/types";
 import type { StoreTemplateSettings } from "../../types/globalTemplateType";
 
@@ -23,6 +24,7 @@ type Props = {
   templateSettings: StoreTemplateSettings | null;
   selectedGlobalArea: GlobalArea | null;
   setSelectedGlobalArea: (area: GlobalArea | null) => void;
+  selectedComponentIds: string[];
   clearSelectedComponents: () => void;
   builderCanvas: ReactNode;
   builderPreviewProductDetail: React.ComponentProps<
@@ -38,6 +40,7 @@ export default function BuilderPagePreview({
   templateSettings,
   selectedGlobalArea,
   setSelectedGlobalArea,
+  selectedComponentIds,
   clearSelectedComponents,
   builderCanvas,
   builderPreviewProductDetail,
@@ -61,6 +64,12 @@ export default function BuilderPagePreview({
       "noopener,noreferrer",
     );
   };
+
+  useEffect(() => {
+    if (selectedComponentIds.length > 0) {
+      setSelectedGlobalArea(null);
+    }
+  }, [selectedComponentIds, setSelectedGlobalArea]);
 
   const renderGlobalArea = (
     area: GlobalArea,

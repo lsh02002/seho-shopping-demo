@@ -66,7 +66,7 @@ import {
 } from "../../api/global-template-api";
 import { getStoreTemplateSettings } from "../../api/admin-global-template-api";
 import type { StoreTemplateSettings } from "../../types/globalTemplateType";
-import BuilderPagePreview from "./BuilderPagePreview.tsx";
+import BuilderPagePreview from "../canvas/BuilderPagePreview.tsx";
 import { createDefaultSectionTemplate } from "../storefront/template/defaultSectionTemplate.ts";
 import { createDefaultHeaderTemplate } from "../storefront/template/defaultHeaderTemplate.ts";
 import { createDefaultFooterTemplate } from "../storefront/template/defaultFooterTemplate.ts";
@@ -1021,6 +1021,7 @@ function ShoppingmallContent({
           templateSettings={templateSettings}
           selectedGlobalArea={selectedGlobalArea}
           setSelectedGlobalArea={setSelectedGlobalArea}
+          selectedComponentIds={selectedComponentIds}          
           clearSelectedComponents={() => setSelectedComponentIds([])}
           builderCanvas={builderCanvas}
           builderPreviewProductDetail={builderPreviewProductDetail}
