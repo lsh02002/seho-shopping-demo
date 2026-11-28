@@ -133,7 +133,8 @@ export default function BuilderPagePreview({
                 display: "flex",
                 flexDirection: "column",
                 gap: 0,
-                padding: 0,
+                padding: "20px",
+                boxSizing: "border-box",
               }}
             >
               {publishedTemplates &&
