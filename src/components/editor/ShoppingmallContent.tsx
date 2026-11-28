@@ -1021,8 +1021,8 @@ function ShoppingmallContent({
           templateSettings={templateSettings}
           selectedGlobalArea={selectedGlobalArea}
           setSelectedGlobalArea={setSelectedGlobalArea}
-          selectedComponentIds={selectedComponentIds}          
-          setSelectedComponentIds={setSelectedComponentIds}
+          selectedComponentIds={selectedComponentIds}
+          clearSelectedComponents={() => setSelectedComponentIds([])}
           builderCanvas={builderCanvas}
           builderPreviewProductDetail={builderPreviewProductDetail}
         />
