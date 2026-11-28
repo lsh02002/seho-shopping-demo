@@ -5,14 +5,14 @@ import type { AdminLoginRequest } from "../types/types";
 export async function adminLogin(request: AdminLoginRequest) {
   const response = await api.post("/admin/user/admin-login", request);
 
-  const accessToken = response.headers["accesstoken"];
-  const refreshToken = response.headers["refreshtoken"];
+  const adminAccessToken = response.headers["adminaccesstoken"];
+  const adminRefreshToken = response.headers["adminrefreshtoken"];
 
-  if (!accessToken || !refreshToken) {
+  if (!adminAccessToken || !adminRefreshToken) {
     throw new Error("로그인 토큰을 받지 못했습니다.");
   }
 
-  saveAdminTokens(accessToken, refreshToken);
+  saveAdminTokens(adminAccessToken, adminRefreshToken);
 
   return response.data;
 }

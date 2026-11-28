@@ -9,9 +9,12 @@ export function getAdminRefreshToken() {
   return localStorage.getItem(REFRESH_TOKEN_KEY);
 }
 
-export function saveAdminTokens(accessToken: string, refreshToken: string) {
-  localStorage.setItem(ACCESS_TOKEN_KEY, accessToken);
-  localStorage.setItem(REFRESH_TOKEN_KEY, refreshToken);
+export function saveAdminTokens(
+  adminAccessToken: string,
+  adminRefreshToken: string,
+) {
+  localStorage.setItem(ACCESS_TOKEN_KEY, adminAccessToken);
+  localStorage.setItem(REFRESH_TOKEN_KEY, adminRefreshToken);
 }
 
 export function clearAdminTokens() {

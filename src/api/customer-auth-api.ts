@@ -14,14 +14,14 @@ export async function customerLogin(
     request,
   );
 
-  const accessToken = response.headers["customeraccesstoken"];
-  const refreshToken = response.headers["customerrefreshtoken"];
+  const customerAccessToken = response.headers["customeraccesstoken"];
+  const customerRefreshToken = response.headers["customerrefreshtoken"];
 
-  if (!accessToken || !refreshToken) {
+  if (!customerAccessToken || !customerRefreshToken) {
     throw new Error("로그인 토큰을 받지 못했습니다.");
   }
 
-  saveCustomerTokens(accessToken, refreshToken);
+  saveCustomerTokens(customerAccessToken, customerRefreshToken);
 
   return response.data;
 }

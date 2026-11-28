@@ -31,21 +31,21 @@ const api = axios.create({
 });
 
 api.interceptors.request.use((config) => {
-  const accessToken = getAdminAccessToken();
-  const refreshToken = getAdminRefreshToken();
+  const adminAccessToken = getAdminAccessToken();
+  const adminRefreshToken = getAdminRefreshToken();
 
   const customerAccessToken = getCustomerAccessToken();
   const customerRefreshToken = getCustomerRefreshToken();
 
-  if (accessToken) {
-    config.headers.accessToken = accessToken;
+  if (adminAccessToken) {
+    config.headers.adminAccessToken = adminAccessToken;
   }
   if (customerAccessToken) {
     config.headers.customerAccessToken = customerAccessToken;
   }
 
-  if (refreshToken) {
-    config.headers.refreshToken = refreshToken;
+  if (adminRefreshToken) {
+    config.headers.adminRefreshToken = adminRefreshToken;
   }
   if (customerRefreshToken) {
     config.headers.customerRefreshToken = customerRefreshToken;
