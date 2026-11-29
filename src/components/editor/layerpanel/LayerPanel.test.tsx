@@ -601,7 +601,9 @@ it.each(["HEADER", "FOOTER"] as const)(
 
     expect(props.onSelectGlobalArea).toHaveBeenCalledWith(area);
     expect(props.onSelect).not.toHaveBeenCalled();
-    expect(props.scrollToCanvasComponent).not.toHaveBeenCalled();
+    expect(props.scrollToCanvasComponent).toHaveBeenCalledWith(
+      `global-${area}`,
+    );
   },
 );
 

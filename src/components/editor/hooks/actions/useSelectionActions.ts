@@ -31,9 +31,13 @@ export const useSelectionActions = ({
         return;
       }
 
-      const element = canvas.querySelector<HTMLElement>(
-        `[data-component-id="${CSS.escape(id)}"]`,
-      );
+      const selector = `[data-component-id="${CSS.escape(id)}"]`;
+
+      const element =
+        document.querySelector<HTMLElement>(
+          `[data-builder-page-preview] ${selector}`,
+        ) ??
+        document.querySelector<HTMLElement>(`[data-builder-canvas] ${selector}`);
 
       if (!element) {
         return;
