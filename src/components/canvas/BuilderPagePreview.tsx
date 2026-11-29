@@ -91,6 +91,7 @@ export default function BuilderPagePreview({
           position: "relative",
           width: "100%",
           cursor: "pointer",
+          scrollMarginTop: area === "HEADER" ? "150px" : undefined,
           outline: isSelected ? "2px solid #8B5CF6" : "2px solid transparent",
           outlineOffset: "2px",
         }}
