@@ -16,6 +16,8 @@ type Props = {
   scrollToCanvasComponent: (componentId: string) => void;
   setComponents: React.Dispatch<React.SetStateAction<LayoutComponent[]>>;
   onClose: () => void;
+  hasHeader?: boolean;
+  hasFooter?: boolean;
 };
 
 export default function ComponentCodeModal({
@@ -26,6 +28,8 @@ export default function ComponentCodeModal({
   setComponents,
   scrollToCanvasComponent,
   onClose,
+  hasHeader,
+  hasFooter,
 }: Props) {
   const [isDetailedView, setIsDetailedView] = useState(false);
   const { components: componentRegistry } = useEditorConfig();
@@ -358,6 +362,11 @@ export default function ComponentCodeModal({
                   onChange={(event) => addJsAction(event.target.value)}
                 >
                   <option value="">컴포넌트를 선택하세요</option>
+                  {hasHeader && (
+                    <option value="header" disabled>
+                      Header
+                    </option>
+                  )}
 
                   {layeredComponentOptionNames(components, 0).map(
                     (optionData) => {
@@ -377,6 +386,12 @@ export default function ComponentCodeModal({
                         </option>
                       );
                     },
+                  )}
+
+                  {hasFooter && (
+                    <option value="footer" disabled>
+                      Footer
+                    </option>
                   )}
                 </select>
 

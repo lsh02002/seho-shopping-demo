@@ -1001,6 +1001,12 @@ function ShoppingmallContent({
         scrollToCanvasComponent={scrollToCanvasComponent}
         setComponents={setComponents}
         onClose={() => setShowComponentCodeModal(false)}
+        hasHeader={
+          isTemplateMode ? false : (publishedTemplates?.header?.length || 0) > 0
+        }
+        hasFooter={
+          isTemplateMode ? false : (publishedTemplates?.footer?.length || 0) > 0
+        }
       />
       <CreateComponentModal
         open={showCreateModal}
