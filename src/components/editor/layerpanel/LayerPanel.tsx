@@ -240,7 +240,7 @@ function LayerPanel({
         }}
         style={{
           marginLeft: depth * 14,
-          height: isActive ? 18 : 10,
+          height: isActive ? 18 : 8,
           marginTop: 2,
           marginBottom: 2,
           borderRadius: 4,
@@ -340,12 +340,10 @@ function LayerPanel({
                   setCanvasHover(component.id, false);
                 }}
                 style={{
-                  marginLeft: depth * 14,
-                  padding: "6px 8px",
+                  marginLeft: depth * 8,                  
                   borderRadius: 6,
                   display: "flex",
-                  alignItems: "center",
-                  gap: 6,
+                  alignItems: "center",                  
                   cursor: previewMode ? "default" : "pointer",
                   userSelect: "none",
                   opacity: isDragging ? 0.4 : 1,
@@ -533,8 +531,8 @@ function LayerPanel({
               display: "flex",
               alignItems: "center",
               gap: 6,
-              padding: "4px 8px",
-              paddingLeft: 24 + depth * 16,
+              padding: "8px 16px",
+              paddingLeft: 24 + depth * 8,
               cursor: "pointer",
             }}
           >
