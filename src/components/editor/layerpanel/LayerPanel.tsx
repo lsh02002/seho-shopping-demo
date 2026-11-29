@@ -512,6 +512,7 @@ function LayerPanel({
 
   const renderGlobalTree = (
     items: LayoutComponent[],
+    area: "HEADER" | "FOOTER",
     depth = 0,
   ): React.ReactNode => {
     return [...items]
@@ -519,6 +520,14 @@ function LayerPanel({
       .map((component) => (
         <React.Fragment key={component.id}>
           <div
+            onClick={(event) => {
+              if (previewMode) return;
+
+              event.stopPropagation();
+
+              onSelectGlobalArea?.(area);
+              scrollToCanvasComponent(component.id);
+            }}
             className="layer-tree-item"
             style={{
               display: "flex",
@@ -538,6 +547,7 @@ function LayerPanel({
                 overflow: "hidden",
                 textOverflow: "ellipsis",
                 whiteSpace: "nowrap",
+                fontSize: 13,
               }}
             >
               {getComponentDisplayName(componentRegistry, component)}
@@ -547,7 +557,7 @@ function LayerPanel({
           </div>
 
           {isLayoutContainer(component) &&
-            renderGlobalTree(component.children ?? [], depth + 1)}
+            renderGlobalTree(component.children ?? [], area, depth + 1)}
         </React.Fragment>
       ));
   };
@@ -564,7 +574,14 @@ function LayerPanel({
 
     return (
       <div
-        onClick={() => onSelectGlobalArea?.(area)}
+        data-component-id={`global-${area}`}
+        onClick={(event) => {
+          if (previewMode) return;
+
+          event.stopPropagation();
+          onSelectGlobalArea?.(area);
+          scrollToCanvasComponent?.(`global-${area}`);
+        }}
         onDoubleClick={() => onEditGlobalArea?.(area)}
         style={{
           marginBottom: 8,
@@ -596,7 +613,7 @@ function LayerPanel({
           <small style={{ fontSize: 10 }}>공통</small>
         </div>
 
-        {renderGlobalTree(items)}
+        {renderGlobalTree(items, area)}
       </div>
     );
   };
@@ -642,6 +659,7 @@ function LayerPanel({
 
       <div style={{ flex: 1, overflowY: "auto", padding: 8 }}>
         {renderGlobalArea("HEADER", headerComponents)}
+
         {components.length > 0 ? (
           renderTree(components)
         ) : (
@@ -659,6 +677,7 @@ function LayerPanel({
             )}
           </div>
         )}
+
         {renderGlobalArea("FOOTER", footerComponents)}
       </div>
 

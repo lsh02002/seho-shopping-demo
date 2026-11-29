@@ -81,6 +81,7 @@ export default function BuilderPagePreview({
 
     return (
       <div
+        data-component-id={`global-${area}`}
         onClick={(event) => {
           event.stopPropagation();
           selectGlobalArea(area);
@@ -126,6 +127,7 @@ export default function BuilderPagePreview({
         <CartRuntimeProvider>
           <ProductRuntimeProvider product={builderPreviewProductDetail}>
             <div
+              data-builder-page-preview
               style={{
                 width: "100%",
                 maxWidth: canvasWidth,
