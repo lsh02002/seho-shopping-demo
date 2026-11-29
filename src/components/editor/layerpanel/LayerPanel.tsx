@@ -47,6 +47,11 @@ type LayerPanelProps = {
     index: number,
   ) => void;
   onActiveDropTargetChange: (target: DropTarget) => void;
+  headerComponents?: LayoutComponent[];
+  footerComponents?: LayoutComponent[];
+  selectedGlobalArea?: "HEADER" | "FOOTER" | null;
+  onSelectGlobalArea?: (area: "HEADER" | "FOOTER") => void;
+  onEditGlobalArea?: (area: "HEADER" | "FOOTER") => void;
 };
 
 const highlightSearchText = (text: string, keyword: string) => {
@@ -118,6 +123,12 @@ function LayerPanel({
   onPointerDragCancel,
   onDrop,
   onActiveDropTargetChange,
+
+  headerComponents = [],
+  footerComponents = [],
+  selectedGlobalArea = null,
+  onSelectGlobalArea,
+  onEditGlobalArea,
 }: LayerPanelProps) {
   const { components: componentRegistry } = useEditorConfig();
   const { handleNativeDragStart, handleNativeDragEnd } = useComponentDrag({
@@ -499,6 +510,95 @@ function LayerPanel({
     );
   };
 
+  const renderGlobalTree = (
+    items: LayoutComponent[],
+    depth = 0,
+  ): React.ReactNode => {
+    return items.map((component) => (
+      <React.Fragment key={component.id}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "6px 8px",
+            paddingLeft: 24 + depth * 16,
+            fontSize: 12,
+            color: "#6c757d",
+          }}
+        >
+          <span>{isLayoutContainer(component) ? "▾" : "•"}</span>
+
+          <span
+            style={{
+              flex: 1,
+              minWidth: 0,
+              overflow: "hidden",
+              textOverflow: "ellipsis",
+              whiteSpace: "nowrap",
+            }}
+          >
+            {getComponentDisplayName(componentRegistry, component)}
+          </span>
+
+          <small style={{ fontSize: 9 }}>{component.type}</small>
+        </div>
+
+        {isLayoutContainer(component) &&
+          renderGlobalTree(component.children ?? [], depth + 1)}
+      </React.Fragment>
+    ));
+  };
+
+  const renderGlobalArea = (
+    area: "HEADER" | "FOOTER",
+    items: LayoutComponent[],
+  ) => {
+    if (items.length === 0) {
+      return null;
+    }
+
+    const isSelected = selectedGlobalArea === area;
+
+    return (
+      <div
+        onClick={() => onSelectGlobalArea?.(area)}
+        onDoubleClick={() => onEditGlobalArea?.(area)}
+        style={{
+          marginBottom: 8,
+          border: isSelected ? "1px solid #8B5CF6" : "1px solid #dee2e6",
+          background: isSelected ? "rgba(139, 92, 246, 0.12)" : "transparent",
+          borderRadius: 6,
+          cursor: "pointer",
+          overflow: "hidden",
+        }}
+        title="더블 클릭하여 템플릿 편집"
+      >
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            padding: "10px 8px",
+            color: "#8B5CF6",
+            fontSize: 13,
+            fontWeight: 600,
+          }}
+        >
+          <span>▾</span>
+
+          <span style={{ flex: 1 }}>
+            {area === "HEADER" ? "HEADER (헤더)" : "FOOTER (푸터)"}
+          </span>
+
+          <small style={{ fontSize: 10 }}>공통</small>
+        </div>
+
+        {renderGlobalTree(items)}
+      </div>
+    );
+  };
+
   return (
     <aside
       onDragOver={(event) => {
@@ -539,6 +639,7 @@ function LayerPanel({
       </div>
 
       <div style={{ flex: 1, overflowY: "auto", padding: 8 }}>
+        {renderGlobalArea("HEADER", headerComponents)}
         {components.length > 0 ? (
           renderTree(components)
         ) : (
@@ -556,6 +657,7 @@ function LayerPanel({
             )}
           </div>
         )}
+        {renderGlobalArea("FOOTER", footerComponents)}
       </div>
 
       {primarySelectedId && selectedComponentIds?.length === 1 && (

@@ -73,6 +73,11 @@ const createProps = (overrides: Record<string, unknown> = {}) => ({
   onPointerDragCancel: vi.fn(),
   onDrop: vi.fn(),
   onActiveDropTargetChange: vi.fn(),
+  headerComponents: [],
+  footerComponents: [],
+  selectedGlobalArea: null,
+  onSelectGlobalArea: vi.fn(),
+  onEditGlobalArea: vi.fn(),
   ...overrides,
 });
 
@@ -546,4 +551,126 @@ describe("LayerPanel", () => {
       background: "rgba(13, 110, 253, 0.12)",
     });
   });
+});
+
+it("헤더와 푸터 레이어를 렌더링한다", () => {
+  render(
+    <LayerPanel
+      {...createProps({
+        headerComponents: [
+          createContainer("header-container", [createButton("header-button")]),
+        ],
+        footerComponents: [
+          createContainer("footer-container", [createButton("footer-button")]),
+        ],
+      })}
+    />,
+  );
+
+  expect(screen.getByText("HEADER (헤더)")).toBeInTheDocument();
+  expect(screen.getByText("FOOTER (푸터)")).toBeInTheDocument();
+
+  expect(screen.getByText("header-container")).toBeInTheDocument();
+  expect(screen.getByText("header-button")).toBeInTheDocument();
+
+  expect(screen.getByText("footer-container")).toBeInTheDocument();
+  expect(screen.getByText("footer-button")).toBeInTheDocument();
+});
+
+it("헤더와 푸터가 없으면 공통 레이어를 표시하지 않는다", () => {
+  render(<LayerPanel {...createProps()} />);
+
+  expect(screen.queryByText("HEADER (헤더)")).not.toBeInTheDocument();
+
+  expect(screen.queryByText("FOOTER (푸터)")).not.toBeInTheDocument();
+});
+
+it.each(["HEADER", "FOOTER"] as const)(
+  "%s 클릭 시 공통 영역을 선택한다",
+  (area) => {
+    const props = createProps({
+      headerComponents: [createContainer("header-container")],
+      footerComponents: [createContainer("footer-container")],
+    });
+
+    render(<LayerPanel {...props} />);
+
+    fireEvent.click(
+      screen.getByText(area === "HEADER" ? "HEADER (헤더)" : "FOOTER (푸터)"),
+    );
+
+    expect(props.onSelectGlobalArea).toHaveBeenCalledWith(area);
+    expect(props.onSelect).not.toHaveBeenCalled();
+    expect(props.scrollToCanvasComponent).not.toHaveBeenCalled();
+  },
+);
+
+it.each(["HEADER", "FOOTER"] as const)(
+  "%s 더블 클릭 시 공통 템플릿 편집을 호출한다",
+  (area) => {
+    const props = createProps({
+      headerComponents: [createContainer("header-container")],
+      footerComponents: [createContainer("footer-container")],
+    });
+
+    render(<LayerPanel {...props} />);
+
+    fireEvent.doubleClick(
+      screen.getByText(area === "HEADER" ? "HEADER (헤더)" : "FOOTER (푸터)"),
+    );
+
+    expect(props.onEditGlobalArea).toHaveBeenCalledWith(area);
+    expect(props.onEdit).not.toHaveBeenCalled();
+  },
+);
+
+it("선택된 헤더는 보라색 선택 스타일을 적용한다", () => {
+  render(
+    <LayerPanel
+      {...createProps({
+        headerComponents: [createContainer("header-container")],
+        selectedGlobalArea: "HEADER",
+      })}
+    />,
+  );
+
+  const header = screen
+    .getByText("HEADER (헤더)")
+    .closest('[title="더블 클릭하여 템플릿 편집"]');
+
+  expect(header).toHaveStyle({
+    background: "rgba(139, 92, 246, 0.12)",
+    border: "1px solid #8B5CF6",
+  });
+});
+
+it("공통 레이어의 하위 컴포넌트 클릭 시 공통 영역을 선택한다", () => {
+  const props = createProps({
+    headerComponents: [
+      createContainer("header-container", [createButton("header-button")]),
+    ],
+  });
+
+  render(<LayerPanel {...props} />);
+
+  fireEvent.click(screen.getByText("header-button"));
+
+  expect(props.onSelectGlobalArea).toHaveBeenCalledWith("HEADER");
+  expect(props.onSelect).not.toHaveBeenCalled();
+});
+
+it("공통 레이어에는 드래그 핸들을 생성하지 않는다", () => {
+  render(
+    <LayerPanel
+      {...createProps({
+        components: [],
+        headerComponents: [
+          createContainer("header-container", [createButton("header-button")]),
+        ],
+        footerComponents: [createContainer("footer-container")],
+      })}
+    />,
+  );
+
+  expect(document.querySelectorAll(".layer-drag-handle")).toHaveLength(0);
 });

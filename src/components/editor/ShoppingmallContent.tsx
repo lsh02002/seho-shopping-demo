@@ -925,9 +925,15 @@ function ShoppingmallContent({
                   search={layerSearch}
                   activeDropTarget={activeDropTarget}
                   scrollToCanvasComponent={scrollToCanvasComponent}
-                  setSelectedComponentIds={setSelectedComponentIds}
+                  setSelectedComponentIds={(value) => {
+                    setSelectedGlobalArea(null);
+                    setSelectedComponentIds(value);
+                  }}
                   onSearchChange={setLayerSearch}
-                  onSelect={selectComponent}
+                  onSelect={(id, openEditPanel, multiSelect) => {
+                    setSelectedGlobalArea(null);
+                    selectComponent(id, openEditPanel, multiSelect);
+                  }}
                   onEdit={editComponent}
                   onAddFavorite={addSelectedComponentToFavorites}
                   onDragStart={handleDragStart}
@@ -938,6 +944,33 @@ function ShoppingmallContent({
                   onPointerDragCancel={handlePointerDragCancel}
                   onDrop={handleDrop}
                   onActiveDropTargetChange={setActiveDropTarget}
+                  headerComponents={
+                    isTemplateMode ? [] : (publishedTemplates?.header ?? [])
+                  }
+                  footerComponents={
+                    isTemplateMode ? [] : (publishedTemplates?.footer ?? [])
+                  }
+                  selectedGlobalArea={selectedGlobalArea}
+                  onSelectGlobalArea={(area) => {
+                    setSelectedComponentIds([]);
+                    setSelectedGlobalArea(area);
+                  }}
+                  onEditGlobalArea={(area) => {
+                    const templateId =
+                      area === "HEADER"
+                        ? templateSettings?.headerTemplateId
+                        : templateSettings?.footerTemplateId;
+
+                    if (templateId == null) {
+                      return;
+                    }
+
+                    window.open(
+                      `/builder/store/${storeId}/templateType/${area}/template/${templateId}`,
+                      "_blank",
+                      "noopener,noreferrer",
+                    );
+                  }}
                 />
               </div>
             )}
