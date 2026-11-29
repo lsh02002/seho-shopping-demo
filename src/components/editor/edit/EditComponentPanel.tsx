@@ -103,8 +103,8 @@ type Props = {
   selectedGlobalArea: "HEADER" | "FOOTER" | null;
   templateSettings: StoreTemplateSettings | null;
   storeId: number;
-  hasHeader: boolean;
-  hasFooter: boolean;
+  hasHeader?: boolean;
+  hasFooter?: boolean;
 };
 
 function EditComponentPanel({

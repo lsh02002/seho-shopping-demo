@@ -13,8 +13,8 @@ type Props = {
   components: LayoutComponent[];
   actions: ComponentJsAction[];
   onChange: (actions: ComponentJsAction[]) => void;
-  hasHeader: boolean;
-  hasFooter: boolean;
+  hasHeader?: boolean;
+  hasFooter?: boolean;
 };
 
 const EVENT_OPTIONS: {
