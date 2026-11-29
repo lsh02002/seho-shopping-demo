@@ -146,12 +146,6 @@ function ShoppingmallContent({
 
   const [showCreateModal, setShowCreateModal] = useState(false);
 
-  // const {
-  //   sections: reusableSections,
-  //   loading: sectionsLoading,
-  //   error: sectionsError,
-  // } = useReusableSections(storeId, !isTemplateMode);
-
   const {
     newType,
     setNewType,
@@ -185,71 +179,6 @@ function ShoppingmallContent({
     selectedComponentIds,
     setSelectedComponentIds,
   });
-
-  // const handleInsertGlobalSection = useCallback(
-  //   (sectionTemplateId: number) => {
-  //     if (isTemplateMode) return;
-
-  //     if (!Number.isInteger(sectionTemplateId) || sectionTemplateId <= 0) {
-  //       console.error("잘못된 SECTION ID", sectionTemplateId);
-  //       return;
-  //     }
-
-  //     const template = reusableSections.find(
-  //       (item) => item.id === sectionTemplateId,
-  //     );
-
-  //     if (!template?.publishedContentJson) return;
-
-  //     const component = createComponentFromPropAndLayoutAndStyle(
-  //       componentRegistry,
-  //       "globalSection",
-  //       {
-  //         templateId: template.id,
-  //       },
-  //       {
-  //         x: 0,
-  //         y: 0,
-  //         width: 1200,
-  //         height: 400,
-  //       },
-  //       {
-  //         width: "100%",
-  //       },
-  //       template.name,
-  //     ) as GlobalSectionComponent;
-
-  //     console.log("[GlobalSection] 삽입", component);
-
-  //     commitHistory((prev) => [
-  //       ...prev,
-  //       {
-  //         ...component,
-  //         order: Math.max(-1, ...prev.map((c) => c.order)) + 1,
-  //       },
-  //     ]);
-
-  //     setSelectedComponentIds([component.id]);
-  //   },
-  //   [
-  //     isTemplateMode,
-  //     reusableSections,
-  //     componentRegistry,
-  //     commitHistory,
-  //     setSelectedComponentIds,
-  //   ],
-  // );
-
-  // const handleEditGlobalSection = useCallback(
-  //   (sectionTemplateId: number) => {
-  //     window.open(
-  //       `/builder/store/${storeId}/templateType/SECTION/template/${sectionTemplateId}`,
-  //       "_blank",
-  //       "noopener,noreferrer",
-  //     );
-  //   },
-  //   [storeId],
-  // );
 
   const {
     draftComponent,
@@ -895,19 +824,7 @@ function ShoppingmallContent({
             }}
           >
             {leftPanelTab === "components" ? (
-              <>
-                <ComponentPanel />
-
-                {/* {!isTemplateMode && (
-                  <ReusableSectionPicker
-                    templates={reusableSections}
-                    loading={sectionsLoading}
-                    error={sectionsError}
-                    onInsert={handleInsertGlobalSection}
-                    onEdit={handleEditGlobalSection}
-                  />
-                )} */}
-              </>
+              <ComponentPanel />
             ) : (
               <div
                 style={{
