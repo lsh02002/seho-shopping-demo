@@ -1057,6 +1057,12 @@ function ShoppingmallContent({
         selectedGlobalArea={selectedGlobalArea}
         templateSettings={templateSettings}
         storeId={storeId}
+        hasHeader={
+          isTemplateMode ? false : (publishedTemplates?.header?.length || 0) > 0
+        }
+        hasFooter={
+          isTemplateMode ? false : (publishedTemplates?.footer?.length || 0) > 0
+        }
       />
     </>
   );

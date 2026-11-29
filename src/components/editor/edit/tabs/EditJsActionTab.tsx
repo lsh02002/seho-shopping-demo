@@ -13,6 +13,8 @@ type Props = {
   components: LayoutComponent[];
   actions: ComponentJsAction[];
   onChange: (actions: ComponentJsAction[]) => void;
+  hasHeader: boolean;
+  hasFooter: boolean;
 };
 
 const EVENT_OPTIONS: {
@@ -33,6 +35,8 @@ export const EditJsActionTab = ({
   actions = [],
   onChange,
   components,
+  hasHeader,
+  hasFooter,
 }: Props) => {
   const { components: componentRegistry } = useEditorConfig();
 
@@ -277,6 +281,12 @@ export const EditJsActionTab = ({
               >
                 <option value="">대상 컴포넌트 선택</option>
 
+                {hasHeader && (
+                  <option value="header" disabled>
+                    Header
+                  </option>
+                )}
+
                 {componentOptions.map((option) => (
                   <option key={option.id} value={option.id}>
                     {option.label.length > 20
@@ -284,6 +294,12 @@ export const EditJsActionTab = ({
                       : option.label}
                   </option>
                 ))}
+
+                {hasFooter && (
+                  <option value="footer" disabled>
+                    Footer
+                  </option>
+                )}
               </select>
 
               {action.targetComponentId && (

@@ -103,6 +103,8 @@ type Props = {
   selectedGlobalArea: "HEADER" | "FOOTER" | null;
   templateSettings: StoreTemplateSettings | null;
   storeId: number;
+  hasHeader: boolean;
+  hasFooter: boolean;
 };
 
 function EditComponentPanel({
@@ -153,6 +155,8 @@ function EditComponentPanel({
   selectedGlobalArea,
   templateSettings,
   storeId,
+  hasHeader,
+  hasFooter,
 }: Props) {
   const { editTab, setEditTab } = useLogin();
   const isMultiSelected = selectedComponentIds?.length > 1;
@@ -450,6 +454,8 @@ function EditComponentPanel({
                       jsActions,
                     }))
                   }
+                  hasHeader={hasHeader}
+                  hasFooter={hasFooter}
                 />
               )}
             </>
