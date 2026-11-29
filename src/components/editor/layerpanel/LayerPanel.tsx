@@ -514,40 +514,42 @@ function LayerPanel({
     items: LayoutComponent[],
     depth = 0,
   ): React.ReactNode => {
-    return items.map((component) => (
-      <React.Fragment key={component.id}>
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px 8px",
-            paddingLeft: 24 + depth * 16,
-            fontSize: 12,
-            color: "#6c757d",
-          }}
-        >
-          <span>{isLayoutContainer(component) ? "▾" : "•"}</span>
-
-          <span
+    return [...items]
+      .sort((a, b) => a.order - b.order)
+      .map((component) => (
+        <React.Fragment key={component.id}>
+          <div
+            className="layer-tree-item"
             style={{
-              flex: 1,
-              minWidth: 0,
-              overflow: "hidden",
-              textOverflow: "ellipsis",
-              whiteSpace: "nowrap",
+              display: "flex",
+              alignItems: "center",
+              gap: 6,
+              padding: "4px 8px",
+              paddingLeft: 24 + depth * 16,
+              cursor: "pointer",
             }}
           >
-            {getComponentDisplayName(componentRegistry, component)}
-          </span>
+            <span>{isLayoutContainer(component) ? "▾" : "•"}</span>
 
-          <small style={{ fontSize: 9 }}>{component.type}</small>
-        </div>
+            <span
+              style={{
+                flex: 1,
+                minWidth: 0,
+                overflow: "hidden",
+                textOverflow: "ellipsis",
+                whiteSpace: "nowrap",
+              }}
+            >
+              {getComponentDisplayName(componentRegistry, component)}
+            </span>
 
-        {isLayoutContainer(component) &&
-          renderGlobalTree(component.children ?? [], depth + 1)}
-      </React.Fragment>
-    ));
+            <small className="text-muted">{component.type}</small>
+          </div>
+
+          {isLayoutContainer(component) &&
+            renderGlobalTree(component.children ?? [], depth + 1)}
+        </React.Fragment>
+      ));
   };
 
   const renderGlobalArea = (
