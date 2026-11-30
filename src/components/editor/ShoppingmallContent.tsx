@@ -632,10 +632,17 @@ function ShoppingmallContent({
     setEditorSyncKey((prev) => prev + 1);
   }, [redo]);
 
-  const componentCustomCss = useMemo(
-    () => collectComponentCustomCss(components),
-    [components],
-  );
+  const componentCustomCss = useMemo(() => {
+    if (isTemplateMode) {
+      return collectComponentCustomCss(components);
+    }
+
+    return collectComponentCustomCss([
+      ...(publishedTemplates?.header ?? []),
+      ...components,
+      ...(publishedTemplates?.footer ?? []),
+    ]);
+  }, [components, publishedTemplates, isTemplateMode]);
 
   const handleCreateNewProject = useCallback(() => {
     if (

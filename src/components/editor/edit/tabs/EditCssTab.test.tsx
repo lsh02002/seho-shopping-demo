@@ -102,7 +102,7 @@ describe("EditCssTab", () => {
     const placeholder = screen.getByTestId("code-placeholder");
     expect(placeholder).toHaveTextContent("background: #111;");
     expect(placeholder).toHaveTextContent("color: white;");
-    expect(placeholder).toHaveTextContent("&:hover");
+    expect(placeholder).toHaveTextContent("& button:hover");
     expect(placeholder).toHaveTextContent("opacity: 0.9;");
     expect(placeholder).toHaveTextContent("& button");
     expect(placeholder).toHaveTextContent("border-radius: 20px;");
