@@ -63,20 +63,20 @@ function StorefrontRenderer({ components }: Props) {
   const noop = () => {};
   const snapLayout = <T,>(layout: T): T => layout;
 
-  if (sortedComponents.length === 0) {
-    return null;
-  }
-
   return (
-    <div style={{ width: "100%" }}>
+    <div
+      ref={containerRef}
+      style={{
+        width: "100%",
+        maxWidth: STOREFRONT_WIDTH,
+        margin: "0 auto",
+      }}
+    >
       {sortedComponents.map((component) => (
         <div
           key={component.id}
-          ref={containerRef}
           style={{
             width: "100%",
-            maxWidth: STOREFRONT_WIDTH,
-            margin: "0 auto",
           }}
         >
           <LayoutComponentNode
