@@ -256,7 +256,7 @@ function EditStyleTab({
       />
 
       <EditSelectStyleFields
-        label="font family"
+        label="Font Family"
         value={String(editContentStyle.fontFamily ?? "")}
         options={[
           { value: "", label: "설정 없음" },
