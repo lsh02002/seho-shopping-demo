@@ -2,6 +2,7 @@ import "@testing-library/jest-dom/vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { LayoutComponent } from "../../../types/types";
+import type { PublishedSectionMap } from "../hooks/usePublishedSections";
 import LayerPanel from "./LayerPanel";
 
 const mocks = vi.hoisted(() => ({
@@ -78,6 +79,8 @@ const createProps = (overrides: Record<string, unknown> = {}) => ({
   selectedGlobalArea: null,
   onSelectGlobalArea: vi.fn(),
   onEditGlobalArea: vi.fn(),
+  publishedSections: {},
+  onEditSection: vi.fn(),
   ...overrides,
 });
 
@@ -675,4 +678,196 @@ it("공통 레이어에는 드래그 핸들을 생성하지 않는다", () => {
   );
 
   expect(document.querySelectorAll(".layer-drag-handle")).toHaveLength(0);
+});
+
+describe("LayerPanel 공통 섹션", () => {
+  const section = (id: string, templateId = 100, order = 0): LayoutComponent =>
+    ({
+      id,
+      type: "globalSection",
+      order,
+      props: { templateId },
+    }) as LayoutComponent;
+  const published = (
+    id: number,
+    name: string,
+    components: LayoutComponent[],
+  ): PublishedSectionMap[number] => ({ id, name, components });
+  const map = (): PublishedSectionMap => ({
+    100: published(100, "상품 소개", [
+      createContainer("section-container", [
+        createButton("section-button-2", 2),
+        createButton("section-button-1", 1),
+      ]),
+    ]),
+  });
+  const setup = (overrides: Record<string, unknown> = {}) => {
+    const props = createProps({
+      components: [section("section-1")],
+      publishedSections: map(),
+      ...overrides,
+    });
+    return { props, ...render(<LayerPanel {...props} />) };
+  };
+  const child = () => screen.getByText("section-button-1");
+  const root = () => screen.getByText("공통 섹션 · 상품 소개");
+
+  it("섹션 이름과 내부 트리를 order 순서로 표시한다", () => {
+    setup();
+    const rows = document.querySelectorAll(".layer-tree-item");
+    expect(rows).toHaveLength(4);
+    [
+      "공통 섹션 · 상품 소개",
+      "section-container",
+      "section-button-1",
+      "section-button-2",
+    ].forEach((name, i) => expect(rows[i]).toHaveTextContent(name));
+    expect(rows[0]).toHaveTextContent("▾");
+  });
+  it("게시 정보가 없으면 기본 이름을 표시한다", () => {
+    setup({ publishedSections: {} });
+    expect(screen.getByText("section-1")).toBeInTheDocument();
+    expect(screen.queryByText("section-button-1")).not.toBeInTheDocument();
+  });
+  it.each(["root", "child"])(
+    "%s 클릭 시 부모 섹션을 선택하고 스크롤한다",
+    (target) => {
+      const { props } = setup();
+      fireEvent.click(target === "root" ? root() : child());
+      expect(props.onSelect).toHaveBeenCalledTimes(1);
+      expect(props.onSelect).toHaveBeenCalledWith("section-1", false, false);
+      expect(props.scrollToCanvasComponent).toHaveBeenCalledTimes(1);
+      expect(props.scrollToCanvasComponent).toHaveBeenCalledWith("section-1");
+    },
+  );
+  it("섹션 자체 더블 클릭은 속성 편집을 호출한다", () => {
+    const { props } = setup();
+    fireEvent.doubleClick(root());
+    expect(props.onEdit).toHaveBeenCalledWith("section-1");
+    expect(props.onEditSection).not.toHaveBeenCalled();
+  });
+  it("내부 더블 클릭은 템플릿 편집을 호출한다", () => {
+    const { props } = setup();
+    fireEvent.doubleClick(child());
+    expect(props.onEditSection).toHaveBeenCalledTimes(1);
+    expect(props.onEditSection).toHaveBeenCalledWith(100);
+    expect(props.onEdit).not.toHaveBeenCalled();
+  });
+  it("내부 트리는 드래그 및 드롭 대상이 아니다", () => {
+    setup();
+    expect(document.querySelectorAll(".layer-drag-handle")).toHaveLength(1);
+    const zones = document.querySelectorAll('[data-drop-zone="true"]');
+    expect(zones).toHaveLength(2);
+    zones.forEach((zone) =>
+      expect(zone).toHaveAttribute("data-drop-parent", "root"),
+    );
+  });
+  it("미리보기에서는 선택과 편집을 실행하지 않는다", () => {
+    const { props } = setup({ previewMode: true });
+    fireEvent.click(child());
+    fireEvent.doubleClick(child());
+    expect(props.onSelect).not.toHaveBeenCalled();
+    expect(props.onEditSection).not.toHaveBeenCalled();
+    expect(props.scrollToCanvasComponent).not.toHaveBeenCalled();
+  });
+  it("동일 템플릿의 인스턴스를 구분한다", () => {
+    const { props } = setup({
+      components: [section("section-1"), section("section-2", 100, 1)],
+    });
+    const children = screen.getAllByText("section-button-1");
+    expect(children).toHaveLength(2);
+    fireEvent.click(children[1]);
+    expect(props.onSelect).toHaveBeenCalledWith("section-2", false, false);
+    expect(props.scrollToCanvasComponent).toHaveBeenCalledWith("section-2");
+  });
+  it("일반 컨테이너 내부 섹션도 표시한다", () => {
+    setup({
+      components: [createContainer("page-container", [section("section-1")])],
+    });
+    expect(child()).toBeInTheDocument();
+  });
+  it("중첩 섹션을 표시하고 최상위 인스턴스를 선택하며 해당 템플릿을 편집한다", () => {
+    const { props } = setup({
+      publishedSections: {
+        100: published(100, "외부", [section("nested", 200)]),
+        200: published(200, "내부", [createButton("nested-button")]),
+      },
+    });
+    expect(screen.getByText("내부")).toBeInTheDocument();
+    const button = screen.getByText("nested-button");
+    fireEvent.click(button);
+    expect(props.onSelect).toHaveBeenCalledWith("section-1", false, false);
+    fireEvent.doubleClick(button);
+    expect(props.onEditSection).toHaveBeenCalledTimes(1);
+    expect(props.onEditSection).toHaveBeenCalledWith(200);
+  });
+  it("순환 참조를 제한한다", () => {
+    setup({
+      publishedSections: {
+        100: published(100, "A", [section("nested-b", 200)]),
+        200: published(200, "B", [section("cycle-a", 100)]),
+      },
+    });
+    expect(screen.getByText("cycle-a")).toBeInTheDocument();
+    expect(document.querySelectorAll(".layer-tree-item")).toHaveLength(3);
+  });
+  it("내부 검색어를 강조한다", () => {
+    setup({ search: "section-button-1" });
+    expect(
+      screen.getByText("section-button-1", { selector: "mark" }),
+    ).toBeInTheDocument();
+  });
+  it("게시 정보 변경 시 트리를 갱신한다", () => {
+    const { props, rerender } = setup();
+    expect(child()).toBeInTheDocument();
+    rerender(
+      <LayerPanel
+        {...props}
+        publishedSections={{
+          100: published(100, "변경", [createButton("updated-button")]),
+        }}
+      />,
+    );
+    expect(screen.getByText("updated-button")).toBeInTheDocument();
+    expect(screen.queryByText("section-button-1")).not.toBeInTheDocument();
+  });
+  describe.each(["HEADER", "FOOTER"] as const)("%s 내부 섹션", (area) => {
+    const setupArea = (previewMode = false) =>
+      setup({
+        previewMode,
+        components: [],
+        headerComponents: area === "HEADER" ? [section("global-section")] : [],
+        footerComponents: area === "FOOTER" ? [section("global-section")] : [],
+      });
+    it("내부 트리를 표시하며 드래그 핸들이 없다", () => {
+      setupArea();
+      expect(child()).toBeInTheDocument();
+      expect(document.querySelectorAll(".layer-drag-handle")).toHaveLength(0);
+    });
+    it("내부 클릭 시 공통 영역을 선택한다", () => {
+      const { props } = setupArea();
+      fireEvent.click(child());
+      expect(props.onSelectGlobalArea).toHaveBeenCalledTimes(1);
+      expect(props.onSelectGlobalArea).toHaveBeenCalledWith(area);
+      expect(props.scrollToCanvasComponent).toHaveBeenCalledWith(
+        "global-section",
+      );
+      expect(props.onSelect).not.toHaveBeenCalled();
+    });
+    it("내부 더블 클릭 시 섹션 템플릿만 편집한다", () => {
+      const { props } = setupArea();
+      fireEvent.doubleClick(child());
+      expect(props.onEditSection).toHaveBeenCalledWith(100);
+      expect(props.onEditGlobalArea).not.toHaveBeenCalled();
+    });
+    it("미리보기에서는 상위 영역 편집도 실행하지 않는다", () => {
+      const { props } = setupArea(true);
+      fireEvent.click(child());
+      fireEvent.doubleClick(child());
+      expect(props.onSelectGlobalArea).not.toHaveBeenCalled();
+      expect(props.onEditGlobalArea).not.toHaveBeenCalled();
+      expect(props.onEditSection).not.toHaveBeenCalled();
+      expect(props.scrollToCanvasComponent).not.toHaveBeenCalled();
+    });
+  });
 });

@@ -70,6 +70,7 @@ import BuilderPagePreview from "../canvas/BuilderPagePreview.tsx";
 import { createDefaultSectionTemplate } from "../storefront/template/defaultSectionTemplate.ts";
 import { createDefaultHeaderTemplate } from "../storefront/template/defaultHeaderTemplate.ts";
 import { createDefaultFooterTemplate } from "../storefront/template/defaultFooterTemplate.ts";
+import { usePublishedSections } from "./hooks/usePublishedSections.ts";
 
 function ShoppingmallContent({
   storeId,
@@ -484,6 +485,20 @@ function ShoppingmallContent({
     gridSize,
   });
 
+  const sectionSourceComponents = useMemo(
+    () => [
+      ...(isTemplateMode ? [] : (publishedTemplates?.header ?? [])),
+      ...components,
+      ...(isTemplateMode ? [] : (publishedTemplates?.footer ?? [])),
+    ],
+    [components, publishedTemplates, isTemplateMode],
+  );
+
+  const publishedSections = usePublishedSections(
+    storeId,
+    sectionSourceComponents,
+  );
+
   const filteredLayerComponents = useMemo(
     () => filterLayerComponents(componentRegistry, components, layerSearch),
     [componentRegistry, components, layerSearch],
@@ -891,6 +906,14 @@ function ShoppingmallContent({
 
                     window.open(
                       `/builder/store/${storeId}/templateType/${area}/template/${templateId}`,
+                      "_blank",
+                      "noopener,noreferrer",
+                    );
+                  }}
+                  publishedSections={publishedSections}
+                  onEditSection={(templateId) => {
+                    window.open(
+                      `/builder/store/${storeId}/templateType/SECTION/template/${templateId}`,
                       "_blank",
                       "noopener,noreferrer",
                     );

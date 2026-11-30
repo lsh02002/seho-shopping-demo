@@ -4,6 +4,7 @@ import { getComponentDisplayName } from "../utils/componentDisplayName";
 import { useEditorConfig } from "../../../context/usehooks";
 import { useComponentDrag } from "../../canvas/layoutNode/useComponentDrag";
 import { findComponentRecursive } from "../utils/componentTree";
+import type { PublishedSectionMap } from "../hooks/usePublishedSections";
 
 type DropTarget = {
   parentId: string | null;
@@ -52,6 +53,8 @@ type LayerPanelProps = {
   selectedGlobalArea?: "HEADER" | "FOOTER" | null;
   onSelectGlobalArea?: (area: "HEADER" | "FOOTER") => void;
   onEditGlobalArea?: (area: "HEADER" | "FOOTER") => void;
+  publishedSections?: PublishedSectionMap;
+  onEditSection?: (templateId: number) => void;
 };
 
 const highlightSearchText = (text: string, keyword: string) => {
@@ -129,6 +132,9 @@ function LayerPanel({
   selectedGlobalArea = null,
   onSelectGlobalArea,
   onEditGlobalArea,
+
+  publishedSections = {},
+  onEditSection,
 }: LayerPanelProps) {
   const { components: componentRegistry } = useEditorConfig();
   const { handleNativeDragStart, handleNativeDragEnd } = useComponentDrag({
@@ -255,6 +261,111 @@ function LayerPanel({
     );
   };
 
+  const renderSectionTree = (
+    items: LayoutComponent[],
+    depth: number,
+    onSelectSection: () => void,
+    onOpenSection: () => void,
+    visitedTemplateIds: number[] = [],
+  ): React.ReactNode => {
+    return [...items]
+      .sort((a, b) => a.order - b.order)
+      .map((component) => {
+        const isParent = isLayoutContainer(component);
+
+        const templateId =
+          component.type === "globalSection"
+            ? component.props.templateId
+            : null;
+
+        const section =
+          templateId !== null && !visitedTemplateIds.includes(templateId)
+            ? publishedSections[templateId]
+            : undefined;
+
+        return (
+          <React.Fragment key={component.id}>
+            <div
+              className="layer-tree-item"
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (previewMode) return;
+
+                onSelectSection();
+              }}
+              onDoubleClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (previewMode) return;
+
+                if (section) {
+                  onEditSection?.(section.id);
+                } else {
+                  onOpenSection();
+                }
+              }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "8px 16px",
+                paddingLeft: 24 + depth * 8,
+                cursor: previewMode ? "default" : "pointer",
+                userSelect: "none",
+              }}
+            >
+              <span>{isParent || section ? "▾" : "•"}</span>
+
+              <span
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  fontSize: 13,
+                  fontWeight: isParent || section ? 600 : 400,
+                  color: section ? "#8B5CF6" : undefined,
+                }}
+              >
+                {highlightSearchText(
+                  section?.name ??
+                    getComponentDisplayName(componentRegistry, component) ??
+                    "",
+                  search,
+                )}
+              </span>
+
+              <small className="text-muted" style={{ fontSize: 12 }}>
+                {component.type}
+              </small>
+            </div>
+
+            {isParent &&
+              renderSectionTree(
+                component.children ?? [],
+                depth + 1,
+                onSelectSection,
+                onOpenSection,
+                visitedTemplateIds,
+              )}
+
+            {section &&
+              renderSectionTree(
+                section.components,
+                depth + 1,
+                onSelectSection,
+                () => onEditSection?.(section.id),
+                [...visitedTemplateIds, section.id],
+              )}
+          </React.Fragment>
+        );
+      });
+  };
+
   const renderTree = (
     items: LayoutComponent[],
     parentId: string | null = null,
@@ -268,6 +379,10 @@ function LayerPanel({
 
         {sorted.map((component, index) => {
           const isParent = isLayoutContainer(component);
+          const section =
+            component.type === "globalSection"
+              ? publishedSections[component.props.templateId]
+              : undefined;
           const isSelected = selectedComponentIds.includes(component.id);
           const isDragging = draggingComponentIds.has(component.id);
           return (
@@ -340,10 +455,10 @@ function LayerPanel({
                   setCanvasHover(component.id, false);
                 }}
                 style={{
-                  marginLeft: depth * 8,                  
+                  marginLeft: depth * 8,
                   borderRadius: 6,
                   display: "flex",
-                  alignItems: "center",                  
+                  alignItems: "center",
                   cursor: previewMode ? "default" : "pointer",
                   userSelect: "none",
                   opacity: isDragging ? 0.4 : 1,
@@ -457,7 +572,7 @@ function LayerPanel({
                 </button>
 
                 <span style={{ width: 14, textAlign: "center", flexShrink: 0 }}>
-                  {isParent ? "▾" : "•"}
+                  {isParent || section ? "▾" : "•"}
                 </span>
 
                 <span
@@ -472,7 +587,12 @@ function LayerPanel({
                   }}
                 >
                   {highlightSearchText(
-                    getComponentDisplayName(componentRegistry, component) ?? "",
+                    section
+                      ? `공통 섹션 · ${section.name}`
+                      : (getComponentDisplayName(
+                          componentRegistry,
+                          component,
+                        ) ?? ""),
                     search,
                   )}
                 </span>
@@ -497,6 +617,26 @@ function LayerPanel({
               {isParent && (
                 <div>
                   {renderTree(component.children, component.id, depth + 1)}
+                </div>
+              )}
+
+              {section && (
+                <div
+                  style={{
+                    marginLeft: 8,
+                    borderLeft: "1px solid rgba(139, 92, 246, 0.3)",
+                  }}
+                >
+                  {renderSectionTree(
+                    section.components,
+                    depth + 1,
+                    () => {
+                      onSelect(component.id, false, false);
+                      scrollToCanvasComponent(component.id);
+                    },
+                    () => onEditSection?.(section.id),
+                    [section.id],
+                  )}
                 </div>
               )}
 
@@ -536,7 +676,13 @@ function LayerPanel({
               cursor: "pointer",
             }}
           >
-            <span>{isLayoutContainer(component) ? "▾" : "•"}</span>
+            <span>
+              {isLayoutContainer(component) ||
+              (component.type === "globalSection" &&
+                publishedSections[component.props.templateId])
+                ? "▾"
+                : "•"}
+            </span>
 
             <span
               style={{
@@ -556,6 +702,19 @@ function LayerPanel({
 
           {isLayoutContainer(component) &&
             renderGlobalTree(component.children ?? [], area, depth + 1)}
+
+          {component.type === "globalSection" &&
+            publishedSections[component.props.templateId] &&
+            renderSectionTree(
+              publishedSections[component.props.templateId].components,
+              depth + 1,
+              () => {
+                onSelectGlobalArea?.(area);
+                scrollToCanvasComponent(component.id);
+              },
+              () => onEditSection?.(component.props.templateId),
+              [component.props.templateId],
+            )}
         </React.Fragment>
       ));
   };
