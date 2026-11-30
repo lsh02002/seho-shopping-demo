@@ -267,12 +267,13 @@ function LayerPanel({
     onSelectSection: () => void,
     onOpenSection: () => void,
     visitedTemplateIds: number[] = [],
+    isSectionSelected = false,
   ): React.ReactNode => {
     return [...items]
       .sort((a, b) => a.order - b.order)
       .map((component) => {
         const isParent = isLayoutContainer(component);
-
+        const isSelected = !previewMode && isSectionSelected;
         const templateId =
           component.type === "globalSection"
             ? component.props.templateId
@@ -313,11 +314,28 @@ function LayerPanel({
                 gap: 6,
                 padding: "8px 16px",
                 paddingLeft: 24 + depth * 8,
+                marginBottom: 2,
+                borderRadius: 6,
+                border: isSelected
+                  ? "1px solid rgba(139, 92, 246, 0.35)"
+                  : "1px solid transparent",
+                background: isSelected
+                  ? "rgba(139, 92, 246, 0.12)"
+                  : "transparent",
                 cursor: previewMode ? "default" : "pointer",
                 userSelect: "none",
+                overflow: "hidden",
               }}
             >
-              <span>{isParent || section ? "▾" : "•"}</span>
+              <span
+                style={{
+                  width: 14,
+                  textAlign: "center",
+                  flexShrink: 0,
+                }}
+              >
+                {isParent || section ? "▾" : "•"}
+              </span>
 
               <span
                 style={{
@@ -328,7 +346,7 @@ function LayerPanel({
                   whiteSpace: "nowrap",
                   fontSize: 13,
                   fontWeight: isParent || section ? 600 : 400,
-                  color: section ? "#8B5CF6" : undefined,
+                  color: isSelected || section ? "#8B5CF6" : undefined,
                 }}
               >
                 {highlightSearchText(
@@ -339,7 +357,13 @@ function LayerPanel({
                 )}
               </span>
 
-              <small className="text-muted" style={{ fontSize: 12 }}>
+              <small
+                className="text-muted"
+                style={{
+                  fontSize: 12,
+                  flexShrink: 0,
+                }}
+              >
                 {component.type}
               </small>
             </div>
@@ -351,6 +375,7 @@ function LayerPanel({
                 onSelectSection,
                 onOpenSection,
                 visitedTemplateIds,
+                isSectionSelected,
               )}
 
             {section &&
@@ -360,6 +385,7 @@ function LayerPanel({
                 onSelectSection,
                 () => onEditSection?.(section.id),
                 [...visitedTemplateIds, section.id],
+                isSectionSelected,
               )}
           </React.Fragment>
         );
