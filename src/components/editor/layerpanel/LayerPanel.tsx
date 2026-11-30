@@ -666,12 +666,7 @@ function LayerPanel({
                 )}
 
                 {section && (
-                  <div
-                    style={{
-                      marginLeft: 8,
-                      borderLeft: "1px solid rgba(139, 92, 246, 0.3)",
-                    }}
-                  >
+                  <>
                     {renderSectionTree(
                       section.components,
                       depth + 1,
@@ -682,7 +677,7 @@ function LayerPanel({
                       () => onEditSection?.(section.id),
                       [section.id],
                     )}
-                  </div>
+                  </>
                 )}
               </div>
 
