@@ -273,7 +273,6 @@ function LayerPanel({
       .sort((a, b) => a.order - b.order)
       .map((component) => {
         const isParent = isLayoutContainer(component);
-        const isSelected = !previewMode && isSectionSelected;
         const templateId =
           component.type === "globalSection"
             ? component.props.templateId
@@ -314,12 +313,6 @@ function LayerPanel({
                 gap: 6,
                 padding: "8px 16px",
                 paddingLeft: 24 + depth * 8,
-                marginBottom: 2,
-                borderRadius: 6,
-                border: isSelected ? "1px solid #8B5CF6" : "1px solid #dee2e6",
-                background: isSelected
-                  ? "rgba(139, 92, 246, 0.12)"
-                  : "transparent",
                 cursor: previewMode ? "default" : "pointer",
                 userSelect: "none",
                 overflow: "hidden",
@@ -344,7 +337,7 @@ function LayerPanel({
                   whiteSpace: "nowrap",
                   fontSize: 13,
                   fontWeight: isParent || section ? 600 : 400,
-                  color: isSelected || section ? "#8B5CF6" : undefined,
+                  color: section ? "#8B5CF6" : undefined,
                 }}
               >
                 {highlightSearchText(
@@ -413,263 +406,280 @@ function LayerPanel({
           return (
             <React.Fragment key={component.id}>
               <div
-                className="layer-tree-item"
-                onClick={(event) => {
-                  if (previewMode) {
-                    return;
-                  }
+                style={
+                  isSection
+                    ? {
+                        marginBottom: 8,
+                        border:
+                          !previewMode && isSelected
+                            ? "1px solid #8B5CF6"
+                            : "1px solid #dee2e6",
+                        background:
+                          !previewMode && isSelected
+                            ? "rgba(139, 92, 246, 0.12)"
+                            : "transparent",
+                        borderRadius: 6,
+                        overflow: "hidden",
+                      }
+                    : { display: "contents" }
+                }
+              >
+                <div
+                  className="layer-tree-item"
+                  onClick={(event) => {
+                    if (previewMode) {
+                      return;
+                    }
 
-                  event.preventDefault();
-                  event.stopPropagation();
+                    event.preventDefault();
+                    event.stopPropagation();
 
-                  const currentId = component.id;
-                  // Shift + 클릭 → 범위 선택
-                  if (event.shiftKey) {
-                    const anchorId =
-                      lastSelectedIdRef.current ?? primarySelectedId;
-                    if (anchorId) {
-                      const startIndex = flatComponentIds.indexOf(anchorId);
-                      const endIndex = flatComponentIds.indexOf(currentId);
-                      if (startIndex !== -1 && endIndex !== -1) {
-                        const from = Math.min(startIndex, endIndex);
-                        const to = Math.max(startIndex, endIndex);
-                        const rangeIds = flatComponentIds.slice(from, to + 1);
+                    const currentId = component.id;
+                    // Shift + 클릭 → 범위 선택
+                    if (event.shiftKey) {
+                      const anchorId =
+                        lastSelectedIdRef.current ?? primarySelectedId;
+                      if (anchorId) {
+                        const startIndex = flatComponentIds.indexOf(anchorId);
+                        const endIndex = flatComponentIds.indexOf(currentId);
+                        if (startIndex !== -1 && endIndex !== -1) {
+                          const from = Math.min(startIndex, endIndex);
+                          const to = Math.max(startIndex, endIndex);
+                          const rangeIds = flatComponentIds.slice(from, to + 1);
 
-                        // 현재 클릭한 항목을 항상 마지막에 둠
-                        const orderedRangeIds = [
-                          ...rangeIds.filter((id) => id !== currentId),
-                          currentId,
-                        ];
+                          // 현재 클릭한 항목을 항상 마지막에 둠
+                          const orderedRangeIds = [
+                            ...rangeIds.filter((id) => id !== currentId),
+                            currentId,
+                          ];
 
-                        if (event.ctrlKey || event.metaKey) {
-                          setSelectedComponentIds((prev) => {
-                            const existing = prev.filter(
-                              (id) => !orderedRangeIds.includes(id),
-                            );
-                            return [...existing, ...orderedRangeIds];
-                          });
-                        } else {
-                          setSelectedComponentIds(orderedRangeIds);
+                          if (event.ctrlKey || event.metaKey) {
+                            setSelectedComponentIds((prev) => {
+                              const existing = prev.filter(
+                                (id) => !orderedRangeIds.includes(id),
+                              );
+                              return [...existing, ...orderedRangeIds];
+                            });
+                          } else {
+                            setSelectedComponentIds(orderedRangeIds);
+                          }
+
+                          return;
                         }
-
-                        return;
                       }
                     }
-                  }
-                  // Ctrl / Cmd + 클릭
-                  const multiSelect = event.ctrlKey || event.metaKey;
-                  onSelect(currentId, false, multiSelect);
-                  scrollToCanvasComponent(currentId);
-                  // Shift 범위 선택의 anchor
-                  lastSelectedIdRef.current = currentId;
-                }}
-                onDoubleClick={(event) => {
-                  if (previewMode) {
-                    return;
-                  }
-
-                  event.preventDefault();
-                  event.stopPropagation();
-
-                  onEdit(component.id);
-                }}
-                onMouseEnter={() => {
-                  setCanvasHover(component.id, true);
-                }}
-                onMouseLeave={() => {
-                  setCanvasHover(component.id, false);
-                }}
-                style={{
-                  marginLeft: depth * 8,
-                  borderRadius: 6,
-                  display: "flex",
-                  alignItems: "center",
-                  cursor: previewMode ? "default" : "pointer",
-                  userSelect: "none",
-                  opacity: isDragging ? 0.4 : 1,
-                  background:
-                    !previewMode && isSelected
-                      ? isSection
-                        ? "rgba(139, 92, 246, 0.12)"
-                        : "rgba(13, 110, 253, 0.12)"
-                      : "transparent",
-                  border:
-                    !previewMode && isSelected
-                      ? isSection
-                        ? "1px solid #8B5CF6"
-                        : "1px solid rgba(13, 110, 253, 0.35)"
-                      : isSection
-                        ? "1px solid #dee2e6"
-                        : "1px solid transparent",
-                }}
-              >
-                <button
-                  type="button"
-                  className="layer-drag-handle"
-                  draggable={!previewMode && !search}
-                  onDragStart={(event) => {
-                    event.stopPropagation();
-
-                    if (search || previewMode) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    handleNativeDragStart(event, component.id);
+                    // Ctrl / Cmd + 클릭
+                    const multiSelect = event.ctrlKey || event.metaKey;
+                    onSelect(currentId, false, multiSelect);
+                    scrollToCanvasComponent(currentId);
+                    // Shift 범위 선택의 anchor
+                    lastSelectedIdRef.current = currentId;
                   }}
-                  onDragEnd={handleNativeDragEnd}
-                  onPointerDown={(event) => {
-                    event.stopPropagation();
-
-                    if (search) {
-                      event.preventDefault();
-                      return;
-                    }
-
+                  onDoubleClick={(event) => {
                     if (previewMode) {
-                      event.preventDefault();
                       return;
                     }
 
-                    onPointerDragStart(event, component.id);
-                  }}
-                  onPointerMove={(event) => {
+                    event.preventDefault();
                     event.stopPropagation();
 
-                    if (search) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    if (previewMode) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    onPointerDragMove(event);
+                    onEdit(component.id);
                   }}
-                  onPointerUp={(event) => {
-                    event.stopPropagation();
-
-                    if (search) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    if (previewMode) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    onPointerDragEnd(event);
+                  onMouseEnter={() => {
+                    setCanvasHover(component.id, true);
                   }}
-                  onPointerCancel={(event) => {
-                    event.stopPropagation();
-
-                    if (search) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    if (previewMode) {
-                      event.preventDefault();
-                      return;
-                    }
-
-                    onPointerDragCancel();
+                  onMouseLeave={() => {
+                    setCanvasHover(component.id, false);
                   }}
-                  onContextMenu={(event) => event.preventDefault()}
-                  onClick={(event) => event.stopPropagation()}
                   style={{
-                    cursor: previewMode ? "default" : "grab",
-                    touchAction: "none",
-                    userSelect: "none",
-                    WebkitUserSelect: "none",
-                    width: 36,
-                    height: 36,
-                    minWidth: 36,
-                    padding: 0,
-                    border: 0,
-                    display: "inline-flex",
+                    marginLeft: depth * 8,
+                    borderRadius: 6,
+                    display: "flex",
                     alignItems: "center",
-                    justifyContent: "center",
-                    background: "transparent",
-                    flexShrink: 0,
-                    fontWeight: 700,
-                  }}
-                  title="드래그하여 이동"
-                >
-                  ⋮⋮
-                </button>
+                    cursor: previewMode ? "default" : "pointer",
+                    userSelect: "none",
+                    opacity: isDragging ? 0.4 : 1,
+                    background:
+                      !isSection && !previewMode && isSelected
+                        ? "rgba(13, 110, 253, 0.12)"
+                        : "transparent",
 
-                <span style={{ width: 14, textAlign: "center", flexShrink: 0 }}>
-                  {isParent || section ? "▾" : "•"}
-                </span>
-
-                <span
-                  style={{
-                    flex: 1,
-                    minWidth: 0,
-                    overflow: "hidden",
-                    textOverflow: "ellipsis",
-                    whiteSpace: "nowrap",
-                    fontSize: 13,
-                    fontWeight: isParent ? 600 : 400,
+                    border:
+                      !isSection && !previewMode && isSelected
+                        ? "1px solid rgba(13, 110, 253, 0.35)"
+                        : "1px solid transparent",
                   }}
                 >
-                  {highlightSearchText(
-                    section
-                      ? `공통 섹션 · ${section.name}`
-                      : (getComponentDisplayName(
-                          componentRegistry,
-                          component,
-                        ) ?? ""),
-                    search,
-                  )}
-                </span>
+                  <button
+                    type="button"
+                    className="layer-drag-handle"
+                    draggable={!previewMode && !search}
+                    onDragStart={(event) => {
+                      event.stopPropagation();
 
-                {(component?.jsActions?.length ?? 0) > 0 && (
-                  <small
-                    className="text-primary"
-                    style={{ fontSize: 12, flexShrink: 0, color: "green" }}
+                      if (search || previewMode) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      handleNativeDragStart(event, component.id);
+                    }}
+                    onDragEnd={handleNativeDragEnd}
+                    onPointerDown={(event) => {
+                      event.stopPropagation();
+
+                      if (search) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      if (previewMode) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      onPointerDragStart(event, component.id);
+                    }}
+                    onPointerMove={(event) => {
+                      event.stopPropagation();
+
+                      if (search) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      if (previewMode) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      onPointerDragMove(event);
+                    }}
+                    onPointerUp={(event) => {
+                      event.stopPropagation();
+
+                      if (search) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      if (previewMode) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      onPointerDragEnd(event);
+                    }}
+                    onPointerCancel={(event) => {
+                      event.stopPropagation();
+
+                      if (search) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      if (previewMode) {
+                        event.preventDefault();
+                        return;
+                      }
+
+                      onPointerDragCancel();
+                    }}
+                    onContextMenu={(event) => event.preventDefault()}
+                    onClick={(event) => event.stopPropagation()}
+                    style={{
+                      cursor: previewMode ? "default" : "grab",
+                      touchAction: "none",
+                      userSelect: "none",
+                      WebkitUserSelect: "none",
+                      width: 36,
+                      height: 36,
+                      minWidth: 36,
+                      padding: 0,
+                      border: 0,
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      background: "transparent",
+                      flexShrink: 0,
+                      fontWeight: 700,
+                    }}
+                    title="드래그하여 이동"
                   >
-                    (JS)
+                    ⋮⋮
+                  </button>
+
+                  <span
+                    style={{ width: 14, textAlign: "center", flexShrink: 0 }}
+                  >
+                    {isParent || section ? "▾" : "•"}
+                  </span>
+
+                  <span
+                    style={{
+                      flex: 1,
+                      minWidth: 0,
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                      fontSize: 13,
+                      fontWeight: isParent ? 600 : 400,
+                    }}
+                  >
+                    {highlightSearchText(
+                      section
+                        ? `공통 섹션 · ${section.name}`
+                        : (getComponentDisplayName(
+                            componentRegistry,
+                            component,
+                          ) ?? ""),
+                      search,
+                    )}
+                  </span>
+
+                  {(component?.jsActions?.length ?? 0) > 0 && (
+                    <small
+                      className="text-primary"
+                      style={{ fontSize: 12, flexShrink: 0, color: "green" }}
+                    >
+                      (JS)
+                    </small>
+                  )}
+
+                  <small
+                    className="text-secondary"
+                    style={{ fontSize: 12, flexShrink: 0 }}
+                  >
+                    {highlightSearchText(component.type, search)}
                   </small>
+                </div>
+
+                {isParent && (
+                  <div>
+                    {renderTree(component.children, component.id, depth + 1)}
+                  </div>
                 )}
 
-                <small
-                  className="text-secondary"
-                  style={{ fontSize: 12, flexShrink: 0 }}
-                >
-                  {highlightSearchText(component.type, search)}
-                </small>
+                {section && (
+                  <div
+                    style={{
+                      marginLeft: 8,
+                      borderLeft: "1px solid rgba(139, 92, 246, 0.3)",
+                    }}
+                  >
+                    {renderSectionTree(
+                      section.components,
+                      depth + 1,
+                      () => {
+                        onSelect(component.id, false, false);
+                        scrollToCanvasComponent(component.id);
+                      },
+                      () => onEditSection?.(section.id),
+                      [section.id],
+                    )}
+                  </div>
+                )}
               </div>
-
-              {isParent && (
-                <div>
-                  {renderTree(component.children, component.id, depth + 1)}
-                </div>
-              )}
-
-              {section && (
-                <div
-                  style={{
-                    marginLeft: 8,
-                    borderLeft: "1px solid rgba(139, 92, 246, 0.3)",
-                  }}
-                >
-                  {renderSectionTree(
-                    section.components,
-                    depth + 1,
-                    () => {
-                      onSelect(component.id, false, false);
-                      scrollToCanvasComponent(component.id);
-                    },
-                    () => onEditSection?.(section.id),
-                    [section.id],
-                  )}
-                </div>
-              )}
 
               {renderDropZone(parentId, index + 1, depth)}
             </React.Fragment>
@@ -733,19 +743,6 @@ function LayerPanel({
 
           {isLayoutContainer(component) &&
             renderGlobalTree(component.children ?? [], area, depth + 1)}
-
-          {component.type === "globalSection" &&
-            publishedSections[component.props.templateId] &&
-            renderSectionTree(
-              publishedSections[component.props.templateId].components,
-              depth + 1,
-              () => {
-                onSelectGlobalArea?.(area);
-                scrollToCanvasComponent(component.id);
-              },
-              () => onEditSection?.(component.props.templateId),
-              [component.props.templateId],
-            )}
         </React.Fragment>
       ));
   };
