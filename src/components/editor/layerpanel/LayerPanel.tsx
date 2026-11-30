@@ -623,12 +623,13 @@ function LayerPanel({
                       textOverflow: "ellipsis",
                       whiteSpace: "nowrap",
                       fontSize: 13,
-                      fontWeight: isParent ? 600 : 400,
+                      fontWeight: isParent || section ? 600 : 400,
+                      color: section ? "#8B5CF6" : "inherit",
                     }}
                   >
                     {highlightSearchText(
                       section
-                        ? `공통 섹션 · ${section.name}`
+                        ? `SECTION (섹션) · ${section.name}`
                         : (getComponentDisplayName(
                             componentRegistry,
                             component,
@@ -648,7 +649,11 @@ function LayerPanel({
 
                   <small
                     className="text-secondary"
-                    style={{ fontSize: 12, flexShrink: 0 }}
+                    style={{
+                      fontSize: 12,
+                      flexShrink: 0,
+                      color: section ? "#8B5CF6" : "inherit",
+                    }}
                   >
                     {highlightSearchText(component.type, search)}
                   </small>
