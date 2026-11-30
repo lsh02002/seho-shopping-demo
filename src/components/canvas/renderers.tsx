@@ -1824,7 +1824,13 @@ export function CustomerLoginLogoutButtonRenderer({
   );
 }
 
-function SectionContent({ templateId }: { templateId: number }) {
+function SectionContent({
+  templateId,
+  style,
+}: {
+  templateId: number;
+  style?: React.CSSProperties;
+}) {
   const { storeId, mode } = useStorefrontRuntime();
 
   const [template, setTemplate] = useState<PublishedSectionTemplate | null>(
@@ -1868,6 +1874,7 @@ function SectionContent({ templateId }: { templateId: number }) {
           border: "1px dashed #8b5cf6",
           borderRadius: 6,
           padding: 12,
+          ...style,
         }}
       >
         <div
@@ -1888,7 +1895,7 @@ function SectionContent({ templateId }: { templateId: number }) {
   }
 
   return (
-    <section data-template-id={templateId}>
+    <section data-template-id={templateId} style={{ ...style }}>
       <StorefrontRenderer components={components} />
     </section>
   );
@@ -1927,6 +1934,7 @@ export function ReusableSectionRenderer({
     <SectionContent
       key={`${storeId}:${component.props.templateId}`}
       templateId={component.props.templateId}
+      style={{ ...component.style, ...component.contentStyle }}
     />
   );
 }

@@ -66,7 +66,6 @@ export function createDefaultSectionTemplate(
       height: 400,
     },
     {
-      backgroundColor: "#f8fafc",
       padding: "48px 32px",
       width: "100%",
       boxSizing: "border-box",
@@ -214,7 +213,6 @@ export function createDefaultSectionTemplate(
         height: 180,
       },
       {
-        backgroundColor: "#ffffff",
         padding: "24px 20px",
         border: "1px solid #e2e8f0",
         borderRadius: "12px",
