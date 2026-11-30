@@ -316,9 +316,7 @@ function LayerPanel({
                 paddingLeft: 24 + depth * 8,
                 marginBottom: 2,
                 borderRadius: 6,
-                border: isSelected
-                  ? "1px solid rgba(139, 92, 246, 0.35)"
-                  : "1px solid transparent",
+                border: isSelected ? "1px solid #8B5CF6" : "1px solid #dee2e6",
                 background: isSelected
                   ? "rgba(139, 92, 246, 0.12)"
                   : "transparent",
@@ -405,6 +403,7 @@ function LayerPanel({
 
         {sorted.map((component, index) => {
           const isParent = isLayoutContainer(component);
+          const isSection = component.type === "globalSection";
           const section =
             component.type === "globalSection"
               ? publishedSections[component.props.templateId]
@@ -490,12 +489,18 @@ function LayerPanel({
                   opacity: isDragging ? 0.4 : 1,
                   background:
                     !previewMode && isSelected
-                      ? "rgba(13, 110, 253, 0.12)"
+                      ? isSection
+                        ? "rgba(139, 92, 246, 0.12)"
+                        : "rgba(13, 110, 253, 0.12)"
                       : "transparent",
                   border:
                     !previewMode && isSelected
-                      ? "1px solid rgba(13, 110, 253, 0.35)"
-                      : "1px solid transparent",
+                      ? isSection
+                        ? "1px solid #8B5CF6"
+                        : "1px solid rgba(13, 110, 253, 0.35)"
+                      : isSection
+                        ? "1px solid #dee2e6"
+                        : "1px solid transparent",
                 }}
               >
                 <button
