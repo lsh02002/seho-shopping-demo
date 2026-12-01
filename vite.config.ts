@@ -9,4 +9,8 @@ export default defineConfig({
     isolate: true,
     setupFiles: ["./src/test/setup.ts"],
   },
+  build: {
+    sourcemap: false,
+    minify: true,
+  },
 });
