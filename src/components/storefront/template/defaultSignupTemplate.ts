@@ -145,10 +145,13 @@ export function createDefaultSignupTemplate(
     {
       width: "100%",
       maxWidth: "420px",
+      marginLeft: "auto",
+      marginRight: "auto",
       padding: "36px 32px",
       backgroundColor: "#ffffff",
       borderRadius: "12px",
       border: "1px solid #eaeaea",
+      boxSizing: "border-box",
     },
     {
       justifyContent: "flex-start",

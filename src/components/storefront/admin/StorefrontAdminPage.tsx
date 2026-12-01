@@ -11,7 +11,6 @@ import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import StorefrontAdminGlobalTemplateManager from "./StorefrontAdminGlobalTemplateManager";
 import MypageSetupButton from "../MypageSetupButton";
 import LoginPageSetupButton from "../LoginPageSetupButton";
-import { clearAdminTokens } from "../../editor/utils/admin-token";
 import SignupPageSetupButton from "../SignupPageSetupButton";
 import type { ManagementTab } from "../../../types/types";
 
@@ -52,15 +51,6 @@ export default function StorefrontAdminPage({
     setMobileMenuOpen(false);
   };
 
-  const handleLogout = () => {
-    if (!window.confirm("관리자 로그아웃 하시겠습니까?")) {
-      return;
-    }
-
-    clearAdminTokens();
-    window.location.replace("/");
-  };
-
   const managementMenus = [
     {
       label: "공통 템플릿 관리",
@@ -89,14 +79,14 @@ export default function StorefrontAdminPage({
   ] as const;
 
   const renderSidebarContent = () => (
-    <div className="d-flex flex-column h-100">
+    <div className="d-flex flex-column h-100 gap-3">
       <div className="mb-4">
         <h5 className="fw-bold mb-1">스토어프론트 관리</h5>
         <span className="text-secondary small">Store #{parsedStoreId}</span>
       </div>
 
       <button
-        className="btn btn-outline-primary w-100 mb-4"
+        className="btn btn-outline-primary w-100"
         type="button"
         onClick={() => {
           setMobileMenuOpen(false);
@@ -105,6 +95,14 @@ export default function StorefrontAdminPage({
       >
         ↗ 쇼핑몰 방문하기
       </button>
+
+      <div style={{ margin: 12, color: "red", fontSize: 13 }}>
+        적용되기 위해 편집하신 다음 꼭 에디터 위의 게시 버튼을 눌러주세요.
+        <br />
+        게시버튼을 누르지 않으면 홈페이지에 적용되지 않습니다.
+        <br />
+        '데이터를 찾을 수 없습니다.' 나오면 게시 버튼을 눌러주세요.
+      </div>
 
       <div className="mb-4">
         <div className="text-secondary small fw-bold mb-2 px-2">
@@ -158,16 +156,6 @@ export default function StorefrontAdminPage({
             </button>
           ))}
         </div>
-      </div>
-
-      <div className="mt-auto pt-3 border-top">
-        <button
-          className="btn btn-outline-danger w-100"
-          type="button"
-          onClick={handleLogout}
-        >
-          관리자 로그아웃
-        </button>
       </div>
     </div>
   );

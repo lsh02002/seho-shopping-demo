@@ -141,14 +141,17 @@ export function createDefaultLoginTemplate(
     "로그인 카드",
     "column",
     16,
-    { width: "420px" },
+    { width: "100%" },
     {
       width: "100%",
       maxWidth: "420px",
+      marginLeft: "auto",
+      marginRight: "auto",
       padding: "36px 32px",
       backgroundColor: "#ffffff",
       borderRadius: "12px",
       border: "1px solid #eaeaea",
+      boxSizing: "border-box",
     },
     {
       justifyContent: "flex-start",

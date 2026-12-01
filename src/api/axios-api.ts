@@ -1,3 +1,4 @@
+import { mockAdapter } from "../mocks/mockAdapter";
 import axios from "axios";
 import {
   getAdminAccessToken,
@@ -28,6 +29,9 @@ export const showToast = (
 
 const api = axios.create({
   baseURL: API_BASE_URL,
+  ...(import.meta.env.VITE_USE_MOCK_API === "true"
+    ? { adapter: mockAdapter }
+    : {}),
 });
 
 api.interceptors.request.use((config) => {

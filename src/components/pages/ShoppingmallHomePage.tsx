@@ -105,6 +105,10 @@ export default function ShoppingmallHomePage() {
               SEHO<span className="text-primary">SHOPPING</span>
             </Link>
           </div>
+          <div className="container text-left text-danger">
+            DEMO용
+            <span style={{ fontSize: 13 }}>(데모용이고 웹 쇼핑몰 체험용)</span>
+          </div>
         </header>
 
         {/* 로그인 안내 */}
@@ -155,12 +159,15 @@ export default function ShoppingmallHomePage() {
                 </div>
               </div>
               <div className="alert alert-light border text-start text-danger small mb-4">
-                예시 계정: testmanager1@test.com
+                예시 계정: test1@test.com
                 <br />
-                예시 비밀번호: 11112222a
+                예시 비밀번호: 11111111
                 <br />
-                참고: 권한이 VIEWER이고 기능은 전부 제한이 없습니다. DB에 저장만
-                안됩니다.
+                아이디 비밀번호 아무거나 입력하셔도 그냥 됩니다.
+                <br />
+                이메일은 형식만 맞쳐주세요!
+                <br />
+                참고: 기능은 전부 제한이 없습니다. DB에 저장만 안됩니다.
               </div>
 
               <div className="d-grid gap-2">
@@ -180,6 +187,13 @@ export default function ShoppingmallHomePage() {
 
               <p className="text-secondary small mt-4 mb-0">
                 관리자 계정이 없다면 서비스 운영자에게 문의해 주세요.
+              </p>
+              <p className="text-danger small mt-4 mb-0">
+                * '데이터를 찾을 수 없습니다.' 라는 메시지가 나오면 운영페이지
+                디자인 항목 들어가셔서 편집 하신후 꼭 게시를 눌러주셔야 쇼핑몰에
+                적용됩니다. 초기에는 아무것도 저장되어 있지 않습니다. 사용하신
+                데이터 저장은 웹브라우저 로컬스토리지에 저장됩니다. 물론 기본
+                템플릿은 제공됩니다.
               </p>
             </div>
           </div>
