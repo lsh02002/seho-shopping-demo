@@ -102,6 +102,8 @@ export default function StorefrontAdminPage({
         게시버튼을 누르지 않으면 홈페이지에 적용되지 않습니다.
         <br />
         '데이터를 찾을 수 없습니다.' 나오면 게시 버튼을 눌러주세요.
+        <br />
+        참고로 사용하신 데이터는 로컬 스토리지에 저장됩니다.
       </div>
 
       <div className="mb-4">
