@@ -696,55 +696,84 @@ function LayerPanel({
   ): React.ReactNode => {
     return [...items]
       .sort((a, b) => a.order - b.order)
-      .map((component) => (
-        <React.Fragment key={component.id}>
-          <div
-            onClick={(event) => {
-              if (previewMode) return;
+      .map((component) => {
+        const isParent = isLayoutContainer(component);
 
-              event.stopPropagation();
+        const section =
+          component.type === "globalSection"
+            ? publishedSections[component.props.templateId]
+            : undefined;
 
-              onSelectGlobalArea?.(area);
-              scrollToCanvasComponent(component.id);
-            }}
-            className="layer-tree-item"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "8px 16px",
-              paddingLeft: 24 + depth * 8,
-              cursor: "pointer",
-            }}
-          >
-            <span>
-              {isLayoutContainer(component) ||
-              (component.type === "globalSection" &&
-                publishedSections[component.props.templateId])
-                ? "▾"
-                : "•"}
-            </span>
+        return (
+          <React.Fragment key={component.id}>
+            <div
+              onClick={(event) => {
+                event.preventDefault();
+                event.stopPropagation();
 
-            <span
+                if (previewMode) return;
+
+                onSelectGlobalArea?.(area);
+                scrollToCanvasComponent(component.id);
+              }}
+              onDoubleClick={(event) => {
+                if (!section) return;
+
+                event.preventDefault();
+                event.stopPropagation();
+
+                if (previewMode) return;
+
+                onEditSection?.(section.id);
+              }}
+              className="layer-tree-item"
               style={{
-                flex: 1,
-                minWidth: 0,
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-                fontSize: 13,
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                padding: "8px 16px",
+                paddingLeft: 24 + depth * 8,
+                cursor: previewMode ? "default" : "pointer",
               }}
             >
-              {getComponentDisplayName(componentRegistry, component)}
-            </span>
+              <span>{isParent || section ? "▾" : "•"}</span>
 
-            <small className="text-muted">{component.type}</small>
-          </div>
+              <span
+                style={{
+                  flex: 1,
+                  minWidth: 0,
+                  overflow: "hidden",
+                  textOverflow: "ellipsis",
+                  whiteSpace: "nowrap",
+                  fontSize: 13,
+                  color: section ? "#8B5CF6" : undefined,
+                }}
+              >
+                {section
+                  ? `SECTION (섹션) · ${section.name}`
+                  : getComponentDisplayName(componentRegistry, component)}
+              </span>
 
-          {isLayoutContainer(component) &&
-            renderGlobalTree(component.children ?? [], area, depth + 1)}
-        </React.Fragment>
-      ));
+              <small className="text-muted">{component.type}</small>
+            </div>
+
+            {isParent &&
+              renderGlobalTree(component.children ?? [], area, depth + 1)}
+
+            {section &&
+              renderSectionTree(
+                section.components,
+                depth + 1,
+                () => {
+                  onSelectGlobalArea?.(area);
+                  scrollToCanvasComponent(component.id);
+                },
+                () => onEditSection?.(section.id),
+                [section.id],
+              )}
+          </React.Fragment>
+        );
+      });
   };
 
   const renderGlobalArea = (
@@ -761,13 +790,22 @@ function LayerPanel({
       <div
         data-component-id={`global-${area}`}
         onClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
           if (previewMode) return;
 
-          event.stopPropagation();
           onSelectGlobalArea?.(area);
           scrollToCanvasComponent?.(`global-${area}`);
         }}
-        onDoubleClick={() => onEditGlobalArea?.(area)}
+        onDoubleClick={(event) => {
+          event.preventDefault();
+          event.stopPropagation();
+
+          if (previewMode) return;
+
+          onEditGlobalArea?.(area);
+        }}
         style={{
           marginBottom: 8,
           border: isSelected ? "1px solid #8B5CF6" : "1px solid #dee2e6",

@@ -710,14 +710,14 @@ describe("LayerPanel 공통 섹션", () => {
     return { props, ...render(<LayerPanel {...props} />) };
   };
   const child = () => screen.getByText("section-button-1");
-  const root = () => screen.getByText("공통 섹션 · 상품 소개");
+  const root = () => screen.getByText("SECTION (섹션) · 상품 소개");
 
   it("섹션 이름과 내부 트리를 order 순서로 표시한다", () => {
     setup();
     const rows = document.querySelectorAll(".layer-tree-item");
     expect(rows).toHaveLength(4);
     [
-      "공통 섹션 · 상품 소개",
+      "SECTION (섹션) · 상품 소개",
       "section-container",
       "section-button-1",
       "section-button-2",
