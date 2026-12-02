@@ -793,16 +793,12 @@ function LayerPanel({
           event.preventDefault();
           event.stopPropagation();
 
-          if (previewMode) return;
-
           onSelectGlobalArea?.(area);
           scrollToCanvasComponent?.(`global-${area}`);
         }}
         onDoubleClick={(event) => {
           event.preventDefault();
           event.stopPropagation();
-
-          if (previewMode) return;
 
           onEditGlobalArea?.(area);
         }}
