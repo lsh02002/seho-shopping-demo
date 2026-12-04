@@ -259,6 +259,76 @@ function required<T>(value: T | undefined | null): T {
   if (value == null) throw new MockError(404, "데이터를 찾을 수 없습니다.");
   return value;
 }
+type TemplateComponent = {
+  type: string;
+  props?: {
+    templateId?: number;
+  };
+  children?: TemplateComponent[];
+};
+
+function collectSectionIds(components: TemplateComponent[]): number[] {
+  const ids: number[] = [];
+
+  for (const component of components) {
+    if (
+      component.type === "globalSection" &&
+      component.props?.templateId != null
+    ) {
+      ids.push(component.props.templateId);
+    }
+
+    if (component.children?.length) {
+      ids.push(...collectSectionIds(component.children));
+    }
+  }
+
+  return ids;
+}
+
+function validateTemplateCycle(
+  storeId: number,
+  templateId: number,
+  contentJson: string,
+) {
+  const templates = db.templates.filter(
+    (template) => template.storeId === storeId,
+  );
+
+  const visited = new Set<number>();
+  const visiting = new Set<number>();
+
+  function dfs(currentId: number) {
+    if (visiting.has(currentId)) {
+      throw new MockError(
+        400,
+        "공통 컴포넌트의 순환 참조는 허용되지 않습니다.",
+      );
+    }
+
+    if (visited.has(currentId)) return;
+
+    const template = templates.find((item) => item.id === currentId);
+
+    const json =
+      currentId === templateId ? contentJson : template?.publishedContentJson;
+
+    if (!json) return;
+
+    visiting.add(currentId);
+
+    const components: TemplateComponent[] = JSON.parse(json).components ?? [];
+
+    for (const childId of collectSectionIds(components)) {
+      dfs(childId);
+    }
+
+    visiting.delete(currentId);
+    visited.add(currentId);
+  }
+
+  dfs(templateId);
+}
 export const mockAdapter: AxiosAdapter = async (config) => {
   const method = (config.method ?? "get").toUpperCase();
   const url = new URL(config.url ?? "/", "http://mock.local");
@@ -467,11 +537,13 @@ export const mockAdapter: AxiosAdapter = async (config) => {
       }
       const x = required(list.find((x) => x.id === n));
       if (action === "publish") {
+        validateTemplateCycle(storeId, x.id, x.contentJson);
         x.publishedContentJson = x.contentJson;
         x.publishedAt = now();
       } else if (method === "PUT") {
         if (body.expectedVersion !== x.version)
           throw new MockError(409, "버전 충돌");
+        validateTemplateCycle(storeId, x.id, body.contentJson);
         x.contentJson = body.contentJson;
         x.version++;
         x.updatedAt = now();
