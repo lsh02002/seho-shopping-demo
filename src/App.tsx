@@ -656,7 +656,7 @@ const config = {
           return null;
         }
 
-        return <ReusableSectionRenderer component={component} />;
+        return createElement(ReusableSectionRenderer, { component });
       },
 
       getSearchText: (component) => {
