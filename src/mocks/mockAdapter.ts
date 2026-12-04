@@ -286,6 +286,22 @@ function collectSectionIds(components: TemplateComponent[]): number[] {
   return ids;
 }
 
+function validateGlobalSectionUsage(
+  template: GlobalTemplate,
+  contentJson: string,
+) {
+  if (template.type !== "HEADER" && template.type !== "FOOTER") {
+    return;
+  }
+
+  const components: TemplateComponent[] =
+    JSON.parse(contentJson).components ?? [];
+
+  if (collectSectionIds(components).length > 0) {
+    throw new MockError(400, "헤더와 푸터에는 공통 섹션을 추가할 수 없습니다.");
+  }
+}
+
 function validateTemplateCycle(
   storeId: number,
   templateId: number,
@@ -537,12 +553,14 @@ export const mockAdapter: AxiosAdapter = async (config) => {
       }
       const x = required(list.find((x) => x.id === n));
       if (action === "publish") {
+        validateGlobalSectionUsage(x, x.contentJson);
         validateTemplateCycle(storeId, x.id, x.contentJson);
         x.publishedContentJson = x.contentJson;
         x.publishedAt = now();
       } else if (method === "PUT") {
         if (body.expectedVersion !== x.version)
           throw new MockError(409, "버전 충돌");
+        validateGlobalSectionUsage(x, body.contentJson);
         validateTemplateCycle(storeId, x.id, body.contentJson);
         x.contentJson = body.contentJson;
         x.version++;
