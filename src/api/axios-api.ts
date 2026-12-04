@@ -27,12 +27,14 @@ export const showToast = (
   }
 };
 
-const api = axios.create({
-  baseURL: API_BASE_URL,
-  ...(import.meta.env.VITE_USE_MOCK_API === "true"
-    ? { adapter: mockAdapter }
-    : {}),
-});
+// const api = axios.create({
+//   baseURL: API_BASE_URL,
+//   ...(import.meta.env.VITE_USE_MOCK_API === "true"
+//     ? { adapter: mockAdapter }
+//     : {}),
+// });
+
+const api = axios.create({ baseURL: API_BASE_URL, adapter: mockAdapter });
 
 api.interceptors.request.use((config) => {
   const adminAccessToken = getAdminAccessToken();

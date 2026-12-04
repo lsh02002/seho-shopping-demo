@@ -11,6 +11,7 @@ import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import StorefrontAdminGlobalTemplateManager from "./StorefrontAdminGlobalTemplateManager";
 import MypageSetupButton from "../MypageSetupButton";
 import LoginPageSetupButton from "../LoginPageSetupButton";
+import { clearAdminTokens } from "../../editor/utils/admin-token";
 import SignupPageSetupButton from "../SignupPageSetupButton";
 import type { ManagementTab } from "../../../types/types";
 
@@ -51,6 +52,15 @@ export default function StorefrontAdminPage({
     setMobileMenuOpen(false);
   };
 
+  const handleLogout = () => {
+    if (!window.confirm("관리자 로그아웃 하시겠습니까?")) {
+      return;
+    }
+
+    clearAdminTokens();
+    window.location.replace("/");
+  };
+
   const managementMenus = [
     {
       label: "공통 템플릿 관리",
@@ -79,14 +89,14 @@ export default function StorefrontAdminPage({
   ] as const;
 
   const renderSidebarContent = () => (
-    <div className="d-flex flex-column h-100 gap-3">
+    <div className="d-flex flex-column h-100">
       <div className="mb-4">
         <h5 className="fw-bold mb-1">스토어프론트 관리</h5>
         <span className="text-secondary small">Store #{parsedStoreId}</span>
       </div>
 
       <button
-        className="btn btn-outline-primary w-100"
+        className="btn btn-outline-primary w-100 mb-4"
         type="button"
         onClick={() => {
           setMobileMenuOpen(false);
@@ -96,14 +106,19 @@ export default function StorefrontAdminPage({
         ↗ 쇼핑몰 방문하기
       </button>
 
+      {/*이 메시지는 삭제 하셔도 됩니다.*/}
       <div style={{ margin: 12, color: "red", fontSize: 13 }}>
-        적용되기 위해 편집하신 다음 꼭 에디터 위의 게시 버튼을 눌러주세요.
+        데모에서는 적용되기 위해 편집하신 다음 꼭 에디터 위의 게시 버튼을
+        눌러주세요.
         <br />
-        게시버튼을 누르지 않으면 홈페이지에 적용되지 않습니다.
+        게시버튼을 누르지 않으면 홈페이지에 적용되지 않습니다(공통 헤더와 공통
+        푸터, 공통 섹션도).
         <br />
         '데이터를 찾을 수 없습니다.' 나오면 게시 버튼을 눌러주세요.
         <br />
         참고로 사용하신 데이터는 로컬 스토리지에 저장됩니다.
+        <br />
+        오리지널처럼 사용하시려면 소스 상 이 메시지는 삭제하시면 됩니다.
       </div>
 
       <div className="mb-4">
@@ -158,6 +173,16 @@ export default function StorefrontAdminPage({
             </button>
           ))}
         </div>
+      </div>
+
+      <div className="mt-auto pt-3 border-top">
+        <button
+          className="btn btn-outline-danger w-100"
+          type="button"
+          onClick={handleLogout}
+        >
+          관리자 로그아웃
+        </button>
       </div>
     </div>
   );
