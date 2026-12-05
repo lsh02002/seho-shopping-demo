@@ -222,7 +222,7 @@ function ShoppingmallContent({
     };
   }, [storeId, isTemplateMode]);
 
-  function createDefaultCommonTemplate(
+  function createDefaultGlobalTemplate(
     componentRegistry: ComponentRegistry,
     storeId: number,
     templateType: "HEADER" | "FOOTER" | "SECTION" | null,
@@ -275,7 +275,7 @@ function ShoppingmallContent({
 
   const handleResetToDefault = useCallback(() => {
     const components = isTemplateMode
-      ? createDefaultCommonTemplate(componentRegistry, storeId, templateType)
+      ? createDefaultGlobalTemplate(componentRegistry, storeId, templateType)
       : createDefaultPageTemplate(componentRegistry, storeId, pageType);
 
     if (components === null) {
