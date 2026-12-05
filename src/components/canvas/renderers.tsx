@@ -1435,9 +1435,7 @@ export function MypageTabButtonRenderer({
   component: ComponentOf<"mypageTabButton">;
 }) {
   const { activeTab, setActiveTab } = useMypageTab();
-
   const { tabId, label } = component.props;
-
   const isActive = activeTab === tabId;
 
   const buttonStyle: CSSProperties = {
@@ -1934,7 +1932,7 @@ export function ReusableSectionRenderer({
     <SectionContent
       key={`${storeId}:${component.props.templateId}`}
       templateId={component.props.templateId}
-      style={{ ...component.style, ...component.contentStyle }}
+      style={{ ...component.contentStyle }}
     />
   );
 }
