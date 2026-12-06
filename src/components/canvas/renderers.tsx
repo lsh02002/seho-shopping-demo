@@ -1807,24 +1807,19 @@ export function CustomerLoginLogoutButtonRenderer({
   };
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={handleClick}
-        className="btn btn-outline-primary btn-sm"
-        style={{
-          width: "100%",
-          height: "100%",
-          cursor: mode === "builder" ? "default" : "pointer",
-          ...component.contentStyle,
-        }}
-      >
-        {isCustomerLogin ? "로그아웃" : "로그인"}
-      </button>
-      {!isCustomerLogin && (
-        <span className="small text-danger">customer@example.com</span>
-      )}
-    </>
+    <button
+      type="button"
+      onClick={handleClick}
+      className="btn btn-outline-primary btn-sm"
+      style={{
+        width: "100%",
+        height: "100%",
+        cursor: mode === "builder" ? "default" : "pointer",
+        ...component.contentStyle,
+      }}
+    >
+      {isCustomerLogin ? "로그아웃" : "로그인"}
+    </button>
   );
 }
 
