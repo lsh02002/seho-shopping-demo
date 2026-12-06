@@ -1821,10 +1821,7 @@ export function CustomerLoginLogoutButtonRenderer({
         {isCustomerLogin ? "로그아웃" : "로그인"}
       </button>
       {!isCustomerLogin && (
-        <span className="small text-danger">
-          아이디: customer@example.com <br />
-          비밀번호: 아무거나 입력
-        </span>
+        <span className="small text-danger">customer@example.com</span>
       )}
     </>
   );
