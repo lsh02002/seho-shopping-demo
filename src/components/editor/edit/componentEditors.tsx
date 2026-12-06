@@ -835,7 +835,7 @@ export function ProductListEditor(context: EditBasicContext) {
             type="number"
             className="form-control"
             min={1}
-            max={6}
+            max={8}
             value={component.props.columns ?? 4}
             onChange={(event) => {
               patchProps(context, "productList", {
