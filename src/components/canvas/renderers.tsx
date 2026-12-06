@@ -638,7 +638,7 @@ export function ProductListRenderer({
     ? Math.min(columns, 1)
     : isTablet
       ? Math.min(columns, 2)
-      : columns;
+      : Math.max(columns, 4);
 
   const responsiveGap = isMobile ? Math.min(gap, 12) : gap;
   const responsiveCardPadding = isMobile
@@ -721,6 +721,7 @@ export function ProductListRenderer({
               <article
                 style={{
                   minWidth: 0,
+                  maxWidth: !isMobile && !isTablet ? "280px" : "100%",
                   padding: responsiveCardPadding,
                   borderRadius: cardBorderRadius,
                   border: "1px solid #e5e7eb",
