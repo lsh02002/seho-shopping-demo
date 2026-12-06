@@ -716,7 +716,7 @@ export function ProductListRenderer({
             gap: responsiveGap,
           }}
         >
-          {products.slice(0, 4).map((product) => (
+          {products.slice(0, columns).map((product) => (
             <ProductRuntimeProvider key={product.productId} product={product}>
               <article
                 style={{
