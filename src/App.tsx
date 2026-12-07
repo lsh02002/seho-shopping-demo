@@ -100,7 +100,7 @@ import StorefrontCheckoutPage from "./components/storefront/StorefrontCheckoutPa
 import { defaultProductCardTemplate } from "./components/storefront/template/defaultProductCardTemplate";
 import StorefrontLayout from "./components/storefront/StorefrontLayout";
 import AdminLoginPage from "./components/pages/AdminLoginPage";
-import ProtectedAdminRoute from "./components/pages/ProtectedAdminRoute";
+import ProtectedAdminRoute from "./components/storefront/admin/ProtectedAdminRoute";
 import StorefrontAdminPage from "./components/storefront/admin/StorefrontAdminPage";
 import StorefrontMainPage from "./components/storefront/StorefrontMainPage";
 import StorefrontAdminProductCreatePage from "./components/storefront/admin/StorefrontAdminProductCreatePage";

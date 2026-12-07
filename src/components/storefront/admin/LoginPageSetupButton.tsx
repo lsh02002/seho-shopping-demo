@@ -1,15 +1,15 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-import type { ComponentRegistry } from "../editor/registry/componentRegistry";
-import { createOrGetSignupPage } from "./template/createSignupPage";
+import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
+import { createOrGetLoginPage } from "../template/createLoginPage";
 
 type Props = {
   storeId: number;
   componentRegistry: ComponentRegistry;
 };
 
-export default function SignupPageSetupButton({
+export default function LoginPageSetupButton({
   storeId,
   componentRegistry,
 }: Props) {
@@ -22,16 +22,16 @@ export default function SignupPageSetupButton({
     setLoading(true);
 
     try {
-      const { page, version } = await createOrGetSignupPage(
+      const { page, version } = await createOrGetLoginPage(
         storeId,
         componentRegistry,
       );
 
       navigate(
-        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/SIGNUP`,
+        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/LOGIN`,
       );
     } catch (error) {
-      console.error("회원가입 페이지 생성 실패", error);
+      console.error("로그인 페이지 생성 실패", error);
     } finally {
       setLoading(false);
     }
@@ -44,7 +44,7 @@ export default function SignupPageSetupButton({
       onClick={() => void handleCreate()}
       disabled={loading}
     >
-      {loading ? "생성 중..." : "회원가입 페이지 만들기"}
+      {loading ? "생성 중..." : "로그인 페이지 만들기"}
     </button>
   );
 }

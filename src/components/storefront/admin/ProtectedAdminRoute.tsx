@@ -1,5 +1,5 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { hasAdminToken } from "../editor/utils/admin-token";
+import { hasAdminToken } from "../../editor/utils/admin-token";
 
 function ProtectedAdminRoute() {
   if (!hasAdminToken()) {

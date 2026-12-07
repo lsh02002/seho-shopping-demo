@@ -1,14 +1,14 @@
-import { useNavigate } from "react-router-dom";
 import { useState } from "react";
-import type { ComponentRegistry } from "../editor/registry/componentRegistry";
-import { createOrGetHomePage } from "./template/createMainPage";
+import { useNavigate } from "react-router-dom";
+import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
+import { createOrGetMypagePage } from "../template/createMypagePage";
 
 interface Props {
   storeId: number;
   componentRegistry: ComponentRegistry;
 }
 
-function MainPageSetupButton({ storeId, componentRegistry }: Props) {
+function MypageSetupButton({ storeId, componentRegistry }: Props) {
   const navigate = useNavigate();
   const [creating, setCreating] = useState(false);
 
@@ -20,16 +20,16 @@ function MainPageSetupButton({ storeId, componentRegistry }: Props) {
     setCreating(true);
 
     try {
-      const { page, version } = await createOrGetHomePage(
+      const { page, version } = await createOrGetMypagePage(
         storeId,
         componentRegistry,
       );
 
       navigate(
-        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/HOME`,
+        `/builder/store/${storeId}/${page.id}/${version.id}/pageType/MYPAGE`,
       );
     } catch (error) {
-      console.error("메인 페이지 생성 실패", error);
+      console.error("마이 페이지 생성 실패", error);
     } finally {
       setCreating(false);
     }
@@ -42,9 +42,9 @@ function MainPageSetupButton({ storeId, componentRegistry }: Props) {
       onClick={handleCreate}
       disabled={creating}
     >
-      {creating ? "생성 중..." : "메인 페이지 만들기"}
+      {creating ? "생성 중..." : "마이 페이지 만들기"}
     </button>
   );
 }
 
-export default MainPageSetupButton;
+export default MypageSetupButton;

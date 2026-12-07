@@ -1,18 +1,18 @@
 import { useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
-import ProductDetailPageSetupButton from "../ProductDetailPageSetupButton";
+import ProductDetailPageSetupButton from "./ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
-import MainPageSetupButton from "../MainPageSetupButton";
+import MainPageSetupButton from "./MainPageSetupButton";
 import StorefrontAdminProductPage from "./StorefrontAdminProductPage";
 import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
 import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
 import StorefrontAdminGlobalTemplateManager from "./StorefrontAdminGlobalTemplateManager";
-import MypageSetupButton from "../MypageSetupButton";
-import LoginPageSetupButton from "../LoginPageSetupButton";
+import MypageSetupButton from "./MypageSetupButton";
+import LoginPageSetupButton from "./LoginPageSetupButton";
 import { clearAdminTokens } from "../../editor/utils/admin-token";
-import SignupPageSetupButton from "../SignupPageSetupButton";
+import SignupPageSetupButton from "./SignupPageSetupButton";
 import type { ManagementTab } from "../../../types/types";
 
 export default function StorefrontAdminPage({
