@@ -56,7 +56,7 @@ export function ButtonRenderer({
       type="button"
       className="btn btn-primary w-100"
       disabled={component.props.disabled ?? false}
-      style={component.contentStyle}
+      style={{ ...component.contentStyle }}
     >
       {component.props.title}
     </button>
