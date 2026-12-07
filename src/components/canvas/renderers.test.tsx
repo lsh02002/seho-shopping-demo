@@ -8,9 +8,7 @@ import {
   CodeEditorRenderer,
   DividerRenderer,
   HeadingRenderer,
-  ImageGalleryRenderer,
   ImageRenderer,
-  ImageSliderRenderer,
   InputRenderer,
   LinkRenderer,
   QuillRenderer,
@@ -21,18 +19,6 @@ import {
   TextareaRenderer,
   VideoRenderer,
 } from "./renderers";
-
-vi.mock("../editor/utils/ImageGallery", () => ({
-  default: ({ component }: { component: CanvasComponent }) => (
-    <div data-testid="image-gallery" data-component-id={component.id}></div>
-  ),
-}));
-
-vi.mock("../editor/utils/ImageSlider", () => ({
-  default: ({ component }: { component: CanvasComponent }) => (
-    <div data-testid="image-slider" data-component-id={component.id}></div>
-  ),
-}));
 
 vi.mock("../editor/utils/codeEditor", () => ({
   default: ({
@@ -209,27 +195,28 @@ describe("CanvasComponentRenderers", () => {
     });
   });
 
-  describe("ImageGalleryRenderer", () => {
-    it("ImageGallery에 component를 전달한다", () => {
-      const component = createComponent("imageGallery", {});
-      render(<ImageGalleryRenderer component={component} />);
-      expect(screen.getByTestId("image-gallery")).toHaveAttribute(
-        "data-component-id",
-        component.id,
-      );
-    });
-  });
+  /* 이미지 갤러리와 슬라이더 렌더링을 직접하는 걸로 바꿈 */
+  // describe("ImageGalleryRenderer", () => {
+  //   it("ImageGallery에 component를 전달한다", () => {
+  //     const component = createComponent("imageGallery", {});
+  //     render(<ImageGalleryRenderer component={component} />);
+  //     expect(screen.getByTestId("image-gallery")).toHaveAttribute(
+  //       "data-component-id",
+  //       component.id,
+  //     );
+  //   });
+  // });
 
-  describe("ImageSliderRenderer", () => {
-    it("ImageSlider에 component를 전달한다", () => {
-      const component = createComponent("imageSlider", {});
-      render(<ImageSliderRenderer component={component} />);
-      expect(screen.getByTestId("image-slider")).toHaveAttribute(
-        "data-component-id",
-        component.id,
-      );
-    });
-  });
+  // describe("ImageSliderRenderer", () => {
+  //   it("ImageSlider에 component를 전달한다", () => {
+  //     const component = createComponent("imageSlider", {});
+  //     render(<ImageSliderRenderer component={component} />);
+  //     expect(screen.getByTestId("image-slider")).toHaveAttribute(
+  //       "data-component-id",
+  //       component.id,
+  //     );
+  //   });
+  // });
 
   describe("VideoRenderer", () => {
     it("src가 없으면 동영상 없음 문구를 렌더링한다", () => {
