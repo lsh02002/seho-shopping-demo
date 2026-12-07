@@ -31,7 +31,7 @@ export default function ComponentCodeModal({
   hasHeader,
   hasFooter,
 }: Props) {
-  const [isDetailedView, setIsDetailedView] = useState(false);
+  const [isDetailView, setIsDetailView] = useState(false);
   const { components: componentRegistry } = useEditorConfig();
   const [hoveredComponentId, setHoveredComponentId] = useState<string | null>(
     null,
@@ -75,7 +75,7 @@ export default function ComponentCodeModal({
     [allComponents],
   );
 
-  const detailedComponent = useMemo(
+  const detailComponent = useMemo(
     () =>
       codeComponents.find((component) => component.id === primarySelectedId),
     [codeComponents, primarySelectedId],
@@ -148,12 +148,12 @@ export default function ComponentCodeModal({
         }}
         onClick={(event) => {
           if (event.target === event.currentTarget) {
-            setIsDetailedView(false);
+            setIsDetailView(false);
           }
         }}
         tabIndex={-1}
       >
-        {isDetailedView ? (
+        {isDetailView ? (
           <div
             className="modal-dialog modal-xl modal-dialog-scrollable"
             style={{
@@ -170,7 +170,7 @@ export default function ComponentCodeModal({
                     <h5 className="modal-title">Component Code</h5>
 
                     <small className="text-muted">
-                      selected component: {detailedComponent?.name ?? "none"}
+                      selected component: {detailComponent?.name ?? "none"}
                     </small>
                   </div>
 
@@ -178,7 +178,7 @@ export default function ComponentCodeModal({
                     type="button"
                     className="btn btn-outline-primary"
                     onClick={() => {
-                      setIsDetailedView(false);
+                      setIsDetailView(false);
                     }}
                   >
                     &larr;
@@ -194,7 +194,7 @@ export default function ComponentCodeModal({
                     gap: "24px",
                   }}
                 >
-                  {detailedComponent === undefined ? (
+                  {detailComponent === undefined ? (
                     <div
                       className="w-100 text-muted"
                       style={{ minWidth: "940px" }}
@@ -202,7 +202,7 @@ export default function ComponentCodeModal({
                       JS모듈이 없는 컴포넌트입니다.
                     </div>
                   ) : (
-                    <div key={detailedComponent?.id} className="card">
+                    <div key={detailComponent?.id} className="card">
                       <div
                         className="card-header"
                         style={{
@@ -223,20 +223,20 @@ export default function ComponentCodeModal({
                           }}
                         >
                           <strong>
-                            {detailedComponent &&
+                            {detailComponent &&
                               getComponentDisplayName(
                                 componentRegistry,
-                                detailedComponent,
+                                detailComponent,
                               )}
                           </strong>
 
                           <span className="badge text-bg-secondary">
-                            {detailedComponent?.type}
+                            {detailComponent?.type}
                           </span>
                         </div>
 
                         <small className="text-muted">
-                          {detailedComponent?.id}
+                          {detailComponent?.id}
                         </small>
                       </div>
 
@@ -248,7 +248,7 @@ export default function ComponentCodeModal({
                             gap: "20px",
                           }}
                         >
-                          {detailedComponent?.jsActions?.map((action) => (
+                          {detailComponent?.jsActions?.map((action) => (
                             <div key={action.id}>
                               <div
                                 style={{
@@ -286,7 +286,7 @@ export default function ComponentCodeModal({
                                   className="m-1 btn btn-sm btn-outline-danger"
                                   onClick={() =>
                                     removeJsAction(
-                                      detailedComponent?.id ?? "",
+                                      detailComponent?.id ?? "",
                                       action.id,
                                     )
                                   }
@@ -299,7 +299,7 @@ export default function ComponentCodeModal({
                                 data={action.code}
                                 setData={(value) =>
                                   updateCode(
-                                    detailedComponent?.id ?? "",
+                                    detailComponent?.id ?? "",
                                     action.id,
                                     value ?? "",
                                   )
@@ -320,7 +320,7 @@ export default function ComponentCodeModal({
                 <button
                   type="button"
                   className="btn btn-outline-primary"
-                  onClick={() => setIsDetailedView(false)}
+                  onClick={() => setIsDetailView(false)}
                 >
                   &larr;
                 </button>
@@ -483,17 +483,17 @@ export default function ComponentCodeModal({
 
                             <small className="text-muted">{component.id}</small>
 
-                            {detailedComponent?.id === component.id && (
+                            {detailComponent?.id === component.id && (
                               <button
                                 className="m-1 btn btn-sm btn-outline-secondary"
                                 onClick={(e) => {
                                   e.preventDefault();
                                   e.stopPropagation();
 
-                                  setIsDetailedView(true);
+                                  setIsDetailView(true);
                                 }}
                               >
-                                {!isDetailedView && "Detailed"}
+                                {!isDetailView && "Detail"}
                               </button>
                             )}
                           </div>
