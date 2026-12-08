@@ -1401,6 +1401,11 @@ export function GlobalSectionPropertyEditor({
 
     let active = true;
 
+    /* BasicTab 에디터에서 사용하려고 공통 섹션 데이터를 모두 불러오는 것은 불필요할 것 같음
+       GlobalTemplate 타입으로 contentJson이나 publishedContentJson
+       등의 큰 데이터를 모두 불러오는 것은 비효율적일 수 있음
+       나중에 개선이 필요할 것 같음
+    */
     getGlobalTemplates(storeId)
       .then((templates) => {
         if (!active) return;
