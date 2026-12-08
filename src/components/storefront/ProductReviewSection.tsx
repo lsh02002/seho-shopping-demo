@@ -4,6 +4,7 @@ import { getProductReviews, getReviewSummary } from "../../api/review-api";
 import type { ReviewResponse, ReviewSummaryResponse } from "../../types/types";
 
 type Props = {
+  contentStyle?: React.CSSProperties;
   storeId: number;
   productId: number;
   title?: string;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export default function ProductReviewSection({
+  contentStyle,
   storeId,
   productId,
   title = "상품 리뷰",
@@ -120,6 +122,7 @@ export default function ProductReviewSection({
         padding: 14,
         borderTop: "1px solid #e5e7eb",
         boxSizing: "border-box",
+        ...contentStyle,
       }}
     >
       {/* 제목 */}
