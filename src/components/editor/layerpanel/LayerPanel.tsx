@@ -317,6 +317,7 @@ function LayerPanel({
                 userSelect: "none",
                 overflow: "hidden",
               }}
+              title="더블 클릭하여 템플릿 편집"
             >
               <span
                 style={{
