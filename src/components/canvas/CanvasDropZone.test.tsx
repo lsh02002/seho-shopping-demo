@@ -235,7 +235,7 @@ describe("CanvasDropZone", () => {
       expect(style.backgroundColor).toBe("rgba(13, 110, 253, 0.16)");
       expect(style.outlineColor).toBe("rgb(13, 110, 253)");
 
-      expect(getZone().style.zIndex).toBe("100");
+      expect(getZone().style.zIndex).toBe("0");
     });
 
     it("비활성 상태에서는 투명하다", () => {
