@@ -91,7 +91,7 @@ function CanvasDropZone({
 
         zIndex: previewMode
           ? undefined
-          : isActive || buttonExpanded
+          : isActive || hovered
             ? 100
             : isDragging
               ? 50
