@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { useEffect } from "react";
 import type { LayoutComponent } from "../../types/types";
-import type { StoreTemplateSettings } from "../../types/globalTemplateType";
+import type { StoreTemplateSettings } from "../../types/types";
 
 // 아래 Provider 및 Renderer import는
 // 기존 ShoppingmallContent.tsx의 경로를 기준으로 옮겨주세요.

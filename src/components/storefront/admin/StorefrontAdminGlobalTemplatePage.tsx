@@ -13,7 +13,7 @@ import type {
   GlobalTemplate,
   GlobalTemplateType,
   StoreTemplateSettings,
-} from "../../../types/globalTemplateType";
+} from "../../../types/types";
 
 import type { LayoutComponent } from "../../../types/types";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";

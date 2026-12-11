@@ -1,5 +1,5 @@
 import type { EditorConfig } from "./registry/componentRegistry";
-import type { GlobalTemplateType } from "../../types/globalTemplateType.ts";
+import type { GlobalTemplateType } from "../../types/types.ts";
 import { EditorConfigProvider } from "../../context/EditorConfigContext";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider.tsx";
 import { useParams } from "react-router-dom";

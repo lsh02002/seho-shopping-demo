@@ -3,7 +3,7 @@ import type { CSSProperties } from "react";
 import type {
   GlobalTemplate,
   StoreTemplateSettings,
-} from "../../../types/globalTemplateType";
+} from "../../../types/types";
 
 interface Props {
   templates: GlobalTemplate[];

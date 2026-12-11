@@ -47,7 +47,7 @@ import { useNavigate } from "react-router-dom";
 import type {
   EditorTarget,
   GlobalTemplate,
-} from "../../types/globalTemplateType.ts";
+} from "../../types/types";
 import {
   getGlobalTemplate,
   saveGlobalTemplate,
@@ -65,7 +65,7 @@ import {
   type PublishedStoreTemplates,
 } from "../../api/global-template-api";
 import { getStoreTemplateSettings } from "../../api/admin-global-template-api";
-import type { StoreTemplateSettings } from "../../types/globalTemplateType";
+import type { StoreTemplateSettings } from "../../types/types";
 import BuilderPagePreview from "../canvas/BuilderPagePreview.tsx";
 import { createDefaultSectionTemplate } from "../storefront/template/defaultSectionTemplate.ts";
 import { createDefaultHeaderTemplate } from "../storefront/template/defaultHeaderTemplate.ts";

@@ -10,10 +10,7 @@ import type {
   AdminCustomerResponse,
   ShipmentResponse,
 } from "../types/types";
-import type {
-  GlobalTemplate,
-  StoreTemplateSettings,
-} from "../types/globalTemplateType";
+import type { GlobalTemplate, StoreTemplateSettings } from "../types/types";
 const KEY = "seho-mock-db-v1";
 const now = () => new Date().toISOString();
 const empty = JSON.stringify({ schemaVersion: 1, components: [] });

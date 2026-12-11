@@ -29,7 +29,7 @@ import { defaultProductCardTemplate } from "../../storefront/template/defaultPro
 import { useStorefrontRuntime } from "../../storefront/context/useStorefrontRuntime.ts";
 import { getStorefrontCategories } from "../../../api/category-api";
 import { getCachedCategories } from "../../../api/storefront-query-cache";
-import type { GlobalTemplate } from "../../../types/globalTemplateType.ts";
+import type { GlobalTemplate } from "../../../types/types.ts";
 import { useParams } from "react-router-dom";
 import { getGlobalTemplates } from "../../../api/admin-global-template-api.ts";
 

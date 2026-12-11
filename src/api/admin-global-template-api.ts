@@ -4,7 +4,7 @@ import type {
   GlobalTemplate,
   GlobalTemplateType,
   StoreTemplateSettings,
-} from "../types/globalTemplateType";
+} from "../types/types";
 import { serializeStorefrontContent } from "./storefrontcontent-api";
 
 export async function getGlobalTemplates(

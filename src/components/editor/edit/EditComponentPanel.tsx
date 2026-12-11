@@ -22,7 +22,7 @@ import EditCssTab from "./tabs/EditCssTab";
 import ComponentLibraryPanel from "../librarypanel/ComponentLibraryPanel";
 import { useLogin } from "../../../context/usehooks";
 import { EditJsActionTab } from "./tabs/EditJsActionTab";
-import type { StoreTemplateSettings } from "../../../types/globalTemplateType";
+import type { StoreTemplateSettings } from "../../../types/types";
 
 type Props = {
   components: LayoutComponent[];
