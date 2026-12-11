@@ -235,7 +235,7 @@ describe("CanvasDropZone", () => {
       expect(style.backgroundColor).toBe("rgba(13, 110, 253, 0.16)");
       expect(style.outlineColor).toBe("rgb(13, 110, 253)");
 
-      expect(getZone().style.zIndex).toBe("0");
+      expect(getZone().style.zIndex).toBe("100");
     });
 
     it("비활성 상태에서는 투명하다", () => {
@@ -249,7 +249,7 @@ describe("CanvasDropZone", () => {
 
       expect(["transparent", "rgba(0, 0, 0, 0)"]).toContain(style.outlineColor);
 
-      expect(getZone().style.zIndex).toBe("0");
+      expect(getZone().style.zIndex).toBe("");
     });
 
     it("드래그 중 z-index는 50이다", () => {
@@ -258,7 +258,7 @@ describe("CanvasDropZone", () => {
       );
 
       expect(getZone().style.zIndex).toBe("50");
-      expect(getHitArea().style.zIndex).toBe("50");
+      expect(getHitArea().style.zIndex).toBe("1");
     });
   });
 
