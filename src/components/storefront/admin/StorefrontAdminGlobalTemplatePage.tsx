@@ -195,7 +195,7 @@ const styles: Record<string, CSSProperties> = {
   },
 };
 
-export default function StorefrontAdminGlobalTemplateManager({
+export default function StorefrontAdminGlobalTemplatePage({
   storeId,
   componentRegistry,
 }: Props) {

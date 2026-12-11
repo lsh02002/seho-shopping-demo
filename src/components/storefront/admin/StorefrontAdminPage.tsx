@@ -8,7 +8,7 @@ import StorefrontAdminMembershipPage from "./StorefrontAdminMembershipPage";
 import StorefrontAdminOrderPage from "./StorefrontAdminOrderPage";
 import StorefrontAdminPaymentPage from "./StorefrontAdminPaymentPage";
 import StorefrontAdminReviewPage from "./StorefrontAdminReviewPage";
-import StorefrontAdminGlobalTemplateManager from "./StorefrontAdminGlobalTemplateManager";
+import StorefrontAdminGlobalTemplatePage from "./StorefrontAdminGlobalTemplatePage";
 import MypageSetupButton from "./MypageSetupButton";
 import LoginPageSetupButton from "./LoginPageSetupButton";
 import { clearAdminTokens } from "../../editor/utils/admin-token";
@@ -232,7 +232,7 @@ export default function StorefrontAdminPage({
           }}
         >
           {managementTab === "template-management" && (
-            <StorefrontAdminGlobalTemplateManager
+            <StorefrontAdminGlobalTemplatePage
               key={storeId}
               storeId={Number(storeId)}
               componentRegistry={componentRegistry}
