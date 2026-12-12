@@ -90,6 +90,7 @@ import {
   exportSpacerHtml,
   exportTextareaHtml,
   exportVideoHtml,
+  exportYouTubeHtml,
 } from "./components/editor/utils/htmlexport/htmlExporters";
 import type { EditorConfig } from "./components/editor/registry/componentRegistry";
 import type { AlertVariant, BadgeVariant } from "./types/types";
@@ -1382,7 +1383,7 @@ const config = {
           .join(" ");
       },
 
-      exportHtml: exportVideoHtml,
+      exportHtml: exportYouTubeHtml,
     },
 
     link: {
