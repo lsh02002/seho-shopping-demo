@@ -258,7 +258,7 @@ describe("CanvasDropZone", () => {
       );
 
       expect(getZone().style.zIndex).toBe("50");
-      expect(getHitArea().style.zIndex).toBe("1");
+      expect(getHitArea().style.zIndex).toBe("50");
     });
   });
 
