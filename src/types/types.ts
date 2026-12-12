@@ -414,6 +414,16 @@ export interface ShapeComponent extends BaseComponent {
   };
 }
 
+export interface YouTubeComponent extends BaseComponent {
+  type: "youtube";
+
+  props: {
+    url: string;
+    autoplay?: boolean;
+    loop?: boolean;
+  };
+}
+
 export type ProductCardTemplateItem =
   | {
       id: string;
@@ -632,6 +642,7 @@ export type LayoutComponent =
   | BadgeComponent
   | ContainerComponent
   | ShapeComponent
+  | YouTubeComponent
   | ProductListComponent
   | CartButtonComponent
   | ProductNameComponent

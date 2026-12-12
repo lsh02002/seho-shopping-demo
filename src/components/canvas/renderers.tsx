@@ -182,7 +182,7 @@ export function QuillRenderer({
     `}</style>
       <div
         className="quill-renderer"
-        style={{          
+        style={{
           pointerEvents: "none",
           wordBreak: "break-word",
           ...component.contentStyle,
@@ -208,7 +208,7 @@ export function ImageRenderer({
 
   return (
     <div
-      style={{        
+      style={{
         width: "100%",
         height: "100%",
         minWidth: 0,
@@ -618,7 +618,7 @@ export function VideoRenderer({
           align-items-center
           justify-content-center
         "
-        style={{          
+        style={{
           width: "100%",
           minHeight: 180,
           ...component.contentStyle,
@@ -637,7 +637,7 @@ export function VideoRenderer({
       muted={component.props.muted ?? false}
       loop={component.props.loop ?? false}
       playsInline
-      style={{        
+      style={{
         display: "block",
         width: "100%",
         height: "auto",
@@ -646,6 +646,56 @@ export function VideoRenderer({
         ...component.contentStyle,
       }}
     />
+  );
+}
+
+export function YouTubeRenderer({
+  component,
+}: {
+  component: ComponentOf<"youtube">;
+}) {
+  const { url } = component.props;
+
+  function getYoutubeId(value: string): string | null {
+    try {
+      const parsed = new URL(value.trim());
+      const host = parsed.hostname.replace(/^www\./, "");
+      let id: string | null = null;
+
+      if (host === "youtu.be") {
+        id = parsed.pathname.split("/")[1];
+      } else if (host === "youtube.com" || host === "m.youtube.com") {
+        id = parsed.searchParams.get("v");
+
+        if (!id && /^\/(shorts|embed|live)\//.test(parsed.pathname)) {
+          id = parsed.pathname.split("/")[2];
+        }
+      }
+
+      return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    } catch {
+      return null;
+    }
+  }
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        ...component.contentStyle,
+      }}
+    >
+      <iframe
+        src={`https://www.youtube.com/embed/${getYoutubeId(url)}`}
+        title={`유튜브 ${url}`}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        loading="lazy"
+      />
+    </div>
   );
 }
 
@@ -723,7 +773,7 @@ export function CodeEditorRenderer({
 }) {
   return (
     <div
-      style={{        
+      style={{
         width: "100%",
         height: "100%",
         minWidth: 0,
