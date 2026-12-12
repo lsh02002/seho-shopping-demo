@@ -93,6 +93,7 @@ function BuilderCanvas({
   return (
     <div
       data-builder-canvas
+      data-preview-mode={previewMode}
       className="builder-preview"
       style={{
         maxWidth: canvasWidth,

@@ -215,6 +215,10 @@ function LayoutEditorStyles() {
           0 0 14px rgba(125, 211, 252, 0.45);
       }
 
+      [data-builder-canvas][data-preview-mode="false"] iframe {
+        pointer-events: none !important;
+      }
+
       @keyframes builder-fade {
         from {
           opacity: 0.9;
