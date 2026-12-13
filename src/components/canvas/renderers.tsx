@@ -38,6 +38,12 @@ import {
   type PublishedSectionTemplate,
 } from "../../api/global-template-api.ts";
 import StorefrontRenderer from "../storefront/StorefrontRenderer.tsx";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Navigation, Pagination, A11y } from "swiper/modules";
+
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -1002,7 +1008,7 @@ export function ProductListRenderer({
 }: {
   component: ComponentOf<"productList">;
 }) {
-  const { canvasViewport, setCanvasViewport } = useLogin();
+  const { canvasViewport } = useLogin();
   const { storeId } = useStorefrontRuntime();
 
   const [products, setProducts] = useState<StorefrontProduct[]>([]);
@@ -1021,10 +1027,6 @@ export function ProductListRenderer({
     showSoldOut = true,
     cardTemplate,
   } = component.props;
-
-  useEffect(() => {
-    setCanvasViewport("desktop");
-  }, [setCanvasViewport]);
 
   const isMobile =
     useMediaQuery("(max-width: 420px)") || canvasViewport === "mobile";
@@ -1132,6 +1134,165 @@ export function ProductListRenderer({
             </ProductRuntimeProvider>
           ))}
         </div>
+      )}
+    </section>
+  );
+}
+
+export function SwiperProductListRenderer({
+  component,
+}: {
+  component: ComponentOf<"swiperProductList">;
+}) {
+  const { canvasViewport } = useLogin();
+  const { storeId } = useStorefrontRuntime();
+
+  const [products, setProducts] = useState<StorefrontProduct[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
+
+  const {
+    title,
+    limit,
+    categoryId,
+    columns = 4,
+    gap = 16,
+    cardPadding = 16,
+    cardBorderRadius = 8,
+    sort = "LATEST",
+    showSoldOut = true,
+    cardTemplate,
+  } = component.props;
+
+  const isMobile =
+    useMediaQuery("(max-width: 420px)") || canvasViewport === "mobile";
+  const isTablet =
+    useMediaQuery("(min-width: 421px) and (max-width: 769px)") ||
+    canvasViewport === "tablet";
+
+  const responsiveColumns = isMobile
+    ? 1
+    : isTablet
+      ? Math.min(columns, 2)
+      : Math.max(1, columns);
+
+  const responsiveGap = isMobile ? Math.min(gap, 12) : gap;
+  const responsiveCardPadding = isMobile
+    ? Math.min(cardPadding, 12)
+    : cardPadding;
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadProducts = async () => {
+      try {
+        setLoading(true);
+        setError(false);
+
+        const query = {
+          categoryId,
+          sort,
+          limit,
+          showSoldOut,
+        };
+
+        const data = await getCachedProducts(storeId, query, () =>
+          getStorefrontProducts(storeId, query),
+        );
+
+        if (!cancelled) {
+          setProducts(data);
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      }
+    };
+
+    void loadProducts();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId, limit, showSoldOut, sort, categoryId]);
+
+  if (loading) {
+    return <div>상품을 불러오는 중입니다.</div>;
+  }
+
+  if (error) {
+    return <div>상품을 불러올 수 없습니다.</div>;
+  }
+
+  return (
+    <section
+      style={{
+        width: "100%",
+        ...component.contentStyle,
+      }}
+    >
+      {title && (
+        <h2
+          style={{
+            margin: "0 0 16px",
+          }}
+        >
+          {title}
+        </h2>
+      )}
+
+      {products.length === 0 ? (
+        <div>등록된 상품이 없습니다.</div>
+      ) : (
+        <Swiper
+          modules={[Navigation, Pagination, A11y]}
+          slidesPerView={responsiveColumns}
+          slidesPerGroup={1}
+          spaceBetween={responsiveGap}
+          navigation={!isMobile}
+          pagination={{
+            clickable: true,
+            dynamicBullets: true,
+          }}
+          watchOverflow
+          grabCursor
+          observer
+          observeParents
+          style={{
+            width: "100%",
+            minWidth: 0,
+            paddingBottom: 36,
+          }}
+        >
+          {products.map((product) => (
+            <SwiperSlide
+              key={product.productId}
+              style={{
+                height: "auto",
+                display: "flex",
+              }}
+            >
+              <ProductRuntimeProvider product={product}>
+                <article
+                  style={{
+                    width: "100%",
+                    minWidth: 0,
+                    padding: responsiveCardPadding,
+                    borderRadius: cardBorderRadius,
+                    border: "1px solid #e5e7eb",
+                    boxSizing: "border-box",
+                    overflow: "hidden",
+                  }}
+                >
+                  <ProductCardTemplateRenderer
+                    items={cardTemplate ?? defaultProductCardTemplate}
+                  />
+                </article>
+              </ProductRuntimeProvider>
+            </SwiperSlide>
+          ))}
+        </Swiper>
       )}
     </section>
   );

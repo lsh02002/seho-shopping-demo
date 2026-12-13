@@ -970,6 +970,326 @@ export function ProductListEditor(context: EditBasicContext) {
   );
 }
 
+export function SwiperProductListEditor(context: EditBasicContext) {
+  const { component } = context;
+  const { storeId } = useStorefrontRuntime();
+
+  const [categories, setCategories] = useState<StorefrontCategory[]>([]);
+  const [categoryLoading, setCategoryLoading] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const loadCategories = async () => {
+      try {
+        setCategoryLoading(true);
+
+        const data = await getCachedCategories(storeId, () =>
+          getStorefrontCategories(storeId),
+        );
+
+        if (!cancelled) {
+          setCategories(data);
+        }
+      } catch (error) {
+        console.error("카테고리 목록 조회 실패", error);
+
+        if (!cancelled) {
+          setCategories([]);
+        }
+      } finally {
+        if (!cancelled) {
+          setCategoryLoading(false);
+        }
+      }
+    };
+
+    void loadCategories();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [storeId]);
+
+  if (component.type !== "swiperProductList") {
+    return null;
+  }
+
+  const items = component.props.cardTemplate ?? defaultProductCardTemplate;
+
+  const updateItems = (nextItems: ProductCardTemplateItem[]) => {
+    patchProps(context, "swiperProductList", {
+      cardTemplate: nextItems,
+    });
+  };
+
+  const updateItem = (
+    id: string,
+    updater: (item: ProductCardTemplateItem) => ProductCardTemplateItem,
+  ) => {
+    const nextItems = items.map((item) =>
+      item.id === id ? updater(item) : item,
+    );
+
+    updateItems(nextItems);
+  };
+
+  const moveItem = (index: number, direction: -1 | 1) => {
+    const targetIndex = index + direction;
+
+    if (targetIndex < 0 || targetIndex >= items.length) {
+      return;
+    }
+
+    const nextItems = [...items];
+    const [movedItem] = nextItems.splice(index, 1);
+
+    if (!movedItem) {
+      return;
+    }
+
+    nextItems.splice(targetIndex, 0, movedItem);
+
+    updateItems(nextItems);
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        gap: 16,
+      }}
+    >
+      <label className="form-label">
+        <div>컴포넌트 이름</div>
+
+        <input
+          type="text"
+          className="form-control"
+          value={component.name ?? ""}
+          onChange={(event) => {
+            updateName(context, event.target.value);
+          }}
+        />
+      </label>
+
+      <label className="form-label">
+        <div>제목</div>
+
+        <input
+          type="text"
+          className="form-control"
+          value={component.props.title}
+          onChange={(event) => {
+            patchProps(context, "swiperProductList", {
+              title: event.target.value,
+            });
+          }}
+        />
+      </label>
+
+      <label className="form-label">
+        <div>상품 개수</div>
+
+        <input
+          type="number"
+          className="form-control"
+          min={1}
+          max={100}
+          value={component.props.limit}
+          onChange={(event) => {
+            const limit = Number(event.target.value);
+
+            if (!Number.isInteger(limit) || limit < 1 || limit > 100) {
+              return;
+            }
+
+            patchProps(context, "swiperProductList", {
+              limit,
+            });
+          }}
+        />
+      </label>
+
+      <div>
+        <div
+          style={{
+            fontWeight: 600,
+            marginBottom: 8,
+          }}
+        >
+          상품 카드
+        </div>
+
+        <div
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+          }}
+        >
+          {items.map((item, index) => (
+            <ProductCardItemEditor
+              key={item.id}
+              item={item}
+              first={index === 0}
+              last={index === items.length - 1}
+              onChange={(nextItem) => {
+                updateItem(item.id, () => nextItem);
+              }}
+              onMoveUp={() => {
+                moveItem(index, -1);
+              }}
+              onMoveDown={() => {
+                moveItem(index, 1);
+              }}
+            />
+          ))}
+        </div>
+      </div>
+      <div>
+        <label className="form-label">
+          열 개수
+          <input
+            type="number"
+            className="form-control"
+            min={1}
+            max={8}
+            value={component.props.columns ?? 4}
+            onChange={(event) => {
+              patchProps(context, "swiperProductList", {
+                columns: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label className="form-label">
+          카드 간격
+          <input
+            type="number"
+            className="form-control"
+            min={0}
+            max={100}
+            value={component.props.gap ?? 16}
+            onChange={(event) => {
+              patchProps(context, "swiperProductList", {
+                gap: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label className="form-label">
+          카드 내부 여백
+          <input
+            type="number"
+            className="form-control"
+            min={0}
+            max={100}
+            value={component.props.cardPadding ?? 16}
+            onChange={(event) => {
+              patchProps(context, "swiperProductList", {
+                cardPadding: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label className="form-label">
+          카드 모서리
+          <input
+            type="number"
+            className="form-control"
+            min={0}
+            max={100}
+            value={component.props.cardBorderRadius ?? 8}
+            onChange={(event) => {
+              patchProps(context, "swiperProductList", {
+                cardBorderRadius: Number(event.target.value),
+              });
+            }}
+          />
+        </label>
+      </div>
+
+      <div>
+        <label className="form-label">
+          상품 정렬
+          <select
+            className="form-select"
+            value={component.props.sort ?? "LATEST"}
+            onChange={(event) => {
+              patchProps<"swiperProductList">(context, "swiperProductList", {
+                sort: event.target.value as
+                  | "LATEST"
+                  | "PRICE_ASC"
+                  | "PRICE_DESC"
+                  | "NAME_ASC",
+              });
+            }}
+          >
+            <option value="LATEST">최신순</option>
+            <option value="PRICE_ASC">낮은 가격순</option>
+            <option value="PRICE_DESC">높은 가격순</option>
+            <option value="NAME_ASC">상품명순</option>
+          </select>
+        </label>
+      </div>
+
+      <div>
+        <label className="form-label">
+          <input
+            type="checkbox"
+            className="form-check-input"
+            checked={component.props.showSoldOut ?? true}
+            onChange={(event) => {
+              patchProps<"swiperProductList">(context, "swiperProductList", {
+                showSoldOut: event.target.checked,
+              });
+            }}
+          />
+          품절 상품 표시
+        </label>
+      </div>
+      <div>
+        <label className="form-label">
+          카테고리
+          <select
+            className="form-select"
+            value={component.props.categoryId ?? ""}
+            disabled={categoryLoading}
+            onChange={(event) => {
+              const value = event.target.value;
+
+              patchProps<"swiperProductList">(context, "swiperProductList", {
+                categoryId: value === "" ? null : Number(value),
+              });
+            }}
+          >
+            <option value="">
+              {categoryLoading ? "카테고리 불러오는 중..." : "전체 상품"}
+            </option>
+
+            {categories.map((category) => (
+              <option key={category.categoryId} value={category.categoryId}>
+                {category.name}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </div>
+  );
+}
+
 function ProductCardItemEditor({
   item,
   first,

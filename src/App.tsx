@@ -29,6 +29,7 @@ import RegistryFieldsEditor, {
   ImageGalleryEditor,
   ImageSliderEditor,
   ProductListEditor,
+  SwiperProductListEditor,
   VideoEditor,
 } from "./components/editor/edit/componentEditors";
 import ProductReviewListRenderer, {
@@ -64,6 +65,7 @@ import ProductReviewListRenderer, {
   SignupFormRenderer,
   ReusableSectionRenderer,
   YouTubeRenderer,
+  SwiperProductListRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -2750,6 +2752,184 @@ const config = {
         return "";
       },
     },
+
+    swiperProductList: {
+      label: "Swiper Product List",
+      description: "스와이퍼 스토어 상품 목록",
+      icon: Box,
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        title: z.string(),
+        limit: z.number().int().min(1).max(100),
+        categoryId: z.number().int().positive().nullable().optional(),
+        columns: z.number().int().min(1).max(6).optional(),
+        gap: z.number().min(0).max(100).optional(),
+        cardPadding: z.number().min(0).max(100).optional(),
+        cardBorderRadius: z.number().min(0).max(100).optional(),
+
+        sort: z
+          .enum(["LATEST", "PRICE_ASC", "PRICE_DESC", "NAME_ASC"])
+          .optional(),
+        showSoldOut: z.boolean().optional(),
+
+        cardTemplate: z
+          .array(
+            z.discriminatedUnion("type", [
+              z.object({
+                id: z.string(),
+                type: z.literal("productDetailButton"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  label: z.string(),
+                }),
+              }),
+              z.object({
+                id: z.string(),
+                type: z.literal("variantSelector"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  placeholder: z.string(),
+                }),
+              }),
+              z.object({
+                id: z.string(),
+                type: z.literal("addToCartButton"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  label: z.string(),
+                }),
+              }),
+              z.object({
+                id: z.string(),
+                type: z.literal("productImage"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  height: z.number().min(40).max(1000),
+                  objectFit: z.enum(["cover", "contain"]),
+                  borderRadius: z.number().min(0).max(100),
+                }),
+              }),
+
+              z.object({
+                id: z.string(),
+                type: z.literal("productName"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  fontSize: z.number(),
+                  fontWeight: z.number(),
+                }),
+              }),
+
+              z.object({
+                id: z.string(),
+                type: z.literal("productBrand"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  fontSize: z.number(),
+                }),
+              }),
+
+              z.object({
+                id: z.string(),
+                type: z.literal("price"),
+                enabled: z.boolean().optional(),
+                props: z.object({
+                  fontSize: z.number(),
+                  fontWeight: z.number(),
+                }),
+              }),
+            ]),
+          )
+          .optional(),
+      }),
+
+      fields: {
+        title: {
+          type: "text",
+          label: "제목",
+          placeholder: "상품",
+        },
+        limit: {
+          type: "number",
+          label: "상품 개수",
+          min: 1,
+          max: 100,
+        },
+      },
+
+      defaultProps: {
+        title: "상품",
+        limit: 8,
+        categoryId: null,
+        columns: 4,
+        gap: 16,
+        cardPadding: 16,
+        cardBorderRadius: 8,
+        sort: "LATEST",
+        showSoldOut: true,
+        cardTemplate: defaultProductCardTemplate,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "SwiperProductList",
+        type: "swiperProductList" as const,
+        order: 0,
+        props,
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+        style: {
+          width: "100%",
+        },
+      }),
+
+      editor: (context) => createElement(SwiperProductListEditor, context),
+      canvas: (component) => {
+        if (component.type !== "swiperProductList") {
+          return null;
+        }
+
+        return createElement(SwiperProductListRenderer, {
+          component,
+        });
+      },
+
+      getSearchText: (component) => {
+        if (component.type !== "swiperProductList") {
+          return "";
+        }
+
+        return [
+          component.props.title,
+          "product",
+          "product list",
+          "상품",
+          "상품 목록",
+        ]
+          .filter(Boolean)
+          .join(" ");
+      },
+
+      getDisplayName: (component) => {
+        if (component.type !== "swiperProductList") {
+          return "";
+        }
+
+        return (
+          component.props.title?.trim() ||
+          component.name?.trim() ||
+          "SwiperProductList"
+        );
+      },
+
+      exportHtml: () => {
+        return "";
+      },
+    },
+
     cartButton: {
       label: "장바구니 버튼",
       description: "스토어 장바구니 페이지로 이동하는 버튼입니다.",

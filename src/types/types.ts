@@ -502,6 +502,22 @@ export interface ProductListComponent extends BaseComponent {
   };
 }
 
+export interface SwiperProductListComponent extends BaseComponent {
+  type: "swiperProductList";
+  props: {
+    title: string;
+    limit: number;
+    categoryId?: number | null;
+    columns?: number;
+    gap?: number;
+    cardPadding?: number;
+    cardBorderRadius?: number;
+    sort?: "LATEST" | "PRICE_ASC" | "PRICE_DESC" | "NAME_ASC";
+    showSoldOut?: boolean;
+    cardTemplate?: ProductCardTemplateItem[];
+  };
+}
+
 export interface CartButtonComponent extends BaseComponent {
   type: "cartButton";
   props: {
@@ -644,6 +660,7 @@ export type LayoutComponent =
   | ShapeComponent
   | YouTubeComponent
   | ProductListComponent
+  | SwiperProductListComponent
   | CartButtonComponent
   | ProductNameComponent
   | ProductDescriptionComponent
