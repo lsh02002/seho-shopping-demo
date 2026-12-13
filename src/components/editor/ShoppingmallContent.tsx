@@ -30,7 +30,10 @@ import { useSnapLayout } from "./hooks/useSnapLayout";
 import type { CanvasViewport, LeftPanelTab } from "../../types/types";
 import { usePositionParent } from "./hooks/usePositionParent";
 import ComponentPanel from "./componentpanel/ComponentPanel";
-import { findComponentRecursive } from "./utils/componentTree";
+import {
+  findComponentRecursive,
+  updateComponentRecursive,
+} from "./utils/componentTree";
 import { useEditorConfig, useLogin } from "../../context/usehooks";
 import ComponentCodeModal from "../editor/codeeditormodal/ComponentCodeModal";
 import { resetBuilderState } from "./utils/builderState";
@@ -44,10 +47,7 @@ import {
 import { parseStorefrontContent } from "../../api/storefrontcontent-api";
 import { builderPreviewProductDetail } from "../storefront/template/builderPreviewProductDetail.ts";
 import { useNavigate } from "react-router-dom";
-import type {
-  EditorTarget,
-  GlobalTemplate,
-} from "../../types/types";
+import type { EditorTarget, GlobalTemplate } from "../../types/types";
 import {
   getGlobalTemplate,
   saveGlobalTemplate,
@@ -121,7 +121,7 @@ function ShoppingmallContent({
   const [publishing, setPublishing] = useState(false);
   const loadedRef = useRef(false);
 
-  const { canvasViewport, setCanvasViewport } = useLogin();
+  const { editTab, canvasViewport, setCanvasViewport } = useLogin();
 
   const canvasWidthMap: Record<CanvasViewport, number> = {
     desktop: 1100,
@@ -659,6 +659,41 @@ function ShoppingmallContent({
     ]);
   }, [components, publishedTemplates, isTemplateMode]);
 
+  const primarySelectedId = selectedComponentIds.at(-1) ?? null;
+
+  const previewComponents = useMemo(() => {
+    if (
+      !primarySelectedId ||
+      selectedComponentIds.length !== 1 ||
+      editTab !== "style"
+    ) {
+      return components;
+    }
+
+    return updateComponentRecursive(
+      components,
+      primarySelectedId,
+      (component) => ({
+        ...component,
+        style: {
+          ...component.style,
+          ...editStyle,
+        },
+        contentStyle: {
+          ...component.contentStyle,
+          ...editContentStyle,
+        },
+      }),
+    );
+  }, [
+    primarySelectedId,
+    selectedComponentIds.length,
+    editTab,
+    components,
+    editStyle,
+    editContentStyle,
+  ]);
+
   const handleCreateNewProject = useCallback(() => {
     if (
       !confirm(
@@ -704,7 +739,7 @@ function ShoppingmallContent({
       previewMode={previewMode}
       canvasWidth={canvasWidth}
       isMobile={isMobile}
-      components={components}
+      components={previewComponents}
       droppedIds={droppedIds}
       selectedComponentIds={selectedComponentIds}
       draggingIds={draggingIds}

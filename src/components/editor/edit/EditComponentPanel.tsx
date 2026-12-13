@@ -414,7 +414,7 @@ function EditComponentPanel({
 
               {editTab === "style" && (
                 <EditStyleTab
-                  key={primarySelectedId}
+                  key={`${primarySelectedId}-${editorSyncKey}`}
                   editStyle={editStyle}
                   setEditStyle={setEditStyle}
                   editContentStyle={editContentStyle}

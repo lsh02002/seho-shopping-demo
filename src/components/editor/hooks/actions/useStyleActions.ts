@@ -20,19 +20,26 @@ export const useStyleActions = ({
       target: "style" | "contentStyle",
       key: keyof CSSProperties,
       value: CSSProperties[keyof CSSProperties],
+      recordHistory = true,
     ) => {
       if (!primarySelectedId) {
         return;
       }
 
-      setComponents((items) =>
-        updateComponentRecursive(items, primarySelectedId, (component) => ({
-          ...component,
-          [target]: {
-            ...component[target],
-            [key]: value,
-          },
-        })),
+      if (!recordHistory) {
+        return;
+      }
+
+      setComponents(
+        (items) =>
+          updateComponentRecursive(items, primarySelectedId, (component) => ({
+            ...component,
+            [target]: {
+              ...component[target],
+              [key]: value,
+            },
+          })),
+        true,
       );
     },
     [primarySelectedId, setComponents],
