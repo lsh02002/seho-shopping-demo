@@ -22,6 +22,7 @@ function TemplateCanvasPreviewCard({ components }: Props) {
           key={component.id}
           style={{
             ...component.style,
+            ...component.contentStyle,
             display: "flex",
             flexDirection: direction,
             gap: component.props.gap ?? 8,
@@ -54,6 +55,7 @@ function TemplateCanvasPreviewCard({ components }: Props) {
           key={component.id}
           style={{
             ...component.style,
+            ...component.contentStyle,
             display: "grid",
             gridTemplateColumns: `repeat(${component.props.columns ?? 2}, minmax(0, 1fr))`,
             gap: component.props.gap ?? 8,
@@ -90,6 +92,7 @@ function TemplateCanvasPreviewCard({ components }: Props) {
           key={component.id}
           style={{
             ...component.style,
+            ...component.contentStyle,
             display: "flex",
             flexDirection: direction,
             justifyContent,
@@ -141,6 +144,7 @@ function TemplateCanvasPreviewCard({ components }: Props) {
           }}
           style={{
             ...component.style,
+            ...component.contentStyle,
             display: "flex",
             flexDirection: direction,
             justifyContent,
@@ -172,6 +176,7 @@ function TemplateCanvasPreviewCard({ components }: Props) {
         key={component.id}
         style={{
           ...component.style,
+          ...component.contentStyle,
           position:
             component.layout?.position === "absolute" ? "absolute" : "relative",
           left:
