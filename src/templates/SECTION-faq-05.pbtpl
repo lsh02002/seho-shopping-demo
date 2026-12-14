@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "templateType": "component",
+  "name": "faq 그린 내추럴",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "component": {
+    "id": "fd48ad78-fd79-4a35-964f-62754b809493",
+    "name": "자주 묻는 질문",
+    "type": "flex",
+    "order": 0,
+    "props": {
+      "direction": "column",
+      "gap": 16,
+      "justifyContent": "flex-start",
+      "alignItems": "stretch"
+    },
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 290
+    },
+    "contentStyle": {
+      "backgroundColor": "#f4f8f1",
+      "padding": "32px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    },
+    "children": [
+      {
+        "id": "5da71f72-5761-480f-97b1-2d50fd16821e",
+        "name": "자주 묻는 질문",
+        "type": "heading",
+        "order": 0,
+        "props": {
+          "text": "자주 묻는 질문",
+          "level": 2
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 51
+        },
+        "contentStyle": {
+          "color": "#203d30",
+          "fontSize": "32px",
+          "fontWeight": 700,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "d67bd7a5-b42a-420f-a6c4-33efe9cd7582",
+        "name": "카드 목록",
+        "type": "flex",
+        "order": 1,
+        "props": {
+          "direction": "row",
+          "gap": 16,
+          "justifyContent": "flex-start",
+          "alignItems": "stretch"
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 180
+        },
+        "contentStyle": {
+          "backgroundColor": "#f4f8f1",
+          "padding": "0px",
+          "width": "100%",
+          "boxSizing": "border-box"
+        },
+        "children": [
+          {
+            "id": "c9a548db-5e04-4bfc-926c-d02d6a5a26a4",
+            "name": "배송 안내",
+            "type": "flex",
+            "order": 0,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 350,
+              "height": 150
+            },
+            "contentStyle": {
+              "backgroundColor": "#dce8d7",
+              "padding": "20px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "0e56ea4b-b26e-466b-9cb3-35f436edee63",
+                "name": "배송 안내",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "배송 안내",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 36
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "e340d66e-dad4-4427-ae12-604ec24ec80b",
+                "name": "내용을 입력해 주세요.",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "내용을 입력해 주세요.",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "d792e04e-1583-4ba9-8098-082509843808",
+            "name": "교환 및 반품",
+            "type": "flex",
+            "order": 1,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 350,
+              "height": 150
+            },
+            "contentStyle": {
+              "backgroundColor": "#dce8d7",
+              "padding": "20px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "6f47fcb2-4e1e-4b8e-b901-f994a0f55006",
+                "name": "교환 및 반품",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "교환 및 반품",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 36
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "5175027b-3b98-4689-87bd-f1860834049f",
+                "name": "내용을 입력해 주세요.",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "내용을 입력해 주세요.",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "62bd05db-c99e-48b3-8ab4-05e85151353b",
+            "name": "이용 안내",
+            "type": "flex",
+            "order": 2,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 350,
+              "height": 150
+            },
+            "contentStyle": {
+              "backgroundColor": "#dce8d7",
+              "padding": "20px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "cbc41f3f-b592-4005-acb5-690131d529b3",
+                "name": "이용 안내",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "이용 안내",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 36
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "91b24cd3-83cc-44d5-9aad-ecb274d3aab9",
+                "name": "내용을 입력해 주세요.",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "내용을 입력해 주세요.",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1435 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "WORKS 모던 블루 사이트",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "components": [
+    {
+      "id": "d22ee4ea-e96f-4e31-a869-2efd55f2a22b",
+      "name": "헤더",
+      "type": "flex",
+      "order": 0,
+      "props": {
+        "direction": "row",
+        "gap": 16,
+        "justifyContent": "space-between",
+        "alignItems": "center"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 100
+      },
+      "contentStyle": {
+        "backgroundColor": "#f4f8ff",
+        "padding": "20px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "37ff3808-92a3-4940-a997-fc5430539af8",
+          "name": "WORKS",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "WORKS",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 220,
+            "height": 41
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "26px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "17fbfb6d-0645-49e6-8523-26157f73617c",
+          "name": "메뉴",
+          "type": "flex",
+          "order": 1,
+          "props": {
+            "direction": "row",
+            "gap": 16,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 650,
+            "height": 56
+          },
+          "contentStyle": {
+            "backgroundColor": "#f4f8ff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "dde0a45a-494f-4e9d-859c-c93c5ed4401e",
+              "name": "홈",
+              "type": "link",
+              "order": 0,
+              "props": {
+                "title": "홈",
+                "linkType": "url",
+                "value": "#",
+                "newWindow": false,
+                "disabled": false
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 160,
+                "height": 44
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "backgroundColor": "transparent",
+                "padding": "10px 16px",
+                "textDecoration": "none",
+                "fontWeight": 600
+              }
+            },
+            {
+              "id": "89009e23-21da-4d80-9211-115b986a383b",
+              "name": "소개",
+              "type": "link",
+              "order": 1,
+              "props": {
+                "title": "소개",
+                "linkType": "url",
+                "value": "#",
+                "newWindow": false,
+                "disabled": false
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 160,
+                "height": 44
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "backgroundColor": "transparent",
+                "padding": "10px 16px",
+                "textDecoration": "none",
+                "fontWeight": 600
+              }
+            },
+            {
+              "id": "3fd7f965-af49-4007-9a0a-aa2fb1b5af27",
+              "name": "상품",
+              "type": "link",
+              "order": 2,
+              "props": {
+                "title": "상품",
+                "linkType": "url",
+                "value": "#",
+                "newWindow": false,
+                "disabled": false
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 160,
+                "height": 44
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "backgroundColor": "transparent",
+                "padding": "10px 16px",
+                "textDecoration": "none",
+                "fontWeight": 600
+              }
+            },
+            {
+              "id": "5d132af5-727f-4cef-9ee2-b247e2fc8c68",
+              "name": "문의",
+              "type": "link",
+              "order": 3,
+              "props": {
+                "title": "문의",
+                "linkType": "url",
+                "value": "#",
+                "newWindow": false,
+                "disabled": false
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 160,
+                "height": 44
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "backgroundColor": "transparent",
+                "padding": "10px 16px",
+                "textDecoration": "none",
+                "fontWeight": 600
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "8a186266-c707-4ea1-bc36-c042e141750f",
+      "name": "분할 히어로",
+      "type": "flex",
+      "order": 1,
+      "props": {
+        "direction": "row",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 400
+      },
+      "contentStyle": {
+        "backgroundColor": "#f4f8ff",
+        "padding": "24px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "9d9dd878-fcf1-4ca8-9f95-e099f961ba87",
+          "name": "소개",
+          "type": "flex",
+          "order": 0,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 650,
+            "height": 320
+          },
+          "contentStyle": {
+            "backgroundColor": "#f4f8ff",
+            "padding": "32px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "00953cb7-0791-43f0-b032-2914223ee38f",
+              "name": "DISCOVER / COLLECTION",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "DISCOVER / COLLECTION",
+                "level": 6
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 30
+              },
+              "contentStyle": {
+                "color": "#2859a6",
+                "fontSize": "14px",
+                "fontWeight": 400,
+                "textAlign": "left",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            },
+            {
+              "id": "3ab58522-35fe-444b-af42-078c114550b4",
+              "name": "WORKS — 새로운 시작",
+              "type": "heading",
+              "order": 1,
+              "props": {
+                "text": "WORKS — 새로운 시작",
+                "level": 1
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 70
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "fontSize": "44px",
+                "fontWeight": 700,
+                "textAlign": "left",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            },
+            {
+              "id": "8f542a78-153a-4b8d-b223-ab508c5cbf9d",
+              "name": "당신을 위한 새로운 경험을 만나보세요.",
+              "type": "heading",
+              "order": 2,
+              "props": {
+                "text": "당신을 위한 새로운 경험을 만나보세요.",
+                "level": 5
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 30
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "fontSize": "18px",
+                "fontWeight": 400,
+                "textAlign": "left",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            },
+            {
+              "id": "2f2b4c4e-7508-4719-947b-45c0ef7465c6",
+              "name": "자세히 보기",
+              "type": "link",
+              "order": 3,
+              "props": {
+                "title": "자세히 보기",
+                "linkType": "url",
+                "value": "#",
+                "newWindow": false,
+                "disabled": false
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 160,
+                "height": 44
+              },
+              "contentStyle": {
+                "color": "#f4f8ff",
+                "backgroundColor": "#2859a6",
+                "padding": "10px 16px",
+                "textDecoration": "none",
+                "fontWeight": 600
+              }
+            }
+          ]
+        },
+        {
+          "id": "c3e9154a-474a-48f1-a910-4e64f7bf19b6",
+          "name": "그래픽 영역",
+          "type": "flex",
+          "order": 1,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 500,
+            "height": 320
+          },
+          "contentStyle": {
+            "backgroundColor": "#dce8f7",
+            "padding": "32px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "17aba91f-8893-4e84-bcd6-96fe54d42b30",
+              "name": "01 / EDITION",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "01 / EDITION",
+                "level": 2
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 60
+              },
+              "contentStyle": {
+                "color": "#172b48",
+                "fontSize": "38px",
+                "fontWeight": 700,
+                "textAlign": "center",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "23c179c3-bc67-42a8-9cac-ffc110d4c243",
+      "name": "선별된 컬렉션",
+      "type": "flex",
+      "order": 2,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 630
+      },
+      "contentStyle": {
+        "backgroundColor": "#f4f8ff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "5fb8b2a3-dac5-4bfe-a2b2-56fa67f52544",
+          "name": "선별된 컬렉션",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "선별된 컬렉션",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 51
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "32px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "7f6afe93-f222-4548-9353-a911c5b74515",
+          "name": "카드 목록",
+          "type": "flex",
+          "order": 1,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 520
+          },
+          "contentStyle": {
+            "backgroundColor": "#f4f8ff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "1c4b8aba-5a9f-4572-91e8-fdb2d1bacb41",
+              "name": "COLLECTION 01",
+              "type": "flex",
+              "order": 0,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 150
+              },
+              "contentStyle": {
+                "backgroundColor": "#dce8f7",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "244f0280-89fc-4286-a903-1a807065c41c",
+                  "name": "COLLECTION 01",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "COLLECTION 01",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 36
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "23px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "aaa88d18-1d28-4b25-a72b-afbc9aabdbb3",
+                  "name": "내용을 입력해 주세요.",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "내용을 입력해 주세요.",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "16px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "cce00b02-2e57-4a67-9593-3bf1328a847e",
+              "name": "COLLECTION 02",
+              "type": "flex",
+              "order": 1,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 150
+              },
+              "contentStyle": {
+                "backgroundColor": "#dce8f7",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "cce7d54d-072d-48d6-87f4-9d5bfddf566a",
+                  "name": "COLLECTION 02",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "COLLECTION 02",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 36
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "23px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "f715f97b-1d0f-4f5b-8e48-27c792c4e6a1",
+                  "name": "내용을 입력해 주세요.",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "내용을 입력해 주세요.",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "16px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "b49f3563-0973-41d1-b241-f40d0beaadf8",
+              "name": "COLLECTION 03",
+              "type": "flex",
+              "order": 2,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 150
+              },
+              "contentStyle": {
+                "backgroundColor": "#dce8f7",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "72d29eed-5e3d-4b81-8905-f9d177de3b75",
+                  "name": "COLLECTION 03",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "COLLECTION 03",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 36
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "23px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "f7780875-14a1-4e78-af5b-e0ad57d954eb",
+                  "name": "내용을 입력해 주세요.",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "내용을 입력해 주세요.",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "16px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "0345fa38-51f0-43b8-a361-9d90a7c07ba0",
+      "name": "우리의 이야기",
+      "type": "flex",
+      "order": 3,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "center"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 260
+      },
+      "contentStyle": {
+        "backgroundColor": "#f4f8ff",
+        "padding": "40px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "6c6996f0-7121-4796-97db-50a15c0e5a71",
+          "name": "우리의 이야기",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "우리의 이야기",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 54
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "34px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "acd0b11f-d758-4cf8-9709-2c294733cdba",
+          "name": "브랜드의 가치와 이야기를 이곳에 소개하세요.",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "브랜드의 가치와 이야기를 이곳에 소개하세요.",
+            "level": 5
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 30
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "19px",
+            "fontWeight": 400,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "2a9b6512-4a35-4098-a220-ac256627b039",
+          "name": "더 알아보기",
+          "type": "link",
+          "order": 2,
+          "props": {
+            "title": "더 알아보기",
+            "linkType": "url",
+            "value": "#",
+            "newWindow": false,
+            "disabled": false
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 160,
+            "height": 44
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "backgroundColor": "#dce8f7",
+            "padding": "10px 16px",
+            "textDecoration": "none",
+            "fontWeight": 600
+          }
+        }
+      ]
+    },
+    {
+      "id": "20e25fc2-6b81-4026-8509-1c78b096165d",
+      "name": "우리만의 특별함",
+      "type": "flex",
+      "order": 4,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 630
+      },
+      "contentStyle": {
+        "backgroundColor": "#f4f8ff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "85b4bd72-101b-4468-8073-913a1bcaa855",
+          "name": "우리만의 특별함",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "우리만의 특별함",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 51
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "32px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "df2fe8ee-196e-412d-a5ee-0df3bfc620f3",
+          "name": "카드 목록",
+          "type": "flex",
+          "order": 1,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 520
+          },
+          "contentStyle": {
+            "backgroundColor": "#f4f8ff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "85060d7e-7e9f-4db2-82bf-53a64eea2f7a",
+              "name": "섬세한 디자인",
+              "type": "flex",
+              "order": 0,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 150
+              },
+              "contentStyle": {
+                "backgroundColor": "#dce8f7",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "f78c99c5-9424-404c-b50c-83080d58dc23",
+                  "name": "섬세한 디자인",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "섬세한 디자인",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 36
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "23px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "8566017a-e364-4f36-8248-c1663a3ceabc",
+                  "name": "내용을 입력해 주세요.",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "내용을 입력해 주세요.",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "16px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "0d75cb13-c51e-4518-aa19-da50370156d9",
+              "name": "믿을 수 있는 품질",
+              "type": "flex",
+              "order": 1,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 150
+              },
+              "contentStyle": {
+                "backgroundColor": "#dce8f7",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "3b3bd068-7dc8-4bf1-9a5b-c8882244587d",
+                  "name": "믿을 수 있는 품질",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "믿을 수 있는 품질",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 36
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "23px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "2e36dbc2-e1ba-4944-ae77-1e29e6482070",
+                  "name": "내용을 입력해 주세요.",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "내용을 입력해 주세요.",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "16px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "6ca3351a-28a2-4d76-bf88-060dec862a86",
+              "name": "편리한 경험",
+              "type": "flex",
+              "order": 2,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 350,
+                "height": 150
+              },
+              "contentStyle": {
+                "backgroundColor": "#dce8f7",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "57a29e0c-6cdc-4ac9-b3fa-b8345555a163",
+                  "name": "편리한 경험",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "편리한 경험",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 36
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "23px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "db5c2e0c-62d7-4a8b-8871-cf96dec939a1",
+                  "name": "내용을 입력해 주세요.",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "내용을 입력해 주세요.",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "16px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "87934fe4-cc28-4343-a3ae-227a45d63a38",
+      "name": "푸터",
+      "type": "flex",
+      "order": 5,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 530
+      },
+      "contentStyle": {
+        "backgroundColor": "#f4f8ff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "cd1aac5c-0df0-49d6-82ac-604368b4970c",
+          "name": "WORKS",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "WORKS",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 41
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "26px",
+            "fontWeight": 700,
+            "textAlign": "center",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "43fda755-5afd-4e3b-8bc2-c1acfdc3faaa",
+          "name": "정보",
+          "type": "flex",
+          "order": 1,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 1200,
+            "height": 380
+          },
+          "contentStyle": {
+            "backgroundColor": "#f4f8ff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          },
+          "children": [
+            {
+              "id": "6cd36b9f-7733-44f4-902f-fb0b213d6761",
+              "name": "ABOUT",
+              "type": "flex",
+              "order": 0,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 340,
+                "height": 110
+              },
+              "contentStyle": {
+                "backgroundColor": "#f4f8ff",
+                "padding": "8px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "b54bb6ac-351f-4c88-942d-0ce91063a171",
+                  "name": "ABOUT",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "ABOUT",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "19px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "cc7440c9-d193-4829-9c63-e8153a43288c",
+                  "name": "WORKS",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "WORKS",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "14px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "ed2cb6de-93d1-43e0-a0b6-6e3d0aaab851",
+              "name": "CONTACT",
+              "type": "flex",
+              "order": 1,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 340,
+                "height": 110
+              },
+              "contentStyle": {
+                "backgroundColor": "#f4f8ff",
+                "padding": "8px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "5a35c62f-509a-4794-b61a-1e0b7045e79e",
+                  "name": "CONTACT",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "CONTACT",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "19px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "211473f6-d27b-4eaf-812c-70fd9c55db87",
+                  "name": "문의 정보를 입력하세요",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "문의 정보를 입력하세요",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "14px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "9eb116dd-5783-4bde-9187-dcd62b348629",
+              "name": "INFO",
+              "type": "flex",
+              "order": 2,
+              "props": {
+                "direction": "column",
+                "gap": 16,
+                "justifyContent": "flex-start",
+                "alignItems": "stretch"
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 340,
+                "height": 110
+              },
+              "contentStyle": {
+                "backgroundColor": "#f4f8ff",
+                "padding": "8px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              },
+              "children": [
+                {
+                  "id": "bbbe9d89-99ba-4859-93ac-91366665f94d",
+                  "name": "INFO",
+                  "type": "heading",
+                  "order": 0,
+                  "props": {
+                    "text": "INFO",
+                    "level": 3
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "19px",
+                    "fontWeight": 700,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                },
+                {
+                  "id": "da4499e2-1fa0-4d92-b5a1-82cf4447d65e",
+                  "name": "운영시간 및 정책을 입력하세요",
+                  "type": "heading",
+                  "order": 1,
+                  "props": {
+                    "text": "운영시간 및 정책을 입력하세요",
+                    "level": 5
+                  },
+                  "layout": {
+                    "x": 0,
+                    "y": 0,
+                    "width": 900,
+                    "height": 30
+                  },
+                  "contentStyle": {
+                    "color": "#172b48",
+                    "fontSize": "14px",
+                    "fontWeight": 400,
+                    "textAlign": "left",
+                    "width": "100%",
+                    "lineHeight": "1.4",
+                    "margin": "0"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "c0a62d6d-3ea6-4f1d-8827-7ba4f42b73de",
+          "name": "© WORKS · All rights reserved.",
+          "type": "heading",
+          "order": 2,
+          "props": {
+            "text": "© WORKS · All rights reserved.",
+            "level": 6
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 30
+          },
+          "contentStyle": {
+            "color": "#172b48",
+            "fontSize": "13px",
+            "fontWeight": 400,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

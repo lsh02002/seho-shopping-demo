@@ -1,0 +1,202 @@
+{
+  "version": 1,
+  "templateType": "project",
+  "name": "products 미니멀 페이지",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "components": [
+    {
+      "id": "8102cf59-5846-4870-82fc-2de2260338c5",
+      "name": "중앙 히어로",
+      "type": "flex",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "center",
+        "alignItems": "center"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 400
+      },
+      "contentStyle": {
+        "backgroundColor": "#e9e5df",
+        "padding": "56px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "2be736a2-7977-438a-aa4b-bc8d6dfc1689",
+          "name": "DISCOVER / COLLECTION",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "DISCOVER / COLLECTION",
+            "level": 6
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 30
+          },
+          "contentStyle": {
+            "color": "#a65d40",
+            "fontSize": "14px",
+            "fontWeight": 400,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "98c1bd9a-ce35-4519-9a0d-59fa38b25df4",
+          "name": "상품 컬렉션",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "상품 컬렉션",
+            "level": 1
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 70
+          },
+          "contentStyle": {
+            "color": "#202020",
+            "fontSize": "44px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "762eb8c8-83b4-465a-b049-ab2e83f6f4a3",
+          "name": "당신을 위한 새로운 경험을 만나보세요.",
+          "type": "heading",
+          "order": 2,
+          "props": {
+            "text": "당신을 위한 새로운 경험을 만나보세요.",
+            "level": 5
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 30
+          },
+          "contentStyle": {
+            "color": "#202020",
+            "fontSize": "18px",
+            "fontWeight": 400,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "35170c02-e1d2-4f0f-b0ff-e040d7d50ebc",
+          "name": "자세히 보기",
+          "type": "link",
+          "order": 3,
+          "props": {
+            "title": "자세히 보기",
+            "linkType": "url",
+            "value": "#",
+            "newWindow": false,
+            "disabled": false
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 160,
+            "height": 44
+          },
+          "contentStyle": {
+            "color": "#ffffff",
+            "backgroundColor": "#a65d40",
+            "padding": "10px 16px",
+            "textDecoration": "none",
+            "fontWeight": 600
+          }
+        }
+      ]
+    },
+    {
+      "id": "957b08b5-9952-429a-8072-7184b8128386",
+      "name": "추천 상품",
+      "type": "flex",
+      "order": 1,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 620
+      },
+      "contentStyle": {
+        "backgroundColor": "#ffffff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      },
+      "children": [
+        {
+          "id": "e6cc0c3b-85c5-4f4a-94f0-0587ec74386e",
+          "name": "추천 상품",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "추천 상품",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 51
+          },
+          "contentStyle": {
+            "color": "#202020",
+            "fontSize": "32px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "c502686c-2114-4f09-8396-5bbe3271c750",
+          "name": "상품 목록",
+          "type": "productList",
+          "order": 1,
+          "props": {},
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 1120,
+            "height": 500
+          },
+          "contentStyle": {
+            "width": "100%"
+          }
+        }
+      ]
+    }
+  ]
+}

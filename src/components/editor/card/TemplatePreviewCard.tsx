@@ -87,7 +87,7 @@ function TemplatePreviewCard({
             text-truncate
           "
         >
-          <small>파일이름: {template.name}</small>
+          <small>{template.name}</small>
         </div>
         <small className="text-secondary">
           클릭하여 선택 · 드래그하여 추가

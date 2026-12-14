@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "templateType": "component",
+  "name": "about 그린 내추럴",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "component": {
+    "id": "747a114a-c8e0-4ea4-9186-66221ee2d052",
+    "name": "우리의 이야기",
+    "type": "flex",
+    "order": 0,
+    "props": {
+      "direction": "column",
+      "gap": 16,
+      "justifyContent": "flex-start",
+      "alignItems": "stretch"
+    },
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 260
+    },
+    "contentStyle": {
+      "backgroundColor": "#f4f8f1",
+      "padding": "40px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    },
+    "children": [
+      {
+        "id": "c5014aa9-23d5-4429-9801-40dfa2a7762a",
+        "name": "우리의 이야기",
+        "type": "heading",
+        "order": 0,
+        "props": {
+          "text": "우리의 이야기",
+          "level": 2
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 54
+        },
+        "contentStyle": {
+          "color": "#203d30",
+          "fontSize": "34px",
+          "fontWeight": 700,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "1896d5cd-b901-495c-bcc4-962fb4987c9c",
+        "name": "브랜드의 가치와 이야기를 이곳에 소개하세요.",
+        "type": "heading",
+        "order": 1,
+        "props": {
+          "text": "브랜드의 가치와 이야기를 이곳에 소개하세요.",
+          "level": 5
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 30
+        },
+        "contentStyle": {
+          "color": "#203d30",
+          "fontSize": "19px",
+          "fontWeight": 400,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "ede5a80e-ac9d-499b-aa32-126472af0076",
+        "name": "더 알아보기",
+        "type": "link",
+        "order": 2,
+        "props": {
+          "title": "더 알아보기",
+          "linkType": "url",
+          "value": "#",
+          "newWindow": false,
+          "disabled": false
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 160,
+          "height": 44
+        },
+        "contentStyle": {
+          "color": "#203d30",
+          "backgroundColor": "#dce8d7",
+          "padding": "10px 16px",
+          "textDecoration": "none",
+          "fontWeight": 600
+        }
+      }
+    ]
+  }
+}

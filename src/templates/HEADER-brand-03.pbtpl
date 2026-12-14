@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "templateType": "component",
+  "name": "HEADER brand 모던 블루",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "component": {
+    "id": "5aee8ca9-0fd0-408b-83dd-5470433ee158",
+    "name": "헤더",
+    "type": "flex",
+    "order": 0,
+    "props": {
+      "direction": "row",
+      "gap": 16,
+      "justifyContent": "space-between",
+      "alignItems": "center"
+    },
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 100
+    },
+    "contentStyle": {
+      "backgroundColor": "#f4f8ff",
+      "padding": "20px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    },
+    "children": [
+      {
+        "id": "2d4d520c-f34e-408d-91e0-796747c08338",
+        "name": "OBJECT",
+        "type": "heading",
+        "order": 0,
+        "props": {
+          "text": "OBJECT",
+          "level": 2
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 220,
+          "height": 41
+        },
+        "contentStyle": {
+          "color": "#172b48",
+          "fontSize": "26px",
+          "fontWeight": 700,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "77272fad-a3e5-41d2-ab67-a13312512101",
+        "name": "메뉴",
+        "type": "flex",
+        "order": 1,
+        "props": {
+          "direction": "row",
+          "gap": 16,
+          "justifyContent": "flex-start",
+          "alignItems": "stretch"
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 650,
+          "height": 56
+        },
+        "contentStyle": {
+          "backgroundColor": "#f4f8ff",
+          "padding": "0px",
+          "width": "100%",
+          "boxSizing": "border-box"
+        },
+        "children": [
+          {
+            "id": "d19f11c3-c8f4-4034-8753-5335597df976",
+            "name": "홈",
+            "type": "link",
+            "order": 0,
+            "props": {
+              "title": "홈",
+              "linkType": "url",
+              "value": "#",
+              "newWindow": false,
+              "disabled": false
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 160,
+              "height": 44
+            },
+            "contentStyle": {
+              "color": "#172b48",
+              "backgroundColor": "transparent",
+              "padding": "10px 16px",
+              "textDecoration": "none",
+              "fontWeight": 600
+            }
+          },
+          {
+            "id": "98a19a39-6762-45c7-8950-2399e21ad8b1",
+            "name": "소개",
+            "type": "link",
+            "order": 1,
+            "props": {
+              "title": "소개",
+              "linkType": "url",
+              "value": "#",
+              "newWindow": false,
+              "disabled": false
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 160,
+              "height": 44
+            },
+            "contentStyle": {
+              "color": "#172b48",
+              "backgroundColor": "transparent",
+              "padding": "10px 16px",
+              "textDecoration": "none",
+              "fontWeight": 600
+            }
+          },
+          {
+            "id": "012e898a-8863-4613-8339-abdcb270312a",
+            "name": "상품",
+            "type": "link",
+            "order": 2,
+            "props": {
+              "title": "상품",
+              "linkType": "url",
+              "value": "#",
+              "newWindow": false,
+              "disabled": false
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 160,
+              "height": 44
+            },
+            "contentStyle": {
+              "color": "#172b48",
+              "backgroundColor": "transparent",
+              "padding": "10px 16px",
+              "textDecoration": "none",
+              "fontWeight": 600
+            }
+          },
+          {
+            "id": "294867d7-6f76-45be-8a07-28658524d3c2",
+            "name": "문의",
+            "type": "link",
+            "order": 3,
+            "props": {
+              "title": "문의",
+              "linkType": "url",
+              "value": "#",
+              "newWindow": false,
+              "disabled": false
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 160,
+              "height": 44
+            },
+            "contentStyle": {
+              "color": "#172b48",
+              "backgroundColor": "transparent",
+              "padding": "10px 16px",
+              "textDecoration": "none",
+              "fontWeight": 600
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

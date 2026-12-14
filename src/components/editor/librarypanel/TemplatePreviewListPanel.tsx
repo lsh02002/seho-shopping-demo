@@ -46,7 +46,28 @@ function TemplatePreviewListPanel({
       for (const [filePath, loader] of Object.entries(modules)) {
         try {
           const text = (await loader()) as string;
-          const parsed = JSON.parse(text) as TemplateItem;
+          const parsed = JSON.parse(text) as
+            | (TemplateItem & {
+                component?: TemplateItem["components"][number];
+              })
+            | null;
+
+          const components = Array.isArray(parsed?.components)
+            ? parsed.components
+            : parsed?.component && typeof parsed.component === "object"
+              ? [parsed.component]
+              : null;
+
+          if (
+            !parsed ||
+            !components ||
+            components.some(
+              (component) => !component || typeof component !== "object",
+            )
+          ) {
+            console.warn("잘못된 템플릿 구조:", filePath);
+            continue;
+          }
           const relativePath = filePath.replace(`${TEMPLATE_FOLDER}/`, "");
 
           const data: TemplateItem = {
@@ -145,7 +166,10 @@ function TemplatePreviewListPanel({
         }}
       >
         {templateFiles
-          .filter(({ data }) => !templateSnapshots[data.id])
+          .filter(
+            ({ data }) =>
+              Array.isArray(data.components) && !templateSnapshots[data.id],
+          )
           .map(({ name, data }) => {
             const firstComponents = [...data.components].sort(
               (a, b) => a.order - b.order,
@@ -156,8 +180,8 @@ function TemplatePreviewListPanel({
                 key={name}
                 data-template-snapshot-id={data.id}
                 style={{
-                  width: 960,
-                  height: 540,
+                  width: 1200,
+                  height: 1600,
                   overflow: "hidden",
                   background: "#fff",
                 }}
@@ -171,26 +195,28 @@ function TemplatePreviewListPanel({
       <div className="d-flex flex-column justify-content-center align-items-center gap-3">
         <div className="d-flex flex-wrap gap-2">
           {templateFiles.length > 0 ? (
-            templateFiles.map(({ name, data }) => (
-              <div
-                key={name}
-                style={{
-                  width: 180,
-                  flex: "0 0 180px",
-                }}
-              >
-                <TemplatePreviewCard
-                  template={data}
-                  snapshot={templateSnapshots[data.id]}
-                  selected={selectedTemplateId === data.id}
-                  onSelect={() =>
-                    setSelectedTemplateId(
-                      selectedTemplateId === data.id ? null : data.id,
-                    )
-                  }
-                />
-              </div>
-            ))
+            templateFiles
+              .filter(({ data }) => Array.isArray(data.components))
+              .map(({ name, data }) => (
+                <div
+                  key={name}
+                  style={{
+                    width: 180,
+                    flex: "0 0 180px",
+                  }}
+                >
+                  <TemplatePreviewCard
+                    template={data}
+                    snapshot={templateSnapshots[data.id]}
+                    selected={selectedTemplateId === data.id}
+                    onSelect={() =>
+                      setSelectedTemplateId(
+                        selectedTemplateId === data.id ? null : data.id,
+                      )
+                    }
+                  />
+                </div>
+              ))
           ) : (
             <div
               className="text-secondary text-center"

@@ -1,0 +1,311 @@
+{
+  "version": 1,
+  "templateType": "component",
+  "name": "features 모던 블루",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "component": {
+    "id": "d7347dd1-de75-4c73-9980-e0a467c9f8a0",
+    "name": "우리만의 특별함",
+    "type": "flex",
+    "order": 0,
+    "props": {
+      "direction": "column",
+      "gap": 16,
+      "justifyContent": "flex-start",
+      "alignItems": "stretch"
+    },
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 630
+    },
+    "contentStyle": {
+      "backgroundColor": "#f4f8ff",
+      "padding": "32px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    },
+    "children": [
+      {
+        "id": "8e310361-806c-4fea-8497-8f44c6437cb9",
+        "name": "우리만의 특별함",
+        "type": "heading",
+        "order": 0,
+        "props": {
+          "text": "우리만의 특별함",
+          "level": 2
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 51
+        },
+        "contentStyle": {
+          "color": "#172b48",
+          "fontSize": "32px",
+          "fontWeight": 700,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "3bd6529f-325d-4c6d-8881-33a98bf4cdee",
+        "name": "카드 목록",
+        "type": "flex",
+        "order": 1,
+        "props": {
+          "direction": "column",
+          "gap": 16,
+          "justifyContent": "flex-start",
+          "alignItems": "stretch"
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 520
+        },
+        "contentStyle": {
+          "backgroundColor": "#f4f8ff",
+          "padding": "0px",
+          "width": "100%",
+          "boxSizing": "border-box"
+        },
+        "children": [
+          {
+            "id": "a0169178-ea24-4f8f-b5bc-97482a8e1006",
+            "name": "섬세한 디자인",
+            "type": "flex",
+            "order": 0,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 350,
+              "height": 150
+            },
+            "contentStyle": {
+              "backgroundColor": "#dce8f7",
+              "padding": "20px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "452d3043-f728-4d72-b0eb-867bdc3ef8ba",
+                "name": "섬세한 디자인",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "섬세한 디자인",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 36
+                },
+                "contentStyle": {
+                  "color": "#172b48",
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "302fd1c7-5183-454e-8d75-80ae3ebba7c4",
+                "name": "내용을 입력해 주세요.",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "내용을 입력해 주세요.",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#172b48",
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "4e452957-5175-458b-9a42-8ca4586a6898",
+            "name": "믿을 수 있는 품질",
+            "type": "flex",
+            "order": 1,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 350,
+              "height": 150
+            },
+            "contentStyle": {
+              "backgroundColor": "#dce8f7",
+              "padding": "20px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "13452216-f106-47e4-afe4-7dff7a0d8a1e",
+                "name": "믿을 수 있는 품질",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "믿을 수 있는 품질",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 36
+                },
+                "contentStyle": {
+                  "color": "#172b48",
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "2679d8ea-273f-471a-909e-4552c131ff7b",
+                "name": "내용을 입력해 주세요.",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "내용을 입력해 주세요.",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#172b48",
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "fa7e659d-ebbc-4253-be42-57528925e2d2",
+            "name": "편리한 경험",
+            "type": "flex",
+            "order": 2,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 350,
+              "height": 150
+            },
+            "contentStyle": {
+              "backgroundColor": "#dce8f7",
+              "padding": "20px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "92cd6e90-d848-4872-8d15-22025447c167",
+                "name": "편리한 경험",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "편리한 경험",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 36
+                },
+                "contentStyle": {
+                  "color": "#172b48",
+                  "fontSize": "23px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "518ec3df-3d52-4832-8af6-f7564805a73e",
+                "name": "내용을 입력해 주세요.",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "내용을 입력해 주세요.",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#172b48",
+                  "fontSize": "16px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

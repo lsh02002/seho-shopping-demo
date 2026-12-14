@@ -20,7 +20,7 @@ describe("TemplatePreviewCard", () => {
   it("템플릿 이름을 렌더링한다", () => {
     const template = createTemplate();
     render(<TemplatePreviewCard template={template} />);
-    expect(screen.getByText("파일이름: 테스트 템플릿")).toBeInTheDocument();
+    expect(screen.getByText("테스트 템플릿")).toBeInTheDocument();
   });
 
   it("템플릿 설명을 렌더링한다", () => {

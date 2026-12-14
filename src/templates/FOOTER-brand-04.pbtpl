@@ -1,0 +1,336 @@
+{
+  "version": 1,
+  "templateType": "component",
+  "name": "FOOTER brand 그린 내추럴",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "component": {
+    "id": "9fea1829-1f48-4004-b288-ef3b92276c02",
+    "name": "푸터",
+    "type": "flex",
+    "order": 0,
+    "props": {
+      "direction": "column",
+      "gap": 16,
+      "justifyContent": "flex-start",
+      "alignItems": "stretch"
+    },
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 300
+    },
+    "contentStyle": {
+      "backgroundColor": "#f4f8f1",
+      "padding": "32px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    },
+    "children": [
+      {
+        "id": "e929535b-02c8-4c4b-8cc3-e075d6f10aba",
+        "name": "OBJECT",
+        "type": "heading",
+        "order": 0,
+        "props": {
+          "text": "OBJECT",
+          "level": 2
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 41
+        },
+        "contentStyle": {
+          "color": "#203d30",
+          "fontSize": "26px",
+          "fontWeight": 700,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "ccd9596d-e1c5-4e7c-bd34-7eba7926623b",
+        "name": "정보",
+        "type": "flex",
+        "order": 1,
+        "props": {
+          "direction": "row",
+          "gap": 16,
+          "justifyContent": "flex-start",
+          "alignItems": "stretch"
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 1200,
+          "height": 140
+        },
+        "contentStyle": {
+          "backgroundColor": "#f4f8f1",
+          "padding": "0px",
+          "width": "100%",
+          "boxSizing": "border-box"
+        },
+        "children": [
+          {
+            "id": "575ec381-b620-4ebd-ae4e-e82b73391dba",
+            "name": "ABOUT",
+            "type": "flex",
+            "order": 0,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 340,
+              "height": 110
+            },
+            "contentStyle": {
+              "backgroundColor": "#f4f8f1",
+              "padding": "8px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "297efb73-a38d-483f-b426-4b1569d08a2b",
+                "name": "ABOUT",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "ABOUT",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "19px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "d4ff29d1-d5c9-4e6f-90c7-72f4fa67e26e",
+                "name": "OBJECT",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "OBJECT",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "14px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "f9ba227e-5e73-4b28-8e55-59af5ae05c29",
+            "name": "CONTACT",
+            "type": "flex",
+            "order": 1,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 340,
+              "height": 110
+            },
+            "contentStyle": {
+              "backgroundColor": "#f4f8f1",
+              "padding": "8px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "62045e1b-3cca-47ec-9de2-4f8555e2c13c",
+                "name": "CONTACT",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "CONTACT",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "19px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "118bba6b-ad50-409a-8e4b-1896512581cb",
+                "name": "문의 정보를 입력하세요",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "문의 정보를 입력하세요",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "14px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          },
+          {
+            "id": "82228879-f519-472c-9e8e-09573dc38951",
+            "name": "INFO",
+            "type": "flex",
+            "order": 2,
+            "props": {
+              "direction": "column",
+              "gap": 16,
+              "justifyContent": "flex-start",
+              "alignItems": "stretch"
+            },
+            "layout": {
+              "x": 0,
+              "y": 0,
+              "width": 340,
+              "height": 110
+            },
+            "contentStyle": {
+              "backgroundColor": "#f4f8f1",
+              "padding": "8px",
+              "width": "100%",
+              "boxSizing": "border-box"
+            },
+            "children": [
+              {
+                "id": "8b618e91-d305-443d-abd8-93e1a2590d3a",
+                "name": "INFO",
+                "type": "heading",
+                "order": 0,
+                "props": {
+                  "text": "INFO",
+                  "level": 3
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "19px",
+                  "fontWeight": 700,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              },
+              {
+                "id": "f9e81871-87c3-439a-a4bc-60876322e4ce",
+                "name": "운영시간 및 정책을 입력하세요",
+                "type": "heading",
+                "order": 1,
+                "props": {
+                  "text": "운영시간 및 정책을 입력하세요",
+                  "level": 5
+                },
+                "layout": {
+                  "x": 0,
+                  "y": 0,
+                  "width": 900,
+                  "height": 30
+                },
+                "contentStyle": {
+                  "color": "#203d30",
+                  "fontSize": "14px",
+                  "fontWeight": 400,
+                  "textAlign": "left",
+                  "width": "100%",
+                  "lineHeight": "1.4",
+                  "margin": "0"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "2546f2f7-5cfd-41fd-aca4-801360ae179e",
+        "name": "© OBJECT · All rights reserved.",
+        "type": "heading",
+        "order": 2,
+        "props": {
+          "text": "© OBJECT · All rights reserved.",
+          "level": 6
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 30
+        },
+        "contentStyle": {
+          "color": "#203d30",
+          "fontSize": "13px",
+          "fontWeight": 400,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      }
+    ]
+  }
+}

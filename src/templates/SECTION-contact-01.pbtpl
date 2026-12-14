@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "templateType": "component",
+  "name": "contact 미니멀",
+  "createdAt": "2026-12-14T00:00:00.000Z",
+  "component": {
+    "id": "a786adf3-d19f-4550-b347-1212393192d3",
+    "name": "함께 시작해 보세요",
+    "type": "flex",
+    "order": 0,
+    "props": {
+      "direction": "column",
+      "gap": 16,
+      "justifyContent": "flex-start",
+      "alignItems": "stretch"
+    },
+    "layout": {
+      "x": 0,
+      "y": 0,
+      "width": 1200,
+      "height": 260
+    },
+    "contentStyle": {
+      "backgroundColor": "#ffffff",
+      "padding": "40px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    },
+    "children": [
+      {
+        "id": "455dd384-73c7-4b95-ae2f-5c5ea46519f3",
+        "name": "함께 시작해 보세요",
+        "type": "heading",
+        "order": 0,
+        "props": {
+          "text": "함께 시작해 보세요",
+          "level": 2
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 54
+        },
+        "contentStyle": {
+          "color": "#202020",
+          "fontSize": "34px",
+          "fontWeight": 700,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "eb15d2d8-7601-4735-ac20-98410ca6cac1",
+        "name": "문의 방법과 연락처를 입력하세요.",
+        "type": "heading",
+        "order": 1,
+        "props": {
+          "text": "문의 방법과 연락처를 입력하세요.",
+          "level": 5
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 900,
+          "height": 30
+        },
+        "contentStyle": {
+          "color": "#202020",
+          "fontSize": "19px",
+          "fontWeight": 400,
+          "textAlign": "left",
+          "width": "100%",
+          "lineHeight": "1.4",
+          "margin": "0"
+        }
+      },
+      {
+        "id": "5ea43f0b-3d42-49a7-9e5c-631792a9f97e",
+        "name": "더 알아보기",
+        "type": "link",
+        "order": 2,
+        "props": {
+          "title": "더 알아보기",
+          "linkType": "url",
+          "value": "#",
+          "newWindow": false,
+          "disabled": false
+        },
+        "layout": {
+          "x": 0,
+          "y": 0,
+          "width": 160,
+          "height": 44
+        },
+        "contentStyle": {
+          "color": "#202020",
+          "backgroundColor": "#e9e5df",
+          "padding": "10px 16px",
+          "textDecoration": "none",
+          "fontWeight": 600
+        }
+      }
+    ]
+  }
+}
