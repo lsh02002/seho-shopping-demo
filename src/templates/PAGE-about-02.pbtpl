@@ -21,12 +21,6 @@
         "width": 1200,
         "height": 400
       },
-      "contentStyle": {
-        "backgroundColor": "#faf7f0",
-        "padding": "24px",
-        "width": "100%",
-        "boxSizing": "border-box"
-      },
       "children": [
         {
           "id": "e942826e-2a14-4965-98d8-8a14912b936a",
@@ -44,12 +38,6 @@
             "y": 0,
             "width": 650,
             "height": 320
-          },
-          "contentStyle": {
-            "backgroundColor": "#faf7f0",
-            "padding": "32px",
-            "width": "100%",
-            "boxSizing": "border-box"
           },
           "children": [
             {
@@ -153,7 +141,13 @@
                 "fontWeight": 600
               }
             }
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#faf7f0",
+            "padding": "32px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
         },
         {
           "id": "dc14a0b7-1ab0-4088-a33c-1e982532ad9a",
@@ -171,12 +165,6 @@
             "y": 0,
             "width": 500,
             "height": 320
-          },
-          "contentStyle": {
-            "backgroundColor": "#e8d9c5",
-            "padding": "32px",
-            "width": "100%",
-            "boxSizing": "border-box"
           },
           "children": [
             {
@@ -204,9 +192,21 @@
                 "margin": "0"
               }
             }
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#e8d9c5",
+            "padding": "32px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#faf7f0",
+        "padding": "24px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     },
     {
       "id": "f785bc1f-7b1c-4b5b-8ff1-c6eee3df17bf",
@@ -224,12 +224,6 @@
         "y": 0,
         "width": 1200,
         "height": 260
-      },
-      "contentStyle": {
-        "backgroundColor": "#faf7f0",
-        "padding": "40px",
-        "width": "100%",
-        "boxSizing": "border-box"
       },
       "children": [
         {
@@ -308,7 +302,13 @@
             "fontWeight": 600
           }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#faf7f0",
+        "padding": "40px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     }
   ]
 }

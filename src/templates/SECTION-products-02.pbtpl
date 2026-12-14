@@ -20,12 +20,6 @@
       "width": 1200,
       "height": 620
     },
-    "contentStyle": {
-      "backgroundColor": "#faf7f0",
-      "padding": "32px",
-      "width": "100%",
-      "boxSizing": "border-box"
-    },
     "children": [
       {
         "id": "9845de68-fc12-4939-99fe-88ef84304b54",
@@ -68,6 +62,81 @@
           "width": "100%"
         }
       }
-    ]
-  }
+    ],
+    "style": {
+      "backgroundColor": "#faf7f0",
+      "padding": "32px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    }
+  },
+  "components": [
+    {
+      "id": "aab97c3e-302a-4eed-9a36-4d7d9d825187",
+      "name": "추천 상품",
+      "type": "flex",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 620
+      },
+      "children": [
+        {
+          "id": "9845de68-fc12-4939-99fe-88ef84304b54",
+          "name": "추천 상품",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "추천 상품",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 51
+          },
+          "contentStyle": {
+            "color": "#453b31",
+            "fontSize": "32px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "b3d8ca6c-efeb-49cf-9998-65a6ebc1e928",
+          "name": "상품 목록",
+          "type": "productList",
+          "order": 1,
+          "props": {},
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 1120,
+            "height": 500
+          },
+          "contentStyle": {
+            "width": "100%"
+          }
+        }
+      ],
+      "style": {
+        "backgroundColor": "#faf7f0",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
+    }
+  ]
 }

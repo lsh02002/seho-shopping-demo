@@ -20,12 +20,6 @@
       "width": 1200,
       "height": 260
     },
-    "contentStyle": {
-      "backgroundColor": "#ffffff",
-      "padding": "40px",
-      "width": "100%",
-      "boxSizing": "border-box"
-    },
     "children": [
       {
         "id": "fed3e32b-f3d8-4fb1-8e14-2b99d6c6cb8b",
@@ -103,6 +97,116 @@
           "fontWeight": 600
         }
       }
-    ]
-  }
+    ],
+    "style": {
+      "backgroundColor": "#ffffff",
+      "padding": "40px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    }
+  },
+  "components": [
+    {
+      "id": "4e9c5dcd-88e1-4374-8d56-0161ec2a692a",
+      "name": "우리의 이야기",
+      "type": "flex",
+      "order": 0,
+      "props": {
+        "direction": "column",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 260
+      },
+      "children": [
+        {
+          "id": "fed3e32b-f3d8-4fb1-8e14-2b99d6c6cb8b",
+          "name": "우리의 이야기",
+          "type": "heading",
+          "order": 0,
+          "props": {
+            "text": "우리의 이야기",
+            "level": 2
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 54
+          },
+          "contentStyle": {
+            "color": "#202020",
+            "fontSize": "34px",
+            "fontWeight": 700,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "71a97336-66f1-4e9e-b12b-ec9947bf95da",
+          "name": "브랜드의 가치와 이야기를 이곳에 소개하세요.",
+          "type": "heading",
+          "order": 1,
+          "props": {
+            "text": "브랜드의 가치와 이야기를 이곳에 소개하세요.",
+            "level": 5
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 900,
+            "height": 30
+          },
+          "contentStyle": {
+            "color": "#202020",
+            "fontSize": "19px",
+            "fontWeight": 400,
+            "textAlign": "left",
+            "width": "100%",
+            "lineHeight": "1.4",
+            "margin": "0"
+          }
+        },
+        {
+          "id": "bb6606b1-5380-47b2-84f6-ccb311d4a3f3",
+          "name": "더 알아보기",
+          "type": "link",
+          "order": 2,
+          "props": {
+            "title": "더 알아보기",
+            "linkType": "url",
+            "value": "#",
+            "newWindow": false,
+            "disabled": false
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 160,
+            "height": 44
+          },
+          "contentStyle": {
+            "color": "#202020",
+            "backgroundColor": "#e9e5df",
+            "padding": "10px 16px",
+            "textDecoration": "none",
+            "fontWeight": 600
+          }
+        }
+      ],
+      "style": {
+        "backgroundColor": "#ffffff",
+        "padding": "40px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
+    }
+  ]
 }

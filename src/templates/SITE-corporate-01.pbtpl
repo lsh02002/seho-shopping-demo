@@ -21,12 +21,6 @@
         "width": 1200,
         "height": 100
       },
-      "contentStyle": {
-        "backgroundColor": "#ffffff",
-        "padding": "20px",
-        "width": "100%",
-        "boxSizing": "border-box"
-      },
       "children": [
         {
           "id": "cc41e674-af80-4b08-b553-e6f1e26d96e5",
@@ -69,12 +63,6 @@
             "y": 0,
             "width": 650,
             "height": 56
-          },
-          "contentStyle": {
-            "backgroundColor": "#ffffff",
-            "padding": "0px",
-            "width": "100%",
-            "boxSizing": "border-box"
           },
           "children": [
             {
@@ -181,9 +169,21 @@
                 "fontWeight": 600
               }
             }
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#ffffff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#ffffff",
+        "padding": "20px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     },
     {
       "id": "3cf30b3b-16a8-4231-b980-7dfdf512f8b6",
@@ -201,12 +201,6 @@
         "y": 0,
         "width": 1200,
         "height": 400
-      },
-      "contentStyle": {
-        "backgroundColor": "#e9e5df",
-        "padding": "56px",
-        "width": "100%",
-        "boxSizing": "border-box"
       },
       "children": [
         {
@@ -310,7 +304,13 @@
             "fontWeight": 600
           }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#e9e5df",
+        "padding": "56px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     },
     {
       "id": "e2129093-f3d4-415f-999f-51cdc24186dc",
@@ -328,12 +328,6 @@
         "y": 0,
         "width": 1200,
         "height": 290
-      },
-      "contentStyle": {
-        "backgroundColor": "#ffffff",
-        "padding": "32px",
-        "width": "100%",
-        "boxSizing": "border-box"
       },
       "children": [
         {
@@ -378,12 +372,6 @@
             "width": 1200,
             "height": 180
           },
-          "contentStyle": {
-            "backgroundColor": "#ffffff",
-            "padding": "0px",
-            "width": "100%",
-            "boxSizing": "border-box"
-          },
           "children": [
             {
               "id": "4c507612-dfc3-454f-b2a0-beaf14f0329b",
@@ -401,12 +389,6 @@
                 "y": 0,
                 "width": 350,
                 "height": 150
-              },
-              "contentStyle": {
-                "backgroundColor": "#e9e5df",
-                "padding": "20px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -459,7 +441,13 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#e9e5df",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             },
             {
               "id": "67c7f737-aea5-4e25-ba1e-eab5a6b887f2",
@@ -477,12 +465,6 @@
                 "y": 0,
                 "width": 350,
                 "height": 150
-              },
-              "contentStyle": {
-                "backgroundColor": "#e9e5df",
-                "padding": "20px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -535,7 +517,13 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#e9e5df",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             },
             {
               "id": "5b8d2653-67be-4a9c-b156-ab0d0864334b",
@@ -553,12 +541,6 @@
                 "y": 0,
                 "width": 350,
                 "height": 150
-              },
-              "contentStyle": {
-                "backgroundColor": "#e9e5df",
-                "padding": "20px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -611,11 +593,29 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#e9e5df",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             }
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#ffffff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#ffffff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     },
     {
       "id": "8aaa3061-f036-4575-84ea-e5cb4c1fbf28",
@@ -633,12 +633,6 @@
         "y": 0,
         "width": 1200,
         "height": 260
-      },
-      "contentStyle": {
-        "backgroundColor": "#ffffff",
-        "padding": "40px",
-        "width": "100%",
-        "boxSizing": "border-box"
       },
       "children": [
         {
@@ -717,7 +711,13 @@
             "fontWeight": 600
           }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#ffffff",
+        "padding": "40px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     },
     {
       "id": "50ec7b29-46fa-4122-95c0-c93c2a48e687",
@@ -735,12 +735,6 @@
         "y": 0,
         "width": 1200,
         "height": 290
-      },
-      "contentStyle": {
-        "backgroundColor": "#ffffff",
-        "padding": "32px",
-        "width": "100%",
-        "boxSizing": "border-box"
       },
       "children": [
         {
@@ -785,12 +779,6 @@
             "width": 1200,
             "height": 180
           },
-          "contentStyle": {
-            "backgroundColor": "#ffffff",
-            "padding": "0px",
-            "width": "100%",
-            "boxSizing": "border-box"
-          },
           "children": [
             {
               "id": "635d1443-8934-4d6b-9393-074738e03ccc",
@@ -808,12 +796,6 @@
                 "y": 0,
                 "width": 350,
                 "height": 150
-              },
-              "contentStyle": {
-                "backgroundColor": "#e9e5df",
-                "padding": "20px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -866,7 +848,13 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#e9e5df",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             },
             {
               "id": "60afb5ec-f85b-4630-9e3a-2a458c80a34e",
@@ -884,12 +872,6 @@
                 "y": 0,
                 "width": 350,
                 "height": 150
-              },
-              "contentStyle": {
-                "backgroundColor": "#e9e5df",
-                "padding": "20px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -942,7 +924,13 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#e9e5df",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             },
             {
               "id": "72836910-29f4-409d-944e-40de9af1367c",
@@ -960,12 +948,6 @@
                 "y": 0,
                 "width": 350,
                 "height": 150
-              },
-              "contentStyle": {
-                "backgroundColor": "#e9e5df",
-                "padding": "20px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -1018,11 +1000,29 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#e9e5df",
+                "padding": "20px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             }
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#ffffff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#ffffff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     },
     {
       "id": "ea76027f-bc47-4bdf-a670-f9e01a523a94",
@@ -1040,12 +1040,6 @@
         "y": 0,
         "width": 1200,
         "height": 300
-      },
-      "contentStyle": {
-        "backgroundColor": "#ffffff",
-        "padding": "32px",
-        "width": "100%",
-        "boxSizing": "border-box"
       },
       "children": [
         {
@@ -1090,12 +1084,6 @@
             "width": 1200,
             "height": 140
           },
-          "contentStyle": {
-            "backgroundColor": "#ffffff",
-            "padding": "0px",
-            "width": "100%",
-            "boxSizing": "border-box"
-          },
           "children": [
             {
               "id": "fdc40b06-ec01-4ada-9b0a-572c76fa15b4",
@@ -1113,12 +1101,6 @@
                 "y": 0,
                 "width": 340,
                 "height": 110
-              },
-              "contentStyle": {
-                "backgroundColor": "#ffffff",
-                "padding": "8px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -1171,7 +1153,13 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#ffffff",
+                "padding": "8px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             },
             {
               "id": "1909490a-583b-4ee1-bfad-a082bad708ee",
@@ -1189,12 +1177,6 @@
                 "y": 0,
                 "width": 340,
                 "height": 110
-              },
-              "contentStyle": {
-                "backgroundColor": "#ffffff",
-                "padding": "8px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -1247,7 +1229,13 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#ffffff",
+                "padding": "8px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             },
             {
               "id": "d4b7d70f-50ce-4e61-86ec-f5db94924822",
@@ -1265,12 +1253,6 @@
                 "y": 0,
                 "width": 340,
                 "height": 110
-              },
-              "contentStyle": {
-                "backgroundColor": "#ffffff",
-                "padding": "8px",
-                "width": "100%",
-                "boxSizing": "border-box"
               },
               "children": [
                 {
@@ -1323,9 +1305,21 @@
                     "margin": "0"
                   }
                 }
-              ]
+              ],
+              "style": {
+                "backgroundColor": "#ffffff",
+                "padding": "8px",
+                "width": "100%",
+                "boxSizing": "border-box"
+              }
             }
-          ]
+          ],
+          "style": {
+            "backgroundColor": "#ffffff",
+            "padding": "0px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
         },
         {
           "id": "0b98ac19-c29e-48b6-b05a-698bd1a92d9e",
@@ -1352,7 +1346,13 @@
             "margin": "0"
           }
         }
-      ]
+      ],
+      "style": {
+        "backgroundColor": "#ffffff",
+        "padding": "32px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
     }
   ]
 }

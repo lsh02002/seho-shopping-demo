@@ -20,12 +20,6 @@
       "width": 1200,
       "height": 400
     },
-    "contentStyle": {
-      "backgroundColor": "#faf7f0",
-      "padding": "24px",
-      "width": "100%",
-      "boxSizing": "border-box"
-    },
     "children": [
       {
         "id": "928e3ed1-0865-40b2-a81b-386b38abb023",
@@ -43,12 +37,6 @@
           "y": 0,
           "width": 650,
           "height": 320
-        },
-        "contentStyle": {
-          "backgroundColor": "#faf7f0",
-          "padding": "32px",
-          "width": "100%",
-          "boxSizing": "border-box"
         },
         "children": [
           {
@@ -152,7 +140,13 @@
               "fontWeight": 600
             }
           }
-        ]
+        ],
+        "style": {
+          "backgroundColor": "#faf7f0",
+          "padding": "32px",
+          "width": "100%",
+          "boxSizing": "border-box"
+        }
       },
       {
         "id": "55738f97-4aec-4de2-bd7b-ced07d866aca",
@@ -170,12 +164,6 @@
           "y": 0,
           "width": 500,
           "height": 320
-        },
-        "contentStyle": {
-          "backgroundColor": "#e8d9c5",
-          "padding": "32px",
-          "width": "100%",
-          "boxSizing": "border-box"
         },
         "children": [
           {
@@ -203,8 +191,226 @@
               "margin": "0"
             }
           }
-        ]
+        ],
+        "style": {
+          "backgroundColor": "#e8d9c5",
+          "padding": "32px",
+          "width": "100%",
+          "boxSizing": "border-box"
+        }
       }
-    ]
-  }
+    ],
+    "style": {
+      "backgroundColor": "#faf7f0",
+      "padding": "24px",
+      "width": "100%",
+      "boxSizing": "border-box"
+    }
+  },
+  "components": [
+    {
+      "id": "5c4208a0-2a31-4f27-93bc-11b6356bd4c5",
+      "name": "분할 히어로",
+      "type": "flex",
+      "order": 0,
+      "props": {
+        "direction": "row",
+        "gap": 16,
+        "justifyContent": "flex-start",
+        "alignItems": "stretch"
+      },
+      "layout": {
+        "x": 0,
+        "y": 0,
+        "width": 1200,
+        "height": 400
+      },
+      "children": [
+        {
+          "id": "928e3ed1-0865-40b2-a81b-386b38abb023",
+          "name": "소개",
+          "type": "flex",
+          "order": 0,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "flex-start",
+            "alignItems": "stretch"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 650,
+            "height": 320
+          },
+          "children": [
+            {
+              "id": "cae80ce3-1df9-4553-823c-031cc842be5b",
+              "name": "DISCOVER / COLLECTION",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "DISCOVER / COLLECTION",
+                "level": 6
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 30
+              },
+              "contentStyle": {
+                "color": "#80644c",
+                "fontSize": "14px",
+                "fontWeight": 400,
+                "textAlign": "left",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            },
+            {
+              "id": "de6ad4c1-ee7b-4bab-bbe1-e08e9212289c",
+              "name": "일상을 새롭게 디자인하다",
+              "type": "heading",
+              "order": 1,
+              "props": {
+                "text": "일상을 새롭게 디자인하다",
+                "level": 1
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 70
+              },
+              "contentStyle": {
+                "color": "#453b31",
+                "fontSize": "44px",
+                "fontWeight": 700,
+                "textAlign": "left",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            },
+            {
+              "id": "344bbee9-6eb8-4585-ba75-74a58a7fe022",
+              "name": "당신을 위한 새로운 경험을 만나보세요.",
+              "type": "heading",
+              "order": 2,
+              "props": {
+                "text": "당신을 위한 새로운 경험을 만나보세요.",
+                "level": 5
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 30
+              },
+              "contentStyle": {
+                "color": "#453b31",
+                "fontSize": "18px",
+                "fontWeight": 400,
+                "textAlign": "left",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            },
+            {
+              "id": "aadacb09-e670-4c8e-8417-11f269b272f7",
+              "name": "자세히 보기",
+              "type": "link",
+              "order": 3,
+              "props": {
+                "title": "자세히 보기",
+                "linkType": "url",
+                "value": "#",
+                "newWindow": false,
+                "disabled": false
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 160,
+                "height": 44
+              },
+              "contentStyle": {
+                "color": "#faf7f0",
+                "backgroundColor": "#80644c",
+                "padding": "10px 16px",
+                "textDecoration": "none",
+                "fontWeight": 600
+              }
+            }
+          ],
+          "style": {
+            "backgroundColor": "#faf7f0",
+            "padding": "32px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
+        },
+        {
+          "id": "55738f97-4aec-4de2-bd7b-ced07d866aca",
+          "name": "그래픽 영역",
+          "type": "flex",
+          "order": 1,
+          "props": {
+            "direction": "column",
+            "gap": 16,
+            "justifyContent": "center",
+            "alignItems": "center"
+          },
+          "layout": {
+            "x": 0,
+            "y": 0,
+            "width": 500,
+            "height": 320
+          },
+          "children": [
+            {
+              "id": "591ec053-10bd-43cc-8b40-62aaecaabc66",
+              "name": "01 / EDITION",
+              "type": "heading",
+              "order": 0,
+              "props": {
+                "text": "01 / EDITION",
+                "level": 2
+              },
+              "layout": {
+                "x": 0,
+                "y": 0,
+                "width": 900,
+                "height": 60
+              },
+              "contentStyle": {
+                "color": "#453b31",
+                "fontSize": "38px",
+                "fontWeight": 700,
+                "textAlign": "center",
+                "width": "100%",
+                "lineHeight": "1.4",
+                "margin": "0"
+              }
+            }
+          ],
+          "style": {
+            "backgroundColor": "#e8d9c5",
+            "padding": "32px",
+            "width": "100%",
+            "boxSizing": "border-box"
+          }
+        }
+      ],
+      "style": {
+        "backgroundColor": "#faf7f0",
+        "padding": "24px",
+        "width": "100%",
+        "boxSizing": "border-box"
+      }
+    }
+  ]
 }
