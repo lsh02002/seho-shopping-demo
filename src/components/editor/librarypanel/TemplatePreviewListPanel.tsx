@@ -72,6 +72,7 @@ function TemplatePreviewListPanel({
 
           const data: TemplateItem = {
             ...parsed,
+            components,
             id: relativePath,
             name:
               parsed.name ||
@@ -134,6 +135,10 @@ function TemplatePreviewListPanel({
           templateSnapshotCache[templateId] = snapshot;
 
           nextSnapshots[templateId] = snapshot;
+          setTemplateSnapshots((current) => ({
+            ...current,
+            [templateId]: snapshot,
+          }));
         } catch {
           continue;
         }
@@ -180,8 +185,8 @@ function TemplatePreviewListPanel({
                 key={name}
                 data-template-snapshot-id={data.id}
                 style={{
-                  width: 1200,
-                  height: 1600,
+                  width: 960,
+                  height: 540,
                   overflow: "hidden",
                   background: "#fff",
                 }}
