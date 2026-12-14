@@ -186,7 +186,7 @@ function TemplatePreviewListPanel({
                 data-template-snapshot-id={data.id}
                 style={{
                   width: 960,
-                  height: 960,
+                  height: 1600,
                   overflow: "hidden",
                   background: "#fff",
                 }}
