@@ -21,6 +21,9 @@ function TemplateCanvasPreviewCard({ components }: Props) {
         <div
           key={component.id}
           style={{
+            width: component.layout?.width ?? "auto",
+            height: component.layout?.height ?? "auto",
+
             ...component.style,
             ...component.contentStyle,
             display: "flex",
@@ -54,6 +57,9 @@ function TemplateCanvasPreviewCard({ components }: Props) {
         <div
           key={component.id}
           style={{
+            width: component.layout?.width ?? "auto",
+            height: component.layout?.height ?? "auto",
+
             ...component.style,
             ...component.contentStyle,
             display: "grid",
@@ -91,6 +97,9 @@ function TemplateCanvasPreviewCard({ components }: Props) {
         <div
           key={component.id}
           style={{
+            width: component.layout?.width ?? "auto",
+            height: component.layout?.height ?? "auto",
+
             ...component.style,
             ...component.contentStyle,
             display: "flex",
@@ -113,9 +122,6 @@ function TemplateCanvasPreviewCard({ components }: Props) {
               component.layout?.position === "absolute"
                 ? (component.layout?.y ?? 0)
                 : undefined,
-
-            width: component.layout?.width,
-            height: component.layout?.height,
           }}
         >
           {children.map(renderComponent)}
@@ -143,6 +149,9 @@ function TemplateCanvasPreviewCard({ components }: Props) {
             event.preventDefault();
           }}
           style={{
+            width: component.layout?.width ?? "auto",
+            height: component.layout?.height ?? "auto",
+
             ...component.style,
             ...component.contentStyle,
             display: "flex",
@@ -162,8 +171,6 @@ function TemplateCanvasPreviewCard({ components }: Props) {
               component.layout?.position === "absolute"
                 ? (component.layout?.y ?? 0)
                 : undefined,
-            width: component.layout?.width,
-            height: component.layout?.height,
           }}
         >
           {children.map(renderComponent)}
@@ -175,6 +182,9 @@ function TemplateCanvasPreviewCard({ components }: Props) {
       <div
         key={component.id}
         style={{
+          width: component.layout?.width ?? "auto",
+          height: component.layout?.height ?? "auto",
+
           ...component.style,
           ...component.contentStyle,
           position:
