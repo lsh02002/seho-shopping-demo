@@ -297,8 +297,8 @@ export default function ContentContainer({
         onToolbarVisibleChange={setEditToolbarVisible}
         snapLayout={snapLayout}
         style={{
-          ...component.style,
           ...component.contentStyle,
+          ...component.style,
           transition: "opacity 120ms ease",
           outline:
             !previewMode && isSelected

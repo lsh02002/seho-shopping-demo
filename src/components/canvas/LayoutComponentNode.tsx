@@ -329,7 +329,7 @@ function LayoutComponentNode({
       <div
         style={{
           position: "absolute",
-          left: 0,          
+          left: 0,
           top: 0,
           transform: "translate(-50%, -50%)",
           zIndex: 120,
@@ -439,8 +439,8 @@ function LayoutComponentNode({
           onToolbarVisibleChange={setEditToolbarVisible}
           snapLayout={snapLayout}
           style={{
-            ...component.style,
             ...component.contentStyle,
+            ...component.style,
             transition: "opacity 120ms ease",
             outline:
               !previewMode && isSelected
