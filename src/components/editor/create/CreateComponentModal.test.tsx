@@ -95,6 +95,7 @@ const createProps = () => ({
   setNewProps: vi.fn(),
   onClose: vi.fn(),
   onCreate: vi.fn(),
+  onInsertTemplate: vi.fn(),
 });
 
 describe("CreateComponentModal", () => {
