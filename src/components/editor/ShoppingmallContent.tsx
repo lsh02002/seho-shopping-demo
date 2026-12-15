@@ -71,6 +71,10 @@ import { createDefaultSectionTemplate } from "../storefront/template/defaultSect
 import { createDefaultHeaderTemplate } from "../storefront/template/defaultHeaderTemplate.ts";
 import { createDefaultFooterTemplate } from "../storefront/template/defaultFooterTemplate.ts";
 import { usePublishedSections } from "./hooks/usePublishedSections.ts";
+import {
+  cloneComponents,
+  insertComponentRecursive,
+} from "./utils/componentTree";
 
 function ShoppingmallContent({
   storeId,
@@ -479,6 +483,42 @@ function ShoppingmallContent({
       commitHistory,
       setSelectedComponentIds,
     });
+
+  const handleInsertTemplate = (template: TemplateItem) => {
+    if (!insertTarget) {
+      return;
+    }
+
+    if (!Array.isArray(template.components)) {
+      return;
+    }
+
+    const { parentId, index } = insertTarget;
+    const newComponents = cloneComponents(template.components);
+
+    if (newComponents.length === 0) {
+      return;
+    }
+
+    commitHistory((prev) => {
+      let next = prev;
+
+      newComponents.forEach((component, offset) => {
+        next = insertComponentRecursive(
+          next,
+          parentId,
+          index + offset,
+          component,
+        );
+      });
+
+      return next;
+    });
+
+    closeCreateModal();
+
+    setSelectedComponentIds(newComponents.map((component) => component.id));
+  };
 
   const { snapLayout } = useSnapLayout({
     snapEnabled,
@@ -1083,6 +1123,7 @@ function ShoppingmallContent({
         setNewProps={setNewProps}
         onClose={closeCreateModal}
         onCreate={createComponent}
+        onInsertTemplate={handleInsertTemplate}
       />
       <EditComponentPanel
         components={components}
