@@ -14,7 +14,9 @@ export async function createOrGetCustomPage(
 ) {
   const pages = await getStorefrontPages(storeId);
 
-  let page = pages.find((page) => page.pageType === "CUSTOM");
+  let page = pages.find(
+    (page) => page.pageType === "CUSTOM" && page.slug === slug,
+  );
 
   if (!page) {
     page = await createStorefrontPage(storeId, {
