@@ -341,7 +341,7 @@ export default function StorefrontAdminPage({
           )}
 
           {managementTab === "custom-page-management" && (
-            <StorefrontAdminCustomCreatePage key={parsedStoreId} />
+            <StorefrontAdminCustomCreatePage />
           )}
         </main>
       </div>
