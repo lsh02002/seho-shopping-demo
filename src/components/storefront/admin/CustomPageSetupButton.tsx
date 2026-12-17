@@ -41,6 +41,7 @@ export default function CustomPageSetupButton({ storeId, name, slug }: Props) {
       className="w-100 btn btn-secondary btn-sm my-1"
       onClick={() => void handleCreate()}
       disabled={loading}
+      title={`/store/${storeId}/${slug}`}
     >
       {loading
         ? "생성 중..."
