@@ -119,6 +119,7 @@ import { BootstrapToastContainer } from "./components/editor/utils/toast/Toast";
 import StorefrontSignupPage from "./components/storefront/StorefrontSignupPage";
 import ShoppingmallCustomerHomePage from "./components/pages/ShoppingmallCustomerHomePage";
 import { Analytics } from "@vercel/analytics/react";
+import StorefrontCustomPage from "./components/storefront/StorefrontCustomPage";
 
 const config = {
   components: {
@@ -3785,6 +3786,10 @@ function App() {
           />
           <Route path="reviews" element={<StorefrontReviewPage />} />
           <Route path="mypage" element={<StorefrontMypagePage />} />
+          <Route
+            path=":slug"
+            element={<StorefrontCustomPage config={config} />}
+          />
         </Route>
       </Routes>
       <BootstrapToastContainer />

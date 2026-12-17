@@ -980,7 +980,8 @@ export type ManagementTab =
   | "order-management"
   | "payment-management"
   | "review-management"
-  | "member-management";
+  | "member-management"
+  | "custom-page-management";
 
 export type OrderStatus =
   | "PENDING"

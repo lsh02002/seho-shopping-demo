@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useParams, useNavigate, useSearchParams } from "react-router-dom";
 import ProductDetailPageSetupButton from "./ProductDetailPageSetupButton";
 import type { ComponentRegistry } from "../../editor/registry/componentRegistry";
@@ -13,7 +13,14 @@ import MypageSetupButton from "./MypageSetupButton";
 import LoginPageSetupButton from "./LoginPageSetupButton";
 import { clearAdminTokens } from "../../editor/utils/admin-token";
 import SignupPageSetupButton from "./SignupPageSetupButton";
-import type { ManagementTab } from "../../../types/types";
+import type { ManagementTab, StorefrontPage } from "../../../types/types";
+import {
+  getStorefrontPages,
+  deleteStorefrontPage,
+} from "../../../api/admin-storefrontpage-api";
+import CustomPageSetupButton from "./CustomPageSetupButton";
+import StorefrontAdminCustomCreatePage from "./StorefrontAdminCustomPage";
+import { Trash2 } from "lucide-react";
 
 export default function StorefrontAdminPage({
   componentRegistry,
@@ -25,18 +32,37 @@ export default function StorefrontAdminPage({
   const [searchParams, setSearchParams] = useSearchParams();
   const tabParam = searchParams.get("tab");
 
+  const [customPages, setCustomPages] = useState<StorefrontPage[]>([]);
+
   const managementTab: ManagementTab =
     tabParam === "template-management" ||
     tabParam === "product-management" ||
     tabParam === "order-management" ||
     tabParam === "payment-management" ||
     tabParam === "review-management" ||
-    tabParam === "member-management"
+    tabParam === "member-management" ||
+    tabParam === "custom-page-management"
       ? tabParam
       : "template-management";
 
   const navigate = useNavigate();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    if (!parsedStoreId) return;
+
+    const loadCustomPages = async () => {
+      try {
+        const pages = await getStorefrontPages(parsedStoreId);
+
+        setCustomPages(pages.filter((page) => page.pageType === "CUSTOM"));
+      } catch (error) {
+        console.error("페이지 목록 조회 실패", error);
+      }
+    };
+
+    void loadCustomPages();
+  }, [parsedStoreId]);
 
   if (!Number.isInteger(parsedStoreId) || parsedStoreId <= 0) {
     return <div>잘못된 스토어입니다.</div>;
@@ -59,6 +85,23 @@ export default function StorefrontAdminPage({
 
     clearAdminTokens();
     window.location.replace("/");
+  };
+
+  const handleDeleteCustomPage = async (page: StorefrontPage) => {
+    if (page.pageType !== "CUSTOM") return;
+
+    if (!window.confirm(`"${page.name}" 페이지를 삭제하시겠습니까?`)) {
+      return;
+    }
+
+    try {
+      await deleteStorefrontPage(parsedStoreId, page.id);
+
+      setCustomPages((prev) => prev.filter((item) => item.id !== page.id));
+    } catch (error) {
+      console.error("커스텀 페이지 삭제 실패", error);
+      alert("페이지 삭제에 실패했습니다.");
+    }
   };
 
   const managementMenus = [
@@ -122,35 +165,75 @@ export default function StorefrontAdminPage({
       </div>
 
       <div className="mb-4">
-        <div className="text-secondary small fw-bold mb-2 px-2">
-          디자인 관리
+        <div>
+          <div className="text-secondary small fw-bold px-2 mb-2">
+            기본 디자인
+          </div>
+          <div className="d-grid gap-2">
+            <MainPageSetupButton
+              storeId={parsedStoreId}
+              componentRegistry={componentRegistry}
+            />
+
+            <ProductDetailPageSetupButton
+              storeId={parsedStoreId}
+              componentRegistry={componentRegistry}
+            />
+
+            <MypageSetupButton
+              storeId={parsedStoreId}
+              componentRegistry={componentRegistry}
+            />
+
+            <LoginPageSetupButton
+              storeId={parsedStoreId}
+              componentRegistry={componentRegistry}
+            />
+
+            <SignupPageSetupButton
+              storeId={parsedStoreId}
+              componentRegistry={componentRegistry}
+            />
+          </div>
         </div>
-
+        <div className="text-secondary small fw-bold px-2 my-2">
+          커스텀 디자인
+        </div>
         <div className="d-grid gap-2">
-          <MainPageSetupButton
-            storeId={parsedStoreId}
-            componentRegistry={componentRegistry}
-          />
+          {customPages.length === 0 && (
+            <div className="text-muted small px-2">
+              커스텀 페이지가 없습니다.
+            </div>
+          )}
+          {customPages.map((page) => (
+            <div key={page.id} className="d-flex align-items-center gap-2">
+              <div className="flex-grow-1">
+                <CustomPageSetupButton
+                  storeId={parsedStoreId}
+                  name={page.name}
+                  slug={page.slug}
+                />
+              </div>
 
-          <ProductDetailPageSetupButton
-            storeId={parsedStoreId}
-            componentRegistry={componentRegistry}
-          />
-
-          <MypageSetupButton
-            storeId={parsedStoreId}
-            componentRegistry={componentRegistry}
-          />
-
-          <LoginPageSetupButton
-            storeId={parsedStoreId}
-            componentRegistry={componentRegistry}
-          />
-
-          <SignupPageSetupButton
-            storeId={parsedStoreId}
-            componentRegistry={componentRegistry}
-          />
+              <button
+                className="btn btn-sm btn-outline-danger"
+                onClick={() => handleDeleteCustomPage(page)}
+              >
+                <Trash2 size={16} strokeWidth={1.8} />
+              </button>
+            </div>
+          ))}
+          <button
+            type="button"
+            className={`btn btn-sm ${
+              managementTab === "custom-page-management"
+                ? "btn-primary"
+                : "btn-outline-primary"
+            }`}
+            onClick={() => handleTabChange("custom-page-management")}
+          >
+            새 커스텀 페이지 만들기
+          </button>
         </div>
       </div>
 
@@ -255,6 +338,10 @@ export default function StorefrontAdminPage({
 
           {managementTab === "review-management" && (
             <StorefrontAdminReviewPage />
+          )}
+
+          {managementTab === "custom-page-management" && (
+            <StorefrontAdminCustomCreatePage key={parsedStoreId} />
           )}
         </main>
       </div>
