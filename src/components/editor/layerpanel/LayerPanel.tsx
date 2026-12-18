@@ -202,6 +202,7 @@ function LayerPanel({
   };
 
   const getCanvasHoverProps = (componentId: string) => ({
+    "data-layer-component-id": componentId,
     onMouseEnter: () => setCanvasHover(componentId, true),
     onMouseLeave: () => setCanvasHover(componentId, false),
   });

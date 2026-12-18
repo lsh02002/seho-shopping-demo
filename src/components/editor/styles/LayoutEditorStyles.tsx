@@ -9,7 +9,8 @@ function LayoutEditorStyles() {
           border-color 120ms ease;
       }
 
-      .layer-tree-item:hover {        
+      .layer-tree-item:hover,
+      [data-layer-component-id][data-canvas-hover="true"] {        
         outline: 1px solid #6f42c1;
         outline-offset: -1px;
       }
@@ -165,13 +166,13 @@ function LayoutEditorStyles() {
       }
 
       :is([data-builder-page-preview], .builder-preview)
-        [data-layer-hover="true"] {
+        :is([data-layer-hover="true"], [data-canvas-hover="true"]) {
         outline: 1px solid #6f42c1 !important;
         outline-offset: -1px !important;
       }
 
-      .builder-preview [data-layout-box].is-selected,
-      .builder-preview [data-layout-box].is-selected[data-layer-hover="true"] {
+      :is([data-builder-page-preview], .builder-preview)
+        [data-layout-box].is-selected {
         outline: 2px solid #0d6efd !important;
         outline-offset: 2px !important;
       }

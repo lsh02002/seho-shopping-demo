@@ -2446,7 +2446,7 @@ function SectionContent({
           공통 섹션 · {template.name}
         </div>
 
-        <div style={{ pointerEvents: "none" }}>
+        <div data-shared-preview-content style={{ pointerEvents: "none" }}>
           <StorefrontRenderer components={components} />
         </div>
       </div>
