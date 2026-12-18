@@ -164,7 +164,8 @@ function LayoutEditorStyles() {
         box-sizing: border-box;
       }
 
-      .builder-preview [data-layout-box][data-layer-hover="true"] {
+      :is([data-builder-page-preview], .builder-preview)
+        [data-layer-hover="true"] {
         outline: 1px solid #6f42c1 !important;
         outline-offset: -1px !important;
       }

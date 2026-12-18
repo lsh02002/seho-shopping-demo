@@ -179,20 +179,32 @@ function LayerPanel({
   }
 
   const setCanvasHover = (componentId: string, hovered: boolean) => {
-    const element = document.querySelector<HTMLElement>(
-      `.builder-preview [data-component-id="${CSS.escape(componentId)}"] [data-layout-box]`,
-    );
-
-    if (!element) {
+    if (previewMode && hovered) {
       return;
     }
 
-    if (hovered) {
-      element.dataset.layerHover = "true";
-    } else {
-      delete element.dataset.layerHover;
-    }
+    const elements = document.querySelectorAll<HTMLElement>(
+      `:is([data-builder-page-preview], .builder-preview)
+     [data-component-id="${CSS.escape(componentId)}"]`,
+    );
+
+    elements.forEach((element) => {
+      const target =
+        element.querySelector<HTMLElement>(":scope > [data-layout-box]") ??
+        element;
+
+      if (hovered) {
+        target.dataset.layerHover = "true";
+      } else {
+        delete target.dataset.layerHover;
+      }
+    });
   };
+
+  const getCanvasHoverProps = (componentId: string) => ({
+    onMouseEnter: () => setCanvasHover(componentId, true),
+    onMouseLeave: () => setCanvasHover(componentId, false),
+  });
 
   const renderDropZone = (
     parentId: string | null,
@@ -287,6 +299,7 @@ function LayerPanel({
           <React.Fragment key={component.id}>
             <div
               className="layer-tree-item"
+              {...getCanvasHoverProps(component.id)}
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -486,12 +499,7 @@ function LayerPanel({
 
                     onEdit(component.id);
                   }}
-                  onMouseEnter={() => {
-                    setCanvasHover(component.id, true);
-                  }}
-                  onMouseLeave={() => {
-                    setCanvasHover(component.id, false);
-                  }}
+                  {...getCanvasHoverProps(component.id)}
                   style={{
                     marginLeft: depth * 8,
                     borderRadius: 6,
@@ -708,6 +716,7 @@ function LayerPanel({
         return (
           <React.Fragment key={component.id}>
             <div
+              {...getCanvasHoverProps(component.id)}
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -814,6 +823,7 @@ function LayerPanel({
         title="더블 클릭하여 템플릿 편집"
       >
         <div
+          {...getCanvasHoverProps(`global-${area}`)}
           style={{
             display: "flex",
             alignItems: "center",
