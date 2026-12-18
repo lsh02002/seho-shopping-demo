@@ -1433,9 +1433,9 @@ export function ProductCardTemplateRenderer({
                   borderRadius: item.props.borderRadius,
                 }}
               >
-                {product.imageUrls?.[0] ? (
+                {product.imageUrls ? (
                   <img
-                    src={product.imageUrls[0]}
+                    src={product.imageUrls?.at(-1)}
                     alt={product.name}
                     draggable={false}
                     style={{
@@ -1821,9 +1821,9 @@ export function ProductImageRenderer({
         ...component.contentStyle,
       }}
     >
-      {product.imageUrls?.[0] ? (
+      {product.imageUrls ? (
         <img
-          src={product.imageUrls[0]}
+          src={product.imageUrls?.at(-1)}
           alt={product.name}
           draggable={false}
           style={{

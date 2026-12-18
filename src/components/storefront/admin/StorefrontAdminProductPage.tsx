@@ -15,7 +15,7 @@ import { getStorefrontCategories } from "../../../api/category-api";
 
 const styles: Record<string, CSSProperties> = {
   page: {
-    width: "100%",    
+    width: "100%",
     padding: 28,
     boxSizing: "border-box",
     color: "#172033",
@@ -356,7 +356,7 @@ const StorefrontAdminProductPage = () => {
 
     getAdminProducts<StorefrontProduct>(parsedStoreId)
       .then((data) => {
-        if (cancelled) return;        
+        if (cancelled) return;
 
         setProducts(data);
         setError("");
@@ -571,7 +571,7 @@ const StorefrontAdminProductPage = () => {
                           <div style={styles.imageBox}>
                             {product.imageUrls ? (
                               <img
-                                src={product.imageUrls[0]}
+                                src={product.imageUrls?.at(-1)}
                                 alt={product.name}
                                 loading="lazy"
                                 style={styles.image}
