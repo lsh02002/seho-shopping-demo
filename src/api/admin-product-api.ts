@@ -1,4 +1,5 @@
 import api from "./axios-api";
+import { clearProductCache } from "./storefront-query-cache";
 
 export async function getAdminProducts<T>(storeId: number): Promise<T[]> {
   const response = await api.get<T[]>(`/admin/stores/${storeId}/products`);
@@ -10,7 +11,9 @@ export async function getAdminProduct<T>(
   storeId: number,
   productId: number,
 ): Promise<T> {
-  const response = await api.get<T>(`/admin/stores/${storeId}/products/${productId}`);
+  const response = await api.get<T>(
+    `/admin/stores/${storeId}/products/${productId}`,
+  );
 
   return response.data;
 }
@@ -31,7 +34,10 @@ export async function createAdminProduct<T>(
     formData.append("files", file);
   });
 
-  const response = await api.post<T>(`/admin/stores/${storeId}/products`, formData);
+  const response = await api.post<T>(
+    `/admin/stores/${storeId}/products`,
+    formData,
+  );
 
   return response.data;
 }
@@ -42,6 +48,8 @@ export async function updateAdminProduct<T>(
   request: unknown,
   files: File[] = [],
 ): Promise<T> {
+  clearProductCache();
+
   const formData = new FormData();
 
   formData.append(
@@ -53,7 +61,10 @@ export async function updateAdminProduct<T>(
     formData.append("files", file);
   });
 
-  const response = await api.put<T>(`/admin/stores/${storeId}/products/${productId}`, formData);
+  const response = await api.put<T>(
+    `/admin/stores/${storeId}/products/${productId}`,
+    formData,
+  );
 
   return response.data;
 }
