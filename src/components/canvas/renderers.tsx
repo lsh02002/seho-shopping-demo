@@ -247,6 +247,7 @@ export function ImageGalleryRenderer({
 }: {
   component: ComponentOf<"imageGallery">;
 }) {
+  const { canvasViewport } = useLogin();
   const {
     urls = [],
     columns = 3,
@@ -254,6 +255,18 @@ export function ImageGalleryRenderer({
     objectFit = "cover",
     borderRadius = 8,
   } = component.props;
+
+  const isMobile =
+    useMediaQuery("(max-width: 420px)") || canvasViewport === "mobile";
+  const isTablet =
+    useMediaQuery("(min-width: 421px) and (max-width: 769px)") ||
+    canvasViewport === "tablet";
+
+  const galleryColumns = isMobile
+    ? 1
+    : isTablet
+      ? Math.min(columns, 2)
+      : columns;
 
   if (!urls.length) {
     return (
@@ -279,7 +292,7 @@ export function ImageGalleryRenderer({
     <div
       style={{
         display: "grid",
-        gridTemplateColumns: `repeat(${Math.max(columns, 1)}, minmax(0, 1fr))`,
+        gridTemplateColumns: `repeat(${Math.max(galleryColumns, 1)}, minmax(0, 1fr))`,
         gap,
         width: "100%",
         ...component.contentStyle,
