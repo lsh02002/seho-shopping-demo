@@ -540,8 +540,14 @@ function ShoppingmallContent({
   );
 
   const filteredLayerComponents = useMemo(
-    () => filterLayerComponents(componentRegistry, components, layerSearch),
-    [componentRegistry, components, layerSearch],
+    () =>
+      filterLayerComponents(
+        componentRegistry,
+        components,
+        layerSearch,
+        publishedSections,
+      ),
+    [componentRegistry, components, layerSearch, publishedSections],
   );
 
   const templates = useMemo(

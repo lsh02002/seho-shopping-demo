@@ -5,6 +5,10 @@ import { useEditorConfig } from "../../../context/usehooks";
 import { useComponentDrag } from "../../canvas/layoutNode/useComponentDrag";
 import { findComponentRecursive } from "../utils/componentTree";
 import type { PublishedSectionMap } from "../hooks/usePublishedSections";
+import {
+  filterLayerComponents,
+  normalizeSearchText,
+} from "../utils/componentSearch";
 
 type DropTarget = {
   parentId: string | null;
@@ -174,6 +178,35 @@ function LayerPanel({
     return ids;
   }, [components, draggingIds]);
 
+  const filteredHeaderComponents = useMemo(
+    () =>
+      filterLayerComponents(
+        componentRegistry,
+        headerComponents,
+        search,
+        publishedSections,
+      ),
+    [componentRegistry, headerComponents, search, publishedSections],
+  );
+
+  const filteredFooterComponents = useMemo(
+    () =>
+      filterLayerComponents(
+        componentRegistry,
+        footerComponents,
+        search,
+        publishedSections,
+      ),
+    [componentRegistry, footerComponents, search, publishedSections],
+  );
+
+  const hasSearch = normalizeSearchText(search).length > 0;
+
+  const hasSearchResults =
+    components.length > 0 ||
+    filteredHeaderComponents.length > 0 ||
+    filteredFooterComponents.length > 0;
+
   if (!visible) {
     return null;
   }
@@ -274,6 +307,19 @@ function LayerPanel({
     );
   };
 
+  const filterSectionComponents = (
+    items: LayoutComponent[],
+    visitedTemplateIds: number[] = [],
+  ) => {
+    return filterLayerComponents(
+      componentRegistry,
+      items,
+      search,
+      publishedSections,
+      visitedTemplateIds,
+    );
+  };
+
   const renderSectionTree = (
     items: LayoutComponent[],
     depth: number,
@@ -370,7 +416,7 @@ function LayerPanel({
                   flexShrink: 0,
                 }}
               >
-                {component.type}
+                {highlightSearchText(component.type, search)}
               </small>
             </div>
 
@@ -386,7 +432,10 @@ function LayerPanel({
 
             {section &&
               renderSectionTree(
-                section.components,
+                filterSectionComponents(section.components, [
+                  ...visitedTemplateIds,
+                  section.id,
+                ]),
                 depth + 1,
                 onSelectSection,
                 () => onEditSection?.(section.id),
@@ -678,7 +727,7 @@ function LayerPanel({
                 {section && (
                   <>
                     {renderSectionTree(
-                      section.components,
+                      filterSectionComponents(section.components, [section.id]),
                       depth + 1,
                       () => {
                         onSelect(component.id, false, false);
@@ -760,12 +809,17 @@ function LayerPanel({
                   color: section ? "#8B5CF6" : undefined,
                 }}
               >
-                {section
-                  ? `SECTION (섹션) · ${section.name}`
-                  : getComponentDisplayName(componentRegistry, component)}
+                {highlightSearchText(
+                  section
+                    ? `SECTION (섹션) · ${section.name}`
+                    : getComponentDisplayName(componentRegistry, component),
+                  search,
+                )}
               </span>
 
-              <small className="text-muted">{component.type}</small>
+              <small className="text-muted">
+                {highlightSearchText(component.type, search)}
+              </small>
             </div>
 
             {isParent &&
@@ -773,7 +827,7 @@ function LayerPanel({
 
             {section &&
               renderSectionTree(
-                section.components,
+                filterSectionComponents(section.components, [section.id]),
                 depth + 1,
                 () => {
                   onSelectGlobalArea?.(area);
@@ -889,27 +943,31 @@ function LayerPanel({
       </div>
 
       <div style={{ flex: 1, overflowY: "auto", padding: 8 }}>
-        {renderGlobalArea("HEADER", headerComponents)}
+        {renderGlobalArea("HEADER", filteredHeaderComponents)}
 
         {components.length > 0 ? (
           renderTree(components)
-        ) : (
+        ) : !hasSearch ? (
           <div
             className="text-secondary text-center p-1"
             style={{ fontSize: 13 }}
           >
-            {search ? (
-              `"${search}" 검색 결과가 없습니다.`
-            ) : (
-              <>
-                <div className="mb-2">컴포넌트가 없습니다.</div>
-                {renderDropZone(null, 0, 0)}
-              </>
-            )}
+            <div className="mb-2">컴포넌트가 없습니다.</div>
+
+            {renderDropZone(null, 0, 0)}
+          </div>
+        ) : null}
+
+        {renderGlobalArea("FOOTER", filteredFooterComponents)}
+
+        {hasSearch && !hasSearchResults && (
+          <div
+            className="text-secondary text-center p-3"
+            style={{ fontSize: 13 }}
+          >
+            "{search}" 검색 결과가 없습니다.
           </div>
         )}
-
-        {renderGlobalArea("FOOTER", footerComponents)}
       </div>
 
       {primarySelectedId && selectedComponentIds?.length === 1 && (

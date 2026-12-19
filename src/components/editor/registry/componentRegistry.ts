@@ -206,12 +206,12 @@ export function getComponentSearchText(
 ): string {
   const definition = componentRegistry[component.type];
   const content =
-    definition.getSearchText?.(component as LayoutComponent) ?? "";
+    definition?.getSearchText?.(component as LayoutComponent) ?? "";
   return [
     component.name ?? "",
     component.type,
-    definition.label,
-    definition.description,
+    definition?.label,
+    definition?.description,
     content,
   ]
     .filter(Boolean)

@@ -4,6 +4,7 @@ import {
   type ComponentRegistry,
 } from "../registry/componentRegistry";
 import { isLayoutContainer } from "../../../types/types";
+import type { PublishedSectionMap } from "../hooks/usePublishedSections";
 
 export const normalizeSearchText = (value: string): string =>
   value
@@ -17,6 +18,8 @@ export function filterLayerComponents(
   componentRegistry: ComponentRegistry,
   components: LayoutComponent[],
   search: string,
+  publishedSections: PublishedSectionMap = {},
+  visitedTemplateIds: number[] = [],
 ): LayoutComponent[] {
   const keyword = normalizeSearchText(search);
 
@@ -26,18 +29,48 @@ export function filterLayerComponents(
 
   const filterRecursive = (
     component: LayoutComponent,
+    visitedIds: number[],
   ): LayoutComponent | null => {
+    const section =
+      component.type === "globalSection"
+        ? publishedSections[component.props.templateId]
+        : undefined;
+
     const searchText = normalizeSearchText(
-      getComponentSearchText(componentRegistry, component),
+      [
+        getComponentSearchText(componentRegistry, component),
+        section?.name ?? "",
+        section ? "SECTION 섹션" : "",
+      ].join(" "),
     );
+
     const selfMatched = searchText.includes(keyword);
 
+    // 공통 섹션 검색
+    if (component.type === "globalSection") {
+      if (selfMatched) {
+        return component;
+      }
+
+      if (!section || visitedIds.includes(section.id)) {
+        return null;
+      }
+
+      const hasMatchedChildren = section.components.some(
+        (child) => filterRecursive(child, [...visitedIds, section.id]) !== null,
+      );
+
+      return hasMatchedChildren ? component : null;
+    }
+
+    // 일반 컴포넌트 검색
     if (!isLayoutContainer(component)) {
       return selfMatched ? component : null;
     }
 
+    // 컨테이너 내부 검색
     const filteredChildren = component.children
-      .map(filterRecursive)
+      .map((child) => filterRecursive(child, visitedIds))
       .filter((child): child is LayoutComponent => child !== null);
 
     if (selfMatched || filteredChildren.length > 0) {
@@ -51,6 +84,6 @@ export function filterLayerComponents(
   };
 
   return components
-    .map(filterRecursive)
+    .map((component) => filterRecursive(component, visitedTemplateIds))
     .filter((component): component is LayoutComponent => component !== null);
 }

@@ -22,6 +22,7 @@ vi.mock("../../../context/usehooks", () => ({
 const createButton = (id: string, order = 0): LayoutComponent =>
   ({
     id,
+    name: id,
     type: "button",
     order,
     props: {
