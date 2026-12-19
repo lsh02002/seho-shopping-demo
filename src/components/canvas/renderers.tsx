@@ -258,15 +258,8 @@ export function ImageGalleryRenderer({
 
   const isMobile =
     useMediaQuery("(max-width: 420px)") || canvasViewport === "mobile";
-  const isTablet =
-    useMediaQuery("(min-width: 421px) and (max-width: 769px)") ||
-    canvasViewport === "tablet";
 
-  const galleryColumns = isMobile
-    ? 1
-    : isTablet
-      ? Math.min(columns, 2)
-      : columns;
+  const galleryColumns = isMobile ? 1 : columns;
 
   if (!urls.length) {
     return (
