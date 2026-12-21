@@ -1858,3 +1858,33 @@ export function GlobalSectionPropertyEditor({
     </div>
   );
 }
+
+export function StoreLogoEditor({
+  component,
+  updateComponent,
+  fields,
+}: EditBasicContext & {
+  fields: Partial<Record<string, ComponentField>>;
+}) {
+  const { storeId } = useParams<{ storeId: string }>();
+
+  if (component.type !== "storeLogo") {
+    return null;
+  }
+
+  const defaultHomeUrl = storeId ? `/store/${storeId}` : "/";
+
+  return (
+    <RegistryFieldsEditor
+      component={{
+        ...component,
+        props: {
+          ...component.props,
+          homeUrl: component.props.homeUrl?.trim() || defaultHomeUrl,
+        },
+      }}
+      updateComponent={updateComponent}
+      fields={fields}
+    />
+  );
+}

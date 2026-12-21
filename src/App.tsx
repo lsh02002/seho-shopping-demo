@@ -30,6 +30,7 @@ import RegistryFieldsEditor, {
   ImageGalleryEditor,
   ImageSliderEditor,
   ProductListEditor,
+  StoreLogoEditor,
   SwiperProductListEditor,
   VideoEditor,
 } from "./components/editor/edit/componentEditors";
@@ -688,7 +689,7 @@ const config = {
       }),
 
       editor: (context, fields) =>
-        createElement(RegistryFieldsEditor, {
+        createElement(StoreLogoEditor, {
           ...context,
           fields,
         }),
