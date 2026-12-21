@@ -213,6 +213,15 @@ export interface ImageComponent extends BaseComponent {
   };
 }
 
+export interface StoreLogoComponent extends BaseComponent {
+  type: "storeLogo";
+
+  props: {
+    logoUrl: string;
+    text: string;
+    homeUrl: string;
+  };
+}
 export interface LinkComponent extends BaseComponent {
   type: "link";
 
@@ -644,6 +653,7 @@ export type LayoutComponent =
   | FormComponent
   | QuillComponent
   | ImageComponent
+  | StoreLogoComponent
   | LinkComponent
   | GridComponent
   | FlexComponent
