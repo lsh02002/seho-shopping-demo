@@ -64,6 +64,7 @@ function ShoppingmallEditor({ config }: { config: EditorConfig }) {
                     | "MYPAGE"
                     | "CATEGORY"
                     | "LOGIN"
+                    | "SIGNUP"
                     | "CUSTOM")
             }
           />

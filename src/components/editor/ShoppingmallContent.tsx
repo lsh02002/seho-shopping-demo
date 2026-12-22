@@ -92,6 +92,7 @@ function ShoppingmallContent({
     | "MYPAGE"
     | "CATEGORY"
     | "LOGIN"
+    | "SIGNUP"
     | "CUSTOM";
   versionId: number;
   editorTarget?: EditorTarget;
