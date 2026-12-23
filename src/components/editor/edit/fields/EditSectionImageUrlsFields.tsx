@@ -1,76 +1,50 @@
-import { useState } from "react";
-
-export function EditSectionImageUrlsFields({
-  urls,
-  onChange,
-}: {
+type Props = {
   urls: string[];
   onChange: (urls: string[]) => void;
-}) {
-  return (
-    <SectionImageUrlsFieldsEditor
-      key={JSON.stringify(urls)}
-      urls={urls}
-      onChange={onChange}
-    />
-  );
-}
+};
 
-function SectionImageUrlsFieldsEditor({
-  urls,
-  onChange,
-}: {
-  urls: string[];
-  onChange: (urls: string[]) => void;
-}) {
-  const savedUrlsJson = JSON.stringify(urls);
-
-  const [draftUrls, setDraftUrls] = useState<string[]>(() => [...urls]);
-
+export function EditSectionImageUrlsFields({ urls, onChange }: Props) {
   const handleChange = (index: number, url: string) => {
-    setDraftUrls((prev) => prev.map((item, i) => (i === index ? url : item)));
+    onChange(urls.map((item, i) => (i === index ? url : item)));
+  };
+
+  const handleAdd = () => {
+    onChange([...urls, ""]);
   };
 
   const handleRemove = (index: number) => {
-    setDraftUrls((prev) => prev.filter((_, i) => i !== index));
+    onChange(urls.filter((_, i) => i !== index));
   };
 
   const handleMove = (index: number, direction: -1 | 1) => {
-    setDraftUrls((prev) => {
-      const nextIndex = index + direction;
+    const nextIndex = index + direction;
 
-      if (nextIndex < 0 || nextIndex >= prev.length) {
-        return prev;
-      }
+    if (nextIndex < 0 || nextIndex >= urls.length) {
+      return;
+    }
 
-      const next = [...prev];
+    const next = [...urls];
 
-      [next[index], next[nextIndex]] = [next[nextIndex], next[index]];
+    [next[index], next[nextIndex]] = [next[nextIndex], next[index]];
 
-      return next;
-    });
+    onChange(next);
   };
-
-  const handleApply = () => {
-    onChange(draftUrls.map((url) => url.trim()).filter(Boolean));
-  };
-
-  const isDirty = JSON.stringify(draftUrls) !== savedUrlsJson;
 
   return (
     <div className="mb-3">
       <label className="form-label small">이미지 목록</label>
 
-      {draftUrls.map((url, index) => (
+      {urls.map((url, index) => (
         <div key={index} className="border rounded p-2 mb-2">
           <div className="d-flex align-items-center gap-2 mb-2">
-            {url ? (
+            {url.trim() ? (
               <img
                 src={url}
                 alt={`이미지 ${index + 1}`}
                 style={{
                   width: 56,
                   height: 56,
+                  flexShrink: 0,
                   objectFit: "cover",
                   borderRadius: 4,
                 }}
@@ -81,6 +55,7 @@ function SectionImageUrlsFieldsEditor({
                 style={{
                   width: 56,
                   height: 56,
+                  flexShrink: 0,
                 }}
               />
             )}
@@ -91,6 +66,13 @@ function SectionImageUrlsFieldsEditor({
               value={url}
               placeholder="이미지 URL"
               onChange={(event) => handleChange(index, event.target.value)}
+              onBlur={(event) => {
+                const trimmed = event.target.value.trim();
+
+                if (trimmed !== url) {
+                  handleChange(index, trimmed);
+                }
+              }}
             />
           </div>
 
@@ -99,6 +81,7 @@ function SectionImageUrlsFieldsEditor({
               <button
                 type="button"
                 className="btn btn-outline-secondary"
+                title="위로 이동"
                 disabled={index === 0}
                 onClick={() => handleMove(index, -1)}
               >
@@ -108,7 +91,8 @@ function SectionImageUrlsFieldsEditor({
               <button
                 type="button"
                 className="btn btn-outline-secondary"
-                disabled={index === draftUrls.length - 1}
+                title="아래로 이동"
+                disabled={index === urls.length - 1}
                 onClick={() => handleMove(index, 1)}
               >
                 ↓
@@ -128,31 +112,11 @@ function SectionImageUrlsFieldsEditor({
 
       <button
         type="button"
-        className="btn btn-outline-secondary btn-sm w-100 mb-2"
-        onClick={() => setDraftUrls((prev) => [...prev, ""])}
+        className="btn btn-outline-secondary btn-sm w-100"
+        onClick={handleAdd}
       >
         + 이미지 추가
       </button>
-
-      <div className="d-flex justify-content-end gap-2">
-        <button
-          type="button"
-          className="btn btn-outline-secondary btn-sm"
-          disabled={!isDirty}
-          onClick={() => setDraftUrls(JSON.parse(savedUrlsJson))}
-        >
-          취소
-        </button>
-
-        <button
-          type="button"
-          className="btn btn-primary btn-sm"
-          disabled={!isDirty}
-          onClick={handleApply}
-        >
-          적용
-        </button>
-      </div>
     </div>
   );
 }
