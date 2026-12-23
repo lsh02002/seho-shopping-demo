@@ -1874,12 +1874,15 @@ export function GlobalSectionPropertyEditor({
       </button>
 
       {selectedSection && (
-        <EditSectionContentFields
-          key={`${component.id}-${templateId}`}
-          component={component}
-          templateComponents={templateComponents}
-          updateComponent={updateComponent}
-        />
+        <details>
+          <summary className="fw-bold">현재 섹션 내용 편집</summary>
+          <EditSectionContentFields
+            key={`${component.id}-${templateId}`}
+            component={component}
+            templateComponents={templateComponents}
+            updateComponent={updateComponent}
+          />
+        </details>
       )}
     </div>
   );
