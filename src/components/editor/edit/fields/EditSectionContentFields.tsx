@@ -1,14 +1,19 @@
+import { useEffect } from "react";
 import type {
   GlobalSectionComponent,
   LayoutComponent,
 } from "../../../../types/types";
-
 import {
   applySectionOverrides,
   getSectionContentFields,
   getSectionEditableComponents,
 } from "../../utils/sectionOverrideUtils";
 import EditContentFieldFields from "./EditContentFieldFields";
+import {
+  getGlobalSectionHoverKey,
+  setGlobalSectionHover,
+  clearGlobalSectionHover,
+} from "../../utils/globalSectionHover";
 
 type Props = {
   component: GlobalSectionComponent;
@@ -25,6 +30,10 @@ function EditSectionContentFields({
   templateComponents,
   updateComponent,
 }: Props) {
+  useEffect(() => {
+    return clearGlobalSectionHover;
+  }, [component.id, component.props.templateId]);
+
   const effectiveComponents = applySectionOverrides(
     templateComponents,
     component.props.overrides,
@@ -78,7 +87,11 @@ function EditSectionContentFields({
 
   const handleResetComponent = (componentId: string) => {
     updateComponent((prev) => {
-      if (prev.type !== "globalSection") {
+      if (
+        prev.type !== "globalSection" ||
+        prev.id !== component.id ||
+        prev.props.templateId !== component.props.templateId
+      ) {
         return prev;
       }
 
@@ -100,7 +113,11 @@ function EditSectionContentFields({
 
   const handleResetAll = () => {
     updateComponent((prev) => {
-      if (prev.type !== "globalSection") {
+      if (
+        prev.type !== "globalSection" ||
+        prev.id !== component.id ||
+        prev.props.templateId !== component.props.templateId
+      ) {
         return prev;
       }
 
@@ -114,19 +131,19 @@ function EditSectionContentFields({
     });
   };
 
+  const hasOverrides = Object.keys(component.props.overrides ?? {}).length > 0;
+
   return (
     <div className="mt-3">
-      <div
-        style={{
-          marginRight: "1rem",
-          marginBottom: "1rem",
-          textAlign: "right",
-        }}
-      >
+      {/* 전체 초기화 */}
+      <div className="d-flex align-items-center justify-content-between mb-3">
+        <strong className="small">현재 섹션 내용 편집</strong>
+
         <button
           type="button"
           className="btn btn-outline-secondary btn-sm"
           onClick={handleResetAll}
+          disabled={!hasOverrides}
         >
           전체 초기화
         </button>
@@ -136,58 +153,81 @@ function EditSectionContentFields({
         <div className="small text-muted">변경할 수 있는 내용이 없습니다.</div>
       )}
 
+      {/* 편집 가능한 컴포넌트 */}
       {editableComponents.map((child) => {
         const fields = getSectionContentFields(child);
 
-        const isOverridden = Boolean(component.props.overrides?.[child.id]);
+        const isOverridden =
+          component.props.overrides?.[child.id]?.type === child.type;
 
         return (
-          <div className="p-3 border-top">
+          <div
+            key={child.id}
+            className="section-content-item border rounded p-2 mb-2"
+            data-global-section-hover-key={getGlobalSectionHoverKey(
+              [component.id],
+              child.id,
+            )}
+            onMouseEnter={() => {
+              setGlobalSectionHover([component.id], child.id);
+            }}
+            onMouseLeave={clearGlobalSectionHover}
+          >
+            {/* 입력 필드 */}
             {fields.map(({ key, field }) => {
               const props = child.props as Record<string, unknown>;
 
               const value = props[key];
 
               return (
-                <>
-                  <EditContentFieldFields
-                    key={key}
-                    name={`${child.id}-${key}`}
-                    field={field}
-                    value={
-                      key === "urls" && Array.isArray(value)
-                        ? (value[0] ?? "")
-                        : value
+                <EditContentFieldFields
+                  key={key}
+                  name={`${child.id}-${key}`}
+                  field={field}
+                  value={
+                    key === "urls" && Array.isArray(value)
+                      ? (value[0] ?? "")
+                      : value
+                  }
+                  onChange={(nextValue) => {
+                    if (typeof nextValue !== "string") {
+                      return;
                     }
-                    onChange={(nextValue) => {
-                      if (typeof nextValue !== "string") {
-                        return;
-                      }
 
-                      handleChange(
-                        child,
-                        key,
-                        key === "urls"
-                          ? nextValue.trim()
-                            ? [nextValue.trim()]
-                            : []
-                          : nextValue,
-                      );
-                    }}
-                  />
-                  <div style={{ textAlign: "right" }}>
-                    <button
-                      type="button"
-                      className="btn btn-outline-secondary btn-sm"
-                      disabled={!isOverridden}
-                      onClick={() => handleResetComponent(child.id)}
-                    >
-                      원본 내용으로 초기화
-                    </button>
-                  </div>
-                </>
+                    handleChange(
+                      child,
+                      key,
+
+                      key === "urls"
+                        ? nextValue.trim()
+                          ? [nextValue.trim()]
+                          : []
+                        : nextValue,
+                    );
+                  }}
+                />
               );
             })}
+
+            {/* 상태 및 개별 초기화 */}
+            <div className="d-flex align-items-center justify-content-between mt-2">
+              <small className="text-muted">
+                {child.name || child.type}
+
+                {isOverridden && (
+                  <span className="badge bg-primary ms-1">수정됨</span>
+                )}
+              </small>
+
+              <button
+                type="button"
+                className="btn btn-outline-secondary btn-sm"
+                disabled={!isOverridden}
+                onClick={() => handleResetComponent(child.id)}
+              >
+                초기화
+              </button>
+            </div>
           </div>
         );
       })}

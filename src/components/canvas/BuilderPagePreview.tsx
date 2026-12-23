@@ -10,6 +10,11 @@ import MypageTabProvider from "../storefront/context/MypageTabProvider";
 import CartRuntimeProvider from "../storefront/context/CartRuntimeProvider";
 import ProductRuntimeProvider from "../storefront/context/ProductRuntimeProvider";
 import StorefrontRenderer from "../storefront/StorefrontRenderer";
+import {
+  getGlobalSectionPath,
+  setGlobalSectionHover,
+  clearGlobalSectionHover,
+} from "../editor/utils/globalSectionHover";
 
 type GlobalArea = "HEADER" | "FOOTER";
 
@@ -73,6 +78,8 @@ export default function BuilderPagePreview({
     });
 
     hoveredElementsRef.current = [];
+
+    clearGlobalSectionHover();
   }, []);
 
   useEffect(() => {
@@ -141,15 +148,51 @@ export default function BuilderPagePreview({
       return;
     }
 
+    // 공통 섹션 내부 컴포넌트인지 확인
+    const sectionPath = getGlobalSectionPath(componentElement);
+
+    if (sectionPath.length > 0) {
+      // 일반 컴포넌트 호버 초기화
+      if (hoveredElementsRef.current.length > 0) {
+        clearCanvasHover();
+      }
+
+      // 캔버스 + 레이어 패널 + 오른쪽 에디터
+      setGlobalSectionHover(sectionPath, componentId);
+
+      return;
+    }
+
+    // 일반 컴포넌트로 이동했을 때
+    clearGlobalSectionHover();
+
     const layoutBox =
       componentElement.querySelector<HTMLElement>(
         ":scope > [data-layout-box]",
       ) ?? componentElement;
 
     // 해당 레이어 항목 검색
-    const layerElements = document.querySelectorAll<HTMLElement>(
-      `[data-layer-component-id="${CSS.escape(componentId)}"]`,
-    );
+    const hoveredComponent = componentElement;
+
+    const layerElements = Array.from(
+      document.querySelectorAll<HTMLElement>(
+        `[data-layer-component-id="${CSS.escape(componentId)}"]`,
+      ),
+    ).filter((element) => {
+      const instanceId = element.dataset.sectionInstanceId;
+
+      // 기존 레이어 패널
+      if (!instanceId) {
+        return true;
+      }
+
+      // 오른쪽 공통 섹션 편집기
+      return Boolean(
+        hoveredComponent.closest(
+          `[data-component-id="${CSS.escape(instanceId)}"]`,
+        ),
+      );
+    });
 
     const nextElements = [layoutBox, ...Array.from(layerElements)];
 

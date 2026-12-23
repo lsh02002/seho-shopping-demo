@@ -2451,10 +2451,12 @@ export function CustomerLoginLogoutButtonRenderer({
 }
 
 function SectionContent({
+  instanceId,
   templateId,
   contentStyle,
   overrides,
 }: {
+  instanceId: string;
   templateId: number;
   contentStyle?: React.CSSProperties;
   overrides?: SectionOverrides;
@@ -2518,7 +2520,11 @@ function SectionContent({
           공통 섹션 · {template.name}
         </div>
 
-        <div data-shared-preview-content style={{ pointerEvents: "none" }}>
+        <div
+          data-shared-preview-content
+          data-section-instance-id={instanceId}
+          style={{ pointerEvents: "none" }}
+        >
           <StorefrontRenderer components={components} />
         </div>
       </div>
@@ -2564,6 +2570,7 @@ export function ReusableSectionRenderer({
   return (
     <SectionContent
       key={`${storeId}:${component.props.templateId}`}
+      instanceId={component.id}
       templateId={component.props.templateId}
       contentStyle={{ ...component.contentStyle }}
       overrides={component.props.overrides}

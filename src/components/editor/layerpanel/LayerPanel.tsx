@@ -10,6 +10,11 @@ import {
   normalizeSearchText,
 } from "../utils/componentSearch";
 import { applySectionOverrides } from "../utils/sectionOverrideUtils";
+import {
+  getGlobalSectionHoverKey,
+  setGlobalSectionHover,
+  clearGlobalSectionHover,
+} from "../utils/globalSectionHover";
 
 type DropTarget = {
   parentId: string | null;
@@ -340,6 +345,7 @@ function LayerPanel({
     onOpenSection: () => void,
     visitedTemplateIds: number[] = [],
     isSectionSelected = false,
+    sectionPath: string[] = [],
   ): React.ReactNode => {
     return [...items]
       .sort((a, b) => a.order - b.order)
@@ -359,7 +365,16 @@ function LayerPanel({
           <React.Fragment key={component.id}>
             <div
               className="layer-tree-item"
-              {...getCanvasHoverProps(component.id)}
+              data-global-section-hover-key={getGlobalSectionHoverKey(
+                sectionPath,
+                component.id,
+              )}
+              onMouseEnter={() => {
+                if (!previewMode) {
+                  setGlobalSectionHover(sectionPath, component.id);
+                }
+              }}
+              onMouseLeave={clearGlobalSectionHover}
               onClick={(event) => {
                 event.preventDefault();
                 event.stopPropagation();
@@ -441,6 +456,7 @@ function LayerPanel({
                 onOpenSection,
                 visitedTemplateIds,
                 isSectionSelected,
+                sectionPath,
               )}
 
             {section &&
@@ -454,6 +470,7 @@ function LayerPanel({
                 () => onEditSection?.(section.id),
                 [...visitedTemplateIds, section.id],
                 isSectionSelected,
+                [...sectionPath, component.id],
               )}
           </React.Fragment>
         );
@@ -754,6 +771,8 @@ function LayerPanel({
                       },
                       () => onEditSection?.(section.id),
                       [section.id],
+                      false,
+                      [component.id],
                     )}
                   </>
                 )}
@@ -857,6 +876,8 @@ function LayerPanel({
                 },
                 () => onEditSection?.(section.id),
                 [section.id],
+                false,
+                [`global-${area}`, component.id],
               )}
           </React.Fragment>
         );
