@@ -222,6 +222,7 @@ export interface StoreLogoComponent extends BaseComponent {
     homeUrl: string;
   };
 }
+
 export interface LinkComponent extends BaseComponent {
   type: "link";
 
@@ -635,10 +636,18 @@ export interface CustomerLoginLogoutButtonComponent extends BaseComponent {
   };
 }
 
+export type SectionComponentOverride = {
+  type: string;
+  props: Record<string, string | string[]>;
+};
+
+export type SectionOverrides = Record<string, SectionComponentOverride>;
+
 export interface GlobalSectionComponent extends BaseComponent {
   type: "globalSection";
   props: {
     templateId: number;
+    overrides?: SectionOverrides;
   };
 }
 

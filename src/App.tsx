@@ -738,6 +738,20 @@ const config = {
 
       propsSchema: z.object({
         templateId: z.number().int().positive(),
+
+        overrides: z
+          .record(
+            z.string(),
+            z.object({
+              type: z.string(),
+
+              props: z.record(
+                z.string(),
+                z.union([z.string(), z.array(z.string())]),
+              ),
+            }),
+          )
+          .optional(),
       }),
 
       fields: {
@@ -750,6 +764,7 @@ const config = {
 
       defaultProps: {
         templateId: 0,
+        overrides: {},
       },
 
       createComponent: (id, props) => ({
@@ -759,6 +774,7 @@ const config = {
         order: 0,
         props: {
           templateId: Number(props.templateId),
+          overrides: props.overrides ?? {},
         },
       }),
 

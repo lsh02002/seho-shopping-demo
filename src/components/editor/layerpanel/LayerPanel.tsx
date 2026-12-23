@@ -9,6 +9,7 @@ import {
   filterLayerComponents,
   normalizeSearchText,
 } from "../utils/componentSearch";
+import { applySectionOverrides } from "../utils/sectionOverrideUtils";
 
 type DropTarget = {
   parentId: string | null;
@@ -320,6 +321,18 @@ function LayerPanel({
     );
   };
 
+  const getEffectiveSectionComponents = (
+    component: LayoutComponent,
+    items: LayoutComponent[],
+  ) => {
+    return applySectionOverrides(
+      items,
+      component.type === "globalSection"
+        ? component.props.overrides
+        : undefined,
+    );
+  };
+
   const renderSectionTree = (
     items: LayoutComponent[],
     depth: number,
@@ -432,10 +445,10 @@ function LayerPanel({
 
             {section &&
               renderSectionTree(
-                filterSectionComponents(section.components, [
-                  ...visitedTemplateIds,
-                  section.id,
-                ]),
+                filterSectionComponents(
+                  getEffectiveSectionComponents(component, section.components),
+                  [...visitedTemplateIds, section.id],
+                ),
                 depth + 1,
                 onSelectSection,
                 () => onEditSection?.(section.id),
@@ -727,7 +740,13 @@ function LayerPanel({
                 {section && (
                   <>
                     {renderSectionTree(
-                      filterSectionComponents(section.components, [section.id]),
+                      filterSectionComponents(
+                        getEffectiveSectionComponents(
+                          component,
+                          section.components,
+                        ),
+                        [section.id],
+                      ),
                       depth + 1,
                       () => {
                         onSelect(component.id, false, false);
@@ -827,7 +846,10 @@ function LayerPanel({
 
             {section &&
               renderSectionTree(
-                filterSectionComponents(section.components, [section.id]),
+                filterSectionComponents(
+                  getEffectiveSectionComponents(component, section.components),
+                  [section.id],
+                ),
                 depth + 1,
                 () => {
                   onSelectGlobalArea?.(area);

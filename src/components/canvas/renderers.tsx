@@ -45,6 +45,9 @@ import "swiper/css";
 import "swiper/css/navigation";
 import "swiper/css/pagination";
 
+import type { SectionOverrides } from "../../types/types";
+import { applySectionOverrides } from "../editor/utils/sectionOverrideUtils";
+
 export type CanvasComponentType = CanvasComponent["type"];
 
 export type ComponentOf<T extends CanvasComponentType> = Extract<
@@ -2450,9 +2453,11 @@ export function CustomerLoginLogoutButtonRenderer({
 function SectionContent({
   templateId,
   contentStyle,
+  overrides,
 }: {
   templateId: number;
   contentStyle?: React.CSSProperties;
+  overrides?: SectionOverrides;
 }) {
   const { storeId, mode } = useStorefrontRuntime();
 
@@ -2478,7 +2483,10 @@ function SectionContent({
     };
   }, [storeId, templateId]);
 
-  const components = template?.components ?? [];
+  const components = applySectionOverrides(
+    template?.components ?? [],
+    overrides,
+  );
 
   if (error) {
     return mode === "builder" ? (
@@ -2558,6 +2566,7 @@ export function ReusableSectionRenderer({
       key={`${storeId}:${component.props.templateId}`}
       templateId={component.props.templateId}
       contentStyle={{ ...component.contentStyle }}
+      overrides={component.props.overrides}
     />
   );
 }

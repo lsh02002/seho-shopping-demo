@@ -5,6 +5,7 @@ import {
 } from "../registry/componentRegistry";
 import { isLayoutContainer } from "../../../types/types";
 import type { PublishedSectionMap } from "../hooks/usePublishedSections";
+import { applySectionOverrides } from "./sectionOverrideUtils";
 
 export const normalizeSearchText = (value: string): string =>
   value
@@ -56,7 +57,12 @@ export function filterLayerComponents(
         return null;
       }
 
-      const hasMatchedChildren = section.components.some(
+      const effectiveComponents = applySectionOverrides(
+        section.components,
+        component.props.overrides,
+      );
+
+      const hasMatchedChildren = effectiveComponents.some(
         (child) => filterRecursive(child, [...visitedIds, section.id]) !== null,
       );
 

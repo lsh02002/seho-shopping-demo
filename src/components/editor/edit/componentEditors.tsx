@@ -33,6 +33,9 @@ import type { GlobalTemplate } from "../../../types/types.ts";
 import { useParams } from "react-router-dom";
 import { getGlobalTemplates } from "../../../api/admin-global-template-api.ts";
 
+import EditSectionContentFields from "./fields/EditSectionContentFields";
+import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
+
 type ComponentOf<T extends ComponentType> = Extract<
   LayoutComponent,
   { type: T }
@@ -1768,17 +1771,31 @@ export function GlobalSectionPropertyEditor({
 
   const selectedSection = sections.find((section) => section.id === templateId);
 
+  const parsedSectionComponents = parseStorefrontContent(
+    selectedSection?.publishedContentJson,
+  ).components;
+
+  const templateComponents = Array.isArray(parsedSectionComponents)
+    ? parsedSectionComponents
+    : [];
+
   const handleChange = (nextTemplateId: number) => {
     updateComponent((prev) => {
       if (prev.type !== "globalSection") {
         return prev;
       }
 
+      if (prev.props.templateId === nextTemplateId) {
+        return prev;
+      }
+
       return {
         ...prev,
+
         props: {
           ...prev.props,
           templateId: nextTemplateId,
+          overrides: {},
         },
       };
     });
@@ -1855,6 +1872,15 @@ export function GlobalSectionPropertyEditor({
       >
         원본 섹션 편집
       </button>
+
+      {selectedSection && (
+        <EditSectionContentFields
+          key={`${component.id}-${templateId}`}
+          component={component}
+          templateComponents={templateComponents}
+          updateComponent={updateComponent}
+        />
+      )}
     </div>
   );
 }
