@@ -14,6 +14,7 @@ import {
   setGlobalSectionHover,
   clearGlobalSectionHover,
 } from "../../utils/globalSectionHover";
+import { EditSectionImageUrlsFields } from "./EditSectionImageUrlsFields";
 
 type Props = {
   component: GlobalSectionComponent;
@@ -178,6 +179,28 @@ function EditSectionContentFields({
               const props = child.props as Record<string, unknown>;
 
               const value = props[key];
+
+              // 갤러리 및 슬라이더 전용 이미지 편집기
+              if (
+                key === "urls" &&
+                (child.type === "imageGallery" || child.type === "imageSlider")
+              ) {
+                return (
+                  <EditSectionImageUrlsFields
+                    key={`${child.id}-${key}`}
+                    urls={
+                      Array.isArray(value)
+                        ? value.filter(
+                            (url): url is string => typeof url === "string",
+                          )
+                        : []
+                    }
+                    onChange={(urls) => {
+                      handleChange(child, key, urls);
+                    }}
+                  />
+                );
+              }
 
               return (
                 <EditContentFieldFields

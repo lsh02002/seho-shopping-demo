@@ -60,6 +60,18 @@ export function getSectionContentFields(
         },
       ];
 
+    case "imageGallery":
+    case "imageSlider":
+      return [
+        {
+          key: "urls",
+          field: {
+            type: "textarea",
+            label: "이미지 목록",
+          },
+        },
+      ];
+
     case "button":
       return [
         {
@@ -161,10 +173,10 @@ export function applySectionOverrides(
       if (key === "urls") {
         if (
           Array.isArray(value) &&
-          value.length <= 1 &&
           value.every((url) => typeof url === "string")
         ) {
-          nextProps[key] = [...value];
+          nextProps[key] =
+            component.type === "image" ? value.slice(0, 1) : [...value];
         }
 
         return;
