@@ -182,11 +182,10 @@ function LayoutEditorStyles() {
 
         box-sizing: border-box;
       }
-
+        
       /* 서브메뉴가 열려 있는 컴포넌트와 상위 컴포넌트 */
       :is([data-builder-page-preview], [data-builder-canvas])
-        :is([data-component-id], [data-layout-box])
-        :has(.store-menu-dropdown) {
+        :is([data-component-id], [data-layout-box]):has(.store-menu-dropdown) {
         z-index: 1100 !important;
       }
 
@@ -200,23 +199,28 @@ function LayoutEditorStyles() {
         z-index: 1100 !important;
       }
 
+      /* 서브메뉴 */
+      .store-menu-dropdown {
+        z-index: 1100 !important;
+      }
+
+      /* 레이어, 캔버스, 재사용 섹션 에디터 호버 */
       :is([data-builder-page-preview], .builder-preview)
-        :is([data-layer-hover="true"], [data-canvas-hover="true"], [data-section-editor-hover="true"]) {
+        :is(
+          [data-layer-hover="true"],
+          [data-canvas-hover="true"],
+          [data-section-editor-hover="true"]
+        ) {
         outline: 1px solid #6f42c1 !important;
         outline-offset: -1px !important;
       }
 
+      /* 선택된 컴포넌트 */
       :is([data-builder-page-preview], .builder-preview)
         [data-layout-box].is-selected {
         outline: 2px solid #0d6efd !important;
         outline-offset: 2px !important;
       }
-
-      [data-global-section-hover="true"] {
-        outline: 1px solid #6f42c1 !important;
-        outline-offset: -1px !important;
-      }
-
       [data-global-section-hover-key][data-global-section-hover="true"] {
         background-color: rgba(111, 66, 193, 0.06);
       }
