@@ -11,6 +11,7 @@ import {
   Images,
   Layers,
   Link2,
+  Menu,
   MessageSquareText,
   Minus,
   MousePointerClick,
@@ -69,6 +70,7 @@ import ProductReviewListRenderer, {
   YouTubeRenderer,
   SwiperProductListRenderer,
   StoreLogoRenderer,
+  StoreMenuRenderer,
 } from "./components/canvas/renderers";
 import {
   exportAlertHtml,
@@ -728,6 +730,124 @@ const config = {
       },
 
       exportHtml: exportStoreLogoHtml,
+    },
+
+    storeMenu: {
+      label: "Store Menu",
+
+      description: "쇼핑몰 페이지 이동 메뉴",
+
+      icon: Menu,
+
+      supportsDisabled: false,
+
+      propsSchema: z.object({
+        items: z.string(),
+        direction: z.enum(["row", "column"]),
+        gap: z.number().min(0),
+      }),
+
+      fields: {
+        items: {
+          type: "textarea",
+          label: "메뉴 목록",
+          placeholder:
+            "HOME|/\nABOUT|/about\n- 회사소개|/about\n- 오시는 길|/location",
+        },
+
+        direction: {
+          type: "radio",
+          label: "배치 방향",
+          options: [
+            {
+              label: "가로",
+              value: "row",
+            },
+            {
+              label: "세로",
+              value: "column",
+            },
+          ],
+        },
+
+        gap: {
+          type: "number",
+          label: "메뉴 간격",
+          min: 0,
+        },
+      },
+
+      defaultProps: {
+        items: [
+          "HOME|/",
+          "ABOUT|/about",
+          "- 회사소개|/about",
+          "- 브랜드 스토리|/brand",
+          "- 오시는 길|/location",
+          "SHOP|/shop",
+          "- 신상품|/new",
+          "- 베스트 상품|/best",
+          "MY PAGE|/mypage",
+          "CART|/cart",
+        ].join("\n"),
+
+        direction: "row",
+        gap: 24,
+      },
+
+      createComponent: (id, props) => ({
+        id,
+        name: "Store Menu",
+        type: "storeMenu" as const,
+        order: 0,
+        props,
+
+        layout: {
+          widthMode: "fill",
+          heightMode: "auto",
+        },
+
+        style: {},
+
+        contentStyle: {
+          fontSize: 14,
+          fontWeight: 500,
+          color: "#212529",
+          padding: 12,
+        },
+      }),
+
+      editor: (context, fields) =>
+        createElement(RegistryFieldsEditor, {
+          ...context,
+          fields,
+        }),
+
+      canvas: (component) => {
+        if (component.type !== "storeMenu") {
+          return null;
+        }
+
+        return createElement(StoreMenuRenderer, {
+          component,
+        });
+      },
+
+      getSearchText: (component) => {
+        if (component.type !== "storeMenu") {
+          return "";
+        }
+
+        return [
+          component.name,
+          component.props.items,
+          "menu",
+          "메뉴",
+          "네비게이션",
+        ].join(" ");
+      },
+
+      exportHtml: () => "",
     },
 
     globalSection: {

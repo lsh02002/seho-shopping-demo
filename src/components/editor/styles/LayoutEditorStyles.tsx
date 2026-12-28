@@ -252,6 +252,34 @@ function LayoutEditorStyles() {
       [data-builder-canvas][data-preview-mode="false"] iframe {
         pointer-events: none !important;
       }
+      
+      .store-menu-dropdown-item {
+        transition:
+          background-color 120ms ease,
+          color 120ms ease;
+      }
+
+      .store-menu-dropdown-item:hover,
+      .store-menu-dropdown-item:focus-visible {
+        background-color: #f3f4f6;
+        color: #6f42c1 !important;
+      }
+
+      .store-menu-dropdown {
+        animation: store-menu-fade-in 120ms ease-out;
+      }
+
+      @keyframes store-menu-fade-in {
+        from {
+          opacity: 0;
+          transform: translateY(-4px);
+        }
+
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
 
       @keyframes builder-fade {
         from {

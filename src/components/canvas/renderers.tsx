@@ -2577,3 +2577,234 @@ export function ReusableSectionRenderer({
     />
   );
 }
+
+type StoreMenuItem = {
+  label: string;
+  path: string;
+  children: StoreMenuItem[];
+};
+
+function parseStoreMenuItems(items: string): StoreMenuItem[] {
+  const menus: StoreMenuItem[] = [];
+
+  let parent: StoreMenuItem | null = null;
+
+  items.split(/\r?\n/).forEach((line) => {
+    const text = line.trim();
+
+    if (!text) {
+      return;
+    }
+
+    const isChild = text.startsWith("-");
+
+    const content = isChild ? text.slice(1).trim() : text;
+
+    const [rawLabel, rawPath] = content.split("|");
+
+    const label = rawLabel?.trim() ?? "";
+    const path = rawPath?.trim() ?? "";
+
+    if (!label || !path) {
+      return;
+    }
+
+    const menu: StoreMenuItem = {
+      label,
+      path,
+      children: [],
+    };
+
+    if (isChild) {
+      parent?.children.push(menu);
+    } else {
+      menus.push(menu);
+      parent = menu;
+    }
+  });
+
+  return menus;
+}
+
+export function StoreMenuRenderer({
+  component,
+}: {
+  component: ComponentOf<"storeMenu">;
+}) {
+  const runtime = useStorefrontRuntime();
+  const [openedIndex, setOpenedIndex] = useState<number | null>(null);
+  const { items = "", direction = "row", gap = 24 } = component.props;
+
+  const baseUrl = runtime ? `/store/${runtime.storeId}` : "";
+  const menus = parseStoreMenuItems(items);
+
+  const resolveHref = (path: string) => {
+    if (/^https?:\/\//i.test(path)) {
+      return path;
+    }
+
+    if (path === "/") {
+      return baseUrl || "/";
+    }
+
+    if (
+      !path.startsWith("/") ||
+      path.startsWith("//") ||
+      /[\s\\]/.test(path) ||
+      path.split("/").some((segment) => segment === ".." || segment === ".")
+    ) {
+      return "#";
+    }
+
+    return `${baseUrl}${path}`;
+  };
+
+  return (
+    <nav
+      aria-label="쇼핑몰 메뉴"
+      style={{
+        display: "flex",
+        flexDirection: direction,
+        alignItems: "center",
+        justifyContent: "center",
+        flexWrap: "wrap",
+        gap,
+        width: "100%",
+        ...component.contentStyle,
+      }}
+    >
+      {menus.map((menu, index) => {
+        const hasChildren = menu.children.length > 0;
+
+        const isOpened = openedIndex === index;
+
+        return (
+          <div
+            key={`${menu.label}-${index}`}
+            style={{
+              position: "relative",
+            }}
+            onPointerEnter={(event) => {
+              if (event.pointerType === "mouse") {
+                setOpenedIndex(index);
+              }
+            }}
+            onPointerLeave={(event) => {
+              if (event.pointerType === "mouse") {
+                setOpenedIndex(null);
+              }
+            }}
+            onBlur={(event) => {
+              if (!event.currentTarget.contains(event.relatedTarget)) {
+                setOpenedIndex(null);
+              }
+            }}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.currentTarget.querySelector("button")?.focus();
+
+                setOpenedIndex(null);
+              }
+            }}
+          >
+            {/* 상위 메뉴 */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 4,
+              }}
+            >
+              <a
+                href={resolveHref(menu.path)}
+                onClick={(event) => {
+                  if (runtime?.mode === "builder") {
+                    event.preventDefault();
+                  }
+                }}
+                style={{
+                  display: "block",
+                  padding: "10px 0",
+                  color: "inherit",
+                  textDecoration: "none",
+                  whiteSpace: "nowrap",
+                }}
+              >
+                {menu.label}
+              </a>
+
+              {/* 서브메뉴 열기 버튼 */}
+              {hasChildren && (
+                <button
+                  type="button"
+                  aria-label={`${menu.label} 서브메뉴`}
+                  aria-expanded={isOpened}
+                  onClick={() => {
+                    setOpenedIndex(isOpened ? null : index);
+                  }}
+                  style={{
+                    border: "none",
+                    background: "transparent",
+                    color: "inherit",
+                    padding: "6px",
+                    cursor: "pointer",
+                    fontSize: 11,
+                    transform: isOpened ? "rotate(180deg)" : "rotate(0deg)",
+                    transition: "transform 150ms ease",
+                  }}
+                >
+                  ▼
+                </button>
+              )}
+            </div>
+
+            {/* 드롭다운 서브메뉴 */}
+            {hasChildren && isOpened && (
+              <div
+                className="store-menu-dropdown"
+                style={{
+                  position: "absolute",
+                  top: "100%",
+                  left: 0,
+                  minWidth: 180,
+                  padding: "6px 0",
+                  backgroundColor: "#ffffff",
+                  border: "1px solid #e5e7eb",
+                  borderRadius: 8,
+                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
+                  zIndex: 1000,
+                }}
+              >
+                {menu.children.map((child, childIndex) => (
+                  <a
+                    key={`${child.label}-${childIndex}`}
+                    className="store-menu-dropdown-item"
+                    href={resolveHref(child.path)}
+                    onClick={(event) => {
+                      if (runtime?.mode === "builder") {
+                        event.preventDefault();
+                      }
+
+                      setOpenedIndex(null);
+                    }}
+                    style={{
+                      display: "block",
+                      padding: "10px 16px",
+                      color: "#343a40",
+                      fontSize: 14,
+                      fontWeight: 400,
+                      textDecoration: "none",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
+                    {child.label}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </nav>
+  );
+}

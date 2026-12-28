@@ -196,6 +196,9 @@ export function getSectionContentFields(
     case "customerLoginLogoutButton":
       return [text("title", "버튼 텍스트")];
 
+    case "storeMenu":
+      return [textarea("items", "메뉴 목록")];
+
     default:
       return [];
   }

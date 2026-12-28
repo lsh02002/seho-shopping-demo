@@ -651,6 +651,16 @@ export interface GlobalSectionComponent extends BaseComponent {
   };
 }
 
+export interface StoreMenuComponent extends BaseComponent {
+  type: "storeMenu";
+
+  props: {
+    items: string;
+    direction: "row" | "column";
+    gap: number;
+  };
+}
+
 export type LayoutComponent =
   | ButtonComponent
   | HeadingComponent
@@ -693,7 +703,8 @@ export type LayoutComponent =
   | LoginFormComponent
   | SignupFormComponent
   | CustomerLoginLogoutButtonComponent
-  | GlobalSectionComponent;
+  | GlobalSectionComponent
+  | StoreMenuComponent;
 
 export type ChildrenComponent = Extract<
   LayoutComponent,
