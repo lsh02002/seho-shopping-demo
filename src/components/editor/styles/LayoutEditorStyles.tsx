@@ -183,6 +183,23 @@ function LayoutEditorStyles() {
         box-sizing: border-box;
       }
 
+      /* 서브메뉴가 열려 있는 컴포넌트와 상위 컴포넌트 */
+      :is([data-builder-page-preview], [data-builder-canvas])
+        :is([data-component-id], [data-layout-box])
+        :has(.store-menu-dropdown) {
+        z-index: 1100 !important;
+      }
+
+      /* 캔버스 최상위 컴포넌트 Wrapper */
+      [data-builder-canvas] > div:has(.store-menu-dropdown) {
+        z-index: 1100 !important;
+      }
+
+      /* 공통 헤더, 푸터 및 페이지 영역 */
+      [data-builder-page-preview] > div:has(.store-menu-dropdown) {
+        z-index: 1100 !important;
+      }
+
       :is([data-builder-page-preview], .builder-preview)
         :is([data-layer-hover="true"], [data-canvas-hover="true"], [data-section-editor-hover="true"]) {
         outline: 1px solid #6f42c1 !important;
