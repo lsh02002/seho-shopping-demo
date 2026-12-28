@@ -203,6 +203,20 @@ function LayoutEditorStyles() {
       .store-menu-dropdown {
         z-index: 1100 !important;
       }
+      
+      .store-menu-label {
+        display: inline-block;
+      }
+
+      .store-menu-label p {
+        margin: 0;
+        padding: 0;
+        line-height: inherit;
+      }
+
+      .store-menu-label strong {
+        font-weight: 700;
+      }
 
       /* 레이어, 캔버스, 재사용 섹션 에디터 호버 */
       :is([data-builder-page-preview], .builder-preview)
@@ -221,6 +235,12 @@ function LayoutEditorStyles() {
         outline: 2px solid #0d6efd !important;
         outline-offset: 2px !important;
       }
+
+      [data-global-section-hover="true"] {
+        outline: 1px solid #6f42c1 !important;
+        outline-offset: -1px !important;
+      }
+
       [data-global-section-hover-key][data-global-section-hover="true"] {
         background-color: rgba(111, 66, 193, 0.06);
       }

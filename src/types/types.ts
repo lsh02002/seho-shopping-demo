@@ -656,6 +656,7 @@ export interface StoreMenuComponent extends BaseComponent {
 
   props: {
     items: string;
+    labelHtml?: string;
     direction: "row" | "column";
     gap: number;
   };

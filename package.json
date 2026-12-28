@@ -26,6 +26,7 @@
     "axios": "^1.20.0",
     "bootstrap": "^5.3.8",
     "bootstrap-icons": "^1.13.1",
+    "dompurify": "^3.5.2",
     "highlight.js": "^11.12.0",
     "html-to-image": "^1.11.13",
     "lucide-react": "^1.38.0",

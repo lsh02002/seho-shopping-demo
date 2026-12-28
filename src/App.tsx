@@ -32,6 +32,7 @@ import RegistryFieldsEditor, {
   ImageSliderEditor,
   ProductListEditor,
   StoreLogoEditor,
+  StoreMenuEditor,
   SwiperProductListEditor,
   VideoEditor,
 } from "./components/editor/edit/componentEditors";
@@ -743,6 +744,7 @@ const config = {
 
       propsSchema: z.object({
         items: z.string(),
+        labelHtml: z.string().optional(),
         direction: z.enum(["row", "column"]),
         gap: z.number().min(0),
       }),
@@ -790,6 +792,7 @@ const config = {
           "MY PAGE|/mypage",
           "CART|/cart",
         ].join("\n"),
+        labelHtml: "{}",
 
         direction: "row",
         gap: 24,
@@ -817,10 +820,9 @@ const config = {
         },
       }),
 
-      editor: (context, fields) =>
-        createElement(RegistryFieldsEditor, {
+      editor: (context) =>
+        createElement(StoreMenuEditor, {
           ...context,
-          fields,
         }),
 
       canvas: (component) => {

@@ -47,6 +47,13 @@ import "swiper/css/pagination";
 
 import type { SectionOverrides } from "../../types/types";
 import { applySectionOverrides } from "../editor/utils/sectionOverrideUtils";
+import {
+  getMenuLabelKey,
+  parseMenuLabelHtml,
+  parseStoreMenuItems,
+  type StoreMenuItem,
+} from "../editor/utils/storeMenuUtils.ts";
+import DOMPurify from "dompurify";
 
 export type CanvasComponentType = CanvasComponent["type"];
 
@@ -722,58 +729,6 @@ export function VideoRenderer({
   );
 }
 
-export function YouTubeRenderer({
-  component,
-}: {
-  component: ComponentOf<"youtube">;
-}) {
-  const { url, autoplay, loop } = component.props;
-
-  function getYoutubeId(value: string): string | null {
-    try {
-      const parsed = new URL(value.trim());
-      const host = parsed.hostname.replace(/^www\./, "");
-      let id: string | null = null;
-
-      if (host === "youtu.be") {
-        id = parsed.pathname.split("/")[1];
-      } else if (host === "youtube.com" || host === "m.youtube.com") {
-        id = parsed.searchParams.get("v");
-
-        if (!id && /^\/(shorts|embed|live)\//.test(parsed.pathname)) {
-          id = parsed.pathname.split("/")[2];
-        }
-      }
-
-      return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
-    } catch {
-      return null;
-    }
-  }
-
-  return (
-    <div
-      style={{
-        position: "relative",
-        width: "100%",
-        height: "100%",
-        ...component.contentStyle,
-      }}
-    >
-      <iframe
-        src={`https://www.youtube.com/embed/${getYoutubeId(url)}?autoplay=${autoplay ? 1 : 0}&loop=${loop ? 1 : 0}`}
-        title={`유튜브 ${url}`}
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allowFullScreen
-        loading="lazy"
-        width="100%"
-        height="100%"
-      />
-    </div>
-  );
-}
-
 export function LinkRenderer({
   component,
 }: {
@@ -1065,6 +1020,58 @@ export function ShapeRenderer({
         dangerouslySetInnerHTML={{
           __html: content ?? "",
         }}
+      />
+    </div>
+  );
+}
+
+export function YouTubeRenderer({
+  component,
+}: {
+  component: ComponentOf<"youtube">;
+}) {
+  const { url, autoplay, loop } = component.props;
+
+  function getYoutubeId(value: string): string | null {
+    try {
+      const parsed = new URL(value.trim());
+      const host = parsed.hostname.replace(/^www\./, "");
+      let id: string | null = null;
+
+      if (host === "youtu.be") {
+        id = parsed.pathname.split("/")[1];
+      } else if (host === "youtube.com" || host === "m.youtube.com") {
+        id = parsed.searchParams.get("v");
+
+        if (!id && /^\/(shorts|embed|live)\//.test(parsed.pathname)) {
+          id = parsed.pathname.split("/")[2];
+        }
+      }
+
+      return id && /^[a-zA-Z0-9_-]{11}$/.test(id) ? id : null;
+    } catch {
+      return null;
+    }
+  }
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        ...component.contentStyle,
+      }}
+    >
+      <iframe
+        src={`https://www.youtube.com/embed/${getYoutubeId(url)}?autoplay=${autoplay ? 1 : 0}&loop=${loop ? 1 : 0}`}
+        title={`유튜브 ${url}`}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        loading="lazy"
+        width="100%"
+        height="100%"
       />
     </div>
   );
@@ -2578,54 +2585,6 @@ export function ReusableSectionRenderer({
   );
 }
 
-type StoreMenuItem = {
-  label: string;
-  path: string;
-  children: StoreMenuItem[];
-};
-
-function parseStoreMenuItems(items: string): StoreMenuItem[] {
-  const menus: StoreMenuItem[] = [];
-
-  let parent: StoreMenuItem | null = null;
-
-  items.split(/\r?\n/).forEach((line) => {
-    const text = line.trim();
-
-    if (!text) {
-      return;
-    }
-
-    const isChild = text.startsWith("-");
-
-    const content = isChild ? text.slice(1).trim() : text;
-
-    const [rawLabel, rawPath] = content.split("|");
-
-    const label = rawLabel?.trim() ?? "";
-    const path = rawPath?.trim() ?? "";
-
-    if (!label || !path) {
-      return;
-    }
-
-    const menu: StoreMenuItem = {
-      label,
-      path,
-      children: [],
-    };
-
-    if (isChild) {
-      parent?.children.push(menu);
-    } else {
-      menus.push(menu);
-      parent = menu;
-    }
-  });
-
-  return menus;
-}
-
 export function StoreMenuRenderer({
   component,
 }: {
@@ -2657,6 +2616,41 @@ export function StoreMenuRenderer({
     }
 
     return `${baseUrl}${path}`;
+  };
+
+  const labels = parseMenuLabelHtml(component.props.labelHtml);
+
+  const renderMenuLabel = (menu: StoreMenuItem, parent?: StoreMenuItem) => {
+    const key = getMenuLabelKey(menu, parent);
+    const html = labels[key];
+
+    if (html === undefined) {
+      return menu.label;
+    }
+
+    return (
+      <div
+        className="store-menu-label"
+        dangerouslySetInnerHTML={{
+          __html: DOMPurify.sanitize(html, {
+            ALLOWED_TAGS: [
+              "p",
+              "span",
+              "strong",
+              "b",
+              "em",
+              "i",
+              "u",
+              "s",
+              "br",
+              "sub",
+              "sup",
+            ],
+            ALLOWED_ATTR: ["class", "style"],
+          }),
+        }}
+      />
+    );
   };
 
   return (
@@ -2730,7 +2724,7 @@ export function StoreMenuRenderer({
                   whiteSpace: "nowrap",
                 }}
               >
-                {menu.label}
+                {renderMenuLabel(menu)}
               </a>
 
               {/* 서브메뉴 열기 버튼 */}
@@ -2797,7 +2791,7 @@ export function StoreMenuRenderer({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {child.label}
+                    {renderMenuLabel(child, menu)}
                   </a>
                 ))}
               </div>

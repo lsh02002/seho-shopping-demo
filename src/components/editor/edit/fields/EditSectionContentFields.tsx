@@ -15,6 +15,7 @@ import {
   clearGlobalSectionHover,
 } from "../../utils/globalSectionHover";
 import { EditSectionImageUrlsFields } from "./EditSectionImageUrlsFields";
+import EditStoreMenuLabelFields from "./EditStoreMenuLabelFields";
 
 type Props = {
   component: GlobalSectionComponent;
@@ -179,6 +180,19 @@ function EditSectionContentFields({
               const props = child.props as Record<string, unknown>;
 
               const value = props[key];
+
+              if (child.type === "storeMenu" && key === "labelHtml") {
+                return (
+                  <EditStoreMenuLabelFields
+                    key={`${child.id}-${key}`}
+                    items={child.props.items}
+                    labelHtml={child.props.labelHtml}
+                    onChange={(labelHtml) => {
+                      handleChange(child, key, labelHtml);
+                    }}
+                  />
+                );
+              }
 
               // 갤러리 및 슬라이더 전용 이미지 편집기
               if (

@@ -1,10 +1,11 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 
 import type {
   ComponentType,
   LayoutComponent,
   ProductCardTemplateItem,
   StorefrontCategory,
+  StoreMenuComponent,
 } from "../../../types/types";
 
 import EditButtonFields from "./fields/EditButtonFields";
@@ -35,6 +36,7 @@ import { getGlobalTemplates } from "../../../api/admin-global-template-api.ts";
 
 import EditSectionContentFields from "./fields/EditSectionContentFields";
 import { parseStorefrontContent } from "../../../api/storefrontcontent-api";
+import EditStoreMenuLabelFields from "./fields/EditStoreMenuLabelFields.tsx";
 
 type ComponentOf<T extends ComponentType> = Extract<
   LayoutComponent,
@@ -1915,5 +1917,247 @@ export function StoreLogoEditor({
       updateComponent={updateComponent}
       fields={fields}
     />
+  );
+}
+
+export function StoreMenuEditor({
+  component,
+  updateComponent,
+}: {
+  component: LayoutComponent;
+  updateComponent: (
+    updater: (current: LayoutComponent) => LayoutComponent,
+    recordHistory?: boolean,
+  ) => void;
+}) {
+  const fieldId = useId();
+
+  if (component.type !== "storeMenu") {
+    return null;
+  }
+
+  const {
+    items = "",
+    labelHtml = "{}",
+    direction = "row",
+    gap = 24,
+  } = component.props;
+
+  const updateProps = (
+    patch: Partial<StoreMenuComponent["props"]>,
+    recordHistory = true,
+  ) => {
+    updateComponent((prev) => {
+      if (prev.type !== "storeMenu") {
+        return prev;
+      }
+
+      return {
+        ...prev,
+        props: {
+          ...prev.props,
+          ...patch,
+        },
+      };
+    }, recordHistory);
+  };
+
+  return (
+    <div>
+      {/* 컴포넌트 이름 */}
+      <div className="mb-3">
+        <label className="form-label small" htmlFor={`${fieldId}-name`}>
+          컴포넌트 이름
+        </label>
+
+        <input
+          id={`${fieldId}-name`}
+          className="form-control form-control-sm"
+          value={component.name}
+          onChange={(event) => {
+            const name = event.target.value;
+
+            updateComponent((prev) => ({
+              ...prev,
+              name,
+            }));
+          }}
+        />
+      </div>
+
+      {/* 메뉴 구성 */}
+      <details className="border rounded mb-3" open>
+        <summary className="p-3 fw-semibold small">메뉴 구성</summary>
+
+        <div className="px-3 pb-3">
+          <textarea
+            aria-label="메뉴 목록"
+            className="form-control form-control-sm"
+            rows={8}
+            value={items}
+            placeholder={"HOME|/\nABOUT|/about\n- 회사소개|/about"}
+            onChange={(event) => {
+              updateProps({
+                items: event.target.value,
+              });
+            }}
+            style={{
+              fontSize: 13,
+              resize: "vertical",
+              lineHeight: 1.8,
+            }}
+          />
+
+          <div className="small text-muted mt-2">메뉴 이름|이동 주소</div>
+
+          <div className="small text-muted">하위 메뉴는 -로 시작합니다.</div>
+
+          <div className="d-flex gap-2 mt-3">
+            <button
+              type="button"
+              className="btn btn-outline-secondary btn-sm flex-fill"
+              onClick={() => {
+                updateProps({
+                  items: [items.trimEnd(), "새 메뉴|/new-page"]
+                    .filter(Boolean)
+                    .join("\n"),
+                });
+              }}
+            >
+              + 상위 메뉴
+            </button>
+
+            <button
+              type="button"
+              className="btn btn-outline-secondary btn-sm flex-fill"
+              disabled={!items.trim()}
+              onClick={() => {
+                updateProps({
+                  items: [items.trimEnd(), "- 서브메뉴|/sub-page"].join("\n"),
+                });
+              }}
+            >
+              + 하위 메뉴
+            </button>
+          </div>
+        </div>
+      </details>
+
+      {/* 배치 설정 */}
+      <details className="border rounded mb-3" open>
+        <summary className="p-3 fw-semibold small">배치 설정</summary>
+
+        <div className="px-3 pb-3">
+          {/* 배치 방향 */}
+          <div className="d-flex align-items-center justify-content-between mb-3">
+            <label className="small">배치 방향</label>
+
+            <div
+              className="btn-group btn-group-sm"
+              role="group"
+              aria-label="메뉴 배치 방향"
+            >
+              <button
+                type="button"
+                className={`btn ${
+                  direction === "row"
+                    ? "btn-secondary"
+                    : "btn-outline-secondary"
+                }`}
+                aria-pressed={direction === "row"}
+                onClick={() => {
+                  updateProps({
+                    direction: "row",
+                  });
+                }}
+              >
+                가로
+              </button>
+
+              <button
+                type="button"
+                className={`btn ${
+                  direction === "column"
+                    ? "btn-secondary"
+                    : "btn-outline-secondary"
+                }`}
+                aria-pressed={direction === "column"}
+                onClick={() => {
+                  updateProps({
+                    direction: "column",
+                  });
+                }}
+              >
+                세로
+              </button>
+            </div>
+          </div>
+
+          {/* 메뉴 간격 */}
+          <div className="d-flex align-items-center justify-content-between gap-3">
+            <label className="small" htmlFor={`${fieldId}-gap`}>
+              메뉴 간격
+            </label>
+
+            <div
+              className="input-group input-group-sm"
+              style={{
+                width: 110,
+              }}
+            >
+              <input
+                id={`${fieldId}-gap`}
+                type="number"
+                className="form-control"
+                min={0}
+                value={gap}
+                onChange={(event) => {
+                  const value = event.target.valueAsNumber;
+
+                  if (Number.isFinite(value)) {
+                    updateProps({
+                      gap: Math.max(0, value),
+                    });
+                  }
+                }}
+              />
+
+              <span className="input-group-text">px</span>
+            </div>
+          </div>
+        </div>
+      </details>
+
+      {/* 메뉴 텍스트 스타일 */}
+      <details className="border rounded mb-3" open>
+        <summary className="p-3 fw-semibold small">메뉴 텍스트 디자인</summary>
+
+        <div className="px-3 pb-3">
+          <EditStoreMenuLabelFields
+            key={component.id}
+            items={items}
+            labelHtml={labelHtml}
+            onChange={(labelHtml) => {
+              updateProps({
+                labelHtml,
+              });
+            }}
+          />
+
+          <button
+            type="button"
+            className="btn btn-outline-secondary btn-sm w-100"
+            disabled={!labelHtml || labelHtml === "{}"}
+            onClick={() => {
+              updateProps({
+                labelHtml: "{}",
+              });
+            }}
+          >
+            전체 메뉴 텍스트 초기화
+          </button>
+        </div>
+      </details>
+    </div>
   );
 }

@@ -197,7 +197,10 @@ export function getSectionContentFields(
       return [text("title", "버튼 텍스트")];
 
     case "storeMenu":
-      return [textarea("items", "메뉴 목록")];
+      return [
+        textarea("items", "메뉴 목록"),
+        textarea("labelHtml", "메뉴 텍스트 스타일"),
+      ];
 
     default:
       return [];
