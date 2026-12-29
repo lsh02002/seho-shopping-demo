@@ -418,24 +418,32 @@ export function ImageSliderRenderer({
         : Math.min(currentIndex, count - 1);
 
   const goPrev = () => {
-    if (count <= 1) return;
+    if (count <= 1) {
+      return;
+    }
+
     setTransitionEnabled(true);
     setCurrentIndex((prev) => {
       if (canLoop) {
-        return prev - 1;
+        return Math.max(0, prev - 1);
       }
-      return prev <= 0 ? 0 : prev - 1;
+
+      return Math.max(0, prev - 1);
     });
   };
 
   const goNext = () => {
-    if (count <= 1) return;
+    if (count <= 1) {
+      return;
+    }
+
     setTransitionEnabled(true);
     setCurrentIndex((prev) => {
       if (canLoop) {
-        return prev + 1;
+        return Math.min(count + 1, prev + 1);
       }
-      return prev >= count - 1 ? count - 1 : prev + 1;
+
+      return Math.min(count - 1, prev + 1);
     });
   };
 
