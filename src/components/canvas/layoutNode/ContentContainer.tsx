@@ -144,13 +144,17 @@ export default function ContentContainer({
         const childIsAbsolute = child.layout?.position === "absolute";
         const widthMode =
           child.layout?.widthMode ??
-          (child.type === "image" || child.type === "imageSlider"
+          (child.type === "image" ||
+          child.type === "imageSlider" ||
+          child.type === "imageSwiperSlider"
             ? "fill"
             : undefined);
 
         const heightMode =
           child.layout?.heightMode ??
-          (child.type === "image" || child.type === "imageSlider"
+          (child.type === "image" ||
+          child.type === "imageSlider" ||
+          child.type === "imageSwiperSlider"
             ? "fill"
             : undefined);
 

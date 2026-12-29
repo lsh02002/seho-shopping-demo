@@ -65,6 +65,7 @@ export function getSectionContentFields(
     // 이미지 갤러리 및 슬라이더
     case "imageGallery":
     case "imageSlider":
+    case "imageSwiperSlider":
       return [textarea("urls", "이미지 목록")];
 
     // 일반 동영상

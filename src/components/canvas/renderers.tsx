@@ -40,7 +40,7 @@ import {
 } from "../../api/global-template-api.ts";
 import StorefrontRenderer from "../storefront/StorefrontRenderer.tsx";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Pagination, A11y } from "swiper/modules";
+import { Navigation, Pagination, A11y, Autoplay } from "swiper/modules";
 
 import "swiper/css";
 import "swiper/css/navigation";
@@ -677,6 +677,122 @@ export function ImageSliderRenderer({
           ))}
         </div>
       )}
+    </div>
+  );
+}
+
+export function ImageSwiperSliderRenderer({
+  component,
+}: {
+  component: ComponentOf<"imageSwiperSlider">;
+}) {
+  const {
+    urls = [],
+    autoplay = true,
+    interval = 3000,
+    showArrows = true,
+    showDots = true,
+    loop = true,
+  } = component.props;
+
+  const slideUrls = urls.map((url) => url.trim()).filter(Boolean);
+  const count = slideUrls.length;
+  const canLoop = loop && count > 1;
+  const canAutoplay = autoplay && count > 1;
+
+  if (count === 0) {
+    return (
+      <div
+        className="d-flex align-items-center justify-content-center bg-light text-secondary"
+        style={{
+          width: "100%",
+          height: "100%",
+          minHeight: 200,
+        }}
+      >
+        슬라이드 이미지 없음
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        minWidth: 0,
+        overflow: "hidden",
+        ...component.contentStyle,
+      }}
+    >
+      <Swiper
+        key={[count, canLoop, canAutoplay, interval, showArrows, showDots].join(
+          "-",
+        )}
+        modules={[Navigation, Pagination, Autoplay, A11y]}
+        slidesPerView={1}
+        slidesPerGroup={1}
+        spaceBetween={0}
+        speed={500}
+        loop={canLoop}
+        navigation={showArrows && count > 1}
+        pagination={
+          showDots && count > 1
+            ? {
+                clickable: true,
+              }
+            : false
+        }
+        autoplay={
+          canAutoplay
+            ? {
+                delay: Math.max(interval, 500),
+                disableOnInteraction: false,
+                pauseOnMouseEnter: true,
+              }
+            : false
+        }
+        grabCursor={count > 1}
+        allowTouchMove={count > 1}
+        watchOverflow
+        observer
+        observeParents
+        style={
+          {
+            width: "100%",
+            height: "100%",
+            minWidth: 0,
+            "--swiper-navigation-color": "#ffffff",
+            "--swiper-pagination-color": "#ffffff",
+            "--swiper-navigation-size": "28px",
+          } as CSSProperties
+        }
+      >
+        {slideUrls.map((url, index) => (
+          <SwiperSlide
+            key={`${url}-${index}`}
+            style={{
+              width: "100%",
+              height: "100%",
+            }}
+          >
+            <img
+              src={url}
+              alt={`슬라이드 이미지 ${index + 1}`}
+              draggable={false}
+              style={{
+                display: "block",
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                userSelect: "none",
+                pointerEvents: "none",
+              }}
+            />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
   );
 }

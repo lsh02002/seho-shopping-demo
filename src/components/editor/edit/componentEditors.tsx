@@ -231,7 +231,10 @@ export function ImageEditor(context: EditBasicContext) {
 export function ImageSliderEditor(context: EditBasicContext) {
   const { component } = context;
 
-  if (component.type !== "imageSlider") {
+  if (
+    component.type !== "imageSlider" &&
+    component.type !== "imageSwiperSlider"
+  ) {
     return null;
   }
 
@@ -248,32 +251,32 @@ export function ImageSliderEditor(context: EditBasicContext) {
         updateName(context, name);
       }}
       onUrlsChange={(urls) => {
-        patchProps(context, "imageSlider", {
+        patchProps(context, component.type, {
           urls,
         });
       }}
       onAutoplayChange={(autoplay) => {
-        patchProps(context, "imageSlider", {
+        patchProps(context, component.type, {
           autoplay,
         });
       }}
       onIntervalChange={(interval) => {
-        patchProps(context, "imageSlider", {
+        patchProps(context, component.type, {
           interval,
         });
       }}
       onShowArrowsChange={(showArrows) => {
-        patchProps(context, "imageSlider", {
+        patchProps(context, component.type, {
           showArrows,
         });
       }}
       onShowDotsChange={(showDots) => {
-        patchProps(context, "imageSlider", {
+        patchProps(context, component.type, {
           showDots,
         });
       }}
       onLoopChange={(loop) => {
-        patchProps(context, "imageSlider", {
+        patchProps(context, component.type, {
           loop,
         });
       }}

@@ -248,7 +248,8 @@ function LayoutComponentNode({
     component.layout?.widthMode ??
     (component.type === "image" ||
     component.type === "imageGallery" ||
-    component.type === "imageSlider"
+    component.type === "imageSlider" ||
+    component.type === "imageSwiperSlider"
       ? "fill"
       : undefined);
 

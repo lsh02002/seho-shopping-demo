@@ -197,7 +197,9 @@ function EditSectionContentFields({
               // 갤러리 및 슬라이더 전용 이미지 편집기
               if (
                 key === "urls" &&
-                (child.type === "imageGallery" || child.type === "imageSlider")
+                (child.type === "imageGallery" ||
+                  child.type === "imageSlider" ||
+                  child.type === "imageSwiperSlider")
               ) {
                 return (
                   <EditSectionImageUrlsFields
