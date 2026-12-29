@@ -2625,7 +2625,7 @@ export function StoreMenuRenderer({
     const html = labels[key];
 
     if (html === undefined) {
-      return menu.label;
+      return <div className="store-menu-label">{menu.label}</div>;
     }
 
     return (
