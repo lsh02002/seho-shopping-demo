@@ -1,4 +1,4 @@
-import React, { useRef, useState, useMemo, useEffect } from "react";
+import React, { useRef, useState, useMemo, useEffect, memo } from "react";
 import ReactQuill from "react-quill-new";
 import "react-quill-new/dist/quill.snow.css";
 
@@ -133,7 +133,7 @@ const QuillEditor = ({
   );
 };
 
-export default QuillEditor;
+export default memo(QuillEditor);
 
 const quillStyles = `
 .quill-editor-bootstrap {
