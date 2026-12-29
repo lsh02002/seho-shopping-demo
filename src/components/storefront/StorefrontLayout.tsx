@@ -47,32 +47,66 @@ function PublishedLayout({ storeId }: { storeId: number }) {
   }
 
   return (
-    <div
-      style={{
-        display: "flex",
-        flexDirection: "column",
-        minHeight: "100dvh",
-        width: "100%",
-      }}
-    >
-      <header style={{ flexShrink: 0 }}>
-        <StorefrontRenderer components={templates.header} />
-      </header>
+    <>
+      <style>
+        {`/* 메뉴가 열린 동안 헤더, 본문, 푸터의 쌓임 순서 분리 */
+          [data-storefront-layout]:has(.store-menu-dropdown)
+            > :is(header, main, footer) {
+            position: relative;
+            z-index: 0;
+          }
 
-      <main
+          /* 메뉴가 열려 있는 영역을 가장 앞으로 표시 */
+          [data-storefront-layout]
+            > :is(header, main, footer):has(.store-menu-dropdown) {
+            z-index: 20;
+          }
+
+          /* 메뉴 컴포넌트 및 상위 Flex, Grid, Section */
+          [data-storefront-layout]
+            :is([data-component-id], [data-layout-box]):has(.store-menu-dropdown) {
+            z-index: 1100 !important;
+          }
+
+          /* 드롭다운 메뉴 */
+          [data-storefront-layout] .store-menu-dropdown {
+            z-index: 1100 !important;
+          }
+
+          [data-storefront-layout]
+            :is([data-component-id], [data-layout-box]):has(.store-menu-dropdown) {
+            overflow: visible !important;
+          }
+        `}
+      </style>
+      <div
+        data-storefront-layout
         style={{
-          flex: "1 0 auto",
+          display: "flex",
+          flexDirection: "column",
+          minHeight: "100dvh",
           width: "100%",
-          minWidth: 0,
         }}
       >
-        <Outlet />
-      </main>
+        <header style={{ flexShrink: 0 }}>
+          <StorefrontRenderer components={templates.header} />
+        </header>
 
-      <footer style={{ flexShrink: 0 }}>
-        <StorefrontRenderer components={templates.footer} />
-      </footer>
-    </div>
+        <main
+          style={{
+            flex: "1 0 auto",
+            width: "100%",
+            minWidth: 0,
+          }}
+        >
+          <Outlet />
+        </main>
+
+        <footer style={{ flexShrink: 0 }}>
+          <StorefrontRenderer components={templates.footer} />
+        </footer>
+      </div>
+    </>
   );
 }
 
