@@ -205,17 +205,25 @@ function LayoutEditorStyles() {
       }
       
       .store-menu-label {
-        display: inline-block;
+        display: flex;
+        align-items: center;
+        line-height: 1.5;
+        margin: 0;
+        padding: 0;
       }
 
       .store-menu-label p {
-        margin: 0;
-        padding: 0;
+        margin: 0 !important;
+        padding: 0 !important;
         line-height: inherit;
       }
 
-      .store-menu-label strong {
-        font-weight: 700;
+      .store-menu-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 40px;
+        line-height: 1.5;
       }
 
       /* 레이어, 캔버스, 재사용 섹션 에디터 호버 */

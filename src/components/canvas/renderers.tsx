@@ -2711,18 +2711,17 @@ export function StoreMenuRenderer({
               }}
             >
               <a
+                className="store-menu-link"
                 href={resolveHref(menu.path)}
-                onClick={(event) => {
-                  if (runtime?.mode === "builder") {
-                    event.preventDefault();
-                  }
-                }}
                 style={{
-                  display: "block",
+                  display: "flex",
+                  alignItems: "center",
+                  justifyContent: "center",
                   padding: "10px 0",
                   color: "inherit",
                   textDecoration: "none",
                   whiteSpace: "nowrap",
+                  lineHeight: 1.5,
                 }}
               >
                 {renderMenuLabel(menu)}
