@@ -77,6 +77,31 @@ function PublishedLayout({ storeId }: { storeId: number }) {
             :is([data-component-id], [data-layout-box]):has(.store-menu-dropdown) {
             overflow: visible !important;
           }
+
+          /* Quill 메뉴 텍스트 정렬 */
+          [data-storefront-layout] .store-menu-label {
+            display: flex;
+            align-items: center;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+          }
+
+          /* Quill의 p 태그 기본 여백 제거 */
+          [data-storefront-layout] .store-menu-label p {
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: inherit;
+          }
+
+          /* 상위 메뉴 수직 정렬 */
+          [data-storefront-layout] .store-menu-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            line-height: 1.5;
+          }
         `}
       </style>
       <div
