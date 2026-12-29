@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { memo, useRef, type ReactNode } from "react";
 import type { ComponentField } from "../../registry/componentRegistry";
 import CodeEditor from "../../utils/codeEditor";
 import type { CodeLanguage } from "../../utils/codeHighlight";
@@ -55,12 +55,7 @@ type Props = {
   onChange: (value: unknown, recordHistory?: boolean) => void;
 };
 
-export default function EditContentFieldFields({
-  name,
-  field,
-  value,
-  onChange,
-}: Props) {
+function EditContentFieldFields({ name, field, value, onChange }: Props) {
   const colorEditingRef = useRef(false);
 
   /* Text */
@@ -280,3 +275,5 @@ export default function EditContentFieldFields({
 
   return null;
 }
+
+export default memo(EditContentFieldFields);

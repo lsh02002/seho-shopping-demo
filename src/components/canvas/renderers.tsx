@@ -1,4 +1,5 @@
 import {
+  memo,
   useEffect,
   useState,
   type CSSProperties,
@@ -2585,221 +2586,219 @@ export function ReusableSectionRenderer({
   );
 }
 
-export function StoreMenuRenderer({
-  component,
-}: {
-  component: ComponentOf<"storeMenu">;
-}) {
-  const runtime = useStorefrontRuntime();
-  const [openedIndex, setOpenedIndex] = useState<number | null>(null);
-  const { items = "", direction = "row", gap = 24 } = component.props;
+export const StoreMenuRenderer = memo(
+  ({ component }: { component: ComponentOf<"storeMenu"> }) => {
+    const runtime = useStorefrontRuntime();
+    const [openedIndex, setOpenedIndex] = useState<number | null>(null);
+    const { items = "", direction = "row", gap = 24 } = component.props;
 
-  const baseUrl = runtime ? `/store/${runtime.storeId}` : "";
-  const menus = parseStoreMenuItems(items);
+    const baseUrl = runtime ? `/store/${runtime.storeId}` : "";
+    const menus = parseStoreMenuItems(items);
 
-  const resolveHref = (path: string) => {
-    if (/^https?:\/\//i.test(path)) {
-      return path;
-    }
+    const resolveHref = (path: string) => {
+      if (/^https?:\/\//i.test(path)) {
+        return path;
+      }
 
-    if (path === "/") {
-      return baseUrl || "/";
-    }
+      if (path === "/") {
+        return baseUrl || "/";
+      }
 
-    if (
-      !path.startsWith("/") ||
-      path.startsWith("//") ||
-      /[\s\\]/.test(path) ||
-      path.split("/").some((segment) => segment === ".." || segment === ".")
-    ) {
-      return "#";
-    }
+      if (
+        !path.startsWith("/") ||
+        path.startsWith("//") ||
+        /[\s\\]/.test(path) ||
+        path.split("/").some((segment) => segment === ".." || segment === ".")
+      ) {
+        return "#";
+      }
 
-    return `${baseUrl}${path}`;
-  };
+      return `${baseUrl}${path}`;
+    };
 
-  const labels = parseMenuLabelHtml(component.props.labelHtml);
+    const labels = parseMenuLabelHtml(component.props.labelHtml);
 
-  const renderMenuLabel = (menu: StoreMenuItem, parent?: StoreMenuItem) => {
-    const key = getMenuLabelKey(menu, parent);
-    const html = labels[key];
+    const renderMenuLabel = (menu: StoreMenuItem, parent?: StoreMenuItem) => {
+      const key = getMenuLabelKey(menu, parent);
+      const html = labels[key];
 
-    if (html === undefined) {
-      return <div className="store-menu-label">{menu.label}</div>;
-    }
+      if (html === undefined) {
+        return <div className="store-menu-label">{menu.label}</div>;
+      }
+
+      return (
+        <div
+          className="store-menu-label"
+          dangerouslySetInnerHTML={{
+            __html: DOMPurify.sanitize(html, {
+              ALLOWED_TAGS: [
+                "p",
+                "span",
+                "strong",
+                "b",
+                "em",
+                "i",
+                "u",
+                "s",
+                "br",
+                "sub",
+                "sup",
+              ],
+              ALLOWED_ATTR: ["class", "style"],
+            }),
+          }}
+        />
+      );
+    };
 
     return (
-      <div
-        className="store-menu-label"
-        dangerouslySetInnerHTML={{
-          __html: DOMPurify.sanitize(html, {
-            ALLOWED_TAGS: [
-              "p",
-              "span",
-              "strong",
-              "b",
-              "em",
-              "i",
-              "u",
-              "s",
-              "br",
-              "sub",
-              "sup",
-            ],
-            ALLOWED_ATTR: ["class", "style"],
-          }),
+      <nav
+        aria-label="쇼핑몰 메뉴"
+        style={{
+          display: "flex",
+          flexDirection: direction,
+          alignItems: "center",
+          justifyContent: "center",
+          flexWrap: "wrap",
+          gap,
+          width: "100%",
+          ...component.contentStyle,
+          pointerEvents: "auto",
         }}
-      />
-    );
-  };
+      >
+        {menus.map((menu, index) => {
+          const hasChildren = menu.children.length > 0;
 
-  return (
-    <nav
-      aria-label="쇼핑몰 메뉴"
-      style={{
-        display: "flex",
-        flexDirection: direction,
-        alignItems: "center",
-        justifyContent: "center",
-        flexWrap: "wrap",
-        gap,
-        width: "100%",
-        ...component.contentStyle,
-        pointerEvents: "auto",
-      }}
-    >
-      {menus.map((menu, index) => {
-        const hasChildren = menu.children.length > 0;
+          const isOpened = openedIndex === index;
 
-        const isOpened = openedIndex === index;
-
-        return (
-          <div
-            key={`${menu.label}-${index}`}
-            style={{
-              position: "relative",
-            }}
-            onPointerEnter={(event) => {
-              if (event.pointerType === "mouse") {
-                setOpenedIndex(index);
-              }
-            }}
-            onPointerLeave={(event) => {
-              if (event.pointerType === "mouse") {
-                setOpenedIndex(null);
-              }
-            }}
-            onBlur={(event) => {
-              if (!event.currentTarget.contains(event.relatedTarget)) {
-                setOpenedIndex(null);
-              }
-            }}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                event.currentTarget.querySelector("button")?.focus();
-
-                setOpenedIndex(null);
-              }
-            }}
-          >
-            {/* 상위 메뉴 */}
+          return (
             <div
+              key={`${menu.label}-${index}`}
               style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 4,
+                position: "relative",
+              }}
+              onPointerEnter={(event) => {
+                if (event.pointerType === "mouse") {
+                  setOpenedIndex(index);
+                }
+              }}
+              onPointerLeave={(event) => {
+                if (event.pointerType === "mouse") {
+                  setOpenedIndex(null);
+                }
+              }}
+              onBlur={(event) => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setOpenedIndex(null);
+                }
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.currentTarget.querySelector("button")?.focus();
+
+                  setOpenedIndex(null);
+                }
               }}
             >
-              <a
-                className="store-menu-link"
-                href={resolveHref(menu.path)}
+              {/* 상위 메뉴 */}
+              <div
                 style={{
                   display: "flex",
                   alignItems: "center",
-                  justifyContent: "center",
-                  padding: "10px 0",
-                  color: "inherit",
-                  textDecoration: "none",
-                  whiteSpace: "nowrap",
-                  lineHeight: 1.5,
+                  gap: 4,
                 }}
               >
-                {renderMenuLabel(menu)}
-              </a>
-
-              {/* 서브메뉴 열기 버튼 */}
-              {hasChildren && (
-                <button
-                  type="button"
-                  aria-label={`${menu.label} 서브메뉴`}
-                  aria-expanded={isOpened}
-                  onClick={() => {
-                    setOpenedIndex(isOpened ? null : index);
-                  }}
+                <a
+                  className="store-menu-link"
+                  href={resolveHref(menu.path)}
                   style={{
-                    border: "none",
-                    background: "transparent",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center",
+                    padding: "10px 0",
                     color: "inherit",
-                    padding: "6px",
-                    cursor: "pointer",
-                    fontSize: 11,
-                    transform: isOpened ? "rotate(180deg)" : "rotate(0deg)",
-                    transition: "transform 150ms ease",
+                    textDecoration: "none",
+                    whiteSpace: "nowrap",
+                    lineHeight: 1.5,
                   }}
                 >
-                  ▼
-                </button>
-              )}
-            </div>
+                  {renderMenuLabel(menu)}
+                </a>
 
-            {/* 드롭다운 서브메뉴 */}
-            {hasChildren && isOpened && (
-              <div
-                className="store-menu-dropdown"
-                style={{
-                  position: "absolute",
-                  top: "100%",
-                  left: 0,
-                  minWidth: 180,
-                  padding: "6px 0",
-                  backgroundColor: "#ffffff",
-                  border: "1px solid #e5e7eb",
-                  borderRadius: 8,
-                  boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
-                  zIndex: 1100,
-                  pointerEvents: "auto",
-                }}
-              >
-                {menu.children.map((child, childIndex) => (
-                  <a
-                    key={`${child.label}-${childIndex}`}
-                    className="store-menu-dropdown-item"
-                    href={resolveHref(child.path)}
-                    onClick={(event) => {
-                      if (runtime?.mode === "builder") {
-                        event.preventDefault();
-                      }
-
-                      setOpenedIndex(null);
+                {/* 서브메뉴 열기 버튼 */}
+                {hasChildren && (
+                  <button
+                    type="button"
+                    aria-label={`${menu.label} 서브메뉴`}
+                    aria-expanded={isOpened}
+                    onClick={() => {
+                      setOpenedIndex(isOpened ? null : index);
                     }}
                     style={{
-                      display: "block",
-                      padding: "10px 16px",
-                      color: "#343a40",
-                      fontSize: 14,
-                      fontWeight: 400,
-                      textDecoration: "none",
-                      whiteSpace: "nowrap",
+                      border: "none",
+                      background: "transparent",
+                      color: "inherit",
+                      padding: "6px",
+                      cursor: "pointer",
+                      fontSize: 11,
+                      transform: isOpened ? "rotate(180deg)" : "rotate(0deg)",
+                      transition: "transform 150ms ease",
                     }}
                   >
-                    {renderMenuLabel(child, menu)}
-                  </a>
-                ))}
+                    ▼
+                  </button>
+                )}
               </div>
-            )}
-          </div>
-        );
-      })}
-    </nav>
-  );
-}
+
+              {/* 드롭다운 서브메뉴 */}
+              {hasChildren && isOpened && (
+                <div
+                  className="store-menu-dropdown"
+                  style={{
+                    position: "absolute",
+                    top: "100%",
+                    left: 0,
+                    minWidth: 180,
+                    padding: "6px 0",
+                    backgroundColor: "#ffffff",
+                    border: "1px solid #e5e7eb",
+                    borderRadius: 8,
+                    boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
+                    zIndex: 1100,
+                    pointerEvents: "auto",
+                  }}
+                >
+                  {menu.children.map((child, childIndex) => (
+                    <a
+                      key={`${child.label}-${childIndex}`}
+                      className="store-menu-dropdown-item"
+                      href={resolveHref(child.path)}
+                      onClick={(event) => {
+                        if (runtime?.mode === "builder") {
+                          event.preventDefault();
+                        }
+
+                        setOpenedIndex(null);
+                      }}
+                      style={{
+                        display: "block",
+                        padding: "10px 16px",
+                        color: "#343a40",
+                        fontSize: 14,
+                        fontWeight: 400,
+                        textDecoration: "none",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {renderMenuLabel(child, menu)}
+                    </a>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+    );
+  },
+);

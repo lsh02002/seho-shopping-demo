@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { memo, useEffect } from "react";
 import type {
   GlobalSectionComponent,
   LayoutComponent,
@@ -272,4 +272,4 @@ function EditSectionContentFields({
   );
 }
 
-export default EditSectionContentFields;
+export default memo(EditSectionContentFields);
