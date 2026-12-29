@@ -2665,6 +2665,7 @@ export function StoreMenuRenderer({
         gap,
         width: "100%",
         ...component.contentStyle,
+        pointerEvents: "auto",
       }}
     >
       {menus.map((menu, index) => {
@@ -2767,6 +2768,7 @@ export function StoreMenuRenderer({
                   borderRadius: 8,
                   boxShadow: "0 8px 24px rgba(0, 0, 0, 0.12)",
                   zIndex: 1100,
+                  pointerEvents: "auto",
                 }}
               >
                 {menu.children.map((child, childIndex) => (
