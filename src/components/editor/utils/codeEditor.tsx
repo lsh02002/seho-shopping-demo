@@ -1,4 +1,5 @@
 import CodeMirror from "@uiw/react-codemirror";
+import { memo } from "react";
 import { css } from "@codemirror/lang-css";
 import { html } from "@codemirror/lang-html";
 import { javascript } from "@codemirror/lang-javascript";
@@ -122,4 +123,4 @@ function CodeEditor({
   );
 }
 
-export default CodeEditor;
+export default memo(CodeEditor);
